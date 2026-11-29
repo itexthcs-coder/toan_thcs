@@ -150,7 +150,7 @@ def bt_dang9_p1_b1_c4_hh8(self):
         # Các đáp án trắc nghiệm
         du = ['$MN // BC$']
         da = random.choice(du)
-        s = ['$MN \perp BC$',
+        s = ['$MN \\perp BC$',
              '$MN = BC$',
              '$MN$ cắt $BC$',
              '$MN // AB$']
