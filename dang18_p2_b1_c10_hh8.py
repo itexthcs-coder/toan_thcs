@@ -225,5 +225,5 @@ Tổng lượng nguyên liệu chuẩn bị & $2\\text{ lít}$ ($2\\,000\\text{ 
                '\\item ' + str(shuffled_solutions[2]) + '\n'
                '\\item ' + str(shuffled_solutions[3]) + '\n'
                '\\end{enumEX}} \n'
-               '\\end{ex}\n \end{minipage}\n\n')
+               '\\end{ex}\n \\end{minipage}\n\n')
     return content

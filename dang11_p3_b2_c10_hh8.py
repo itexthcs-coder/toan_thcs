@@ -128,5 +128,5 @@ $h_{chóp} = \\dfrac{3 V_{chóp}}{S} = \\dfrac{3 \\cdot %s}{%s} = %s\\text{ (cm)
                '\\begin{ex}\n' +
                str(noidungcauhoi) + str(dapan) +
                '\\loigiai{\n' + str(loigiai) + '}\n' +
-               '\\end{ex}\n \end{minipage} \n\n')
+               '\\end{ex}\n \\end{minipage} \n\n')
     return content

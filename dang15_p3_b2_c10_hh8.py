@@ -152,5 +152,5 @@ $V = 2 V_1 = 2 \\cdot %s = %s\\text{ (cm}^3\\text{)}$.'''
                '\\begin{ex}\n' +
                str(noidungcauhoi) + str(dapan) +
                '\\loigiai{\n' + str(loigiai) + '}\n' +
-               '\\end{ex}\n \end{minipage} \n\n')
+               '\\end{ex}\n \\end{minipage} \n\n')
     return content

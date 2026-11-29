@@ -133,5 +133,5 @@ $4 \\cdot OA = 4\\sqrt{%s} \\approx %s\\text{ (cm)}$.'''
                '\\begin{ex}\n' +
                str(noidungcauhoi) + str(dapan) +
                '\\loigiai{\n' + str(loigiai) + '}\n' +
-               '\\end{ex}\n \end{minipage} \n\n')
+               '\\end{ex}\n \\end{minipage} \n\n')
     return content

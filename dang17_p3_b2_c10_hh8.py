@@ -166,5 +166,5 @@ Tổng diện tích bề mặt cần sơn là: $S = S_1 + S_2 = %s + %s = %s\\te
                '\\begin{ex}\n' +
                str(noidungcauhoi) + str(dapan) +
                '\\loigiai{\n' + str(loigiai) + '}\n' +
-               '\\end{ex}\n \end{minipage} \n\n')
+               '\\end{ex}\n \\end{minipage} \n\n')
     return content

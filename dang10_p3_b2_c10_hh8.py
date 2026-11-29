@@ -129,5 +129,5 @@ Vậy thể tích hình chóp mới gấp $%s$ lần thể tích hình chóp ban
                '\\begin{ex}\n' +
                str(noidungcauhoi) + str(dapan) +
                '\\loigiai{\n' + str(loigiai) + '}\n' +
-               '\\end{ex}\n \end{minipage} \n\n')
+               '\\end{ex}\n \\end{minipage} \n\n')
     return content

@@ -128,5 +128,5 @@ $V = \\dfrac{1}{3} S \\cdot h = \\dfrac{1}{3} \\cdot %s\\sqrt{3} \\cdot %s = %s\
                '\\begin{ex}\n' +
                str(noidungcauhoi) + str(dapan) +
                '\\loigiai{\n' + str(loigiai) + '}\n' +
-               '\\end{ex}\n \end{minipage} \n\n')
+               '\\end{ex}\n \\end{minipage} \n\n')
     return content

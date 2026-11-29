@@ -151,5 +151,5 @@ $S_{xq} = p \\cdot d = \\dfrac{3 \\cdot %s}{2} \\cdot \\sqrt{%s} \\approx %s\\te
                '\\begin{ex}\n' +
                str(noidungcauhoi) + str(dapan) +
                '\\loigiai{\n' + str(loigiai) + '}\n' +
-               '\\end{ex}\n \end{minipage} \n\n')
+               '\\end{ex}\n \\end{minipage} \n\n')
     return content

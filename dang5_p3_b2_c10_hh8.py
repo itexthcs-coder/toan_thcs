@@ -142,5 +142,5 @@ $S_{xq} = p \\cdot d = \\dfrac{4 \\cdot %s}{2} \\cdot %s = %s\\text{ (cm}^2\\tex
                '\\begin{ex}\n' +
                str(noidungcauhoi) + str(dapan) +
                '\\loigiai{\n' + str(loigiai) + '}\n' +
-               '\\end{ex}\n \end{minipage} \n\n')
+               '\\end{ex}\n \\end{minipage} \n\n')
     return content

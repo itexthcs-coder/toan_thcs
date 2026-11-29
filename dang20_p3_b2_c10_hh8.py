@@ -142,5 +142,5 @@ Tổng lượng sơn cần dùng là: $%s \\cdot %s = %s\\text{ (lít)}$.'''
                '\\begin{ex}\n' +
                str(noidungcauhoi) + str(dapan) +
                '\\loigiai{\n' + str(loigiai) + '}\n' +
-               '\\end{ex}\n \end{minipage} \n\n')
+               '\\end{ex}\n \\end{minipage} \n\n')
     return content
