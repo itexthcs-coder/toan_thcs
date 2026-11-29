@@ -145,12 +145,12 @@ def bt_dang8_p4_b1_c3_hh8(self):
                          b) Nếu ba góc đầu giữ nguyên nhưng góc thứ tư là $%s^\\circ$ thì có tạo thành tứ giác với các góc đó được không? Vì sao?'''
                          % (ten_tg, a1, a2, a3, a4, b4_sai))
 
-        loigiai = ('''\\begin{enumEX}[a)]{1} \\n
+        loigiai = ('''\\begin{enumEX}[a)]{1} \n
                    \\item Có thể tồn tại tứ giác có bốn góc lần lượt là $%s^\\circ$, $%s^\\circ$, $%s^\\circ$, $%s^\\circ$ vì tổng số đo bốn góc bằng:\\\\
-                   $%s^\\circ + %s^\\circ + %s^\\circ + %s^\\circ = 360^\\circ$, thỏa mãn định lí tổng các góc của một tứ giác. \\n
+                   $%s^\\circ + %s^\\circ + %s^\\circ + %s^\\circ = 360^\\circ$, thỏa mãn định lí tổng các góc của một tứ giác. \n
                    \\item Không thể tạo thành tứ giác vì tổng số đo bốn góc trong trường hợp này là:\\\\
-                   $%s^\\circ + %s^\\circ + %s^\\circ + %s^\\circ = %s^\\circ \\neq 360^\\circ$, không thỏa mãn định lí tổng các góc của tứ giác bằng $360^\\circ$. \\n
-                   \\end{enumEX} \\n'''
+                   $%s^\\circ + %s^\\circ + %s^\\circ + %s^\\circ = %s^\\circ \\neq 360^\\circ$, không thỏa mãn định lí tổng các góc của tứ giác bằng $360^\\circ$. \n
+                   \\end{enumEX} \n'''
                    % (a1, a2, a3, a4, a1, a2, a3, a4,
                       a1, a2, a3, b4_sai, a1+a2+a3+b4_sai))
 

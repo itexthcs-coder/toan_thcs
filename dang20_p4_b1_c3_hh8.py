@@ -164,12 +164,12 @@ def bt_dang20_p4_b1_c3_hh8(self):
                          b) Tính số đo góc $\\widehat{%s}$ và kiểm tra xem có hai góc đối nào bù nhau hay không. %s'''
                          % (ten_tg, dc1, dc2, giao, d1, g1, d2, g2, d3, g3, giao, dc1, dc2, d4, hinh_ve))
 
-        loigiai = ('''\\begin{enumEX}[a)]{1} \\n
-                   \\item Vì $%s$ là tứ giác lồi nên hai đường chéo $%s$ và $%s$ cắt nhau tại điểm $%s$ nằm giữa mỗi đường (tức là $%s$ nằm giữa $%s$ và $%s$, đồng thời $%s$ nằm giữa $%s$ và $%s$). \\n
+        loigiai = ('''\\begin{enumEX}[a)]{1} \n
+                   \\item Vì $%s$ là tứ giác lồi nên hai đường chéo $%s$ và $%s$ cắt nhau tại điểm $%s$ nằm giữa mỗi đường (tức là $%s$ nằm giữa $%s$ và $%s$, đồng thời $%s$ nằm giữa $%s$ và $%s$). \n
                    \\item Trong tứ giác $%s$, ta có:\\\\
                    $\\widehat{%s} = 360^\\circ - (%s^\\circ + %s^\\circ + %s^\\circ) = 360^\\circ - %s^\\circ = %s^\\circ$.\\\\
-                   Xét hai cặp góc đối: $\\widehat{%s} + \\widehat{%s} = %s^\\circ + %s^\\circ = %s^\\circ$ và $\\widehat{%s} + \\widehat{%s} = %s^\\circ + %s^\\circ = %s^\\circ$. \\n
-                   \\end{enumEX} \\n'''
+                   Xét hai cặp góc đối: $\\widehat{%s} + \\widehat{%s} = %s^\\circ + %s^\\circ = %s^\\circ$ và $\\widehat{%s} + \\widehat{%s} = %s^\\circ + %s^\\circ = %s^\\circ$. \n
+                   \\end{enumEX} \n'''
                    % (ten_tg, dc1, dc2, giao, giao, d1, d3, giao, d2, d4,
                       ten_tg, d4, g1, g2, g3, g1+g2+g3, g4,
                       d1, d3, g1, g3, g1+g3, d2, d4, g2, g4, g2+g4))

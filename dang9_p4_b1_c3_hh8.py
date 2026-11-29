@@ -159,14 +159,14 @@ def bt_dang9_p4_b1_c3_hh8(self):
                          b) Tính tổng số đo hai góc $\\widehat{%s} + \\widehat{%s}$ và tính số đo góc $\\widehat{%s}$. %s'''
                          % (ten_tg, d1, d3, d1, g1, d2, g2, d3, d2, d4, d4, hinh_ve))
 
-        loigiai = ('''\\begin{enumEX}[a)]{1} \\n
+        loigiai = ('''\\begin{enumEX}[a)]{1} \n
                    \\item Vì $\\widehat{%s} + \\widehat{%s} = 180^\\circ$ và $\\widehat{%s} = %s^\\circ$ nên:\\\\
-                   $\\widehat{%s} = 180^\\circ - %s^\\circ = %s^\\circ$. \\n
+                   $\\widehat{%s} = 180^\\circ - %s^\\circ = %s^\\circ$. \n
                    \\item Trong tứ giác $%s$, tổng bốn góc bằng $360^\\circ$ nên:\\\\
                    $\\widehat{%s} + \\widehat{%s} = 360^\\circ - (\\widehat{%s} + \\widehat{%s}) = 360^\\circ - 180^\\circ = 180^\\circ$.\\\\
                    Do đó $\\widehat{%s} = 180^\\circ - \\widehat{%s} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\
-                   Vậy $\\widehat{%s} = %s^\\circ$. \\n
-                   \\end{enumEX} \\n'''
+                   Vậy $\\widehat{%s} = %s^\\circ$. \n
+                   \\end{enumEX} \n'''
                    % (d1, d3, d1, g1, d3, g1, g3,
                       ten_tg, d2, d4, d1, d3, d4, d2, g2, g4, d4, g4))
 

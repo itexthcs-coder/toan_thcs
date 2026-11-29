@@ -167,11 +167,11 @@ def bt_dang18_p4_b1_c3_hh8(self):
                          b) Giải thích vì sao khi ghép bốn đỉnh khác nhau của bốn viên gạch này tại một điểm chung thì tạo thành một góc đầy vừa khít không có khe hở (như hình vẽ). %s'''
                          % (g1, g2, g3_str, hinh_ve))
 
-        loigiai = ('''\\begin{enumEX}[a)]{1} \\n
+        loigiai = ('''\\begin{enumEX}[a)]{1} \n
                    \\item Vì tổng bốn góc trong của một tứ giác bằng $360^\\circ$ nên góc thứ tư của mỗi viên gạch có số đo là:\\\\
-                   $360^\\circ - (%s^\\circ + %s^\\circ + %s^\\circ) = 360^\\circ - %s^\\circ = %s^\\circ$. \\n
-                   \\item Khi ghép bốn đỉnh khác nhau của bốn viên gạch giống hệt nhau tại một điểm chung, bốn góc gặp nhau tại điểm đó chính là bốn góc của một tứ giác nên tổng số đo của chúng bằng $360^\\circ$, tạo thành một góc đầy khít nhau mà không để lại khe hở. \\n
-                   \\end{enumEX} \\n'''
+                   $360^\\circ - (%s^\\circ + %s^\\circ + %s^\\circ) = 360^\\circ - %s^\\circ = %s^\\circ$. \n
+                   \\item Khi ghép bốn đỉnh khác nhau của bốn viên gạch giống hệt nhau tại một điểm chung, bốn góc gặp nhau tại điểm đó chính là bốn góc của một tứ giác nên tổng số đo của chúng bằng $360^\\circ$, tạo thành một góc đầy khít nhau mà không để lại khe hở. \n
+                   \\end{enumEX} \n'''
                    % (g1, g2, g3_str, tong_3_str, g4_str))
 
     content = ('\\begin{minipage}{\\textwidth} \n'

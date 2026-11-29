@@ -162,14 +162,14 @@ def bt_dang16_p4_b1_c3_hh8(self):
                          % (ten_tg, d1, d2, d1, d3, d1, d4, do_dai, d2, d1, d3, goc_bac, d3, d1, d4,
                             d1, d2, d3, d1, d4, d3, d2, d3, d4, ten_tg, hinh_ve))
 
-        loigiai = ('''\\begin{enumEX}[a)]{1} \\n
+        loigiai = ('''\\begin{enumEX}[a)]{1} \n
                    \\item Vì $%s%s = %s%s = %s\\text{ cm}$ nên $\\triangle %s%s%s$ cân tại $%s$, suy ra:\\\\
                    $\\widehat{%s%s%s} = \\widehat{%s%s%s} = \\dfrac{180^\\circ - %s^\\circ}{2} = %s^\\circ$.\\\\
-                   Vì $%s%s = %s%s$ và $\\widehat{%s%s%s} = 60^\\circ$ nên $\\triangle %s%s%s$ là tam giác đều, suy ra $\\widehat{%s%s%s} = 60^\\circ$. \\n
+                   Vì $%s%s = %s%s$ và $\\widehat{%s%s%s} = 60^\\circ$ nên $\\triangle %s%s%s$ là tam giác đều, suy ra $\\widehat{%s%s%s} = 60^\\circ$. \n
                    \\item Ta có $\\widehat{%s%s%s} = \\widehat{%s%s%s} + \\widehat{%s%s%s} = %s^\\circ + 60^\\circ = %s^\\circ$.\\\\
                    Tổng bốn góc của tứ giác $%s$ là:\\\\
-                   $\\widehat{%s%s%s} + \\widehat{%s%s%s} + \\widehat{%s%s%s} + \\widehat{%s%s%s} = %s^\\circ + %s^\\circ + %s^\\circ + 60^\\circ = 360^\\circ$ (đúng theo định lí tổng các góc của tứ giác). \\n
-                   \\end{enumEX} \\n'''
+                   $\\widehat{%s%s%s} + \\widehat{%s%s%s} + \\widehat{%s%s%s} + \\widehat{%s%s%s} = %s^\\circ + %s^\\circ + %s^\\circ + 60^\\circ = 360^\\circ$ (đúng theo định lí tổng các góc của tứ giác). \n
+                   \\end{enumEX} \n'''
                    % (d1, d2, d1, d3, do_dai, d1, d2, d3, d1,
                       d1, d2, d3, d1, d3, d2, goc_bac, goc_b,
                       d1, d3, d1, d4, d3, d1, d4, d1, d3, d4, d1, d4, d3,

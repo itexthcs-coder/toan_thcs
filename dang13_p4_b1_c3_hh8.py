@@ -160,17 +160,17 @@ def bt_dang13_p4_b1_c3_hh8(self):
                          b) Tính số đo hai góc $\\widehat{%s}$ và $\\widehat{%s}$ biết $\\widehat{%s} = %s^\\circ$ và $\\widehat{%s} = %s^\\circ$. %s'''
                          % (ten_tg, d1, d2, d1, d4, d3, d2, d3, d4, d1, d3, d2, d4, d2, d4, d1, g1, d3, g3, hinh_ve))
 
-        loigiai = ('''\\begin{enumEX}[a)]{1} \\n
+        loigiai = ('''\\begin{enumEX}[a)]{1} \n
                    \\item Vì $%s%s = %s%s$ nên điểm $%s$ cách đều hai đầu mút $%s$ và $%s$, do đó $%s$ thuộc đường trung trực của đoạn thẳng $%s%s$.\\\\
                    Vì $%s%s = %s%s$ nên điểm $%s$ cách đều hai đầu mút $%s$ và $%s$, do đó $%s$ cũng thuộc đường trung trực của đoạn thẳng $%s%s$.\\\\
-                   Vậy đường thẳng $%s%s$ là đường trung trực của đoạn thẳng $%s%s$. \\n
+                   Vậy đường thẳng $%s%s$ là đường trung trực của đoạn thẳng $%s%s$. \n
                    \\item Xét $\\triangle %s%s%s$ và $\\triangle %s%s%s$ có: $%s%s = %s%s$; $%s%s = %s%s$; $%s%s$ là cạnh chung.\\\\
                    Do đó $\\triangle %s%s%s = \\triangle %s%s%s$ (c.c.c), suy ra $\\widehat{%s} = \\widehat{%s}$.\\\\
                    Trong tứ giác $%s$, ta có:\\\\
                    $\\widehat{%s} + \\widehat{%s} = 360^\\circ - (\\widehat{%s} + \\widehat{%s}) = 360^\\circ - (%s^\\circ + %s^\\circ) = %s^\\circ$.\\\\
                    Suy ra $\\widehat{%s} = \\widehat{%s} = \\dfrac{%s^\\circ}{2} = %s^\\circ$.\\\\
-                   Vậy $\\widehat{%s} = %s^\\circ$ và $\\widehat{%s} = %s^\\circ$. \\n
-                   \\end{enumEX} \\n'''
+                   Vậy $\\widehat{%s} = %s^\\circ$ và $\\widehat{%s} = %s^\\circ$. \n
+                   \\end{enumEX} \n'''
                    % (d1, d2, d1, d4, d1, d2, d4, d1, d2, d4,
                       d3, d2, d3, d4, d3, d2, d4, d3, d2, d4,
                       d1, d3, d2, d4,

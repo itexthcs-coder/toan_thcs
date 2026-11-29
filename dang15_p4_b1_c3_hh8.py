@@ -159,13 +159,13 @@ def bt_dang15_p4_b1_c3_hh8(self):
                          b) Tính số đo góc $\\widehat{%s}$. %s'''
                          % (ten_tg, d1, d2, d3, d4, d1, g1, d3, g3, d4, d2, hinh_ve))
 
-        loigiai = ('''\\begin{enumEX}[a)]{1} \\n
+        loigiai = ('''\\begin{enumEX}[a)]{1} \n
                    \\item Vì $%s%s // %s%s$ nên hai góc trong cùng phía $\\widehat{%s}$ và $\\widehat{%s}$ bù nhau:\\\\
-                   $\\widehat{%s} + \\widehat{%s} = 180^\\circ \\Rightarrow \\widehat{%s} = 180^\\circ - %s^\\circ = %s^\\circ$. \\n
+                   $\\widehat{%s} + \\widehat{%s} = 180^\\circ \\Rightarrow \\widehat{%s} = 180^\\circ - %s^\\circ = %s^\\circ$. \n
                    \\item Tương tự, vì $%s%s // %s%s$ nên hai góc trong cùng phía $\\widehat{%s}$ và $\\widehat{%s}$ bù nhau:\\\\
                    $\\widehat{%s} + \\widehat{%s} = 180^\\circ \\Rightarrow \\widehat{%s} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\
-                   Vậy $\\widehat{%s} = %s^\\circ$ và $\\widehat{%s} = %s^\\circ$. \\n
-                   \\end{enumEX} \\n'''
+                   Vậy $\\widehat{%s} = %s^\\circ$ và $\\widehat{%s} = %s^\\circ$. \n
+                   \\end{enumEX} \n'''
                    % (d1, d2, d3, d4, d1, d4, d1, d4, d4, g1, g4,
                       d1, d2, d3, d4, d2, d3, d2, d3, d2, g3, g2, d4, g4, d2, g2))
 

@@ -158,14 +158,14 @@ def bt_dang6_p4_b1_c3_hh8(self):
                          b) Tính số đo mỗi góc $\\widehat{%s}$, $\\widehat{%s}$, $\\widehat{%s}$. %s'''
                          % (ten_tg, d1, d2, d3, d4, g4, d1, d2, d3, d1, d2, d3, hinh_ve))
 
-        loigiai = ('''\\begin{enumEX}[a)]{1} \\n
+        loigiai = ('''\\begin{enumEX}[a)]{1} \n
                    \\item Trong tứ giác $%s$, ta có:\\\\
                    $\\widehat{%s} + \\widehat{%s} + \\widehat{%s} + \\widehat{%s} = 360^\\circ$.\\\\
-                   Suy ra $\\widehat{%s} + \\widehat{%s} + \\widehat{%s} = 360^\\circ - %s^\\circ = %s^\\circ$. \\n
+                   Suy ra $\\widehat{%s} + \\widehat{%s} + \\widehat{%s} = 360^\\circ - %s^\\circ = %s^\\circ$. \n
                    \\item Vì $\\widehat{%s} = \\widehat{%s} = \\widehat{%s}$ nên:\\\\
                    $3\\widehat{%s} = %s^\\circ \\Rightarrow \\widehat{%s} = \\dfrac{%s^\\circ}{3} = %s^\\circ$.\\\\
-                   Vậy $\\widehat{%s} = \\widehat{%s} = \\widehat{%s} = %s^\\circ$. \\n
-                   \\end{enumEX} \\n'''
+                   Vậy $\\widehat{%s} = \\widehat{%s} = \\widehat{%s} = %s^\\circ$. \n
+                   \\end{enumEX} \n'''
                    % (ten_tg, d1, d2, d3, d4, d1, d2, d3, g4, tong_3,
                       d1, d2, d3, d1, tong_3, d1, tong_3, g_ba, d1, d2, d3, g_ba))
 

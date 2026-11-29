@@ -145,15 +145,15 @@ def bt_dang11_p4_b1_c3_hh8(self):
                          b) Tính số đo từng góc $\\widehat{%s}$, $\\widehat{%s}$, $\\widehat{%s}$, $\\widehat{%s}$.'''
                          % (d1, d2, d3, d4, ten_tg, r1, r2, r3, r4, d1, d2, d3, d4))
 
-        loigiai = ('''\\begin{enumEX}[a)]{1} \\n
+        loigiai = ('''\\begin{enumEX}[a)]{1} \n
                    \\item Theo đề bài, ta có:\\\\
                    $\\dfrac{\\widehat{%s}}{%s} = \\dfrac{\\widehat{%s}}{%s} = \\dfrac{\\widehat{%s}}{%s} = \\dfrac{\\widehat{%s}}{%s}$.\\\\
                    Áp dụng tính chất dãy tỉ số bằng nhau và định lí tổng các góc của tứ giác bằng $360^\\circ$, ta có:\\\\
-                   $\\dfrac{\\widehat{%s}}{%s} = \\dfrac{\\widehat{%s}}{%s} = \\dfrac{\\widehat{%s}}{%s} = \\dfrac{\\widehat{%s}}{%s} = \\dfrac{\\widehat{%s} + \\widehat{%s} + \\widehat{%s} + \\widehat{%s}}{%s + %s + %s + %s} = \\dfrac{360^\\circ}{%s} = %s^\\circ$. \\n
+                   $\\dfrac{\\widehat{%s}}{%s} = \\dfrac{\\widehat{%s}}{%s} = \\dfrac{\\widehat{%s}}{%s} = \\dfrac{\\widehat{%s}}{%s} = \\dfrac{\\widehat{%s} + \\widehat{%s} + \\widehat{%s} + \\widehat{%s}}{%s + %s + %s + %s} = \\dfrac{360^\\circ}{%s} = %s^\\circ$. \n
                    \\item Từ $\\dfrac{\\widehat{%s}}{%s} = \\dfrac{\\widehat{%s}}{%s} = \\dfrac{\\widehat{%s}}{%s} = \\dfrac{\\widehat{%s}}{%s} = %s^\\circ$, suy ra:\\\\
                    $\\widehat{%s} = %s \\cdot %s^\\circ = %s^\\circ$; $\\widehat{%s} = %s \\cdot %s^\\circ = %s^\\circ$; $\\widehat{%s} = %s \\cdot %s^\\circ = %s^\\circ$; $\\widehat{%s} = %s \\cdot %s^\\circ = %s^\\circ$.\\\\
-                   Vậy $\\widehat{%s} = %s^\\circ$, $\\widehat{%s} = %s^\\circ$, $\\widehat{%s} = %s^\\circ$, $\\widehat{%s} = %s^\\circ$. \\n
-                   \\end{enumEX} \\n'''
+                   Vậy $\\widehat{%s} = %s^\\circ$, $\\widehat{%s} = %s^\\circ$, $\\widehat{%s} = %s^\\circ$, $\\widehat{%s} = %s^\\circ$. \n
+                   \\end{enumEX} \n'''
                    % (d1, r1, d2, r2, d3, r3, d4, r4,
                       d1, r1, d2, r2, d3, r3, d4, r4, d1, d2, d3, d4, r1, r2, r3, r4, tong_r, k,
                       d1, r1, d2, r2, d3, r3, d4, r4, k,

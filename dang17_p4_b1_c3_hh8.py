@@ -139,12 +139,12 @@ def bt_dang17_p4_b1_c3_hh8(self):
                          b) Trong tứ giác $%s$, số góc nhọn nhiều nhất có thể là bao nhiêu? Vì sao?'''
                          % (ten_tg, ten_tg))
 
-        loigiai = ('''\\begin{enumEX}[a)]{1} \\n
+        loigiai = ('''\\begin{enumEX}[a)]{1} \n
                    \\item Số góc tù nhiều nhất trong tứ giác $%s$ là $3$ góc.\\\\
-                   Giải thích: Mỗi góc tù có số đo lớn hơn $90^\\circ$. Nếu tứ giác có cả $4$ góc tù thì tổng bốn góc sẽ lớn hơn $4 \\cdot 90^\\circ = 360^\\circ$, trái với định lí tổng các góc của tứ giác bằng $360^\\circ$. Mặt khác, có thể tồn tại tứ giác có $3$ góc tù (ví dụ: $100^\\circ, 100^\\circ, 100^\\circ, 60^\\circ$). \\n
+                   Giải thích: Mỗi góc tù có số đo lớn hơn $90^\\circ$. Nếu tứ giác có cả $4$ góc tù thì tổng bốn góc sẽ lớn hơn $4 \\cdot 90^\\circ = 360^\\circ$, trái với định lí tổng các góc của tứ giác bằng $360^\\circ$. Mặt khác, có thể tồn tại tứ giác có $3$ góc tù (ví dụ: $100^\\circ, 100^\\circ, 100^\\circ, 60^\\circ$). \n
                    \\item Số góc nhọn nhiều nhất trong tứ giác $%s$ là $3$ góc.\\\\
-                   Giải thích: Mỗi góc nhọn có số đo nhỏ hơn $90^\\circ$. Nếu tứ giác có cả $4$ góc nhọn thì tổng bốn góc sẽ nhỏ hơn $4 \\cdot 90^\\circ = 360^\\circ$, trái với định lí tổng các góc của tứ giác bằng $360^\\circ$. Mặt khác, có thể tồn tại tứ giác có $3$ góc nhọn (ví dụ: $80^\\circ, 80^\\circ, 80^\\circ, 120^\\circ$). \\n
-                   \\end{enumEX} \\n'''
+                   Giải thích: Mỗi góc nhọn có số đo nhỏ hơn $90^\\circ$. Nếu tứ giác có cả $4$ góc nhọn thì tổng bốn góc sẽ nhỏ hơn $4 \\cdot 90^\\circ = 360^\\circ$, trái với định lí tổng các góc của tứ giác bằng $360^\\circ$. Mặt khác, có thể tồn tại tứ giác có $3$ góc nhọn (ví dụ: $80^\\circ, 80^\\circ, 80^\\circ, 120^\\circ$). \n
+                   \\end{enumEX} \n'''
                    % (ten_tg, ten_tg))
 
     content = ('\\begin{minipage}{\\textwidth} \n'

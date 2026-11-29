@@ -163,13 +163,13 @@ def bt_dang19_p4_b1_c3_hh8(self):
                          b) Tính số đo cả bốn góc trong của tứ giác $%s$. %s'''
                          % (ten_tg, d1, d2, d3, d4, d1, d2, d3, gn1, gn2, gn3, d4, ten_tg, hinh_ve))
 
-        loigiai = ('''\\begin{enumEX}[a)]{1} \\n
+        loigiai = ('''\\begin{enumEX}[a)]{1} \n
                    \\item Tổng số đo bốn góc ngoài của một tứ giác bằng $360^\\circ$ nên góc ngoài tại đỉnh $%s$ bằng:\\\\
-                   $360^\\circ - (%s^\\circ + %s^\\circ + %s^\\circ) = 360^\\circ - %s^\\circ = %s^\\circ$. \\n
+                   $360^\\circ - (%s^\\circ + %s^\\circ + %s^\\circ) = 360^\\circ - %s^\\circ = %s^\\circ$. \n
                    \\item Vì góc trong và góc ngoài tại mỗi đỉnh kề bù nhau nên:\\\\
                    $\\widehat{%s} = 180^\\circ - %s^\\circ = %s^\\circ$; $\\widehat{%s} = 180^\\circ - %s^\\circ = %s^\\circ$; $\\widehat{%s} = 180^\\circ - %s^\\circ = %s^\\circ$; $\\widehat{%s} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\
-                   Vậy $\\widehat{%s} = %s^\\circ$, $\\widehat{%s} = %s^\\circ$, $\\widehat{%s} = %s^\\circ$, $\\widehat{%s} = %s^\\circ$. \\n
-                   \\end{enumEX} \\n'''
+                   Vậy $\\widehat{%s} = %s^\\circ$, $\\widehat{%s} = %s^\\circ$, $\\widehat{%s} = %s^\\circ$, $\\widehat{%s} = %s^\\circ$. \n
+                   \\end{enumEX} \n'''
                    % (d4, gn1, gn2, gn3, gn1+gn2+gn3, gn4,
                       d1, gn1, gt1, d2, gn2, gt2, d3, gn3, gt3, d4, gn4, gt4,
                       d1, gt1, d2, gt2, d3, gt3, d4, gt4))

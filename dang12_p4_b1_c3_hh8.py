@@ -164,15 +164,15 @@ def bt_dang12_p4_b1_c3_hh8(self):
                          b) Tính số đo từng góc của tứ giác $%s$. %s'''
                          % (ten_tg, d1, a_c, d2, d3, b_c, d4, c_c, ten_tg, ten_tg, hinh_ve))
 
-        loigiai = ('''\\begin{enumEX}[a)]{1} \\n
+        loigiai = ('''\\begin{enumEX}[a)]{1} \n
                    \\item Tổng bốn góc của tứ giác $%s$ theo $x$ là:\\\\
                    $(x + %s^\\circ) + 2x + (2x + %s^\\circ) + (x + %s^\\circ) = 6x + %s^\\circ$.\\\\
                    Theo định lí tổng các góc của tứ giác, ta có:\\\\
-                   $6x + %s^\\circ = 360^\\circ \\Rightarrow 6x = %s^\\circ \\Rightarrow x = %s^\\circ$. \\n
+                   $6x + %s^\\circ = 360^\\circ \\Rightarrow 6x = %s^\\circ \\Rightarrow x = %s^\\circ$. \n
                    \\item Thay $x = %s^\\circ$, ta tính được:\\\\
                    $\\widehat{%s} = %s^\\circ + %s^\\circ = %s^\\circ$; $\\widehat{%s} = 2 \\cdot %s^\\circ = %s^\\circ$; $\\widehat{%s} = 2 \\cdot %s^\\circ + %s^\\circ = %s^\\circ$; $\\widehat{%s} = %s^\\circ + %s^\\circ = %s^\\circ$.\\\\
-                   Vậy $\\widehat{%s} = %s^\\circ$, $\\widehat{%s} = %s^\\circ$, $\\widehat{%s} = %s^\\circ$, $\\widehat{%s} = %s^\\circ$. \\n
-                   \\end{enumEX} \\n'''
+                   Vậy $\\widehat{%s} = %s^\\circ$, $\\widehat{%s} = %s^\\circ$, $\\widehat{%s} = %s^\\circ$, $\\widehat{%s} = %s^\\circ$. \n
+                   \\end{enumEX} \n'''
                    % (ten_tg, a_c, b_c, c_c, tong_hs, tong_hs, 360 - tong_hs, x_val,
                       x_val, d1, x_val, a_c, g1, d2, x_val, g2, d3, x_val, b_c, g3, d4, x_val, c_c, g4,
                       d1, g1, d2, g2, d3, g3, d4, g4))

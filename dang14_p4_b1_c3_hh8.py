@@ -163,15 +163,15 @@ def bt_dang14_p4_b1_c3_hh8(self):
                          b) Tính số đo góc $\\widehat{%s%s%s}$. %s'''
                          % (ten_tg, d1, g1, d2, g2, d3, d4, giao, d3, d4, d3, giao, d4, hinh_ve))
 
-        loigiai = ('''\\begin{enumEX}[a)]{1} \\n
+        loigiai = ('''\\begin{enumEX}[a)]{1} \n
                    \\item Trong tứ giác $%s$, ta có:\\\\
-                   $\\widehat{%s} + \\widehat{%s} = 360^\\circ - (\\widehat{%s} + \\widehat{%s}) = 360^\\circ - (%s^\\circ + %s^\\circ) = %s^\\circ$. \\n
+                   $\\widehat{%s} + \\widehat{%s} = 360^\\circ - (\\widehat{%s} + \\widehat{%s}) = 360^\\circ - (%s^\\circ + %s^\\circ) = %s^\\circ$. \n
                    \\item Vì $%s%s$ và $%s%s$ lần lượt là tia phân giác của $\\widehat{%s}$ và $\\widehat{%s}$ nên:\\\\
                    $\\widehat{%s%s%s} = \\dfrac{1}{2}\\widehat{%s}$ và $\\widehat{%s%s%s} = \\dfrac{1}{2}\\widehat{%s}$.\\\\
                    Suy ra $\\widehat{%s%s%s} + \\widehat{%s%s%s} = \\dfrac{\\widehat{%s} + \\widehat{%s}}{2} = \\dfrac{%s^\\circ}{2} = %s^\\circ$.\\\\
                    Xét $\\triangle %s%s%s$, ta có $\\widehat{%s%s%s} = 180^\\circ - (\\widehat{%s%s%s} + \\widehat{%s%s%s}) = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\
-                   Vậy $\\widehat{%s%s%s} = %s^\\circ$. \\n
-                   \\end{enumEX} \\n'''
+                   Vậy $\\widehat{%s%s%s} = %s^\\circ$. \n
+                   \\end{enumEX} \n'''
                    % (ten_tg, d3, d4, d1, d2, g1, g2, tong_34,
                       d3, giao, d4, giao, d3, d4,
                       giao, d3, d4, d3, giao, d4, d3, d4,

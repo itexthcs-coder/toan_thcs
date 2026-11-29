@@ -165,12 +165,12 @@ def bt_dang10_p4_b1_c3_hh8(self):
                          b) Tính số đo góc $\\widehat{%s}$. %s'''
                          % (ten_tg, d1, g1_str, d2, g2_str, d3, g3, d1, d2, d3, d4, hinh_ve))
 
-        loigiai = ('''\\begin{enumEX}[a)]{1} \\n
-                   \\item Ta có $\\widehat{%s} + \\widehat{%s} + \\widehat{%s} = %s^\\circ + %s^\\circ + %s^\\circ = %s^\\circ$. \\n
+        loigiai = ('''\\begin{enumEX}[a)]{1} \n
+                   \\item Ta có $\\widehat{%s} + \\widehat{%s} + \\widehat{%s} = %s^\\circ + %s^\\circ + %s^\\circ = %s^\\circ$. \n
                    \\item Trong tứ giác $%s$, ta có:\\\\
                    $\\widehat{%s} = 360^\\circ - (\\widehat{%s} + \\widehat{%s} + \\widehat{%s}) = 360^\\circ - %s^\\circ = %s^\\circ$.\\\\
-                   Vậy $\\widehat{%s} = %s^\\circ$. \\n
-                   \\end{enumEX} \\n'''
+                   Vậy $\\widehat{%s} = %s^\\circ$. \n
+                   \\end{enumEX} \n'''
                    % (d1, d2, d3, g1_str, g2_str, g3, tong_3_str,
                       ten_tg, d4, d1, d2, d3, tong_3_str, g4_str, d4, g4_str))
 
