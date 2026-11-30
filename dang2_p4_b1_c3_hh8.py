@@ -160,14 +160,14 @@ def bt_dang2_p4_b1_c3_hh8(self):
                          b) Biết $\\widehat{%s} = %s^\\circ$, $\\widehat{%s} = %s^\\circ$, $\\widehat{%s} = %s^\\circ$. Tính số đo góc $\\widehat{%s}$. %s'''
                          % (ten_tg, d2+d4, ten_tg, d1, g1, d2, g2, d4, g4, d3, hinh_ve))
 
-        loigiai = ('''\\begin{enumEX}[a)]{1} \\n
+        loigiai = ('''\\begin{enumEX}[a)]{1} \n
                    \\item Kẻ đường chéo $%s$ chia tứ giác $%s$ thành hai tam giác $\\triangle %s%s%s$ và $\\triangle %s%s%s$.\\\\
                    Tổng ba góc trong $\\triangle %s%s%s$ bằng $180^\\circ$ và tổng ba góc trong $\\triangle %s%s%s$ bằng $180^\\circ$.\\\\
-                   Cộng từng vế, ta được tổng các góc của tứ giác $%s$ bằng $180^\\circ + 180^\\circ = 360^\\circ$. \\n
+                   Cộng từng vế, ta được tổng các góc của tứ giác $%s$ bằng $180^\\circ + 180^\\circ = 360^\\circ$. \n
                    \\item Trong tứ giác $%s$, ta có:\\\\
                    $\\widehat{%s} = 360^\\circ - (\\widehat{%s} + \\widehat{%s} + \\widehat{%s}) = 360^\\circ - (%s^\\circ + %s^\\circ + %s^\\circ) = 360^\\circ - %s^\\circ = %s^\\circ$.\\\\
-                   Vậy $\\widehat{%s} = %s^\\circ$. \\n
-                   \\end{enumEX} \\n'''
+                   Vậy $\\widehat{%s} = %s^\\circ$. \n
+                   \\end{enumEX} \n'''
                    % (d2+d4, ten_tg, d1, d2, d4, d3, d2, d4,
                       d1, d2, d4, d3, d2, d4, ten_tg,
                       ten_tg, d3, d1, d2, d4, g1, g2, g4, g1+g2+g4, g3, d3, g3))

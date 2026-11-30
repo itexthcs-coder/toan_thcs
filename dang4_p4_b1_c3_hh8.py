@@ -162,13 +162,13 @@ def bt_dang4_p4_b1_c3_hh8(self):
                          b) Tính số đo góc ngoài $\\widehat{%s%s%s}$. %s'''
                          % (ten_tg, d2, g2, d3, g3, d4, g4, d1, tia, d1, d2, d1, ten_tg, tia, d1, d4, hinh_ve))
 
-        loigiai = ('''\\begin{enumEX}[a)]{1} \\n
+        loigiai = ('''\\begin{enumEX}[a)]{1} \n
                    \\item Trong tứ giác $%s$, ta có:\\\\
-                   $\\widehat{%s} = 360^\\circ - (\\widehat{%s} + \\widehat{%s} + \\widehat{%s}) = 360^\\circ - (%s^\\circ + %s^\\circ + %s^\\circ) = 360^\\circ - %s^\\circ = %s^\\circ$. \\n
+                   $\\widehat{%s} = 360^\\circ - (\\widehat{%s} + \\widehat{%s} + \\widehat{%s}) = 360^\\circ - (%s^\\circ + %s^\\circ + %s^\\circ) = 360^\\circ - %s^\\circ = %s^\\circ$. \n
                    \\item Vì $%s%s$ là tia đối của tia $%s%s$ nên $\\widehat{%s%s%s}$ và $\\widehat{%s}$ là hai góc kề bù.\\\\
                    Do đó $\\widehat{%s%s%s} = 180^\\circ - \\widehat{%s} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\
-                   Vậy $\\widehat{%s%s%s} = %s^\\circ$. \\n
-                   \\end{enumEX} \\n'''
+                   Vậy $\\widehat{%s%s%s} = %s^\\circ$. \n
+                   \\end{enumEX} \n'''
                    % (ten_tg, d1, d2, d3, d4, g2, g3, g4, g2+g3+g4, g1,
                       d1, tia, d1, d2, tia, d1, d4, d1, tia, d1, d4, d1, g1, g_ngoai, tia, d1, d4, g_ngoai))
 

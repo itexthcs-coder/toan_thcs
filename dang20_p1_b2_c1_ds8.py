@@ -144,7 +144,10 @@ def bt_dang20_p1_b2_c1_ds8(self):
         
         du = ['$%s$' % tong]
         da = random.choice(du)
-        s_pool = list(set([0, -tong, tong + 2, tong - 2]) - {tong})
+        
+        # Mở rộng tập phương án nhiễu để luôn đảm bảo có >= 3 phần tử khác tong
+        candidates = {0, -tong, tong + 1, tong - 1, tong + 2, tong - 2, a + b, -a - b} - {tong}
+        s_pool = random.sample(list(candidates), 3)
         
         das1 = '$%s$' % s_pool[0]
         das2 = '$%s$' % s_pool[1]

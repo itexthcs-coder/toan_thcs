@@ -163,14 +163,14 @@ def bt_dang5_p4_b1_c3_hh8(self):
                          b) Tính số đo từng góc $\\widehat{%s}$ và $\\widehat{%s}$. %s'''
                          % (ten_tg, d1, g1, d2, g2, d4, d3, hieu, d3, d4, d3, d4, hinh_ve))
 
-        loigiai = ('''\\begin{enumEX}[a)]{1} \\n
+        loigiai = ('''\\begin{enumEX}[a)]{1} \n
                    \\item Trong tứ giác $%s$, ta có:\\\\
-                   $\\widehat{%s} + \\widehat{%s} = 360^\\circ - (\\widehat{%s} + \\widehat{%s}) = 360^\\circ - (%s^\\circ + %s^\\circ) = 360^\\circ - %s^\\circ = %s^\\circ$. \\n
+                   $\\widehat{%s} + \\widehat{%s} = 360^\\circ - (\\widehat{%s} + \\widehat{%s}) = 360^\\circ - (%s^\\circ + %s^\\circ) = 360^\\circ - %s^\\circ = %s^\\circ$. \n
                    \\item Vì $\\widehat{%s} + \\widehat{%s} = %s^\\circ$ và $\\widehat{%s} - \\widehat{%s} = %s^\\circ$ nên:\\\\
                    $\\widehat{%s} = \\dfrac{%s^\\circ + %s^\\circ}{2} = %s^\\circ$.\\\\
                    $\\widehat{%s} = %s^\\circ - %s^\\circ = %s^\\circ$.\\\\
-                   Vậy $\\widehat{%s} = %s^\\circ$ và $\\widehat{%s} = %s^\\circ$. \\n
-                   \\end{enumEX} \\n'''
+                   Vậy $\\widehat{%s} = %s^\\circ$ và $\\widehat{%s} = %s^\\circ$. \n
+                   \\end{enumEX} \n'''
                    % (ten_tg, d3, d4, d1, d2, g1, g2, g1+g2, tong_34,
                       d3, d4, tong_34, d4, d3, hieu,
                       d4, tong_34, hieu, g4, d3, tong_34, g4, g3, d3, g3, d4, g4))

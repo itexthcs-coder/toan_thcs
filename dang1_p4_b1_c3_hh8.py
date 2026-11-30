@@ -160,13 +160,13 @@ def bt_dang1_p4_b1_c3_hh8(self):
                          b) Tính số đo góc $\\widehat{%s}$ của tứ giác $%s$. %s'''
                          % (ten_tg, d1, g1, d2, g2, d3, g3, ten_tg, d4, ten_tg, hinh_ve))
 
-        loigiai = ('''\\begin{enumEX}[a)]{1} \\n
-                   \\item Trong tứ giác lồi $%s$: hai đường chéo là $%s$ và $%s$; hai cặp cạnh đối là $%s, %s$ và $%s, %s$. \\n
+        loigiai = ('''\\begin{enumEX}[a)]{1} \n
+                   \\item Trong tứ giác lồi $%s$: hai đường chéo là $%s$ và $%s$; hai cặp cạnh đối là $%s, %s$ và $%s, %s$. \n
                    \\item Theo định lí tổng các góc của một tứ giác, ta có:\\\\
                    $\\widehat{%s} + \\widehat{%s} + \\widehat{%s} + \\widehat{%s} = 360^\\circ$.\\\\
                    Suy ra $\\widehat{%s} = 360^\\circ - (\\widehat{%s} + \\widehat{%s} + \\widehat{%s}) = 360^\\circ - (%s^\\circ + %s^\\circ + %s^\\circ) = 360^\\circ - %s^\\circ = %s^\\circ$.\\\\
-                   Vậy $\\widehat{%s} = %s^\\circ$. \\n
-                   \\end{enumEX} \\n'''
+                   Vậy $\\widehat{%s} = %s^\\circ$. \n
+                   \\end{enumEX} \n'''
                    % (ten_tg, d1+d3, d2+d4, d1+d2, d3+d4, d2+d3, d4+d1,
                       d1, d2, d3, d4, d4, d1, d2, d3, g1, g2, g3, g1+g2+g3, g4, d4, g4))
 

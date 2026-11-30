@@ -159,15 +159,15 @@ def bt_dang3_p4_b1_c3_hh8(self):
                          b) Tính số đo góc $\\widehat{%s}$. %s'''
                          % (ten_tg, d2, d3, d1, g1, d1, d4, d4, hinh_ve))
 
-        loigiai = ('''\\begin{enumEX}[a)]{1} \\n
+        loigiai = ('''\\begin{enumEX}[a)]{1} \n
                    \\item Trong tứ giác $%s$, theo định lí tổng các góc của một tứ giác ta có:\\\\
                    $\\widehat{%s} + \\widehat{%s} + \\widehat{%s} + \\widehat{%s} = 360^\\circ$.\\\\
                    Vì $\\widehat{%s} = 90^\\circ$ và $\\widehat{%s} = 90^\\circ$ nên:\\\\
-                   $\\widehat{%s} + \\widehat{%s} = 360^\\circ - (90^\\circ + 90^\\circ) = 180^\\circ$. \\n
+                   $\\widehat{%s} + \\widehat{%s} = 360^\\circ - (90^\\circ + 90^\\circ) = 180^\\circ$. \n
                    \\item Ta có $\\widehat{%s} + \\widehat{%s} = 180^\\circ$ và $\\widehat{%s} = %s^\\circ$ nên:\\\\
                    $\\widehat{%s} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\
-                   Vậy $\\widehat{%s} = %s^\\circ$. \\n
-                   \\end{enumEX} \\n'''
+                   Vậy $\\widehat{%s} = %s^\\circ$. \n
+                   \\end{enumEX} \n'''
                    % (ten_tg, d1, d2, d3, d4, d2, d3, d1, d4, d1, d4, d1, g1, d4, g1, g2, d4, g2))
 
     content = ('\\begin{minipage}{\\textwidth} \n'
