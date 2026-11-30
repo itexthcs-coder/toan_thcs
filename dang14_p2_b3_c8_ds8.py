@@ -122,7 +122,11 @@ from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D
 
 def fmt_dec(val, places=2):
-    d = Decimal(str(val)).quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
+    if isinstance(val, Fraction):
+        val = Decimal(val.numerator) / Decimal(val.denominator)
+    else:
+        val = Decimal(str(val))
+    d = val.quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
     s = format(d, 'f')
     if '.' in s:
         s = s.rstrip('0').rstrip('.')
@@ -153,7 +157,7 @@ def bt_dang14_p2_b3_c8_ds8(self):
             if 24 <= f6 <= 33 and (f3 + f6) != 50 and (f2 + f4 + f6) != 75 and (f2 + f3 + f5) % 3 == 0:
                 break
 
-        p_tn_chia3 = fmt_dec(Fraction(f3 + f6, n), 2)
+        p_tn_chia3_tex = fmt_frac(f3 + f6, n)
         p_tn_chan = Fraction(f2 + f4 + f6, n)
         chenh_chan = fmt_dec(abs(p_tn_chan - Fraction(1, 2)), 2)
         chenh_chan_sai = fmt_dec(abs(p_tn_chan - Fraction(1, 2)) + Fraction(1, 50), 2)
@@ -198,22 +202,22 @@ def bt_dang14_p2_b3_c8_ds8(self):
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
 
         loigiai_nb_1 = (
-            'Xác suất lí thuyết xuất hiện mặt chia hết cho $3$ (mặt $3$ và $6$) là $\\dfrac{2}{6} = \\dfrac{1}{3}$.\\'
+            'Xác suất lí thuyết xuất hiện mặt chia hết cho $3$ (mặt $3$ và $6$) là $\\dfrac{2}{6} = \\dfrac{1}{3}$.\\\\ '
             'Xác suất thực nghiệm tương ứng là $\\dfrac{%s + %s}{150} = %s \\neq \\dfrac{1}{3}$.'
-            % (f3, f6, p_tn_chia3)
+            % (f3, f6, p_tn_chia3_tex)
         )
         loigiai_th_1 = (
-            'Xác suất thực nghiệm xuất hiện mặt chẵn là $\\dfrac{%s + %s + %s}{150} = %s$. Xác suất lí thuyết là $0,5$.\\'
+            'Xác suất thực nghiệm xuất hiện mặt chẵn là $\\dfrac{%s + %s + %s}{150} = %s$. Xác suất lí thuyết là $0,5$.\\\\ '
             'Độ chênh lệch giữa hai xác suất là $|%s - 0,5| = %s$.'
             % (f2, f4, f6, fmt_dec(p_tn_chan, 2), fmt_dec(p_tn_chan, 2), chenh_chan)
         )
         loigiai_vd_1 = (
-            'Xác suất thực nghiệm xuất hiện mặt $6$ chấm là $\\dfrac{%s}{150}$.\\'
+            'Xác suất thực nghiệm xuất hiện mặt $6$ chấm là $\\dfrac{%s}{150}$.\\\\ '
             'Trong $300$ lần gieo tiếp theo, số lần xuất hiện mặt $6$ chấm dự đoán là $300 \\cdot \\dfrac{%s}{150} = %s$ (lần).'
             % (f6, f6, du_bao_6)
         )
         loigiai_vdc_1 = (
-            'Các mặt có số chấm nguyên tố là $2; 3; 5$, xuất hiện tổng cộng $%s + %s + %s = %s$ (lần).\\'
+            'Các mặt có số chấm nguyên tố là $2; 3; 5$, xuất hiện tổng cộng $%s + %s + %s = %s$ (lần).\\\\ '
             'Xác suất thực nghiệm tương ứng là $\\dfrac{%s}{150} = %s\\%%$.'
             % (f2, f3, f5, f2 + f3 + f5, f2 + f3 + f5, pct_snt)
         )

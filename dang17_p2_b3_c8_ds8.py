@@ -122,7 +122,11 @@ from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D
 
 def fmt_dec(val, places=2):
-    d = Decimal(str(val)).quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
+    if isinstance(val, Fraction):
+        val = Decimal(val.numerator) / Decimal(val.denominator)
+    else:
+        val = Decimal(str(val))
+    d = val.quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
     s = format(d, 'f')
     if '.' in s:
         s = s.rstrip('0').rstrip('.')
@@ -157,7 +161,7 @@ def bt_dang17_p2_b3_c8_ds8(self):
         lai_sai = db_1 * 50 + db_2 * 10
 
         noidungcauhoi = (
-            'Một xưởng may kiểm tra ngẫu nhiên $%s$ chiếc áo sơ mi xuất xưởng thì thấy có $%s$ chiếc đạt loại $1$, $%s$ chiếc đạt loại $2$ và số còn lại là hàng lỗi không thể bán. Biết mỗi chiếc áo loại $1$ lãi $50\,000$ đồng, loại $2$ lãi $10\,000$ đồng, và hàng lỗi bị lỗ $80\,000$ đồng. Xét tính đúng sai của các khẳng định sau:'
+            'Một xưởng may kiểm tra ngẫu nhiên $%s$ chiếc áo sơ mi xuất xưởng thì thấy có $%s$ chiếc đạt loại $1$, $%s$ chiếc đạt loại $2$ và số còn lại là hàng lỗi không thể bán. Biết mỗi chiếc áo loại $1$ lãi $50\\,000$ đồng, loại $2$ lãi $10\\,000$ đồng, và hàng lỗi bị lỗ $80\\,000$ đồng. Xét tính đúng sai của các khẳng định sau:'
             % (n, loai1, loai2)
         )
 
@@ -173,12 +177,12 @@ def bt_dang17_p2_b3_c8_ds8(self):
         vd_da_1_s = 'Trong lô hàng $%s$ chiếc áo đó, dự đoán có khoảng $%s$ chiếc đạt loại $2$' % (N_lo, db_2 + 15)
         list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
 
-        vdc_da_1_d = '\\True Tổng số tiền lãi dự kiến thu được từ lô hàng $%s$ chiếc áo này là $%s\,000$ đồng' % (N_lo, f"{lai_tong:,}".replace(",", "\,"))
-        vdc_da_1_s = 'Tổng số tiền lãi dự kiến thu được từ lô hàng $%s$ chiếc áo này là $%s\,000$ đồng' % (N_lo, f"{lai_sai:,}".replace(",", "\,"))
+        vdc_da_1_d = '\\True Tổng số tiền lãi dự kiến thu được từ lô hàng $%s$ chiếc áo này là $%s\\,000$ đồng' % (N_lo, f"{lai_tong:,}".replace(",", "\\,"))
+        vdc_da_1_s = 'Tổng số tiền lãi dự kiến thu được từ lô hàng $%s$ chiếc áo này là $%s\\,000$ đồng' % (N_lo, f"{lai_sai:,}".replace(",", "\\,"))
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
 
         loigiai_nb_1 = (
-            'Số áo lỗi trong mẫu kiểm tra là $%s - %s - %s = %s$ (chiếc).\\'
+            'Số áo lỗi trong mẫu kiểm tra là $%s - %s - %s = %s$ (chiếc).\\\\ '
             'Xác suất thực nghiệm để một chiếc áo là hàng lỗi bằng $\\dfrac{%s}{%s} = %s\\%%$.'
             % (n, loai1, loai2, loi, loi, n, pct_loi)
         )
@@ -191,9 +195,9 @@ def bt_dang17_p2_b3_c8_ds8(self):
             % (N_lo, N_lo, loai2, n, db_2)
         )
         loigiai_vdc_1 = (
-            'Số áo lỗi dự đoán trong lô hàng là $%s \\cdot \\dfrac{%s}{%s} = %s$ (chiếc).\\'
-            'Tổng số tiền lãi dự kiến là $%s \\cdot 50\,000 + %s \\cdot 10\,000 - %s \\cdot 80\,000 = %s\,000$ (đồng).'
-            % (N_lo, loi, n, db_loi, db_1, db_2, db_loi, f"{lai_tong:,}".replace(",", "\,"))
+            'Số áo lỗi dự đoán trong lô hàng là $%s \\cdot \\dfrac{%s}{%s} = %s$ (chiếc).\\\\ '
+            'Tổng số tiền lãi dự kiến là $%s \\cdot 50\\,000 + %s \\cdot 10\\,000 - %s \\cdot 80\\,000 = %s\\,000$ (đồng).'
+            % (N_lo, loi, n, db_loi, db_1, db_2, db_loi, f"{lai_tong:,}".replace(",", "\\,"))
         )
 
         while True:

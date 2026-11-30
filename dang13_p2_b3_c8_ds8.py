@@ -122,7 +122,11 @@ from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D
 
 def fmt_dec(val, places=2):
-    d = Decimal(str(val)).quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
+    if isinstance(val, Fraction):
+        val = Decimal(val.numerator) / Decimal(val.denominator)
+    else:
+        val = Decimal(str(val))
+    d = val.quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
     s = format(d, 'f')
     if '.' in s:
         s = s.rstrip('0').rstrip('.')
@@ -152,7 +156,9 @@ def bt_dang13_p2_b3_c8_ds8(self):
         tong_ca_sai = tong_ca - 500
 
         tha_them = 500
-        pct_moi = fmt_dec(Fraction(danh_dau * 100, tong_ca + tha_them), 2)
+        pct_moi_frac = Fraction(danh_dau * 100, tong_ca + tha_them)
+        pct_moi = fmt_dec(pct_moi_frac, 2)
+        dau_moi = '=' if (pct_moi_frac * 100).denominator == 1 else '\\approx'
 
         noidungcauhoi = (
             'Để ước lượng số lượng cá chép trong một hồ nuôi lớn, người ta đánh bắt ngẫu nhiên $%s$ con cá chép, đánh dấu lên vây rồi thả lại xuống hồ. Một tuần sau, người ta đánh bắt ngẫu nhiên $%s$ con cá chép từ hồ đó thì thấy có $%s$ con có dấu trên vây. Xét tính đúng sai của các khẳng định sau:'
@@ -188,9 +194,9 @@ def bt_dang13_p2_b3_c8_ds8(self):
             % (co_dau // 2 - 1, co_dau, bat_lan2)
         )
         loigiai_vdc_1 = (
-            'Sau khi thả thêm $%s$ con cá chưa đánh dấu, tổng số cá ước lượng là $%s + %s = %s$ (con).\\'
-            'Xác suất bắt được cá có dấu ước lượng là $\\dfrac{%s}{%s} = %s\\%%$.'
-            % (tha_them, tong_ca, tha_them, tong_ca + tha_them, danh_dau, tong_ca + tha_them, pct_moi)
+            'Sau khi thả thêm $%s$ con cá chưa đánh dấu, tổng số cá ước lượng là $%s + %s = %s$ (con).\\\\ '
+            'Xác suất bắt được cá có dấu ước lượng là $\\dfrac{%s}{%s} %s %s\\%%$.'
+            % (tha_them, tong_ca, tha_them, tong_ca + tha_them, danh_dau, tong_ca + tha_them, dau_moi, pct_moi)
         )
 
         while True:

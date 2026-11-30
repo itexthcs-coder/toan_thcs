@@ -122,7 +122,11 @@ from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D
 
 def fmt_dec(val, places=2):
-    d = Decimal(str(val)).quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
+    if isinstance(val, Fraction):
+        val = Decimal(val.numerator) / Decimal(val.denominator)
+    else:
+        val = Decimal(str(val))
+    d = val.quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
     s = format(d, 'f')
     if '.' in s:
         s = s.rstrip('0').rstrip('.')
@@ -156,9 +160,9 @@ def bt_dang9_p2_b3_c8_ds8(self):
         pct_duoi9_A_sai = pct_duoi9_A + 5
 
         noidungcauhoi = (
-            'Trong buổi tập luyện, vận động viên A bắn $%s$ mũi tên và vận động viên B bắn $%s$ mũi tên vào bia. Kết quả số mũi tên trúng hồng tâm ($10$ điểm) và vòng $9$ điểm được ghi lại như sau:\\'
-            '- Vận động viên A: $%s$ mũi tên điểm $10$; $%s$ mũi tên điểm $9$; còn lại dưới $9$ điểm.\\'
-            '- Vận động viên B: $%s$ mũi tên điểm $10$; $%s$ mũi tên điểm $9$; còn lại dưới $9$ điểm.\\'
+            'Trong buổi tập luyện, vận động viên A bắn $%s$ mũi tên và vận động viên B bắn $%s$ mũi tên vào bia. Kết quả số mũi tên trúng hồng tâm ($10$ điểm) và vòng $9$ điểm được ghi lại như sau:\\\\ '
+            '- Vận động viên A: $%s$ mũi tên điểm $10$; $%s$ mũi tên điểm $9$; còn lại dưới $9$ điểm.\\\\ '
+            '- Vận động viên B: $%s$ mũi tên điểm $10$; $%s$ mũi tên điểm $9$; còn lại dưới $9$ điểm.\\\\ '
             'Xét tính đúng sai của các mệnh đề sau:'
             % (nA, nB, a10, a9, b10, b9)
         )
@@ -184,17 +188,17 @@ def bt_dang9_p2_b3_c8_ds8(self):
             % (a10, nA, pA10)
         )
         loigiai_th_1 = (
-            'Xác suất thực nghiệm bắn trúng hồng tâm của vận động viên B là $\\dfrac{%s}{%s} = %s < %s$.\\'
+            'Xác suất thực nghiệm bắn trúng hồng tâm của vận động viên B là $\\dfrac{%s}{%s} = %s < %s$.\\\\ '
             'Vậy vận động viên A có xác suất thực nghiệm trúng hồng tâm cao hơn.'
             % (b10, nB, pB10, pA10)
         )
         loigiai_vd_1 = (
-            'Xác suất thực nghiệm đạt từ $9$ điểm trở lên của A là $\\dfrac{%s + %s}{%s} = 0,8$.\\'
+            'Xác suất thực nghiệm đạt từ $9$ điểm trở lên của A là $\\dfrac{%s + %s}{%s} = 0,8$.\\\\ '
             'Xác suất thực nghiệm đạt từ $9$ điểm trở lên của B là $\\dfrac{%s + %s}{%s} = 0,8$. Hai xác suất này bằng nhau.'
             % (a10, a9, nA, b10, b9, nB)
         )
         loigiai_vdc_1 = (
-            'Số mũi tên dưới $9$ điểm của vận động viên A là $%s - (%s + %s) = %s$ (mũi tên).\\'
+            'Số mũi tên dưới $9$ điểm của vận động viên A là $%s - (%s + %s) = %s$ (mũi tên).\\\\ '
             'Xác suất thực nghiệm tương ứng là $\\dfrac{%s}{%s} = %s\\%%$.'
             % (nA, a10, a9, nA - a10 - a9, nA - a10 - a9, nA, pct_duoi9_A)
         )

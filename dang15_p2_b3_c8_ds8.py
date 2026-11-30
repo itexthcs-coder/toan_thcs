@@ -122,7 +122,11 @@ from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D
 
 def fmt_dec(val, places=2):
-    d = Decimal(str(val)).quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
+    if isinstance(val, Fraction):
+        val = Decimal(val.numerator) / Decimal(val.denominator)
+    else:
+        val = Decimal(str(val))
+    d = val.quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
     s = format(d, 'f')
     if '.' in s:
         s = s.rstrip('0').rstrip('.')
@@ -175,8 +179,8 @@ def bt_dang15_p2_b3_c8_ds8(self):
         vd_da_1_s = 'Xác suất thực nghiệm của biến cố "Không có lỗi vi phạm nào trong hai lỗi trên xảy ra" là $%s$' % p_khong_sai
         list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
 
-        vdc_da_1_d = '\\True Trong một ngày ngã tư X có $1\,000$ lượt đèn xanh, dự đoán có khoảng $%s$ lượt không xảy ra hai lỗi vi phạm trên' % du_bao_1000
-        vdc_da_1_s = 'Trong một ngày ngã tư X có $1\,000$ lượt đèn xanh, dự đoán có khoảng $%s$ lượt không xảy ra hai lỗi vi phạm trên' % du_bao_1000_sai
+        vdc_da_1_d = '\\True Trong một ngày ngã tư X có $1\\,000$ lượt đèn xanh, dự đoán có khoảng $%s$ lượt không xảy ra hai lỗi vi phạm trên' % du_bao_1000
+        vdc_da_1_s = 'Trong một ngày ngã tư X có $1\\,000$ lượt đèn xanh, dự đoán có khoảng $%s$ lượt không xảy ra hai lỗi vi phạm trên' % du_bao_1000_sai
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
 
         loigiai_nb_1 = (
@@ -184,7 +188,7 @@ def bt_dang15_p2_b3_c8_ds8(self):
             % (loi1, giao, chi_loi1)
         )
         loigiai_th_1 = (
-            'Số lượt đèn xanh có ít nhất một trong hai lỗi vi phạm là $%s + %s - %s = %s$ (lượt).\\'
+            'Số lượt đèn xanh có ít nhất một trong hai lỗi vi phạm là $%s + %s - %s = %s$ (lượt).\\\\ '
             'Xác suất thực nghiệm tương ứng là $\\dfrac{%s}{%s} = %s$.'
             % (loi1, loi2, giao, hop, hop, n, p_hop)
         )
@@ -193,7 +197,7 @@ def bt_dang15_p2_b3_c8_ds8(self):
             % (p_hop, p_khong)
         )
         loigiai_vdc_1 = (
-            'Trong $1\,000$ lượt đèn xanh, dự đoán số lượt không xảy ra hai lỗi trên là $1\,000 \\cdot %s = %s$ (lượt).'
+            'Trong $1\\,000$ lượt đèn xanh, dự đoán số lượt không xảy ra hai lỗi trên là $1\\,000 \\cdot %s = %s$ (lượt).'
             % (p_khong, du_bao_1000)
         )
 

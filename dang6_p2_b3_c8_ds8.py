@@ -122,7 +122,11 @@ from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D
 
 def fmt_dec(val, places=2):
-    d = Decimal(str(val)).quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
+    if isinstance(val, Fraction):
+        val = Decimal(val.numerator) / Decimal(val.denominator)
+    else:
+        val = Decimal(str(val))
+    d = val.quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
     s = format(d, 'f')
     if '.' in s:
         s = s.rstrip('0').rstrip('.')
@@ -210,22 +214,22 @@ def bt_dang6_p2_b3_c8_ds8(self):
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
 
         loigiai_nb_1 = (
-            'Các số từ $1$ đến $%s$ chia hết cho cả $%s$ và $%s$ là: $\\{%s\\}$ (gồm $%s$ số).\\'
+            'Các số từ $1$ đến $%s$ chia hết cho cả $%s$ và $%s$ là: $\\{%s\\}$ (gồm $%s$ số).\\\\ '
             'Xác suất của biến cố này là $\\dfrac{%s}{%s} = %s$.'
             % (n, d1, d2, '; '.join(map(str, boichinh)), len(boichinh), len(boichinh), n, p_a)
         )
         loigiai_th_1 = (
-            'Tập hợp các ước dương của $%s$ là $\\{%s\\}$ (gồm $%s$ số).\\'
+            'Tập hợp các ước dương của $%s$ là $\\{%s\\}$ (gồm $%s$ số).\\\\ '
             'Xác suất của biến cố đó là $\\dfrac{%s}{%s} = %s$.'
             % (n, '; '.join(map(str, uoc_list)), len(uoc_list), len(uoc_list), n, p_b)
         )
         loigiai_vd_1 = (
-            'Các số nguyên tố từ $1$ đến $%s$ là $\\{%s\\}$ (gồm $%s$ số).\\'
+            'Các số nguyên tố từ $1$ đến $%s$ là $\\{%s\\}$ (gồm $%s$ số).\\\\ '
             'Xác suất của biến cố đó là $\\dfrac{%s}{%s} = %s$.'
             % (n, '; '.join(map(str, snt_list)), len(snt_list), len(snt_list), n, p_c)
         )
         loigiai_vdc_1 = (
-            'Các số chính phương từ $1$ đến $%s$ là $\\{%s\\}$ (gồm $%s$ số).\\'
+            'Các số chính phương từ $1$ đến $%s$ là $\\{%s\\}$ (gồm $%s$ số).\\\\ '
             'Xác suất của biến cố đó là $\\dfrac{%s}{%s} = %s$.'
             % (n, '; '.join(map(str, scp_list)), len(scp_list), len(scp_list), n, p_d)
         )

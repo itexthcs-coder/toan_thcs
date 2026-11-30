@@ -122,7 +122,11 @@ from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D
 
 def fmt_dec(val, places=2):
-    d = Decimal(str(val)).quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
+    if isinstance(val, Fraction):
+        val = Decimal(val.numerator) / Decimal(val.denominator)
+    else:
+        val = Decimal(str(val))
+    d = val.quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
     s = format(d, 'f')
     if '.' in s:
         s = s.rstrip('0').rstrip('.')
@@ -170,7 +174,7 @@ def bt_dang7_p2_b3_c8_ds8(self):
             'Không gian mẫu gồm $8$ kết quả đồng khả năng: $\\{SSS; SSN; SNS; NSS; SNN; NSN; NNS; NNN\\}$.'
         )
         loigiai_th_1 = (
-            'Chỉ có $1$ kết quả thuận lợi cho biến cố "Cả $3$ đồng xu đều xuất hiện mặt %s".\\'
+            'Chỉ có $1$ kết quả thuận lợi cho biến cố "Cả $3$ đồng xu đều xuất hiện mặt %s".\\\\ '
             'Vậy xác suất của biến cố đó là $\\dfrac{1}{8}$.'
             % mat_chon
         )
@@ -179,7 +183,7 @@ def bt_dang7_p2_b3_c8_ds8(self):
             % (k_dung, mat_doi)
         )
         loigiai_vdc_1 = (
-            'Biến cố đối là "Không có đồng xu nào xuất hiện mặt %s" (tức cả $3$ đồng xu đều mặt %s), có xác suất là $\\dfrac{1}{8}$.\\'
+            'Biến cố đối là "Không có đồng xu nào xuất hiện mặt %s" (tức cả $3$ đồng xu đều mặt %s), có xác suất là $\\dfrac{1}{8}$.\\\\ '
             'Vậy xác suất cần tìm là $1 - \\dfrac{1}{8} = \\dfrac{7}{8}$.'
             % (mat_chon, mat_doi)
         )

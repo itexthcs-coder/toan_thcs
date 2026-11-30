@@ -122,7 +122,11 @@ from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D
 
 def fmt_dec(val, places=2):
-    d = Decimal(str(val)).quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
+    if isinstance(val, Fraction):
+        val = Decimal(val.numerator) / Decimal(val.denominator)
+    else:
+        val = Decimal(str(val))
+    d = val.quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
     s = format(d, 'f')
     if '.' in s:
         s = s.rstrip('0').rstrip('.')
@@ -149,8 +153,8 @@ def bt_dang20_p2_b3_c8_ds8(self):
             'Từ một bộ bài Tây tiêu chuẩn gồm $52$ lá (gồm $4$ chất: Cơ, Rô, Chuồn, Bích; mỗi chất có $13$ lá từ Át đến K), bạn Nam rút ngẫu nhiên đồng thời $2$ lá bài. Xét tính đúng sai của các khẳng định sau:'
         )
 
-        nb_da_1_d = '\\True Có tất cả $1\,326$ kết quả có thể xảy ra khi rút $2$ lá bài'
-        nb_da_1_s = 'Có tất cả $2\,652$ kết quả có thể xảy ra khi rút $2$ lá bài'
+        nb_da_1_d = '\\True Có tất cả $1\\,326$ kết quả có thể xảy ra khi rút $2$ lá bài'
+        nb_da_1_s = 'Có tất cả $2\\,652$ kết quả có thể xảy ra khi rút $2$ lá bài'
         list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
 
         th_da_1_d = '\\True Xác suất để rút được $2$ lá bài cùng là quân %s là $\\dfrac{1}{221}$' % quan
@@ -166,22 +170,22 @@ def bt_dang20_p2_b3_c8_ds8(self):
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
 
         loigiai_nb_1 = (
-            'Số cách chọn ngẫu nhiên đồng thời $2$ lá bài từ $52$ lá là $\\dfrac{52 \\cdot 51}{2} = 1\,326$ (cách).'
+            'Số cách chọn ngẫu nhiên đồng thời $2$ lá bài từ $52$ lá là $\\dfrac{52 \\cdot 51}{2} = 1\\,326$ (cách).'
         )
         loigiai_th_1 = (
-            'Trong bộ bài có $4$ lá %s nên số cách chọn $2$ lá %s là $\\dfrac{4 \\cdot 3}{2} = 6$ (cách).\\'
-            'Xác suất của biến cố đó là $\\dfrac{6}{1\,326} = \\dfrac{1}{221}$.'
+            'Trong bộ bài có $4$ lá %s nên số cách chọn $2$ lá %s là $\\dfrac{4 \\cdot 3}{2} = 6$ (cách).\\\\ '
+            'Xác suất của biến cố đó là $\\dfrac{6}{1\\,326} = \\dfrac{1}{221}$.'
             % (quan, quan)
         )
         loigiai_vd_1 = (
-            'Chất %s có $13$ lá bài nên số cách chọn $2$ lá cùng chất %s là $\\dfrac{13 \\cdot 12}{2} = 78$ (cách).\\'
-            'Xác suất của biến cố đó là $\\dfrac{78}{1\,326} = \\dfrac{1}{17}$.'
+            'Chất %s có $13$ lá bài nên số cách chọn $2$ lá cùng chất %s là $\\dfrac{13 \\cdot 12}{2} = 78$ (cách).\\\\ '
+            'Xác suất của biến cố đó là $\\dfrac{78}{1\\,326} = \\dfrac{1}{17}$.'
             % (chat, chat)
         )
         loigiai_vdc_1 = (
-            'Bộ bài có $12$ lá hình người (J, Q, K) và $40$ lá không phải hình người.\\'
-            'Số cách chọn $2$ lá đều không phải hình người là $\\dfrac{40 \\cdot 39}{2} = 780$ (cách).\\'
-            'Xác suất của biến cố đối là $\\dfrac{780}{1\,326} = \\dfrac{10}{17}$. Vậy xác suất cần tìm là $1 - \\dfrac{10}{17} = \\dfrac{7}{17}$.'
+            'Bộ bài có $12$ lá hình người (J, Q, K) và $40$ lá không phải hình người.\\\\ '
+            'Số cách chọn $2$ lá đều không phải hình người là $\\dfrac{40 \\cdot 39}{2} = 780$ (cách).\\\\ '
+            'Xác suất của biến cố đối là $\\dfrac{780}{1\\,326} = \\dfrac{10}{17}$. Vậy xác suất cần tìm là $1 - \\dfrac{10}{17} = \\dfrac{7}{17}$.'
         )
 
         while True:

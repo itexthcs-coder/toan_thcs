@@ -122,7 +122,11 @@ from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D
 
 def fmt_dec(val, places=2):
-    d = Decimal(str(val)).quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
+    if isinstance(val, Fraction):
+        val = Decimal(val.numerator) / Decimal(val.denominator)
+    else:
+        val = Decimal(str(val))
+    d = val.quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
     s = format(d, 'f')
     if '.' in s:
         s = s.rstrip('0').rstrip('.')
@@ -146,7 +150,6 @@ def bt_dang18_p2_b3_c8_ds8(self):
         n_ksot = 480
         tong = 800
         duong_sot = random.choice([96, 112])
-        duong_ksot = random.choice([24, 16])
         if duong_sot == 96:
             duong_ksot = 24
         else:
@@ -157,6 +160,7 @@ def bt_dang18_p2_b3_c8_ds8(self):
         pct_chung_sai = fmt_dec(Fraction(duong_sot * 100, tong), 1)
         p_sot = fmt_dec(Fraction(duong_sot, n_sot), 2)
         p_sot_sai = fmt_dec(Fraction(duong_sot, tong), 2)
+        p_ksot_str = fmt_dec(Fraction(duong_ksot, n_ksot), 3)
         he_so_gap = (duong_sot * n_ksot) // (n_sot * duong_ksot)
         he_so_gap_sai = duong_sot // duong_ksot
 
@@ -186,7 +190,7 @@ def bt_dang18_p2_b3_c8_ds8(self):
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
 
         loigiai_nb_1 = (
-            'Tổng số ca dương tính là $%s + %s = %s$ (người).\\'
+            'Tổng số ca dương tính là $%s + %s = %s$ (người).\\\\ '
             'Xác suất thực nghiệm một người dương tính là $\\dfrac{%s}{%s} = %s\\%%$.'
             % (duong_sot, duong_ksot, tong_duong, tong_duong, tong, pct_chung)
         )
@@ -195,9 +199,9 @@ def bt_dang18_p2_b3_c8_ds8(self):
             % (n_sot, duong_sot, n_sot, p_sot)
         )
         loigiai_vd_1 = (
-            'Trong nhóm không có triệu chứng sốt, xác suất thực nghiệm dương tính là $\\dfrac{%s}{%s} = %s$.\\'
+            'Trong nhóm không có triệu chứng sốt, xác suất thực nghiệm dương tính là $\\dfrac{%s}{%s} = %s$.\\\\ '
             'Tỉ số hai xác suất là $\\dfrac{%s}{%s} = %s$ (lần).'
-            % (duong_ksot, n_ksot, fmt_dec(Fraction(duong_ksot, n_ksot), 3), p_sot, fmt_dec(Fraction(duong_ksot, n_ksot), 3), he_so_gap)
+            % (duong_ksot, n_ksot, p_ksot_str, p_sot, p_ksot_str, he_so_gap)
         )
         loigiai_vdc_1 = (
             'Nếu xét nghiệm thêm $%s$ người không có triệu chứng sốt, số ca dương tính dự đoán là $%s \\cdot \\dfrac{%s}{%s} = %s$ (người).'

@@ -122,7 +122,11 @@ from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D
 
 def fmt_dec(val, places=2):
-    d = Decimal(str(val)).quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
+    if isinstance(val, Fraction):
+        val = Decimal(val.numerator) / Decimal(val.denominator)
+    else:
+        val = Decimal(str(val))
+    d = val.quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
     s = format(d, 'f')
     if '.' in s:
         s = s.rstrip('0').rstrip('.')
@@ -184,17 +188,17 @@ def bt_dang8_p2_b3_c8_ds8(self):
             'Số các số tự nhiên có ba chữ số khác nhau lập từ $4$ chữ số đã cho là $4 \\cdot 3 \\cdot 2 = 24$ (số).'
         )
         loigiai_th_1 = (
-            'Trong tập $\\{%s\\}$ có $%s$ chữ số chẵn nên có $%s \\cdot 3 \\cdot 2 = %s$ số chẵn.\\'
+            'Trong tập $\\{%s\\}$ có $%s$ chữ số chẵn nên có $%s \\cdot 3 \\cdot 2 = %s$ số chẵn.\\\\ '
             'Xác suất để số được chọn là số chẵn bằng $\\dfrac{%s}{24} = %s$.'
             % (tap_str, chan_cnt, chan_cnt, chan_cnt * 6, chan_cnt * 6, p_chan)
         )
         loigiai_vd_1 = (
-            'Từ $4$ chữ số đã cho, có $%s$ bộ ba chữ số có tổng chia hết cho $3$, mỗi bộ lập được $3 \\cdot 2 \\cdot 1 = 6$ số.\\'
+            'Từ $4$ chữ số đã cho, có $%s$ bộ ba chữ số có tổng chia hết cho $3$, mỗi bộ lập được $3 \\cdot 2 \\cdot 1 = 6$ số.\\\\ '
             'Vậy có $%s \\cdot 6 = %s$ số chia hết cho $3$, xác suất tương ứng là $\\dfrac{%s}{24} = %s$.'
             % (len(bo_chia3), len(bo_chia3), so_chia3, so_chia3, p_chia3)
         )
         loigiai_vdc_1 = (
-            'Để số lập được lớn hơn $%s$, chữ số hàng trăm có $2$ cách chọn (là $%s$ hoặc $%s$).\\'
+            'Để số lập được lớn hơn $%s$, chữ số hàng trăm có $2$ cách chọn (là $%s$ hoặc $%s$).\\\\ '
             'Do đó có $2 \\cdot 3 \\cdot 2 = 12$ số thỏa mãn, xác suất là $\\dfrac{12}{24} = %s$.'
             % (moc, tap[2], tap[3], p_lon)
         )

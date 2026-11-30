@@ -122,7 +122,11 @@ from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D
 
 def fmt_dec(val, places=2):
-    d = Decimal(str(val)).quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
+    if isinstance(val, Fraction):
+        val = Decimal(val.numerator) / Decimal(val.denominator)
+    else:
+        val = Decimal(str(val))
+    d = val.quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
     s = format(d, 'f')
     if '.' in s:
         s = s.rstrip('0').rstrip('.')
@@ -158,43 +162,43 @@ def bt_dang19_p2_b3_c8_ds8(self):
         tang_q4_sai = tang_q4 + 2500
 
         noidungcauhoi = (
-            'Khu du lịch sinh thái Tràng An thống kê số lượt khách tham quan trong $4$ quý của năm ngoái: Quý I có $%s$ lượt; Quý II có $%s$ lượt; Quý III có $%s$ lượt; Quý IV có $%s$ lượt. Năm nay, ban quản lý đặt mục tiêu đón tổng cộng $150\,000$ lượt khách và dự kiến tỉ lệ phân bổ khách giữa các quý giữ nguyên như năm ngoái. Xét tính đúng sai của các khẳng định sau:'
-            % (f"{q1:,}".replace(",", "\,"), f"{q2:,}".replace(",", "\,"), f"{q3:,}".replace(",", "\,"), f"{q4:,}".replace(",", "\,"))
+            'Khu du lịch sinh thái Tràng An thống kê số lượt khách tham quan trong $4$ quý của năm ngoái: Quý I có $%s$ lượt; Quý II có $%s$ lượt; Quý III có $%s$ lượt; Quý IV có $%s$ lượt. Năm nay, ban quản lý đặt mục tiêu đón tổng cộng $150\\,000$ lượt khách và dự kiến tỉ lệ phân bổ khách giữa các quý giữ nguyên như năm ngoái. Xét tính đúng sai của các khẳng định sau:'
+            % (f"{q1:,}".replace(",", "\\,"), f"{q2:,}".replace(",", "\\,"), f"{q3:,}".replace(",", "\\,"), f"{q4:,}".replace(",", "\\,"))
         )
 
-        nb_da_1_d = '\\True Tổng số lượt khách tham quan khu du lịch trong năm ngoái là $125\,000$ lượt'
-        nb_da_1_s = 'Tổng số lượt khách tham quan khu du lịch trong năm ngoái là $135\,000$ lượt'
+        nb_da_1_d = '\\True Tổng số lượt khách tham quan khu du lịch trong năm ngoái là $125\\,000$ lượt'
+        nb_da_1_s = 'Tổng số lượt khách tham quan khu du lịch trong năm ngoái là $135\\,000$ lượt'
         list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
 
         th_da_1_d = '\\True Xác suất thực nghiệm một du khách đến tham quan vào Quý I năm ngoái là $%s$' % p_q1
         th_da_1_s = 'Xác suất thực nghiệm một du khách đến tham quan vào Quý I năm ngoái là $%s$' % p_q1_sai
         list_th_da_1 = [th_da_1_d, th_da_1_s]
 
-        vd_da_1_d = '\\True Theo dự báo, lượng khách đến tham quan trong $6$ tháng đầu năm nay (Quý I và Quý II) vào khoảng $%s$ lượt' % f"{db_6thang:,}".replace(",", "\,")
-        vd_da_1_s = 'Theo dự báo, lượng khách đến tham quan trong $6$ tháng đầu năm nay (Quý I và Quý II) vào khoảng $%s$ lượt' % f"{db_6thang_sai:,}".replace(",", "\,")
+        vd_da_1_d = '\\True Theo dự báo, lượng khách đến tham quan trong $6$ tháng đầu năm nay (Quý I và Quý II) vào khoảng $%s$ lượt' % f"{db_6thang:,}".replace(",", "\\,")
+        vd_da_1_s = 'Theo dự báo, lượng khách đến tham quan trong $6$ tháng đầu năm nay (Quý I và Quý II) vào khoảng $%s$ lượt' % f"{db_6thang_sai:,}".replace(",", "\\,")
         list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
 
-        vdc_da_1_d = '\\True Lượng khách dự kiến trong Quý IV năm nay tăng thêm $%s$ lượt so với Quý IV năm ngoái' % f"{tang_q4:,}".replace(",", "\,")
-        vdc_da_1_s = 'Lượng khách dự kiến trong Quý IV năm nay tăng thêm $%s$ lượt so với Quý IV năm ngoái' % f"{tang_q4_sai:,}".replace(",", "\,")
+        vdc_da_1_d = '\\True Lượng khách dự kiến trong Quý IV năm nay tăng thêm $%s$ lượt so với Quý IV năm ngoái' % f"{tang_q4:,}".replace(",", "\\,")
+        vdc_da_1_s = 'Lượng khách dự kiến trong Quý IV năm nay tăng thêm $%s$ lượt so với Quý IV năm ngoái' % f"{tang_q4_sai:,}".replace(",", "\\,")
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
 
         loigiai_nb_1 = (
-            'Tổng số lượt khách năm ngoái là $%s + %s + %s + %s = 125\,000$ (lượt).'
-            % (f"{q1:,}".replace(",", "\,"), f"{q2:,}".replace(",", "\,"), f"{q3:,}".replace(",", "\,"), f"{q4:,}".replace(",", "\,"))
+            'Tổng số lượt khách năm ngoái là $%s + %s + %s + %s = 125\\,000$ (lượt).'
+            % (f"{q1:,}".replace(",", "\\,"), f"{q2:,}".replace(",", "\\,"), f"{q3:,}".replace(",", "\\,"), f"{q4:,}".replace(",", "\\,"))
         )
         loigiai_th_1 = (
-            'Xác suất thực nghiệm một du khách tham quan vào Quý I năm ngoái là $\\dfrac{%s}{125\,000} = %s$.'
-            % (f"{q1:,}".replace(",", "\,"), p_q1)
+            'Xác suất thực nghiệm một du khách tham quan vào Quý I năm ngoái là $\\dfrac{%s}{125\\,000} = %s$.'
+            % (f"{q1:,}".replace(",", "\\,"), p_q1)
         )
         loigiai_vd_1 = (
-            'Xác suất thực nghiệm khách tham quan trong $6$ tháng đầu năm là $\\dfrac{%s + %s}{125\,000}$.\\'
-            'Lượng khách dự kiến trong $6$ tháng đầu năm nay là $150\,000 \\cdot \\dfrac{%s}{125\,000} = %s$ (lượt).'
-            % (f"{q1:,}".replace(",", "\,"), f"{q2:,}".replace(",", "\,"), f"{q1+q2:,}".replace(",", "\,"), f"{db_6thang:,}".replace(",", "\,"))
+            'Xác suất thực nghiệm khách tham quan trong $6$ tháng đầu năm là $\\dfrac{%s + %s}{125\\,000}$.\\\\ '
+            'Lượng khách dự kiến trong $6$ tháng đầu năm nay là $150\\,000 \\cdot \\dfrac{%s}{125\\,000} = %s$ (lượt).'
+            % (f"{q1:,}".replace(",", "\\,"), f"{q2:,}".replace(",", "\\,"), f"{q1+q2:,}".replace(",", "\\,"), f"{db_6thang:,}".replace(",", "\\,"))
         )
         loigiai_vdc_1 = (
-            'Lượng khách dự kiến trong Quý IV năm nay là $150\,000 \\cdot \\dfrac{%s}{125\,000} = %s$ (lượt).\\'
+            'Lượng khách dự kiến trong Quý IV năm nay là $150\\,000 \\cdot \\dfrac{%s}{125\\,000} = %s$ (lượt).\\\\ '
             'So với năm ngoái, lượng khách Quý IV tăng thêm $%s - %s = %s$ (lượt).'
-            % (f"{q4:,}".replace(",", "\,"), f"{db_q4:,}".replace(",", "\,"), f"{db_q4:,}".replace(",", "\,"), f"{q4:,}".replace(",", "\,"), f"{tang_q4:,}".replace(",", "\,"))
+            % (f"{q4:,}".replace(",", "\\,"), f"{db_q4:,}".replace(",", "\\,"), f"{db_q4:,}".replace(",", "\\,"), f"{q4:,}".replace(",", "\\,"), f"{tang_q4:,}".replace(",", "\\,"))
         )
 
         while True:

@@ -122,7 +122,11 @@ from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D
 
 def fmt_dec(val, places=2):
-    d = Decimal(str(val)).quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
+    if isinstance(val, Fraction):
+        val = Decimal(val.numerator) / Decimal(val.denominator)
+    else:
+        val = Decimal(str(val))
+    d = val.quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
     s = format(d, 'f')
     if '.' in s:
         s = s.rstrip('0').rstrip('.')
@@ -212,17 +216,17 @@ def bt_dang12_p2_b3_c8_ds8(self):
             % (t_duoi, tm_duoi, ck_duoi, x_val, t_tren, tm_tren, qt_tren, y_val)
         )
         loigiai_th_1 = (
-            'Trong $%s$ khách hàng từ $35$ tuổi trở lên, có $%s$ người thanh toán bằng tiền mặt.\\'
+            'Trong $%s$ khách hàng từ $35$ tuổi trở lên, có $%s$ người thanh toán bằng tiền mặt.\\\\ '
             'Xác suất thực nghiệm tương ứng là $\\dfrac{%s}{%s} = %s$.'
             % (t_tren, tm_tren, tm_tren, t_tren, p_tm_tren)
         )
         loigiai_vd_1 = (
-            'Xác suất thực nghiệm khách thanh toán chuyển khoản là $\\dfrac{%s}{%s}$.\\'
+            'Xác suất thực nghiệm khách thanh toán chuyển khoản là $\\dfrac{%s}{%s}$.\\\\ '
             'Với $%s$ lượt khách, dự đoán số lượt thanh toán chuyển khoản là $%s \\cdot \\dfrac{%s}{%s} = %s$ (lượt).'
             % (tong_ck, tong, N_khach, N_khach, tong_ck, tong, du_bao_ck)
         )
         loigiai_vdc_1 = (
-            'Trong nhóm khách dưới $35$ tuổi, xác suất thực nghiệm thanh toán quẹt thẻ là $\\dfrac{%s}{%s}$.\\'
+            'Trong nhóm khách dưới $35$ tuổi, xác suất thực nghiệm thanh toán quẹt thẻ là $\\dfrac{%s}{%s}$.\\\\ '
             'Với $%s$ khách dưới $35$ tuổi, dự đoán có $%s \\cdot \\dfrac{%s}{%s} = %s$ (người).'
             % (x_val, t_duoi, N_duoi, N_duoi, x_val, t_duoi, du_bao_qt_duoi)
         )

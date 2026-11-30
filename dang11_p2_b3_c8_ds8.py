@@ -122,7 +122,11 @@ from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D
 
 def fmt_dec(val, places=2):
-    d = Decimal(str(val)).quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
+    if isinstance(val, Fraction):
+        val = Decimal(val.numerator) / Decimal(val.denominator)
+    else:
+        val = Decimal(str(val))
+    d = val.quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
     s = format(d, 'f')
     if '.' in s:
         s = s.rstrip('0').rstrip('.')
@@ -179,7 +183,7 @@ def bt_dang11_p2_b3_c8_ds8(self):
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
 
         loigiai_nb_1 = (
-            'Xác suất thực nghiệm của biến cố "Hạt giống nảy mầm" là $\\dfrac{%s}{%s} = %s\\%%$.\\'
+            'Xác suất thực nghiệm của biến cố "Hạt giống nảy mầm" là $\\dfrac{%s}{%s} = %s\\%%$.\\\\ '
             'Vậy xác suất nảy mầm của hạt giống được ước lượng là $%s\\%%$.'
             % (k, n, pct_nay, pct_nay)
         )

@@ -122,7 +122,11 @@ from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D
 
 def fmt_dec(val, places=2):
-    d = Decimal(str(val)).quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
+    if isinstance(val, Fraction):
+        val = Decimal(val.numerator) / Decimal(val.denominator)
+    else:
+        val = Decimal(str(val))
+    d = val.quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
     s = format(d, 'f')
     if '.' in s:
         s = s.rstrip('0').rstrip('.')
@@ -200,7 +204,7 @@ def bt_dang16_p2_b3_c8_ds8(self):
             % (canh, dt_vuong, canh, ban_kinh)
         )
         loigiai_vd_1 = (
-            'Diện tích hình tròn là $\\pi R^2 = %s\\pi\\text{ cm}^2$.\\'
+            'Diện tích hình tròn là $\\pi R^2 = %s\\pi\\text{ cm}^2$.\\\\ '
             'Xác suất lí thuyết phi tiêu rơi vào hình tròn là $\\dfrac{%s\\pi}{%s} = \\dfrac{\\pi}{4}$.'
             % (ban_kinh * ban_kinh, ban_kinh * ban_kinh, dt_vuong)
         )

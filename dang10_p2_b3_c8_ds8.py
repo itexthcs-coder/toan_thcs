@@ -122,7 +122,11 @@ from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D
 
 def fmt_dec(val, places=2):
-    d = Decimal(str(val)).quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
+    if isinstance(val, Fraction):
+        val = Decimal(val.numerator) / Decimal(val.denominator)
+    else:
+        val = Decimal(str(val))
+    d = val.quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
     s = format(d, 'f')
     if '.' in s:
         s = s.rstrip('0').rstrip('.')
@@ -156,6 +160,10 @@ def bt_dang10_p2_b3_c8_ds8(self):
         p_an = fmt_dec(Fraction(so_co_an, khong_gian), 3)
         p_an_sai = fmt_dec(Fraction(so_co_an - 1, khong_gian), 3)
 
+        dau_2nu = '=' if khong_gian == 10 else '\\approx'
+        dau_1n1n = '=' if khong_gian == 10 else '\\approx'
+        dau_an = '=' if (khong_gian == 10 or so_co_an % 3 == 0) else '\\approx'
+
         noidungcauhoi = (
             'Tổ $1$ có $%s$ học sinh gồm $%s$ bạn nam (trong đó có bạn An) và $%s$ bạn nữ. Giáo viên chọn ngẫu nhiên $2$ bạn trong tổ để trực nhật lớp. Xét tính đúng sai của các khẳng định sau:'
             % (tong, nam, nu)
@@ -165,16 +173,16 @@ def bt_dang10_p2_b3_c8_ds8(self):
         nb_da_1_s = 'Có tất cả $%s$ cách chọn ngẫu nhiên $2$ bạn từ tổ $1$' % (tong * (tong - 1))
         list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
 
-        th_da_1_d = '\\True Xác suất của biến cố "Chọn được $2$ bạn nữ" là $%s$' % p_2nu
-        th_da_1_s = 'Xác suất của biến cố "Chọn được $2$ bạn nữ" là $%s$' % p_2nu_sai
+        th_da_1_d = '\\True Xác suất của biến cố "Chọn được $2$ bạn nữ" là $%s$ (làm tròn đến hàng phần nghìn)' % p_2nu
+        th_da_1_s = 'Xác suất của biến cố "Chọn được $2$ bạn nữ" là $%s$ (làm tròn đến hàng phần nghìn)' % p_2nu_sai
         list_th_da_1 = [th_da_1_d, th_da_1_s]
 
-        vd_da_1_d = '\\True Xác suất của biến cố "Chọn được $1$ bạn nam và $1$ bạn nữ" là $%s$' % p_1n1n
-        vd_da_1_s = 'Xác suất của biến cố "Chọn được $1$ bạn nam và $1$ bạn nữ" là $%s$' % p_1n1n_sai
+        vd_da_1_d = '\\True Xác suất của biến cố "Chọn được $1$ bạn nam và $1$ bạn nữ" là $%s$ (làm tròn đến hàng phần nghìn)' % p_1n1n
+        vd_da_1_s = 'Xác suất của biến cố "Chọn được $1$ bạn nam và $1$ bạn nữ" là $%s$ (làm tròn đến hàng phần nghìn)' % p_1n1n_sai
         list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
 
-        vdc_da_1_d = '\\True Xác suất của biến cố "Trong $2$ bạn được chọn có bạn An" là $%s$' % p_an
-        vdc_da_1_s = 'Xác suất của biến cố "Trong $2$ bạn được chọn có bạn An" là $%s$' % p_an_sai
+        vdc_da_1_d = '\\True Xác suất của biến cố "Trong $2$ bạn được chọn có bạn An" là $%s$ (làm tròn đến hàng phần nghìn)' % p_an
+        vdc_da_1_s = 'Xác suất của biến cố "Trong $2$ bạn được chọn có bạn An" là $%s$ (làm tròn đến hàng phần nghìn)' % p_an_sai
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
 
         loigiai_nb_1 = (
@@ -182,19 +190,19 @@ def bt_dang10_p2_b3_c8_ds8(self):
             % (tong, tong, tong - 1, khong_gian)
         )
         loigiai_th_1 = (
-            'Số cách chọn $2$ bạn nữ từ $%s$ bạn nữ là $\\dfrac{%s \\cdot %s}{2} = %s$ (cách).\\'
-            'Xác suất của biến cố đó là $\\dfrac{%s}{%s} = %s$.'
-            % (nu, nu, nu - 1, so_2nu, so_2nu, khong_gian, p_2nu)
+            'Số cách chọn $2$ bạn nữ từ $%s$ bạn nữ là $\\dfrac{%s \\cdot %s}{2} = %s$ (cách).\\\\ '
+            'Xác suất của biến cố đó là $\\dfrac{%s}{%s} %s %s$.'
+            % (nu, nu, nu - 1, so_2nu, so_2nu, khong_gian, dau_2nu, p_2nu)
         )
         loigiai_vd_1 = (
-            'Số cách chọn $1$ bạn nam và $1$ bạn nữ là $%s \\cdot %s = %s$ (cách).\\'
-            'Xác suất của biến cố đó là $\\dfrac{%s}{%s} = %s$.'
-            % (nam, nu, so_1nam_1nu, so_1nam_1nu, khong_gian, p_1n1n)
+            'Số cách chọn $1$ bạn nam và $1$ bạn nữ là $%s \\cdot %s = %s$ (cách).\\\\ '
+            'Xác suất của biến cố đó là $\\dfrac{%s}{%s} %s %s$.'
+            % (nam, nu, so_1nam_1nu, so_1nam_1nu, khong_gian, dau_1n1n, p_1n1n)
         )
         loigiai_vdc_1 = (
-            'Để cặp trực nhật có bạn An, ta ghép bạn An với $1$ trong $%s$ bạn còn lại nên có $%s$ cách chọn.\\'
-            'Xác suất của biến cố đó là $\\dfrac{%s}{%s} = %s$.'
-            % (so_co_an, so_co_an, so_co_an, khong_gian, p_an)
+            'Để cặp trực nhật có bạn An, ta ghép bạn An với $1$ trong $%s$ bạn còn lại nên có $%s$ cách chọn.\\\\ '
+            'Xác suất của biến cố đó là $\\dfrac{%s}{%s} %s %s$.'
+            % (so_co_an, so_co_an, so_co_an, khong_gian, dau_an, p_an)
         )
 
         while True:
