@@ -120,7 +120,7 @@ from PyQt5.QtCore import Qt
 from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D
-
+from decimal import Decimal, ROUND_HALF_UP
 
 def bt_dang14_p4_b3_c8_ds8(self):
     # Dạng 14: Đánh giá độ chính xác của thiết bị đo lường (Kĩ thuật – Công nghiệp)
