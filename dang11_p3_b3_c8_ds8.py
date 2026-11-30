@@ -145,9 +145,9 @@ def bt_dang11_p3_b3_c8_ds8(self):
 \\begin{center}
 \\begin{tabular}{|l|c|c|c|c|}
 \\hline
-Số vụ vi phạm & $0$ & $1$ & $2$ & $\\ge 3$ \\
+Số vụ vi phạm & $0$ & $1$ & $2$ & $\\ge 3$ \\\\
 \\hline
-Số ngày & $%s$ & $%s$ & $%s$ & $%s$ \\
+Số ngày & $%s$ & $%s$ & $%s$ & $%s$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}

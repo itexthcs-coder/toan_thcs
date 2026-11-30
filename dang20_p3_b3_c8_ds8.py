@@ -127,18 +127,32 @@ def bt_dang20_p3_b3_c8_ds8(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        n1 = random.choice([200, 300, 400])
-        n2 = random.choice([400, 500, 600])
-        tong_n = n1 + n2
-        k1 = random.randint(5, 12)
-        k2 = random.randint(8, 16)
-        tong_k = k1 + k2
-        n_kien = random.choice([3200, 4000, 4800, 5600])
+        while True:
+            n1 = random.choice([200, 300, 400, 500])
+            n2 = random.choice([300, 400, 500, 600])
+            tong_n = n1 + n2
+            k1 = random.randint(5, 14)
+            k2 = random.randint(8, 18)
+            tong_k = k1 + k2
+            n_kien = random.choice([3200, 3600, 4000, 4500, 4800, 5400, 5600])
 
-        val_raw = Decimal(n_kien * tong_k) / Decimal(tong_n)
-        kq = val_raw.quantize(Decimal('1'), rounding=ROUND_HALF_UP)
+            val_raw = Decimal(n_kien * tong_k) / Decimal(tong_n)
+            kq = val_raw.quantize(Decimal('1'), rounding=ROUND_HALF_UP)
+
+            # Kiểm tra điều kiện kết quả nguyên trong (-999, 9999)
+            # Và tránh trường hợp phần thập phân quá sát 0.5 (gây mâu thuẫn khi hiển thị 2 chữ số thập phân)
+            phan_le = abs(val_raw - int(val_raw))
+            if -999 < int(kq) < 9999 and (phan_le == 0 or abs(phan_le - Decimal('0.5')) > Decimal('0.02')):
+                break
+
         kq_str = str(kq)
-        val_raw_str = str(val_raw.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)).rstrip('0').rstrip('.').replace('.', ',')
+
+        # Xử lý hiển thị phép tính cuối trong lời giải cho chuẩn xác về dấu (= vs \approx)
+        if val_raw == kq:
+            bieu_thuc_kq = f"= {kq_str}"
+        else:
+            val_2tp = str(val_raw.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)).replace('.', ',')
+            bieu_thuc_kq = f"\\approx {val_2tp} \\approx {kq_str}"
 
         noidungcauhoi = ('''Hai tổ kiểm tra chất lượng độc lập cùng kiểm tra một loại linh kiện điện tử, kết quả được ghi trong bảng sau:\\\\
 \\begin{center}
@@ -159,15 +173,15 @@ Gộp dữ liệu của cả hai tổ để ước lượng xác suất, hãy d�
 Tổng số linh kiện bị lỗi được phát hiện là: $%s + %s = %s$ (linh kiện).\\\\
 Xác suất thực nghiệm của biến cố $E$: ``Linh kiện điện tử bị lỗi'' là $\\dfrac{%s}{%s}$.\\\\
 Gọi $k$ là số linh kiện bị lỗi trong kiện hàng gồm $%s$ linh kiện.\\\\
-Ta có $\\dfrac{k}{%s} \\approx \\dfrac{%s}{%s}$, suy ra $k \\approx %s \\cdot \\dfrac{%s}{%s} = %s \\approx %s$.\\\\
+Ta có $\\dfrac{k}{%s} \\approx \\dfrac{%s}{%s}$, suy ra $k \\approx %s \\cdot \\dfrac{%s}{%s} %s$.\\\\
 Vậy dự đoán trong kiện hàng đó có khoảng $%s$ linh kiện bị lỗi.'''
-                   % (n1, n2, tong_n, k1, k2, tong_k, tong_k, tong_n, n_kien, n_kien, tong_k, tong_n, n_kien, tong_k, tong_n, val_raw_str, kq_str, kq_str))
+                   % (n1, n2, tong_n, k1, k2, tong_k, tong_k, tong_n, n_kien, n_kien, tong_k, tong_n, n_kien, tong_k, tong_n, bieu_thuc_kq, kq_str))
 
-        dapan = '\\shortans[0]{$%s$}\n' % (str(kq_str))
+        dapan = '\n\\shortans[0]{$%s$}\n' % (kq_str)
 
-    content = ('\\begin{minipage}{\\textwidth} \n' +
+    content = ('\\begin{minipage}{\\textwidth}\n' +
                '\\begin{ex}\n' +
                str(noidungcauhoi) + str(dapan) +
-               '\\loigiai{ \n' + str(loigiai) + '}\n' +
-               '\\end{ex}\n \\end{minipage} \n\n')
+               '\\loigiai{\n' + str(loigiai) + '\n}\n' +
+               '\\end{ex}\n\\end{minipage}\n\n')
     return content
