@@ -122,7 +122,11 @@ from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D
 
 def fmt_dec(val, places=2):
-    d = Decimal(str(val)).quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
+    if isinstance(val, Fraction):
+        val = Decimal(val.numerator) / Decimal(val.denominator)
+    else:
+        val = Decimal(str(val))
+    d = val.quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
     s = format(d, 'f')
     if '.' in s:
         s = s.rstrip('0').rstrip('.')
@@ -195,22 +199,22 @@ def bt_dang1_p2_b3_c8_ds8(self):
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
 
         loigiai_nb_1 = (
-            'Trong $%s$ ngày theo dõi, có $%s$ ngày có đúng $15$ lượt mượn sách.\\'
+            'Trong $%s$ ngày theo dõi, có $%s$ ngày có đúng $15$ lượt mượn sách.\\\\ '
             'Vậy xác suất thực nghiệm của biến cố "Trong một ngày có đúng $15$ lượt mượn sách" là $\\dfrac{%s}{%s} = %s$.'
             % (n, f2, f2, n, p_a)
         )
         loigiai_th_1 = (
-            'Số lượt mượn sách nhiều hơn $15$ lượt ứng với các giá trị $18; 20; 25$.\\'
+            'Số lượt mượn sách nhiều hơn $15$ lượt ứng với các giá trị $18; 20; 25$.\\\\ '
             'Do đó, số ngày ghi nhận nhiều hơn $15$ lượt mượn sách là $%s + %s + %s = %s$ (ngày).'
             % (f3, f4, f5, so_ngay_b)
         )
         loigiai_vd_1 = (
-            'Số ngày có không quá $12$ lượt mượn sách (gồm $10$ lượt và $12$ lượt) là $%s + %s = %s$ (ngày).\\'
+            'Số ngày có không quá $12$ lượt mượn sách (gồm $10$ lượt và $12$ lượt) là $%s + %s = %s$ (ngày).\\\\ '
             'Xác suất thực nghiệm của biến cố đó là $\\dfrac{%s}{%s} = %s$.'
             % (f0, f1, f0 + f1, f0 + f1, n, p_c_tex)
         )
         loigiai_vdc_1 = (
-            'Số ngày có ít nhất $18$ lượt mượn sách (gồm $18; 20; 25$ lượt) là $%s + %s + %s = %s$ (ngày).\\'
+            'Số ngày có ít nhất $18$ lượt mượn sách (gồm $18; 20; 25$ lượt) là $%s + %s + %s = %s$ (ngày).\\\\ '
             'Xác suất thực nghiệm của biến cố đó là $\\dfrac{%s}{%s} = %s > %s$.'
             % (f3, f4, f5, so_ngay_b, so_ngay_b, n, fmt_dec(p_d_val, 4), nguong_d_str)
         )
