@@ -4331,7 +4331,7 @@ dang_p3_b3_c4_hh8 = [
     (19, "[8H43CV19] Ứng dụng: Vận dụng tính chất đường phân giác và tỉ số diện tích tính giá trị lô đất sau khi phân chia"),
     (20, "[8H43CV20] Ứng dụng: Vận dụng đường trung bình và hệ quả định lí Thalès tính tổng chiều dài thanh đỡ ngang trên giàn giáo chữ A"),
 ]
-dang_p4_b4_c4_hh8 = [
+dang_p4_b3_c4_hh8 = [
     (1, "[8H43DV01] Kỹ năng: Vận dụng định lí đảo của tính chất đường phân giác chứng minh tia phân giác từ hệ thức tỉ số diện tích"),
     (2, "[8H43DV02] Kỹ năng: Kết hợp tính chất đường phân giác với định lí Thalès chứng minh hình thoi và hệ thức nghịch đảo độ dài"),
     (3, "[8H43DV03] Kỹ năng: Vận dụng tính chất đường phân giác của hai tam giác kề nhau qua đường trung tuyến chứng minh song song, trung điểm và tính độ dài"),
