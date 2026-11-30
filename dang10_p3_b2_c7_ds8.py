@@ -157,7 +157,7 @@ def bt_dang10_p3_b2_c7_ds8(self):
         noidungcauhoi = ('''Một hình thang $ABCD$ ($AB // CD$) có diện tích bằng $%s\\text{ cm}^2$, chiều cao $DH = %s\\text{ cm}$. Biết đáy lớn $AB$ dài hơn đáy nhỏ $CD$ là $%s\\text{ cm}$. Tính độ dài đáy lớn $AB$ của hình thang đó (đơn vị: $\\text{cm}$).'''
                          % (dien_tich, cao, hieu))
         
-        loigiai = ('''%s \\\\
+        loigiai = ('''%s 
 Gọi độ dài đáy lớn $AB$ của hình thang là $x\\text{ (cm)}$ (điều kiện: $x > %s$). \\\\
 Khi đó độ dài đáy nhỏ $CD$ là $x - %s\\text{ (cm)}$. \\\\
 Vì diện tích hình thang bằng $%s\\text{ cm}^2$ và chiều cao bằng $%s\\text{ cm}$ nên ta có phương trình: \\\\

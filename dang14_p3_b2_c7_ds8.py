@@ -153,7 +153,7 @@ def bt_dang14_p3_b2_c7_ds8(self):
         noidungcauhoi = ('''Cho tam giác $ABC$ có số đo góc $B$ lớn hơn số đo góc $A$ là $%s^\\circ$, số đo góc $C$ gấp $%s$ lần số đo góc $A$. Tính số đo góc $A$ (đơn vị: độ).'''
                          % (d, k))
         
-        loigiai = ('''%s \\\\
+        loigiai = ('''%s
 Gọi số đo góc $A$ của tam giác $ABC$ là $x$ (độ) (điều kiện: $0 < x < 180$). \\\\
 Khi đó số đo góc $B$ là $x + %s$ (độ) và số đo góc $C$ là $%sx$ (độ). \\\\
 Áp dụng định lí tổng ba góc trong một tam giác bằng $180^\\circ$, ta có phương trình: \\\\

@@ -162,11 +162,11 @@ def bt_dang20_p4_b4_c6_ds8(self):
             '\\node[right] at (5.4,1.25) {$R = \\frac{%s}{%s}\\text{ (m)}$};\n'
             '\\node at (2.7,1.25) {$S = \\frac{%s}{%s}\\text{ (m}^2\\text{)}$};\n'
             '\\end{tikzpicture}\n'
-            '\\end{center}\n'
+            '\\end{center}'
         ) % (latex(tu_R), latex(mau_R), latex(tu_S), latex(mau_S))
         
         noidungcauhoi = ("""Một mảnh đất hình chữ nhật có diện tích được biểu diễn bởi phân thức $S = \\frac{%s}{%s}\\text{ (m}^2\\text{)}$ và chiều rộng là $R = \\frac{%s}{%s}\\text{ (m)}$ với $x > %s$.
-%s \\\\
+%s
         a) Viết phân thức rút gọn biểu thị chiều dài $D$ của mảnh đất theo biến $x$. \\\\
         b) Viết phân thức rút gọn biểu thị tỉ số giữa chiều dài và chiều rộng của mảnh đất, sau đó tính tỉ số này khi $x = %s$. \\\\
         c) Tính chu vi của mảnh đất khi $x = %s$."""
@@ -181,7 +181,7 @@ def bt_dang20_p4_b4_c6_ds8(self):
         \\item Khi $x = %s$, mảnh đất có chiều dài $D = %s^2 - %s = %s\\text{ (m)}$ và chiều rộng $R = \\frac{%s + %s}{%s^2 - %s} = %s\\text{ (m)}$.\\\\
         Vậy chu vi của mảnh đất khi $x = %s$ là:\\\\
         $$2 \\cdot \\left(%s + %s\\right) = %s\\text{ (m)}.$$ \n
-        \\end{enumEX} \n"""
+        \\end{enumEX}"""
                    % (latex(tu_S), latex(mau_S), latex(tu_R), latex(mau_R),
                       b, a, a, a, a, b, a, a, a**2,
                       a**2, b, a**2, a**2, a**2, b, a**2, b,
