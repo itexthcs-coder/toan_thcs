@@ -162,8 +162,8 @@ def bt_dang20_p3_b3_c5_ds8(self):
             '\\end{center}'
         )
         
-        noidungcauhoi = ('Một cửa hàng thời trang bán được tổng cộng $%s$ sản phẩm trong tuần lễ khai trương gồm bốn mặt hàng. Biểu đồ hình quạt tròn dưới đây biểu diễn cơ cấu số lượng sản phẩm bán ra (biết Áo sơ mi chiếm tỉ lệ nhiều hơn Váy đầm là $%s\\%%$):\n' % (tong_sp, diff_ao_vay) +
-                         tikz_code + '\n' +
+        noidungcauhoi = ('Một cửa hàng thời trang bán được tổng cộng $%s$ sản phẩm trong tuần lễ khai trương gồm bốn mặt hàng. Biểu đồ hình quạt tròn dưới đây biểu diễn cơ cấu số lượng sản phẩm bán ra (biết Áo sơ mi chiếm tỉ lệ nhiều hơn Váy đầm là $%s\\%%$):' % (tong_sp, diff_ao_vay) +
+                         tikz_code + 
                          'Tính số chiếc Áo sơ mi cửa hàng đã bán được trong tuần lễ đó.')
         
         loigiai = ('Tổng tỉ lệ phần trăm của hai mặt hàng Áo sơ mi và Váy đầm là:\\\\' +

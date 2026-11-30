@@ -140,10 +140,10 @@ def bt_dang16_p3_b3_c5_ds8(self):
             '\\draw[line width=1pt, fill=black!25] (0,0) -- (158.4:1.9) arc (158.4:244.8:1.9) -- cycle;\n' +
             '\\draw[line width=1pt, fill=black!40] (0,0) -- (244.8:1.9) arc (244.8:309.6:1.9) -- cycle;\n' +
             '\\draw[line width=1pt, fill=white] (0,0) -- (309.6:1.9) arc (309.6:360:1.9) -- cycle;\n' +
-            '\\node at (79:1.15) {$44\\%%$};\n' +
-            '\\node at (201:1.2) {$24\\%%$};\n' +
-            '\\node at (277:1.25) {$18\\%%$};\n' +
-            '\\node at (335:1.35) {$14\\%%$};\n' +
+            '\\node at (79:1.15) {$44\\%$};\n' +
+            '\\node at (201:1.2) {$24\\%$};\n' +
+            '\\node at (277:1.25) {$18\\%$};\n' +
+            '\\node at (335:1.35) {$14\\%$};\n' +
             '\\draw[line width=1pt, fill=black!10] (2.6,1.2) rectangle (3.0,1.5) node[right, yshift=-4pt] {Than};\n' +
             '\\draw[line width=1pt, fill=black!25] (2.6,0.4) rectangle (3.0,0.7) node[right, yshift=-4pt] {Dầu thô};\n' +
             '\\draw[line width=1pt, fill=black!40] (2.6,-0.4) rectangle (3.0,-0.1) node[right, yshift=-4pt] {Khí tự nhiên};\n' +
@@ -152,8 +152,8 @@ def bt_dang16_p3_b3_c5_ds8(self):
             '\\end{center}'
         )
         
-        noidungcauhoi = ('Biểu đồ hình quạt tròn dưới đây biểu diễn cơ cấu nguồn cung cấp năng lượng sơ cấp của một quốc gia năm $2025$:\n' +
-                         tikz_code + '\n' +
+        noidungcauhoi = ('Biểu đồ hình quạt tròn dưới đây biểu diễn cơ cấu nguồn cung cấp năng lượng sơ cấp của một quốc gia năm $2025$:' +
+                         tikz_code + 
                          'Biết lượng năng lượng từ Khí tự nhiên đạt $%s\\text{ KTOE}$. Hỏi lượng năng lượng từ Than của quốc gia đó đạt bao nhiêu nghìn $\\text{KTOE}$?' % khi_ktoe)
         
         loigiai = ('Vì Khí tự nhiên chiếm $18\\%%$ tổng nguồn cung năng lượng và đạt $%s\\text{ KTOE}$ nên tổng nguồn cung năng lượng của quốc gia đó là:\\\\' +

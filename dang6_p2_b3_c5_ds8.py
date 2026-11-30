@@ -142,7 +142,7 @@ def bt_dang6_p2_b3_c5_ds8(self):
         '\\begin{center}\n' +
         '\\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]\n' +
         '\\draw[line width=1pt, ->] (0,0) -- (5.5,0) node[below] {Quý};\n' +
-        '\\draw[line width=1pt, ->] (0,0) -- (0,3.8) node[left] {Lãi suất ($\\%%/\\text{năm}$)};\n' +
+        '\\draw[line width=1pt, ->] (0,0) -- (0,3.8) node[left] {Lãi suất ($\\%/\\text{năm}$)};\n' +
         '\\coordinate (M1) at (1.0,%s);\n' % ym[0] +
         '\\coordinate (M2) at (2.2,%s);\n' % ym[1] +
         '\\coordinate (M3) at (3.4,%s);\n' % ym[2] +
@@ -171,8 +171,8 @@ def bt_dang6_p2_b3_c5_ds8(self):
         '\\end{center}'
     )
     
-    noidungcauhoi = ('Biểu đồ đoạn thẳng kép dưới đây theo dõi lãi suất huy động kì hạn $12$ tháng ($\\%%/\\text{năm}$) của Ngân hàng M và Ngân hàng N qua bốn quý của năm:\n' +
-                     tikz_code + '\n' +
+    noidungcauhoi = ('Biểu đồ đoạn thẳng kép dưới đây theo dõi lãi suất huy động kì hạn $12$ tháng ($\\%%/\\text{năm}$) của Ngân hàng M và Ngân hàng N qua bốn quý của năm:' +
+                     tikz_code + 
                      'Xét tính đúng, sai của các khẳng định sau:')
     
     # a (Đúng)

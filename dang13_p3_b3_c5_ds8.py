@@ -141,9 +141,9 @@ def bt_dang13_p3_b3_c5_ds8(self):
             '\\draw[line width=1pt, fill=black!10] (0,0) -- (0:1.9) arc (0:77.4:1.9) -- cycle;\n' +
             '\\draw[line width=1pt, fill=black!30] (0,0) -- (77.4:1.9) arc (77.4:324:1.9) -- cycle;\n' +
             '\\draw[line width=1pt, fill=white] (0,0) -- (324:1.9) arc (324:360:1.9) -- cycle;\n' +
-            '\\node at (38:1.2) {$21,5\\%%$};\n' +
-            '\\node at (200:1.15) {$68,5\\%%$};\n' +
-            '\\node at (342:1.35) {$10,0\\%%$};\n' +
+            '\\node at (38:1.2) {$21,5\\%$};\n' +
+            '\\node at (200:1.15) {$68,5\\%$};\n' +
+            '\\node at (342:1.35) {$10,0\\%$};\n' +
             '\\draw[line width=1pt, fill=black!10] (2.6,0.9) rectangle (3.0,1.2) node[right, yshift=-4pt] {Dưới $15$ tuổi};\n' +
             '\\draw[line width=1pt, fill=black!30] (2.6,0.0) rectangle (3.0,0.3) node[right, yshift=-4pt] {Từ $15$ đến $64$ tuổi};\n' +
             '\\draw[line width=1pt, fill=white] (2.6,-0.9) rectangle (3.0,-0.6) node[right, yshift=-4pt] {Trên $64$ tuổi};\n' +
@@ -151,8 +151,8 @@ def bt_dang13_p3_b3_c5_ds8(self):
             '\\end{center}'
         )
         
-        noidungcauhoi = ('Biểu đồ hình quạt tròn dưới đây thống kê cơ cấu dân số của một thành phố năm $2025$ theo ba nhóm tuổi:\n' +
-                         tikz_code + '\n' +
+        noidungcauhoi = ('Biểu đồ hình quạt tròn dưới đây thống kê cơ cấu dân số của một thành phố năm $2025$ theo ba nhóm tuổi:' +
+                         tikz_code + 
                          'Biết số người thuộc nhóm Trên $64$ tuổi của thành phố là $%s$ nghìn người. Hỏi số người thuộc nhóm tuổi lao động chính (Từ $15$ đến $64$ tuổi) của thành phố đó là bao nhiêu nghìn người?' % dan_tren_nghin)
         
         loigiai = ('Nhóm người trên $64$ tuổi chiếm $10,0\\%%$ tổng dân số và có $%s$ nghìn người nên tổng dân số của thành phố là:\\\\' +

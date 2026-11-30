@@ -146,10 +146,10 @@ def bt_dang11_p3_b3_c5_ds8(self):
             '\\draw[line width=1pt, fill=black!25] (0,0) -- (86.4:1.9) arc (86.4:252:1.9) -- cycle;\n' +
             '\\draw[line width=1pt, fill=black!40] (0,0) -- (252:1.9) arc (252:316.8:1.9) -- cycle;\n' +
             '\\draw[line width=1pt, fill=white] (0,0) -- (316.8:1.9) arc (316.8:360:1.9) -- cycle;\n' +
-            '\\node at (43:1.2) {$24\\%%$};\n' +
-            '\\node at (169:1.15) {$x\\%%$};\n' +
-            '\\node at (284:1.25) {$18\\%%$};\n' +
-            '\\node at (338:1.35) {$y\\%%$};\n' +
+            '\\node at (43:1.2) {$24\\%$};\n' +
+            '\\node at (169:1.15) {$x\\%$};\n' +
+            '\\node at (284:1.25) {$18\\%$};\n' +
+            '\\node at (338:1.35) {$y\\%$};\n' +
             '\\draw[line width=1pt, fill=black!10] (2.6,1.2) rectangle (3.0,1.5) node[right, yshift=-4pt] {Xe máy điện};\n' +
             '\\draw[line width=1pt, fill=black!25] (2.6,0.4) rectangle (3.0,0.7) node[right, yshift=-4pt] {Xe máy xăng};\n' +
             '\\draw[line width=1pt, fill=black!40] (2.6,-0.4) rectangle (3.0,-0.1) node[right, yshift=-4pt] {Xe đạp điện};\n' +
@@ -158,8 +158,8 @@ def bt_dang11_p3_b3_c5_ds8(self):
             '\\end{center}'
         )
         
-        noidungcauhoi = ('Biểu đồ hình quạt tròn dưới đây thống kê tỉ lệ các loại phương tiện gửi tại một bãi xe thông minh:\n' +
-                         tikz_code + '\n' +
+        noidungcauhoi = ('Biểu đồ hình quạt tròn dưới đây thống kê tỉ lệ các loại phương tiện gửi tại một bãi xe thông minh:' +
+                         tikz_code + 
                          'Biết số lượng xe đạp thường ít hơn số lượng xe đạp điện là $%s$ chiếc và tổng số xe máy (gồm cả xe máy điện và xe máy xăng) chiếm $70\\%%$ tổng số xe trong bãi. Tính số lượng xe máy xăng đang gửi tại bãi.' % hieu_xd)
         
         loigiai = ('Vì tổng số xe máy chiếm $70\\%%$ tổng số xe nên tổng số xe đạp chiếm: $100\\%% - 70\\%% = 30\\%%$.\\\\' +

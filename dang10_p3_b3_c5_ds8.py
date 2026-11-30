@@ -146,7 +146,7 @@ def bt_dang10_p3_b3_c5_ds8(self):
             '\\begin{center}\n' +
             '\\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]\n' +
             '\\draw[line width=1pt, ->] (0,0) -- (5.2,0) node[below] {Năm};\n' +
-            '\\draw[line width=1pt, ->] (0,0) -- (0,3.8) node[left] {Thị phần ($\\%%$)};\n' +
+            '\\draw[line width=1pt, ->] (0,0) -- (0,3.8) node[left] {Thị phần ($\\%$)};\n' +
             '\\node[below left] at (0,0) {$0$};\n' +
             '\\draw[line width=1pt, fill=black!15] (0.8,0) rectangle (1.5,1.8); \\node[above] at (1.15,1.8) {$%s\\%%$};\n' % fmt_vn(m21) +
             '\\draw[line width=1pt, fill=black!45] (1.5,0) rectangle (2.2,3.1); \\node[above] at (1.85,3.1) {$%s\\%%$};\n' % fmt_vn(n21) +
@@ -160,8 +160,8 @@ def bt_dang10_p3_b3_c5_ds8(self):
             '\\end{center}'
         )
         
-        noidungcauhoi = ('Biểu đồ cột kép dưới đây biểu diễn thị phần xuất khẩu cà phê toàn cầu của hai quốc gia $M$ và $N$ trong năm $2021$ và năm $2025$:\n' +
-                         tikz_code + '\n' +
+        noidungcauhoi = ('Biểu đồ cột kép dưới đây biểu diễn thị phần xuất khẩu cà phê toàn cầu của hai quốc gia $M$ và $N$ trong năm $2021$ và năm $2025$:' +
+                         tikz_code + 
                          'Hỏi từ năm $2021$ đến năm $2025$, khoảng cách chênh lệch thị phần giữa hai quốc gia $N$ và $M$ đã thu hẹp lại bao nhiêu điểm phần trăm?')
         
         loigiai = ('- Năm $2021$, chênh lệch thị phần giữa quốc gia $N$ và quốc gia $M$ là: $%s\\%% - %s\\%% = %s$ (điểm phần trăm).\\\\' +
