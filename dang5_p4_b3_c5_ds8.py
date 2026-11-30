@@ -144,7 +144,7 @@ def bt_dang5_p4_b3_c5_ds8(self):
             '\\begin{center}\n' +
             '\\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]\n' +
             '\\draw[line width=1pt, ->] (0,0) -- (6.2,0) node[below] {Năm};\n' +
-            '\\draw[line width=1pt, ->] (0,0) -- (0,3.8) node[left] {Tỉ lệ ($\\%%$)};\n' +
+            '\\draw[line width=1pt, ->] (0,0) -- (0,3.8) node[left] {Tỉ lệ ($\\%$)};\n' +
             '\\node[below left] at (0,0) {$0$};\n' +
             '\\coordinate (P1) at (1.0,1.4);\n' +
             '\\coordinate (P2) at (2.1,1.8);\n' +
@@ -166,9 +166,9 @@ def bt_dang5_p4_b3_c5_ds8(self):
             '\\end{center}'
         )
         
-        noidungcauhoi = ('Biểu đồ đoạn thẳng dưới đây ghi lại tỉ lệ dân số thành thị của một quốc gia qua các mốc năm $1990, 2000, 2010, 2020$ và $2025$. Trên trục ngang của biểu đồ, người vẽ đặt năm mốc năm này cách đều nhau mỗi khoảng $2\\text{ cm}$:\n' +
-                         tikz_code + '\n' +
-                         'a) Tính mức tăng tỉ lệ dân số thành thị trung bình mỗi năm (đơn vị: điểm phần trăm/năm) trong từng giai đoạn: $1990 - 2000$; $2000 - 2010$; $2010 - 2020$ và $2020 - 2025$.\\\n' +
+        noidungcauhoi = ('Biểu đồ đoạn thẳng dưới đây ghi lại tỉ lệ dân số thành thị của một quốc gia qua các mốc năm $1990, 2000, 2010, 2020$ và $2025$. Trên trục ngang của biểu đồ, người vẽ đặt năm mốc năm này cách đều nhau mỗi khoảng $2\\text{ cm}$:' +
+                         tikz_code + 
+                         'a) Tính mức tăng tỉ lệ dân số thành thị trung bình mỗi năm (đơn vị: điểm phần trăm/năm) trong từng giai đoạn: $1990 - 2000$; $2000 - 2010$; $2010 - 2020$ và $2020 - 2025$. \\\\' +
                          'b) Giai đoạn nào có tốc độ tăng tỉ lệ dân số thành thị nhanh nhất? Vì sao trên biểu đồ đã vẽ, đoạn thẳng nối mốc $2020$ đến $2025$ trông thoải (ít dốc) hơn đoạn thẳng nối mốc $2010$ đến $2020$ dù tốc độ tăng trung bình mỗi năm thực tế lại cao hơn?')
         
         loigiai = ('\\begin{enumEX}[a)]{1}\n' +

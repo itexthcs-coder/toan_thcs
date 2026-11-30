@@ -146,14 +146,14 @@ def bt_dang8_p4_b3_c5_ds8(self):
             '\\hline\n' +
             '\\textbf{Năm} & $2021$ & $2023$ & $2025$ \\\\ \\hline\n' +
             '\\textbf{Khối lượng rác phát sinh (tấn/ngày)} & $%s$ & $%s$ & $%s$ \\\\ \\hline\n' % (r21, r23, r25) +
-            '\\textbf{Tỉ lệ thu gom tái chế ($\\%%$)} & $15\\%%$ & $25\\%%$ & $37,5\\%%$ \\\\ \\hline\n' +
+            '\\textbf{Tỉ lệ thu gom tái chế ($\\%$)} & $15\\%$ & $25\\%$ & $37,5\\%$ \\\\ \\hline\n' +
             '\\end{tabular}\n' +
             '\\end{center}'
         )
         
-        noidungcauhoi = ('Số liệu từ biểu đồ theo dõi khối lượng rác thải nhựa phát sinh trung bình mỗi ngày (đơn vị: tấn/ngày) và tỉ lệ rác thải nhựa được thu gom tái chế ($\\%%$) tại một đô thị ven biển qua các năm được tổng hợp trong bảng sau:\n' +
-                         bang_latex + '\n' +
-                         'a) Tính khối lượng rác thải nhựa được tái chế mỗi ngày và khối lượng rác thải nhựa chưa được tái chế (phải chôn lấp/xử lí) mỗi ngày tại đô thị đó vào năm $2021$ và năm $2025$.\\\n' +
+        noidungcauhoi = ('Số liệu từ biểu đồ theo dõi khối lượng rác thải nhựa phát sinh trung bình mỗi ngày (đơn vị: tấn/ngày) và tỉ lệ rác thải nhựa được thu gom tái chế ($\\%$) tại một đô thị ven biển qua các năm được tổng hợp trong bảng sau:' +
+                         bang_latex + 
+                         'a) Tính khối lượng rác thải nhựa được tái chế mỗi ngày và khối lượng rác thải nhựa chưa được tái chế (phải chôn lấp/xử lí) mỗi ngày tại đô thị đó vào năm $2021$ và năm $2025$.\\\\' +
                          'b) Nhận xét về hiệu quả của chương trình phân loại và tái chế rác thải nhựa tại đô thị này giai đoạn $2021 - 2025$.')
         
         loigiai = ('\\begin{enumEX}[a)]{1}\n' +

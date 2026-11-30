@@ -150,16 +150,16 @@ def bt_dang7_p4_b3_c5_ds8(self):
             '\\draw[line width=1pt, fill=black!15] (0,0) -- (0:1.6) arc (0:198:1.6) -- cycle;\n' +
             '\\draw[line width=1pt, fill=black!35] (0,0) -- (198:1.6) arc (198:306:1.6) -- cycle;\n' +
             '\\draw[line width=1pt, fill=white] (0,0) -- (306:1.6) arc (306:360:1.6) -- cycle;\n' +
-            '\\node at (99:0.95) {$55\\%%$};\n' +
-            '\\node at (252:1.0) {$30\\%%$};\n' +
-            '\\node at (333:1.15) {$15\\%%$};\n' +
+            '\\node at (99:0.95) {$55\\%$};\n' +
+            '\\node at (252:1.0) {$30\\%$};\n' +
+            '\\node at (333:1.15) {$15\\%$};\n' +
             '\\node[below] at (0,-1.8) {Cơ cấu nhân sự};\n' +
             '\\begin{scope}[xshift=4.2cm, yshift=-1.4cm]\n' +
             '\\draw[line width=1pt, ->] (0,0) -- (4.5,0) node[below] {Khối};\n' +
-            '\\draw[line width=1pt, ->] (0,0) -- (0,3.2) node[left] {Tỉ lệ ĐH ($\\%%$)};\n' +
-            '\\draw[line width=1pt, fill=black!15] (0.5,0) rectangle (1.3,2.76); \\node[above] at (0.9,2.76) {$92\\%%$}; \\node[below] at (0.9,0) {KT};\n' +
-            '\\draw[line width=1pt, fill=black!35] (1.8,0) rectangle (2.6,2.55); \\node[above] at (2.2,2.55) {$85\\%%$}; \\node[below] at (2.2,0) {KD};\n' +
-            '\\draw[line width=1pt, fill=white] (3.1,0) rectangle (3.9,2.10); \\node[above] at (3.5,2.10) {$70\\%%$}; \\node[below] at (3.5,0) {HC};\n' +
+            '\\draw[line width=1pt, ->] (0,0) -- (0,3.2) node[left] {Tỉ lệ ĐH ($\\%$)};\n' +
+            '\\draw[line width=1pt, fill=black!15] (0.5,0) rectangle (1.3,2.76); \\node[above] at (0.9,2.76) {$92\\%$}; \\node[below] at (0.9,0) {KT};\n' +
+            '\\draw[line width=1pt, fill=black!35] (1.8,0) rectangle (2.6,2.55); \\node[above] at (2.2,2.55) {$85\\%$}; \\node[below] at (2.2,0) {KD};\n' +
+            '\\draw[line width=1pt, fill=white] (3.1,0) rectangle (3.9,2.10); \\node[above] at (3.5,2.10) {$70\\%$}; \\node[below] at (3.5,0) {HC};\n' +
             '\\end{scope}\n' +
             '\\end{tikzpicture}\n' +
             '\\end{center}'

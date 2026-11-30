@@ -150,11 +150,11 @@ def bt_dang2_p4_b3_c5_ds8(self):
             '\\draw[line width=1pt, fill=black!40] (0,0) -- (208.8:1.9) arc (208.8:288:1.9) -- cycle;\n' +
             '\\draw[line width=1pt, fill=black!55] (0,0) -- (288:1.9) arc (288:338.4:1.9) -- cycle;\n' +
             '\\draw[line width=1pt, fill=white] (0,0) -- (338.4:1.9) arc (338.4:360:1.9) -- cycle;\n' +
-            '\\node at (61:1.2) {$34\\%%$};\n' +
-            '\\node at (165:1.25) {$24\\%%$};\n' +
-            '\\node at (248:1.25) {$22\\%%$};\n' +
-            '\\node at (313:1.3) {$14\\%%$};\n' +
-            '\\node at (349:1.5) {$6\\%%$};\n' +
+            '\\node at (61:1.2) {$34\\%$};\n' +
+            '\\node at (165:1.25) {$24\\%$};\n' +
+            '\\node at (248:1.25) {$22\\%$};\n' +
+            '\\node at (313:1.3) {$14\\%$};\n' +
+            '\\node at (349:1.5) {$6\\%$};\n' +
             '\\draw[line width=1pt, fill=black!10] (2.6,1.4) rectangle (3.0,1.7) node[right, yshift=-4pt] {Giáo dục và đào tạo};\n' +
             '\\draw[line width=1pt, fill=black!25] (2.6,0.7) rectangle (3.0,1.0) node[right, yshift=-4pt] {Y tế và an sinh};\n' +
             '\\draw[line width=1pt, fill=black!40] (2.6,0.0) rectangle (3.0,0.3) node[right, yshift=-4pt] {Giao thông và hạ tầng};\n' +
@@ -164,10 +164,10 @@ def bt_dang2_p4_b3_c5_ds8(self):
             '\\end{center}'
         )
         
-        noidungcauhoi = ('Tổng ngân sách chi thường xuyên của một địa phương năm $2025$ là $%s$ tỉ đồng. Biểu đồ hình quạt tròn dưới đây cho biết cơ cấu phân bổ ngân sách cho các lĩnh vực:\n' % fmt_int(tong_25) +
-                         tikz_code + '\n' +
+        noidungcauhoi = ('Tổng ngân sách chi thường xuyên của một địa phương năm $2025$ là $%s$ tỉ đồng. Biểu đồ hình quạt tròn dưới đây cho biết cơ cấu phân bổ ngân sách cho các lĩnh vực:' % fmt_int(tong_25) +
+                         tikz_code + 
                          'a) Lập bảng thống kê số tiền ngân sách (đơn vị: tỉ đồng) phân bổ cho từng lĩnh vực trong năm $2025$.\\\n' +
-                         'b) Sang năm $2026$, địa phương dự kiến tăng tổng ngân sách thêm $8\\%%$ so với năm $2025$, đồng thời điều chỉnh tỉ trọng chi cho Giáo dục và đào tạo lên mức $36\\%%$. Tính số tiền ngân sách dành cho Giáo dục và đào tạo năm $2026$ và mức tăng thêm so với năm $2025$.')
+                         'b) Sang năm $2026$, địa phương dự kiến tăng tổng ngân sách thêm $8\\%$ so với năm $2025$, đồng thời điều chỉnh tỉ trọng chi cho Giáo dục và đào tạo lên mức $36\\%$. Tính số tiền ngân sách dành cho Giáo dục và đào tạo năm $2026$ và mức tăng thêm so với năm $2025$.')
         
         loigiai = ('\\begin{enumEX}[a)]{1}\n' +
                    '\\item Số tiền ngân sách phân bổ cho từng lĩnh vực năm $2025$ là:\\\\' +
