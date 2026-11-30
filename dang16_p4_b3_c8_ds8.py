@@ -162,9 +162,9 @@ Số lần xuất hiện & $%s$ & $x$ & $%s$ & $%s$ & $%s$ & $y$ & $%s$ & $%s$ \
 \\hline
 \\end{tabular}
 \\end{center}
-Biết rằng bạn Nam đã quay tổng cộng $%s$ lần và xác suất thực nghiệm của biến cố ``Mũi tên chỉ vào số nguyên tố'' bằng $\\dfrac{\%s}{\%s}$.\\\\
+Biết rằng bạn Nam đã quay tổng cộng $%s$ lần và xác suất thực nghiệm của biến cố ``Mũi tên chỉ vào số nguyên tố'' bằng $\\dfrac{%s}{%s}$.\\\\
 a) Tìm các giá trị $x$ và $y$.\\\\
-b) Nếu bạn Nam tiếp tục quay thêm $\%s$ lần nữa, hãy dự đoán số lần mũi tên chỉ vào số là ước của $8$.'''
+b) Nếu bạn Nam tiếp tục quay thêm $%s$ lần nữa, hãy dự đoán số lần mũi tên chỉ vào số là ước của $8$.'''
                          % (f1, f3, f4, f5, f7_val, f8,
                             n_quay, tu_nt, mau_nt, n_tiep))
         
@@ -173,10 +173,10 @@ b) Nếu bạn Nam tiếp tục quay thêm $\%s$ lần nữa, hãy dự đoán s
         tong_nt_biet = f3 + f5 + f7_val
         
         loigiai = ('''\\begin{enumEX}[a)]{1}
-\\item Vì bạn Nam đã quay tổng cộng $\%s$ lần nên ta có:\\\\
-$\%s + x + \%s + \%s + \%s + y + \%s + \%s = \%s \\Leftrightarrow x + y + \%s = \%s \\Leftrightarrow x + y = \%s$.\\\\
+\\item Vì bạn Nam đã quay tổng cộng $%s$ lần nên ta có:\\\\
+$%s + x + %s + %s + %s + y + %s + %s = %s \\Leftrightarrow x + y + %s = %s \\Leftrightarrow x + y = %s$.\\\\
 Trên đĩa tròn từ $1$ đến $8$, các số nguyên tố là $2; 3; 5; 7$.\\\\
-Số lần mũi tên chỉ vào số nguyên tố là: $x + \%s + \%s + \%s = x + \%s$.\\\\
+Số lần mũi tên chỉ vào số nguyên tố là: $x + %s + %s + %s = x + %s$.\\\\
 Vì xác suất thực nghiệm của biến cố ``Mũi tên chỉ vào số nguyên tố'' bằng $\\dfrac{%s}{%s}$ trong $%s$ lần quay nên số lần biến cố này xảy ra là: $%s \\cdot \\dfrac{%s}{%s} = %s$ (lần).\\\\
 Suy ra $x + %s = %s \\Leftrightarrow x = %s$.\\\\
 Thay $x = %s$ vào $x + y = %s$, ta được $y = %s - %s = %s$.\\\\

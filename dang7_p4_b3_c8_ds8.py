@@ -182,11 +182,11 @@ c) Dự đoán trong cả năm đó ($365$ ngày), có khoảng bao nhiêu ngày
         loigiai = ('''\\begin{enumEX}[a)]{1}
 \\item Trong năm không nhuận, tháng $1$ có $31$ ngày, tháng $2$ có $28$ ngày và tháng $3$ có $31$ ngày.\\\\
 Tổng số ngày trong quý I là: $31 + 28 + 31 = 90$ (ngày).\\\\
-Số ngày có chỉ số AQI ở mức ``Xấu'' trong quý I là: $90 - (\%s + \%s + \%s) = \%s$ (ngày).
-\\item Số ngày chất lượng không khí ở mức ``Kém'' hoặc ``Xấu'' trong quý I là: $\%s + \%s = \%s$ (ngày).\\\\
+Số ngày có chỉ số AQI ở mức ``Xấu'' trong quý I là: $90 - (%s + %s + %s) = %s$ (ngày).
+\\item Số ngày chất lượng không khí ở mức ``Kém'' hoặc ``Xấu'' trong quý I là: $%s + %s = %s$ (ngày).\\\\
 Xác suất thực nghiệm của biến cố ``Chất lượng không khí ở mức ảnh hưởng đến sức khỏe'' là $\\dfrac{%s}{90} = \\dfrac{%s}{%s} = %s$.\\\\
 Vậy xác suất cần tìm được ước lượng là $%s$.
-\\item Xác suất một ngày chất lượng không khí ở mức ``Tốt'' được ước lượng là $\\dfrac{\%s}{90}$.\\\\
+\\item Xác suất một ngày chất lượng không khí ở mức ``Tốt'' được ước lượng là $\\dfrac{%s}{90}$.\\\\
 Trong cả năm đó ($365$ ngày), số ngày chất lượng không khí ở mức ``Tốt'' được dự đoán là: $365 \\cdot \\dfrac{%s}{90} %s$ (ngày).
 \\end{enumEX}'''
                    % (d_tot, d_tb, d_kem, d_xau,

@@ -160,17 +160,17 @@ def bt_dang3_p4_b3_c8_ds8(self):
         p_str = str(p_dec.normalize()).replace('.', ',')
         tong_tien = so_don_tre * voucher
         
-        noidungcauhoi = ('''Một kho vận theo dõi thời gian giao hàng của $\%s$ đơn hàng nội thành trong tuần đầu tiên của tháng và thu được bảng số liệu sau:\\\\
+        noidungcauhoi = ('''Một kho vận theo dõi thời gian giao hàng của $%s$ đơn hàng nội thành trong tuần đầu tiên của tháng và thu được bảng số liệu sau:\\\\
 \\begin{center}
 \\begin{tabular}{|l|c|c|c|c|}
 \\hline
 Thời gian giao (phút) & Dưới $20$ & Từ $20$ đến $30$ & Từ $31$ đến $45$ & Trên $45$ \\\\
 \\hline
-Số đơn hàng & $\%s$ & $\%s$ & $\%s$ & $\%s$ \\\\
+Số đơn hàng & $%s$ & $%s$ & $%s$ & $%s$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}
-Theo cam kết với khách hàng, mọi đơn hàng giao quá $30$ phút sẽ được tặng mã giảm giá $\%s$ đồng. Nếu tuần tiếp theo kho vận xử lý $\%s$ đơn hàng nội thành, hãy dự đoán số tiền mã giảm giá mà kho vận phải chi trả.'''
+Theo cam kết với khách hàng, mọi đơn hàng giao quá $30$ phút sẽ được tặng mã giảm giá $%s$ đồng. Nếu tuần tiếp theo kho vận xử lý $%s$ đơn hàng nội thành, hãy dự đoán số tiền mã giảm giá mà kho vận phải chi trả.'''
                          % (fmt_int(n1), fmt_int(c1), fmt_int(c2), fmt_int(c3), fmt_int(c4), fmt_int(voucher), fmt_int(n2)))
         
         loigiai = ('''Gọi $E$ là biến cố ``Đơn hàng nội thành được giao quá $30$ phút''.\\\\

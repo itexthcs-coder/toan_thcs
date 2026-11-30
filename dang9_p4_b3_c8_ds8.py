@@ -183,13 +183,13 @@ def bt_dang9_p4_b3_c8_ds8(self):
         p_hb_pct = fmt_dec_clean(p_hb * 100)
         p_duoi_90_str = fmt_dec_clean(p_duoi_90)
         
-        noidungcauhoi = ('''Kết quả đánh giá điểm rèn luyện cuối học kì I của $\%s$ sinh viên khoa Kinh tế được cho trong bảng tần số ghép nhóm sau:\\\\
+        noidungcauhoi = ('''Kết quả đánh giá điểm rèn luyện cuối học kì I của $%s$ sinh viên khoa Kinh tế được cho trong bảng tần số ghép nhóm sau:\\\\
 \\begin{center}
 \\begin{tabular}{|l|c|c|c|c|}
 \\hline
 Khoảng điểm & $[50; 65)$ & $[65; 80)$ & $[80; 90)$ & $[90; 100]$ \\\\
 \\hline
-Số sinh viên & $\%s$ & $\%s$ & $\%s$ & $\%s$ \\\\
+Số sinh viên & $%s$ & $%s$ & $%s$ & $%s$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}

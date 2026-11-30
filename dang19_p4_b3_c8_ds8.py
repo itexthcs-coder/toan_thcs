@@ -168,8 +168,8 @@ b) Tính xác suất lí thuyết của biến cố $G$ bằng cách liệt kê 
                          % (n_tung, s0, s1, s2, s3))
         
         loigiai = ('''\\begin{enumEX}[a)]{1}
-\\item Trong $\%s$ lần tung, số lần có ít nhất $2$ đồng xu xuất hiện mặt ngửa ($2$ mặt ngửa hoặc $3$ mặt ngửa) là: $\%s + \%s = \%s$ (lần).\\\\
-Vậy xác suất thực nghiệm của biến cố $G$ là $\\dfrac{\%s}{\%s} = \%s$.
+\\item Trong $%s$ lần tung, số lần có ít nhất $2$ đồng xu xuất hiện mặt ngửa ($2$ mặt ngửa hoặc $3$ mặt ngửa) là: $%s + %s = %s$ (lần).\\\\
+Vậy xác suất thực nghiệm của biến cố $G$ là $\\dfrac{%s}{%s} = %s$.
 \\item Khi tung đồng thời $3$ đồng xu cân đối và đồng chất, có $8$ kết quả có thể đồng khả năng là: $NNN; NNS; NSN; SNN; NSS; SNS; SSN; SSS$.\\\\
 Có $4$ kết quả thuận lợi cho biến cố $G$ (``Có ít nhất $2$ đồng xu xuất hiện mặt ngửa'') là: $NNN; NNS; NSN; SNN$.\\\\
 Xác suất lí thuyết của biến cố $G$ là: $P(G) = \\dfrac{4}{8} = 0,5$.\\\\
