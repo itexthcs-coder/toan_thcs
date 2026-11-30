@@ -164,10 +164,10 @@ def bt_dang19_p4_b2_c3_hh8(self):
         )
 
         loigiai = (
-            '\\begin{enumEX}[a)]{1} \\n'
-            '\\item Phép lật bảo toàn số đo góc và độ dài đoạn thẳng; hai góc kề nhát cắt $MN$ trên cùng một đáy bù nhau (tổng $180^\\circ$) nên khi ghép lại tạo thành góc bẹt $180^\\circ$, tạo thành cạnh đáy thẳng song song với đáy còn lại nên hình mới là hình thang. \\n'
-            '\\item Hai góc kề một đáy của hình thang mới bằng nhau (do phép lật và tính chất hình thang cân ban đầu) nên hình mới là hình thang cân; góc nhọn kề đáy lớn của hình thang cân mới bằng $\\widehat{D} = %s^\\circ$ (góc tù kề đáy nhỏ bằng $180^\\circ - %s^\\circ = %s^\\circ$). \\n'
-            '\\end{enumEX} \\n'
+            '\\begin{enumEX}[a)]{1}\n'
+            '\\item Phép lật bảo toàn số đo góc và độ dài đoạn thẳng; hai góc kề nhát cắt $MN$ trên cùng một đáy bù nhau (tổng $180^\\circ$) nên khi ghép lại tạo thành góc bẹt $180^\\circ$, tạo thành cạnh đáy thẳng song song với đáy còn lại nên hình mới là hình thang.\n'
+            '\\item Hai góc kề một đáy của hình thang mới bằng nhau (do phép lật và tính chất hình thang cân ban đầu) nên hình mới là hình thang cân; góc nhọn kề đáy lớn của hình thang cân mới bằng $\\widehat{D} = %s^\\circ$ (góc tù kề đáy nhỏ bằng $180^\\circ - %s^\\circ = %s^\\circ$).\n'
+            '\\end{enumEX}\n'
             % (g_day_lon, g_day_lon, g_day_nho)
         )
 

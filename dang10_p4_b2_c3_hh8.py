@@ -174,11 +174,11 @@ def bt_dang10_p4_b2_c3_hh8(self):
         )
 
         loigiai = (
-            '\\begin{enumEX}[a)]{1} \\n'
-            '\\item Theo Định lí $1$, trong hình thang cân hai cạnh bên bằng nhau nên $%s = %s = %s\\text{ cm}$. \\n'
+            '\\begin{enumEX}[a)]{1}\n'
+            '\\item Theo Định lí $1$, trong hình thang cân hai cạnh bên bằng nhau nên $%s = %s = %s\\text{ cm}$.\n'
             '\\item Chu vi của hình thang cân $%s$ là:\\\\ '
-            '$%s + %s + %s + %s = %s + %s + %s + %s = %s\\text{ cm}$. \\n'
-            '\\end{enumEX} \\n'
+            '$%s + %s + %s + %s = %s + %s + %s + %s = %s\\text{ cm}$.\n'
+            '\\end{enumEX}\n'
             % (cb2, cb1, mq_str, ten_ht, day1, day2, cb1, cb2, mn_str, pq_str, mq_str, mq_str, cv_str)
         )
 

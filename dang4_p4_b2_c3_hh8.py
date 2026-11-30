@@ -165,13 +165,13 @@ def bt_dang4_p4_b2_c3_hh8(self):
         )
 
         loigiai = (
-            '\\begin{enumEX}[a)]{1} \\n'
+            '\\begin{enumEX}[a)]{1} \n'
             '\\item Vì $%s$ là hình thang cân ($%s // %s$) nên $%s = %s$ và $\\widehat{%s} = \\widehat{%s}$.\\\\ '
             'Xét $\\triangle %s%s%s$ và $\\triangle %s%s%s$ có:\\\\ '
             '$%s = %s$; $\\widehat{%s} = \\widehat{%s}$; $%s$ là cạnh chung.\\\\ '
-            'Do đó $\\triangle %s%s%s = \\triangle %s%s%s$ (c.g.c), suy ra $%s = %s$. \\n'
-            '\\item Vì $%s = %s$ và $%s = %s\\text{ cm}$ nên $%s = %s\\text{ cm}$. \\n'
-            '\\end{enumEX} \\n'
+            'Do đó $\\triangle %s%s%s = \\triangle %s%s%s$ (c.g.c), suy ra $%s = %s$. \n'
+            '\\item Vì $%s = %s$ và $%s = %s\\text{ cm}$ nên $%s = %s\\text{ cm}$. \n'
+            '\\end{enumEX} \n'
             % (ten_ht, day1, day2, cb1, cb2, d4, d3, d1, d3, d4, d2, d4, d3, cb1, cb2, d4, d3, day2, d1, d3, d4, d2, d4, d3, dc1, dc2, dc2, dc1, dc1, ac, dc2, ac)
         )
 

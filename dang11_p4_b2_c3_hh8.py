@@ -165,12 +165,12 @@ def bt_dang11_p4_b2_c3_hh8(self):
         )
 
         loigiai = (
-            '\\begin{enumEX}[a)]{1} \\n'
+            '\\begin{enumEX}[a)]{1}\n'
             '\\item Vì $%s // %s$ nên $\\widehat{%s%s%s} = \\widehat{%s%s%s}$ và $\\widehat{%s%s%s} = \\widehat{%s%s%s}$ (các cặp góc so le trong).\\\\ '
-            'Mà $\\widehat{%s%s%s} = \\widehat{%s%s%s}$ nên $\\widehat{%s%s%s} = \\widehat{%s%s%s}$, suy ra $\\triangle %s%s%s$ cân tại $%s$ ($%s = %s$) và $\\triangle %s%s%s$ cân tại $%s$ ($%s = %s$). \\n'
+            'Mà $\\widehat{%s%s%s} = \\widehat{%s%s%s}$ nên $\\widehat{%s%s%s} = \\widehat{%s%s%s}$, suy ra $\\triangle %s%s%s$ cân tại $%s$ ($%s = %s$) và $\\triangle %s%s%s$ cân tại $%s$ ($%s = %s$).\n'
             '\\item Ta có $%s = %s + %s = %s + %s = %s$.\\\\ '
-            'Theo Định lí $3$, hình thang $%s$ có hai đường chéo bằng nhau nên là hình thang cân. \\n'
-            '\\end{enumEX} \\n'
+            'Theo Định lí $3$, hình thang $%s$ có hai đường chéo bằng nhau nên là hình thang cân.\n'
+            '\\end{enumEX}\n'
             % (day1, day2, d2, d1, d3, d1, d3, d4, d1, d2, d4, d2, d4, d3, d1, d3, d4, d2, d4, d3, d1, d3, d4, d2, d4, d3, giao, d3, d4, giao, giao+d3, giao+d4, giao, d1, d2, giao, giao+d1, giao+d2, dc1, giao+d1, giao+d3, giao+d2, giao+d4, dc2, ten_ht)
         )
 

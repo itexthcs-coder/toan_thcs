@@ -164,11 +164,11 @@ def bt_dang7_p4_b2_c3_hh8(self):
         )
 
         loigiai = (
-            '\\begin{enumEX}[a)]{1} \\n'
-            '\\item Vì $%s // %s$ nên $\\widehat{%s} + \\widehat{%s} = 180^\\circ$, suy ra $\\widehat{%s} = 180^\\circ - %s^\\circ = %s^\\circ$. \\n'
+            '\\begin{enumEX}[a)]{1}\n'
+            '\\item Vì $%s // %s$ nên $\\widehat{%s} + \\widehat{%s} = 180^\\circ$, suy ra $\\widehat{%s} = 180^\\circ - %s^\\circ = %s^\\circ$.\n'
             '\\item Trong hình thang $%s$ ($%s // %s$), hai góc kề đáy $%s$ là $\\widehat{%s} = %s^\\circ$ và $\\widehat{%s} = %s^\\circ$.\\\\ '
-            'Vì $\\widehat{%s} \\neq \\widehat{%s}$ nên hình thang $%s$ không phải là hình thang cân. \\n'
-            '\\end{enumEX} \\n'
+            'Vì $\\widehat{%s}\neq \\widehat{%s}$ nên hình thang $%s$ không phải là hình thang cân.\n'
+            '\\end{enumEX}\n'
             % (day1, day2, d1, d4, d4, g1, g4, ten_ht, day1, day2, day2, d4, g4, d3, g3, d4, d3, ten_ht)
         )
 

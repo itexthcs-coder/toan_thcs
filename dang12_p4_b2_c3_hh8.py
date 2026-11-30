@@ -165,13 +165,13 @@ def bt_dang12_p4_b2_c3_hh8(self):
         )
 
         loigiai = (
-            '\\begin{enumEX}[a)]{1} \\n'
-            '\\item Hai tam giác vuông là $\\triangle %s%s%s$ (vuông tại $%s$) và $\\triangle %s%s%s$ (vuông tại $%s$). \\n'
+            '\\begin{enumEX}[a)]{1}\n'
+            '\\item Hai tam giác vuông là $\\triangle %s%s%s$ (vuông tại $%s$) và $\\triangle %s%s%s$ (vuông tại $%s$).\n'
             '\\item Trong hai tam giác vuông $\\triangle %s%s%s$ và $\\triangle %s%s%s$, nếu $%s = %s$ thì theo định lí Pythagore, ta có:\\\\ '
             '$%s^2 = %s^2 + %s^2$ và $%s^2 = %s^2 + %s^2$.\\\\ '
             'Vì $%s = %s$ và $%s = %s$ nên $%s^2 = %s^2$, suy ra $%s = %s$.\\\\ '
-            'Theo Định lí $3$, hình thang $%s$ có hai đường chéo bằng nhau nên là hình thang cân. \\n'
-            '\\end{enumEX} \\n'
+            'Theo Định lí $3$, hình thang $%s$ có hai đường chéo bằng nhau nên là hình thang cân.\n'
+            '\\end{enumEX}\n'
             % (diem, d3, d1, d3, diem, d4, d2, d4, diem, d3, d1, diem, d4, d2, diem+d3, diem+d4, dc1, diem+d3, d1+diem, dc2, diem+d4, d2+diem, diem+d3, diem+d4, d1+diem, d2+diem, dc1, dc2, dc1, dc2, ten_ht)
         )
 

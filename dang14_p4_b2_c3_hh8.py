@@ -168,12 +168,12 @@ def bt_dang14_p4_b2_c3_hh8(self):
         )
 
         loigiai = (
-            '\\begin{enumEX}[a)]{1} \\n'
+            '\\begin{enumEX}[a)]{1}\n'
             '\\item Vì $%s$ là hình thang cân ($%s // %s$) nên $\\widehat{%s} = \\widehat{%s}$, suy ra $\\widehat{%s%s%s} = \\widehat{%s%s%s}$ (góc kề bù).\\\\ '
-            'Do đó $\\triangle %s%s%s$ cân tại $%s$, suy ra $%s = %s$. \\n'
+            'Do đó $\\triangle %s%s%s$ cân tại $%s$, suy ra $%s = %s$.\n'
             '\\item Ta có $\\triangle %s%s%s = \\triangle %s%s%s$ (c.c.c) nên $\\widehat{%s%s%s} = \\widehat{%s%s%s}$, suy ra $\\triangle %s%s%s$ cân tại $%s$ hay $%s = %s$.\\\\ '
-            'Vì $%s$ và $%s$ đều cách đều hai đầu mút $%s$ và $%s$ nên đường thẳng $%s$ là đường trung trực của đoạn thẳng $%s$. \\n'
-            '\\end{enumEX} \\n'
+            'Vì $%s$ và $%s$ đều cách đều hai đầu mút $%s$ và $%s$ nên đường thẳng $%s$ là đường trung trực của đoạn thẳng $%s$.\n'
+            '\\end{enumEX}\n'
             % (ten_ht, day1, day2, d4, d3, p1, d1, d2, p1, d2, d1, p1, d1, d2, p1, p1+d1, p1+d2, d1, d2, d3, d2, d1, d4, d2, d1, d3, d1, d2, d4, p2, d1, d2, p2, p2+d1, p2+d2, p1, p2, d1, d2, p1+p2, day1)
         )
 

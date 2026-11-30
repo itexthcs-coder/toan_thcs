@@ -166,14 +166,14 @@ def bt_dang16_p4_b2_c3_hh8(self):
         )
 
         loigiai = (
-            '\\begin{enumEX}[a)]{1} \\n'
+            '\\begin{enumEX}[a)]{1}\n'
             '\\item Vì $%s = %s$ nên $\\triangle %s%s%s$ cân tại $%s$, suy ra $\\widehat{%s%s%s} = \\widehat{%s%s%s} = %s^\\circ$.\\\\ '
             'Vì $%s // %s$ nên $\\widehat{%s%s%s} = \\widehat{%s%s%s} = %s^\\circ$ (so le trong).\\\\ '
             'Do đó $\\widehat{%s} = \\widehat{%s%s%s} + \\widehat{%s%s%s} = %s^\\circ + %s^\\circ = %s^\\circ$.\\\\ '
-            'Vì $%s$ là hình thang cân nên $\\widehat{%s} = \\widehat{%s} = %s^\\circ$. \\n'
+            'Vì $%s$ là hình thang cân nên $\\widehat{%s} = \\widehat{%s} = %s^\\circ$.\n'
             '\\item Vì $%s // %s$ nên $\\widehat{%s} = 180^\\circ - \\widehat{%s} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\ '
-            'Vì $%s$ là hình thang cân nên $\\widehat{%s} = \\widehat{%s} = %s^\\circ$. \\n'
-            '\\end{enumEX} \\n'
+            'Vì $%s$ là hình thang cân nên $\\widehat{%s} = \\widehat{%s} = %s^\\circ$.\n'
+            '\\end{enumEX}\n'
             % (day1, cb1, d1, d2, d4, d1, d1, d4, d2, d1, d2, d4, g_abd, day1, day2, d2, d4, d3, d1, d2, d4, g_abd, d4, d1, d4, d2, d2, d4, d3, g_abd, g_abd, g4, ten_ht, d3, d4, g4, day1, day2, d1, d4, g4, g1, ten_ht, d2, d1, g1)
         )
 

@@ -164,14 +164,14 @@ def bt_dang9_p4_b2_c3_hh8(self):
         )
 
         loigiai = (
-            '\\begin{enumEX}[a)]{1} \\n'
+            '\\begin{enumEX}[a)]{1}\n'
             '\\item Trong tứ giác $%s$, ta có:\\\\ '
             '$\\widehat{%s} + \\widehat{%s} + \\widehat{%s} + \\widehat{%s} = 360^\\circ$.\\\\ '
-            'Suy ra $\\widehat{%s} + \\widehat{%s} = 360^\\circ - (%s^\\circ + %s^\\circ) = %s^\\circ$. \\n'
+            'Suy ra $\\widehat{%s} + \\widehat{%s} = 360^\\circ - (%s^\\circ + %s^\\circ) = %s^\\circ$.\n'
             '\\item Vì $\\widehat{%s} = 2\\widehat{%s}$ nên $2\\widehat{%s} + \\widehat{%s} = %s^\\circ \\Rightarrow 3\\widehat{%s} = %s^\\circ \\Rightarrow \\widehat{%s} = \\dfrac{%s^\\circ}{3} = %s^\\circ$.\\\\ '
             'Do đó $\\widehat{%s} = 2 \\cdot %s^\\circ = %s^\\circ$.\\\\ '
-            'Vậy $\\widehat{%s} = %s^\\circ$ và $\\widehat{%s} = %s^\\circ$. \\n'
-            '\\end{enumEX} \\n'
+            'Vậy $\\widehat{%s} = %s^\\circ$ và $\\widehat{%s} = %s^\\circ$.\n'
+            '\\end{enumEX}\n'
             % (ten_tg, d1, d2, d3, d4, d2, d3, g_ad, g_ad, tong_bc, d2, d3, d3, d3, tong_bc, d3, tong_bc, d3, tong_bc, g3, d2, g3, g2, d3, g3, d2, g2)
         )
 

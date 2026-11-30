@@ -165,13 +165,13 @@ def bt_dang13_p4_b2_c3_hh8(self):
         )
 
         loigiai = (
-            '\\begin{enumEX}[a)]{1} \\n'
+            '\\begin{enumEX}[a)]{1}\n'
             '\\item Vì $%s // %s$ nên $\\widehat{%s%s%s} = \\widehat{%s%s%s}$ (so le trong).\\\\ '
             'Mà $%s%s$ là tia phân giác của $\\widehat{%s}$ nên $\\widehat{%s%s%s} = \\widehat{%s%s%s}$, suy ra $\\widehat{%s%s%s} = \\widehat{%s%s%s}$ nên $\\triangle %s%s%s$ cân tại $%s$.\\\\ '
-            'Tương tự, $\\widehat{%s%s%s} = \\widehat{%s%s%s} = \\widehat{%s%s%s}$ nên $\\triangle %s%s%s$ cân tại $%s$. \\n'
+            'Tương tự, $\\widehat{%s%s%s} = \\widehat{%s%s%s} = \\widehat{%s%s%s}$ nên $\\triangle %s%s%s$ cân tại $%s$.\n'
             '\\item Từ $\\triangle %s%s%s$ cân tại $%s$ suy ra $%s = %s$; từ $\\triangle %s%s%s$ cân tại $%s$ suy ra $%s = %s$.\\\\ '
-            'Vì $%s$ là hình thang cân nên $%s = %s$, do đó $%s = %s$. \\n'
-            '\\end{enumEX} \\n'
+            'Vì $%s$ là hình thang cân nên $%s = %s$, do đó $%s = %s$.\n'
+            '\\end{enumEX}\n'
             % (day1, day2, d2, d1, diem, d1, diem, d4, d1, diem, d1, d4, d1, diem, d2, d1, diem, d2, d1, diem, d1, diem, d4, d1, d4, diem, d4, d3, d2, diem, d1, d2, diem, d2, diem, d3, d2, d3, diem, d3, d1, d4, diem, d4, d4+diem, cb1, d2, d3, diem, d3, d3+diem, cb2, ten_ht, cb1, cb2, d4+diem, d3+diem)
         )
 

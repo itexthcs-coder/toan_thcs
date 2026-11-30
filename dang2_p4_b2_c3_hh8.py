@@ -164,12 +164,12 @@ def bt_dang2_p4_b2_c3_hh8(self):
         )
 
         loigiai = (
-            '\\begin{enumEX}[a)]{1} \\n'
-            '\\item Vì $%s$ là hình thang có $%s // %s$ nên hai góc trong cùng phía $\\widehat{%s}$ và $\\widehat{%s}$ bù nhau (tổng bằng $180^\\circ$), tức là $\\widehat{%s} + \\widehat{%s} = 180^\\circ$. \\n'
+            '\\begin{enumEX}[a)]{1} \n'
+            '\\item Vì $%s$ là hình thang có $%s // %s$ nên hai góc trong cùng phía $\\widehat{%s}$ và $\\widehat{%s}$ bù nhau (tổng bằng $180^\\circ$), tức là $\\widehat{%s} + \\widehat{%s} = 180^\\circ$. \n'
             '\\item Từ $\\widehat{%s} + \\widehat{%s} = 180^\\circ$ và $\\widehat{%s} = %s^\\circ$, suy ra:\\\\ '
             '$\\widehat{%s} = 180^\\circ - \\widehat{%s} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\ '
-            'Vậy $\\widehat{%s} = %s^\\circ$. \\n'
-            '\\end{enumEX} \\n'
+            'Vậy $\\widehat{%s} = %s^\\circ$. \n'
+            '\\end{enumEX} \n'
             % (ten_ht, day1, day2, d1, d4, d1, d4, d1, d4, d4, g4, d1, d4, g4, g1, d1, g1)
         )
 

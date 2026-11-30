@@ -172,14 +172,14 @@ def bt_dang3_p4_b2_c3_hh8(self):
         )
 
         loigiai = (
-            '\\begin{enumEX}[a)]{1} \\n'
+            '\\begin{enumEX}[a)]{1} \n'
             '\\item Xét hai tam giác vuông $\\triangle %s%s%s$ (vuông tại $%s$) và $\\triangle %s%s%s$ (vuông tại $%s$) có:\\\\ '
             '$%s = %s$ (hai cạnh bên của hình thang cân $%s$);\\\\ '
             '$\\widehat{%s} = \\widehat{%s}$ (hai góc kề đáy lớn của hình thang cân).\\\\ '
-            'Do đó $\\triangle %s%s%s = \\triangle %s%s%s$ (cạnh huyền – góc nhọn), suy ra $%s = %s = %s\\text{ cm}$. \\n'
+            'Do đó $\\triangle %s%s%s = \\triangle %s%s%s$ (cạnh huyền – góc nhọn), suy ra $%s = %s = %s\\text{ cm}$. \n'
             '\\item Vì $%s%s%s%s$ là hình chữ nhật nên $%s = %s = %s - %s - %s = %s - %s - %s = %s\\text{ cm}$.\\\\ '
-            'Vậy $%s = %s\\text{ cm}$. \\n'
-            '\\end{enumEX} \\n'
+            'Vậy $%s = %s\\text{ cm}$. \n'
+            '\\end{enumEX} \n'
             % (d1, h1, d4, h1, d2, h2, d3, h2, cb1, cb2, ten_ht, d4, d3, d1, h1, d4, d2, h2, d3, h2+d3, d4+h1, dh, d1, d2, h2, h1, day1, h1+h2, day2, d4+h1, h2+d3, cd, dh, dh, ab, day1, ab)
         )
 

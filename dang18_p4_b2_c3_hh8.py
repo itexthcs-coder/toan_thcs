@@ -164,11 +164,11 @@ def bt_dang18_p4_b2_c3_hh8(self):
         )
 
         loigiai = (
-            '\\begin{enumEX}[a)]{1} \\n'
-            '\\item Tam giác $PQR$ là tam giác đều khi và chỉ khi $PQ = QR = RP$, tức là $MB = MC = MA$. \\n'
+            '\\begin{enumEX}[a)]{1}\n'
+            '\\item Tam giác $PQR$ là tam giác đều khi và chỉ khi $PQ = QR = RP$, tức là $MB = MC = MA$.\n'
             '\\item Khi $MA = MB = MC$, điểm $M$ cách đều ba đỉnh $A, B, C$ nên $M$ là giao điểm ba đường trung trực (đồng thời là trọng tâm, trực tâm) của tam giác đều $ABC$.\\\\ '
-            'Chu vi tam giác $PQR$ bằng $MA + MB + MC = 3MA$; khi $MA = %s\\text{ cm}$ thì chu vi bằng $3 \\cdot %s = %s\\text{ cm}$. \\n'
-            '\\end{enumEX} \\n'
+            'Chu vi tam giác $PQR$ bằng $MA + MB + MC = 3MA$; khi $MA = %s\\text{ cm}$ thì chu vi bằng $3 \\cdot %s = %s\\text{ cm}$.\n'
+            '\\end{enumEX}\n'
             % (ma, ma, 3 * ma)
         )
 

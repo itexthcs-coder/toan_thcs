@@ -165,12 +165,12 @@ def bt_dang8_p4_b2_c3_hh8(self):
         )
 
         loigiai = (
-            '\\begin{enumEX}[a)]{1} \\n'
+            '\\begin{enumEX}[a)]{1}\n'
             '\\item Ta có $\\widehat{%s} + \\widehat{%s} = %s^\\circ + %s^\\circ = 180^\\circ$.\\\\ '
             'Vì hai góc $\\widehat{%s}$ và $\\widehat{%s}$ ở vị trí trong cùng phía bù nhau nên $%s // %s$.\\\\ '
-            'Do đó tứ giác $%s$ là hình thang. \\n'
-            '\\item Hình thang $%s$ ($%s // %s$) có hai đáy là $%s$ và $%s$; hai cạnh bên là $%s$ và $%s$. \\n'
-            '\\end{enumEX} \\n'
+            'Do đó tứ giác $%s$ là hình thang.\n'
+            '\\item Hình thang $%s$ ($%s // %s$) có hai đáy là $%s$ và $%s$; hai cạnh bên là $%s$ và $%s$.\n'
+            '\\end{enumEX}\n'
             % (d1, d4, g1, g4, d1, d4, day1, day2, ten_tg, ten_tg, day1, day2, day1, day2, d1+d4, d2+d3)
         )
 

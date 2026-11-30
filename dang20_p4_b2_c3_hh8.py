@@ -172,12 +172,12 @@ def bt_dang20_p4_b2_c3_hh8(self):
         )
 
         loigiai = (
-            '\\begin{enumEX}[a)]{1} \\n'
+            '\\begin{enumEX}[a)]{1}\n'
             '\\item Vì $ABCD$ là hình thang cân ($AB // CD$) nên $BC = AD = %s\\text{ m}$.\\\\ '
-            'Chu vi của khung giàn là: $AB + CD + AD + BC = %s + %s + %s + %s = %s\\text{ m}$. \\n'
+            'Chu vi của khung giàn là: $AB + CD + AD + BC = %s + %s + %s + %s = %s\\text{ m}$.\n'
             '\\item Số tiền mua vật liệu làm khung giàn là:\\\\ '
-            '$%s \\cdot %s = %s$ (nghìn đồng). \\n'
-            '\\end{enumEX} \\n'
+            '$%s \\cdot %s = %s$ (nghìn đồng).\n'
+            '\\end{enumEX}\n'
             % (cb_str, ab_str, cd_str, cb_str, cb_str, cv_str, cv_str, gia_met, cp_str)
         )
 

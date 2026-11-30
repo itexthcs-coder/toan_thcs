@@ -165,14 +165,14 @@ def bt_dang15_p4_b2_c3_hh8(self):
         )
 
         loigiai = (
-            '\\begin{enumEX}[a)]{1} \\n'
+            '\\begin{enumEX}[a)]{1}\n'
             '\\item Xét $\\triangle %s%s%s$ và $\\triangle %s%s%s$ có: $%s = %s$; $%s$ chung; $\\widehat{%s%s%s} = \\widehat{%s%s%s}$ (so le trong của $%s // %s$).\\\\ '
             'Suy ra $\\triangle %s%s%s = \\triangle %s%s%s$ (c.g.c), do đó $%s = %s$.\\\\ '
-            'Mà $%s = %s$ nên $%s = %s$, suy ra $\\triangle %s%s%s$ cân tại $%s$. \\n'
+            'Mà $%s = %s$ nên $%s = %s$, suy ra $\\triangle %s%s%s$ cân tại $%s$.\n'
             '\\item Từ $\\triangle %s%s%s$ cân tại $%s$ suy ra $\\widehat{%s%s%s} = \\widehat{%s}$.\\\\ '
             'Mặt khác, $\\widehat{%s} = \\widehat{%s%s%s}$ (hai góc tương ứng) và $\\widehat{%s%s%s} = \\widehat{%s%s%s}$ (so le trong) nên $\\widehat{%s} = \\widehat{%s}$.\\\\ '
-            'Vậy hình thang $%s$ có hai góc kề đáy $%s$ bằng nhau nên là hình thang cân. \\n'
-            '\\end{enumEX} \\n'
+            'Vậy hình thang $%s$ có hai góc kề đáy $%s$ bằng nhau nên là hình thang cân.\n'
+            '\\end{enumEX}\n'
             % (d1, d4, diem, diem, d2, d1, d4+diem, day1, d1+diem, diem, d1, d4, diem, d1, d2, day1, day2, d1, d4, diem, diem, d2, d1, cb1, d2+diem, cb1, cb2, d2+diem, cb2, d2, diem, d3, d2, d2, diem, d3, d2, d2, diem, d3, d3, d4, d1, d2, diem, d1, d2, diem, d2, diem, d3, d4, d3, ten_ht, day2)
         )
 

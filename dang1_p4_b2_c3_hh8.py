@@ -163,15 +163,15 @@ def bt_dang1_p4_b2_c3_hh8(self):
         )
 
         loigiai = (
-            '\\begin{enumEX}[a)]{1} \\n'
+            '\\begin{enumEX}[a)]{1} \n'
             '\\item Vì $%s$ là hình thang cân có hai đáy $%s$ và $%s$ nên hai góc kề đáy $%s$ bằng nhau:\\\\ '
-            '$\\widehat{%s} = \\widehat{%s} = %s^\\circ$. \\n'
+            '$\\widehat{%s} = \\widehat{%s} = %s^\\circ$. \n'
             '\\item Vì $%s // %s$ nên hai góc kề cạnh bên bù nhau:\\\\ '
             '$\\widehat{%s} + \\widehat{%s} = 180^\\circ \\Rightarrow \\widehat{%s} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\ '
             'Vì $%s$ là hình thang cân nên hai góc kề đáy $%s$ bằng nhau:\\\\ '
             '$\\widehat{%s} = \\widehat{%s} = %s^\\circ$.\\\\ '
-            'Vậy $\\widehat{%s} = \\widehat{%s} = %s^\\circ$ và $\\widehat{%s} = \\widehat{%s} = %s^\\circ$. \\n'
-            '\\end{enumEX} \\n'
+            'Vậy $\\widehat{%s} = \\widehat{%s} = %s^\\circ$ và $\\widehat{%s} = \\widehat{%s} = %s^\\circ$. \n'
+            '\\end{enumEX} \n'
             % (ten_ht, day1, day2, day2, d4, d3, g3, day1, day2, d2, d3, d2, g3, g1, ten_ht, day1, d1, d2, g1, d1, d2, g1, d3, d4, g3)
         )
 

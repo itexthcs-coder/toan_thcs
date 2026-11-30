@@ -166,12 +166,12 @@ def bt_dang6_p4_b2_c3_hh8(self):
         )
 
         loigiai = (
-            '\\begin{enumEX}[a)]{1} \\n'
+            '\\begin{enumEX}[a)]{1}\n'
             '\\item Vì $%s // %s$ nên tứ giác $%s$ là hình thang có hai đáy là $%s$ và $%s$.\\\\ '
             'Tam giác $%s%s%s$ cân tại $%s$ nên $\\widehat{%s} = \\widehat{%s} = %s^\\circ$.\\\\ '
-            'Hình thang $%s$ có hai góc kề đáy $%s$ bằng nhau nên là hình thang cân. \\n'
-            '\\item Theo Định lí $2$, trong hình thang cân hai đường chéo bằng nhau nên $%s = %s$. \\n'
-            '\\end{enumEX} \\n'
+            'Hình thang $%s$ có hai góc kề đáy $%s$ bằng nhau nên là hình thang cân.\n'
+            '\\item Theo Định lí $2$, trong hình thang cân hai đường chéo bằng nhau nên $%s = %s$.\n'
+            '\\end{enumEX}\n'
             % (cat_trai+cat_phai, day_trai+day_phai, ten_tg, cat_trai+cat_phai, day_trai+day_phai, dinh, day_trai, day_phai, dinh, day_trai, day_phai, goc_b, ten_tg, day_trai+day_phai, day_trai+cat_phai, day_phai+cat_trai)
         )
 

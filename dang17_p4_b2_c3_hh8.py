@@ -167,14 +167,14 @@ def bt_dang17_p4_b2_c3_hh8(self):
         )
 
         loigiai = (
-            '\\begin{enumEX}[a)]{1} \\n'
+            '\\begin{enumEX}[a)]{1}\n'
             '\\item Vì $PM // BC$ nên $PM // AR$, do đó tứ giác $APMR$ là hình thang.\\\\ '
             'Tam giác $ABC$ đều nên $\\widehat{PAR} = 60^\\circ$; vì $MR // AB$ nên $\\widehat{MRA} = \\widehat{B} = 60^\\circ$ (đồng vị).\\\\ '
-            'Hình thang $APMR$ có hai góc kề đáy $AR$ bằng nhau ($\\widehat{PAR} = \\widehat{MRA} = 60^\\circ$) nên là hình thang cân. \\n'
+            'Hình thang $APMR$ có hai góc kề đáy $AR$ bằng nhau ($\\widehat{PAR} = \\widehat{MRA} = 60^\\circ$) nên là hình thang cân.\n'
             '\\item Tương tự, $BQMP$ và $CRMQ$ cũng là các hình thang cân nên:\\\\ '
             '$PR = MA = %s\\text{ cm}$, $PQ = MB = %s\\text{ cm}$, $QR = MC = %s\\text{ cm}$.\\\\ '
-            'Chu vi tam giác $PQR$ là: $PQ + QR + RP = %s + %s + %s = %s\\text{ cm}$. \\n'
-            '\\end{enumEX} \\n'
+            'Chu vi tam giác $PQR$ là: $PQ + QR + RP = %s + %s + %s = %s\\text{ cm}$.\n'
+            '\\end{enumEX}\n'
             % (ma, mb, mc, mb, mc, ma, chu_vi)
         )
 

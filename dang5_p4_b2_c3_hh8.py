@@ -164,12 +164,12 @@ def bt_dang5_p4_b2_c3_hh8(self):
         )
 
         loigiai = (
-            '\\begin{enumEX}[a)]{1} \\n'
+            '\\begin{enumEX}[a)]{1}\n'
             '\\item Ta có $\\widehat{%s} + \\widehat{%s} = %s^\\circ + %s^\\circ = 180^\\circ$.\\\\ '
             'Hai góc $\\widehat{%s}$ và $\\widehat{%s}$ ở vị trí trong cùng phía bù nhau nên $%s // %s$, do đó tứ giác $%s$ là hình thang.\\\\ '
-            'Hình thang $%s$ có hai góc kề đáy $%s$ bằng nhau ($\\widehat{%s} = \\widehat{%s} = %s^\\circ$) nên là hình thang cân. \\n'
-            '\\item Theo Định lí $1$, trong hình thang cân hai cạnh bên bằng nhau nên $%s = %s$. \\n'
-            '\\end{enumEX} \\n'
+            'Hình thang $%s$ có hai góc kề đáy $%s$ bằng nhau ($\\widehat{%s} = \\widehat{%s} = %s^\\circ$) nên là hình thang cân.\n'
+            '\\item Theo Định lí $1$, trong hình thang cân hai cạnh bên bằng nhau nên $%s = %s$.\n'
+            '\\end{enumEX}\n'
             % (d1, d4, g1, g4, d1, d4, day1, day2, ten_tg, ten_tg, day1, d1, d2, g1, cb1, cb2)
         )
 
