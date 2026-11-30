@@ -203,9 +203,9 @@ def bt_dang10_p1_b3_c4_hh8(self):
         random.shuffle(list_1)
         
         loigiai = (
-            'Trên tia $Ox$ có $OA < OB$ ($%s\\text{ cm} < %s\\text{ cm}$) nên điểm $A$ nằm giữa hai điểm $O$ và $B$.\\'
-            'Suy ra $AB = OB - OA = %s - %s = %s\\text{ cm}$.\\'
-            'Xét tam giác $OBD$ có $AC // BD$, theo định lí Thalès ta có: $\\frac{OA}{AB} = \\frac{OC}{CD}$.\\'
+            'Trên tia $Ox$ có $OA < OB$ ($%s\\text{ cm} < %s\\text{ cm}$) nên điểm $A$ nằm giữa hai điểm $O$ và $B$.\\\\'
+            'Suy ra $AB = OB - OA = %s - %s = %s\\text{ cm}$.\\\\'
+            'Xét tam giác $OBD$ có $AC // BD$, theo định lí Thalès ta có: $\\frac{OA}{AB} = \\frac{OC}{CD}$.\\\\'
             'Thay số vào ta được $\\frac{%s}{%s} = \\frac{%s}{CD}$, suy ra $CD = \\frac{%s \\cdot %s}{%s} = %s\\text{ cm}$.'
             % (oa, ob, ob, oa, ab, oa, ab, oc, ab, oc, oa, cd)
         )

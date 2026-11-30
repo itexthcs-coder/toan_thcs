@@ -192,7 +192,7 @@ def bt_dang3_p1_b3_c4_hh8(self):
         random.shuffle(list_1)
         
         loigiai = (
-            'Đường phân giác của góc ngoài của một tam giác cũng có tính chất tương tự như đường phân giác trong.\\'
+            'Đường phân giác của góc ngoài của một tam giác cũng có tính chất tương tự như đường phân giác trong.\\\\'
             'Cụ thể, trong tam giác $%s%s%s$, $%s%s$ là đường phân giác ngoài tại đỉnh $%s$ nên ta có tỉ lệ thức: $\\frac{%s%s}{%s%s} = \\frac{%s%s}{%s%s}$.'
             % (A, B, C, A, D_prime, A, D_prime, B, D_prime, C, A, B, A, C)
         )

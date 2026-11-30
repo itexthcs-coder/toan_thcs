@@ -211,9 +211,9 @@ def bt_dang5_p1_b3_c4_hh8(self):
         random.shuffle(list_1)
         
         loigiai = (
-            'Trong tam giác $DEF$ có $FK$ là đường phân giác của góc $F$ ($K \\in DE$).\\'
-            'Áp dụng tính chất đường phân giác của tam giác, ta có:\\'
-            '$\\frac{FE}{FD} = \\frac{KE}{KD}$ hay $\\frac{x}{%s} = \\frac{%s}{%s}$.\\'
+            'Trong tam giác $DEF$ có $FK$ là đường phân giác của góc $F$ ($K \\in DE$).\\\\'
+            'Áp dụng tính chất đường phân giác của tam giác, ta có:\\\\'
+            '$\\frac{FE}{FD} = \\frac{KE}{KD}$ hay $\\frac{x}{%s} = \\frac{%s}{%s}$.\\\\'
             'Suy ra $x = \\frac{%s \\cdot %s}{%s} = %s$.'
             % (s_fd, s_ke, s_kd, s_fd, s_ke, s_kd, s_fe)
         )

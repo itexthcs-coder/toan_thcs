@@ -201,10 +201,10 @@ def bt_dang16_p1_b3_c4_hh8(self):
         random.shuffle(list_1)
         
         loigiai = (
-            'Áp dụng định lí Pythagore vào tam giác $ABC$ vuông tại $A$, ta có: $BC = \\sqrt{AB^2 + AC^2} = \\sqrt{%s^2 + %s^2} = %s\\text{ cm}$.\\'
-            'Trong tam giác $ABC$ có $BD$ là đường phân giác của góc $B$ ($D \\in AC$).\\'
-            'Theo tính chất đường phân giác của tam giác, ta có: $\\frac{DA}{DC} = \\frac{BA}{BC} = \\frac{%s}{%s}$.\\'
-            'Suy ra $\\frac{DA}{DA + DC} = \\frac{%s}{%s + %s}$ hay $\\frac{DA}{AC} = \\frac{%s}{%s}$.\\'
+            'Áp dụng định lí Pythagore vào tam giác $ABC$ vuông tại $A$, ta có: $BC = \\sqrt{AB^2 + AC^2} = \\sqrt{%s^2 + %s^2} = %s\\text{ cm}$.\\\\'
+            'Trong tam giác $ABC$ có $BD$ là đường phân giác của góc $B$ ($D \\in AC$).\\\\'
+            'Theo tính chất đường phân giác của tam giác, ta có: $\\frac{DA}{DC} = \\frac{BA}{BC} = \\frac{%s}{%s}$.\\\\'
+            'Suy ra $\\frac{DA}{DA + DC} = \\frac{%s}{%s + %s}$ hay $\\frac{DA}{AC} = \\frac{%s}{%s}$.\\\\'
             'Do đó $AD = \\frac{%s}{%s} \\cdot %s = %s\\text{ cm}$.'
             % (ab, ac, bc, ab, bc, ab, ab, bc, ab, ab + bc, ab, ab + bc, ac, s_ad)
         )

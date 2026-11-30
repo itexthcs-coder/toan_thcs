@@ -205,9 +205,9 @@ def bt_dang4_p1_b3_c4_hh8(self):
         random.shuffle(list_1)
         
         loigiai = (
-            'Trong tam giác $MNP$ có $MI$ là đường phân giác của góc $M$ ($I \\in NP$).\\'
-            'Áp dụng tính chất đường phân giác của tam giác, ta có:\\'
-            '$\\frac{IP}{IN} = \\frac{MP}{MN}$ hay $\\frac{x}{%s} = \\frac{%s}{%s}$.\\'
+            'Trong tam giác $MNP$ có $MI$ là đường phân giác của góc $M$ ($I \\in NP$).\\\\'
+            'Áp dụng tính chất đường phân giác của tam giác, ta có:\\\\'
+            '$\\frac{IP}{IN} = \\frac{MP}{MN}$ hay $\\frac{x}{%s} = \\frac{%s}{%s}$.\\\\'
             'Suy ra $x = \\frac{%s \\cdot %s}{%s} = %s$.'
             % (ni, mp, mn, ni, mp, mn, ip)
         )

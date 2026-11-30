@@ -189,8 +189,8 @@ def bt_dang9_p1_b3_c4_hh8(self):
         random.shuffle(list_1)
         
         loigiai = (
-            'Vì $M, N, P$ lần lượt là trung điểm của các cạnh $AB, AC, BC$ nên $MN, NP, MP$ là các đường trung bình của tam giác $ABC$.\\'
-            'Theo tính chất đường trung bình của tam giác, ta có: $MN = \\frac{1}{2}BC$, $NP = \\frac{1}{2}AB$, $MP = \\frac{1}{2}AC$.\\'
+            'Vì $M, N, P$ lần lượt là trung điểm của các cạnh $AB, AC, BC$ nên $MN, NP, MP$ là các đường trung bình của tam giác $ABC$.\\\\'
+            'Theo tính chất đường trung bình của tam giác, ta có: $MN = \\frac{1}{2}BC$, $NP = \\frac{1}{2}AB$, $MP = \\frac{1}{2}AC$.\\\\'
             'Chu vi tam giác $MNP$ là: $MN + NP + MP = \\frac{1}{2}(BC + AB + AC) = \\frac{1}{2} \\cdot %s = %s\\text{ cm}$.'
             % (cv_abc, cv_mnp)
         )

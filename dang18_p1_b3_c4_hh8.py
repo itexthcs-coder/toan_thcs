@@ -202,10 +202,10 @@ def bt_dang18_p1_b3_c4_hh8(self):
         random.shuffle(list_1)
         
         loigiai = (
-            'Trong tam giác $AMB$, $MD$ là tia phân giác của góc $AMB$ nên $\\frac{AD}{DB} = \\frac{MA}{MB}$ (tính chất đường phân giác của tam giác).\\'
-            'Trong tam giác $AMC$, $ME$ là tia phân giác của góc $AMC$ nên $\\frac{AE}{EC} = \\frac{MA}{MC}$ (tính chất đường phân giác của tam giác).\\'
-            'Mặt khác, $MB = MC$ (do $M$ là trung điểm của $BC$).\\'
-            'Suy ra $\\frac{AE}{EC} = \\frac{AD}{DB} = \\frac{%s}{%s}$.\\'
+            'Trong tam giác $AMB$, $MD$ là tia phân giác của góc $AMB$ nên $\\frac{AD}{DB} = \\frac{MA}{MB}$ (tính chất đường phân giác của tam giác).\\\\'
+            'Trong tam giác $AMC$, $ME$ là tia phân giác của góc $AMC$ nên $\\frac{AE}{EC} = \\frac{MA}{MC}$ (tính chất đường phân giác của tam giác).\\\\'
+            'Mặt khác, $MB = MC$ (do $M$ là trung điểm của $BC$).\\\\'
+            'Suy ra $\\frac{AE}{EC} = \\frac{AD}{DB} = \\frac{%s}{%s}$.\\\\'
             'Thay $EC = %s\\text{ cm}$ vào ta được $\\frac{AE}{%s} = \\frac{%s}{%s}$, suy ra $AE = \\frac{%s \\cdot %s}{%s} = %s\\text{ cm}$.'
             % (p, q, ec, ec, p, q, ec, p, q, ae)
         )

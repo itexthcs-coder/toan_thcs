@@ -192,9 +192,9 @@ def bt_dang19_p1_b3_c4_hh8(self):
         random.shuffle(list_1)
         
         loigiai = (
-            'Trong tam giác $ABC$ có $AD$ là đường phân giác của góc $A$ ($D \\in BC$).\\'
-            'Theo tính chất đường phân giác của tam giác, ta có: $\\frac{DC}{DB} = \\frac{AC}{AB} = \\frac{%s}{%s} = \\frac{%s}{%s}$.\\'
-            'Mặt khác, xét tam giác $ABC$ có $DE // AB$, theo định lí Thalès ta có: $\\frac{EC}{EA} = \\frac{DC}{DB}$.\\'
+            'Trong tam giác $ABC$ có $AD$ là đường phân giác của góc $A$ ($D \\in BC$).\\\\'
+            'Theo tính chất đường phân giác của tam giác, ta có: $\\frac{DC}{DB} = \\frac{AC}{AB} = \\frac{%s}{%s} = \\frac{%s}{%s}$.\\\\'
+            'Mặt khác, xét tam giác $ABC$ có $DE // AB$, theo định lí Thalès ta có: $\\frac{EC}{EA} = \\frac{DC}{DB}$.\\\\'
             'Suy ra $\\frac{EC}{EA} = \\frac{%s}{%s}$.'
             % (ac, ab, q, p, q, p)
         )

@@ -207,8 +207,8 @@ def bt_dang14_p1_b3_c4_hh8(self):
         q = ab // g
         
         loigiai = (
-            'Xét tam giác $ABC$ có $DE // BC$, theo định lí Thalès ta có: $\\frac{AE}{AC} = \\frac{AD}{AB} = \\frac{%s}{%s} = \\frac{%s}{%s}$.\\'
-            'Xét tam giác $ADC$ có $EF // CD$, theo định lí Thalès ta có: $\\frac{AF}{AD} = \\frac{AE}{AC} = \\frac{%s}{%s}$.\\'
+            'Xét tam giác $ABC$ có $DE // BC$, theo định lí Thalès ta có: $\\frac{AE}{AC} = \\frac{AD}{AB} = \\frac{%s}{%s} = \\frac{%s}{%s}$.\\\\'
+            'Xét tam giác $ADC$ có $EF // CD$, theo định lí Thalès ta có: $\\frac{AF}{AD} = \\frac{AE}{AC} = \\frac{%s}{%s}$.\\\\'
             'Suy ra $AF = \\frac{%s}{%s} \\cdot AD = \\frac{%s}{%s} \\cdot %s = %s\\text{ cm}$.'
             % (ad, ab, p, q, p, q, p, q, p, q, ad, af)
         )

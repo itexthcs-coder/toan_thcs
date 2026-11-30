@@ -198,9 +198,9 @@ def bt_dang8_p1_b3_c4_hh8(self):
         random.shuffle(list_1)
         
         loigiai = (
-            'Xét tam giác $ABC$ có $H$ là trung điểm của $AC$ và $K$ là trung điểm của $BC$ (giả thiết).\\'
-            'Suy ra $HK$ là đường trung bình của tam giác $ABC$.\\'
-            'Theo tính chất đường trung bình của tam giác, ta có $HK = \\frac{1}{2}AB$.\\'
+            'Xét tam giác $ABC$ có $H$ là trung điểm của $AC$ và $K$ là trung điểm của $BC$ (giả thiết).\\\\'
+            'Suy ra $HK$ là đường trung bình của tam giác $ABC$.\\\\'
+            'Theo tính chất đường trung bình của tam giác, ta có $HK = \\frac{1}{2}AB$.\\\\'
             'Do đó $AB = 2 \\cdot HK = 2 \\cdot %s = %s\\text{ cm}$.'
             % (s_hk, s_ab)
         )

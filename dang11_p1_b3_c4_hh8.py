@@ -204,9 +204,9 @@ def bt_dang11_p1_b3_c4_hh8(self):
         random.shuffle(list_1)
         
         loigiai = (
-            'Trong tam giác $ABC$ có $AD$ là đường phân giác của góc $A$ ($D \\in BC$).\\'
-            'Theo tính chất đường phân giác của tam giác, ta có: $\\frac{DB}{DC} = \\frac{AB}{AC} = \\frac{%s}{%s} = \\frac{%s}{%s}$.\\'
-            'Suy ra $\\frac{DB}{%s} = \\frac{DC}{%s} = \\frac{DB + DC}{%s + %s} = \\frac{BC}{%s} = \\frac{%s}{%s} = %s$.\\'
+            'Trong tam giác $ABC$ có $AD$ là đường phân giác của góc $A$ ($D \\in BC$).\\\\'
+            'Theo tính chất đường phân giác của tam giác, ta có: $\\frac{DB}{DC} = \\frac{AB}{AC} = \\frac{%s}{%s} = \\frac{%s}{%s}$.\\\\'
+            'Suy ra $\\frac{DB}{%s} = \\frac{DC}{%s} = \\frac{DB + DC}{%s + %s} = \\frac{BC}{%s} = \\frac{%s}{%s} = %s$.\\\\'
             'Vậy độ dài đoạn thẳng $DC = %s \\cdot %s = %s\\text{ cm}$.'
             % (ab, ac, p, q, p, q, p, q, p + q, bc, p + q, m, q, m, dc)
         )

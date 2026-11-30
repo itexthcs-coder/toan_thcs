@@ -192,9 +192,9 @@ def bt_dang15_p1_b3_c4_hh8(self):
         random.shuffle(list_1)
         
         loigiai = (
-            'Trong tam giác $ABC$ có $AD$ là đường phân giác của góc $BAC$ ($D \\in BC$).\\'
-            'Theo tính chất đường phân giác của tam giác, ta có: $\\frac{DB}{DC} = \\frac{AB}{AC} = \\frac{%s}{%s} = \\frac{%s}{%s}$.\\'
-            'Hai tam giác $ABD$ và $ACD$ có chung đường cao kẻ từ đỉnh $A$ xuống cạnh $BC$ nên tỉ số diện tích của chúng bằng tỉ số hai cạnh đáy tương ứng:\\'
+            'Trong tam giác $ABC$ có $AD$ là đường phân giác của góc $BAC$ ($D \\in BC$).\\\\'
+            'Theo tính chất đường phân giác của tam giác, ta có: $\\frac{DB}{DC} = \\frac{AB}{AC} = \\frac{%s}{%s} = \\frac{%s}{%s}$.\\\\'
+            'Hai tam giác $ABD$ và $ACD$ có chung đường cao kẻ từ đỉnh $A$ xuống cạnh $BC$ nên tỉ số diện tích của chúng bằng tỉ số hai cạnh đáy tương ứng:\\\\'
             '$\\frac{S_{\\Delta ABD}}{S_{\\Delta ACD}} = \\frac{DB}{DC} = \\frac{%s}{%s}$.'
             % (ab, ac, p, q, p, q)
         )

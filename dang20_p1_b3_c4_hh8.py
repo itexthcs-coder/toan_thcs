@@ -206,10 +206,10 @@ def bt_dang20_p1_b3_c4_hh8(self):
         random.shuffle(list_1)
         
         loigiai = (
-            'Vì $AD\'$ là đường phân giác ngoài tại đỉnh $A$ của tam giác $ABC$ nên theo tính chất đường phân giác ngoài, ta có:\\'
-            '$\\frac{D\'B}{D\'C} = \\frac{AB}{AC} = \\frac{%s}{%s} = \\frac{%s}{%s}$.\\'
-            'Vì điểm $B$ nằm giữa hai điểm $D\'$ và $C$ nên $D\'C = D\'B + BC = D\'B + %s$.\\'
-            'Thay vào tỉ lệ thức ta được $\\frac{D\'B}{D\'B + %s} = \\frac{%s}{%s}$.\\'
+            'Vì $AD\'$ là đường phân giác ngoài tại đỉnh $A$ của tam giác $ABC$ nên theo tính chất đường phân giác ngoài, ta có:\\\\'
+            '$\\frac{D\'B}{D\'C} = \\frac{AB}{AC} = \\frac{%s}{%s} = \\frac{%s}{%s}$.\\\\'
+            'Vì điểm $B$ nằm giữa hai điểm $D\'$ và $C$ nên $D\'C = D\'B + BC = D\'B + %s$.\\\\'
+            'Thay vào tỉ lệ thức ta được $\\frac{D\'B}{D\'B + %s} = \\frac{%s}{%s}$.\\\\'
             'Suy ra $%s \\cdot D\'B = %s(D\'B + %s) \\Leftrightarrow %s \\cdot D\'B = %s \\cdot D\'B + %s \\Leftrightarrow %s \\cdot D\'B = %s \\Leftrightarrow D\'B = %s\\text{ cm}$.'
             % (ab, ac, p, q, bc, bc, p, q, q, p, bc, q, p, p * bc, q - p, p * bc, d1b)
         )

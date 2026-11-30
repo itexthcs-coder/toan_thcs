@@ -208,9 +208,9 @@ def bt_dang7_p1_b3_c4_hh8(self):
         random.shuffle(list_1)
         
         loigiai = (
-            'Ta có $\\widehat{AMN} = \\widehat{ABC}$ (giả thiết), mà hai góc này ở vị trí đồng vị nên $MN // BC$ (dấu hiệu nhận biết hai đường thẳng song song).\\'
-            'Áp dụng định lí Thalès trong tam giác $ABC$ có $MN // BC$, ta có:\\'
-            '$\\frac{AM}{MB} = \\frac{AN}{NC}$ hay $\\frac{%s}{%s} = \\frac{%s}{x}$.\\'
+            'Ta có $\\widehat{AMN} = \\widehat{ABC}$ (giả thiết), mà hai góc này ở vị trí đồng vị nên $MN // BC$ (dấu hiệu nhận biết hai đường thẳng song song).\\\\'
+            'Áp dụng định lí Thalès trong tam giác $ABC$ có $MN // BC$, ta có:\\\\'
+            '$\\frac{AM}{MB} = \\frac{AN}{NC}$ hay $\\frac{%s}{%s} = \\frac{%s}{x}$.\\\\'
             'Suy ra $x = \\frac{%s \\cdot %s}{%s} = %s$.'
             % (s_am, s_mb, s_an, s_mb, s_an, s_am, s_nc)
         )

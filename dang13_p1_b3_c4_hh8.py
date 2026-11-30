@@ -208,9 +208,9 @@ def bt_dang13_p1_b3_c4_hh8(self):
         random.shuffle(list_1)
         
         loigiai = (
-            'Ta có $\\widehat{EMN} = \\widehat{DEM}$ (giả thiết), mà hai góc này ở vị trí so le trong nên $MN // DE$ (dấu hiệu nhận biết hai đường thẳng song song).\\'
-            'Áp dụng định lí Thalès trong tam giác $DEF$ có $MN // DE$, ta có:\\'
-            '$\\frac{NF}{EN} = \\frac{MF}{DM}$ hay $\\frac{x}{%s} = \\frac{%s}{%s}$.\\'
+            'Ta có $\\widehat{EMN} = \\widehat{DEM}$ (giả thiết), mà hai góc này ở vị trí so le trong nên $MN // DE$ (dấu hiệu nhận biết hai đường thẳng song song).\\\\'
+            'Áp dụng định lí Thalès trong tam giác $DEF$ có $MN // DE$, ta có:\\\\'
+            '$\\frac{NF}{EN} = \\frac{MF}{DM}$ hay $\\frac{x}{%s} = \\frac{%s}{%s}$.\\\\'
             'Suy ra $x = \\frac{%s \\cdot %s}{%s} = %s$.'
             % (en, mf, dm, en, mf, dm, nf)
         )

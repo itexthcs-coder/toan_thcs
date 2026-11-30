@@ -190,8 +190,8 @@ def bt_dang1_p1_b3_c4_hh8(self):
         random.shuffle(list_1)
         
         loigiai = (
-            'Theo định lí tính chất đường phân giác của tam giác: Trong tam giác, đường phân giác của một góc chia cạnh đối diện thành hai đoạn thẳng tỉ lệ với hai cạnh kề hai đoạn ấy.\\'
-            'Xét tam giác $%s%s%s$ có $%s%s$ là đường phân giác của góc $%s%s%s$ ($%s \\in %s%s$) nên ta có tỉ lệ thức:\\'
+            'Theo định lí tính chất đường phân giác của tam giác: Trong tam giác, đường phân giác của một góc chia cạnh đối diện thành hai đoạn thẳng tỉ lệ với hai cạnh kề hai đoạn ấy.\\\\'
+            'Xét tam giác $%s%s%s$ có $%s%s$ là đường phân giác của góc $%s%s%s$ ($%s \\in %s%s$) nên ta có tỉ lệ thức:\\\\'
             '$\\frac{%s%s}{%s%s} = \\frac{%s%s}{%s%s}$.'
             % (A, B, C, A, D, B, A, C, D, B, C, D, B, D, C, A, B, A, C)
         )

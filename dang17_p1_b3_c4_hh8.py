@@ -204,10 +204,10 @@ def bt_dang17_p1_b3_c4_hh8(self):
         random.shuffle(list_1)
         
         loigiai = (
-            'Trong tam giác $ABC$ có $AD$ là đường phân giác của góc $A$ ($D \\in BC$).\\'
-            'Theo tính chất đường phân giác của tam giác, ta có: $\\frac{AB}{AC} = \\frac{BD}{CD} = \\frac{%s}{%s} = \\frac{%s}{%s}$.\\'
-            'Áp dụng tính chất của dãy tỉ số bằng nhau, ta có:\\'
-            '$\\frac{AB}{%s} = \\frac{AC}{%s} = \\frac{AC - AB}{%s - %s} = \\frac{%s}{%s} = %s$.\\'
+            'Trong tam giác $ABC$ có $AD$ là đường phân giác của góc $A$ ($D \\in BC$).\\\\'
+            'Theo tính chất đường phân giác của tam giác, ta có: $\\frac{AB}{AC} = \\frac{BD}{CD} = \\frac{%s}{%s} = \\frac{%s}{%s}$.\\\\'
+            'Áp dụng tính chất của dãy tỉ số bằng nhau, ta có:\\\\'
+            '$\\frac{AB}{%s} = \\frac{AC}{%s} = \\frac{AC - AB}{%s - %s} = \\frac{%s}{%s} = %s$.\\\\'
             'Vậy $AB = %s \\cdot %s = %s\\text{ cm}$.'
             % (bd, cd, p, q, p, q, q, p, hieu, q - p, m, p, m, ab)
         )

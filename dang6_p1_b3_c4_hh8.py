@@ -192,8 +192,8 @@ def bt_dang6_p1_b3_c4_hh8(self):
         random.shuffle(list_1)
         
         loigiai = (
-            'Xét tam giác $ABC$ có $AD$ là đường phân giác của góc $A$ ($D \\in BC$).\\'
-            'Theo tính chất đường phân giác của tam giác, ta có:\\'
+            'Xét tam giác $ABC$ có $AD$ là đường phân giác của góc $A$ ($D \\in BC$).\\\\'
+            'Theo tính chất đường phân giác của tam giác, ta có:\\\\'
             '$\\frac{BD}{CD} = \\frac{AB}{AC} = \\frac{%s}{%s} = \\frac{%s}{%s}$.'
             % (ab, ac, p, q)
         )
