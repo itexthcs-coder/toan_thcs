@@ -191,13 +191,13 @@ def bt_dang4_p4_b3_c8_ds8(self):
 \\hline
 Chi nhánh & Số nhân viên Nam & Số nhân viên Nữ & Số Nam hài lòng & Số Nữ hài lòng \\\\
 \\hline
-Miền Bắc & $\%s$ & $\%s$ & $\%s$ & $\%s$ \\\\
+Miền Bắc & $%s$ & $%s$ & $%s$ & $%s$ \\\\
 \\hline
-Miền Trung & $\%s$ & $?$ & $?$ & $\%s$ \\\\
+Miền Trung & $%s$ & $?$ & $?$ & $%s$ \\\\
 \\hline
-Miền Nam & $\%s$ & $\%s$ & $\%s$ & $\%s$ \\\\
+Miền Nam & $%s$ & $%s$ & $%s$ & $%s$ \\\\
 \\hline
-Tổng cộng & $\%s$ & $\%s$ & $\%s$ & $\%s$ \\\\
+Tổng cộng & $%s$ & $%s$ & $%s$ & $%s$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}
