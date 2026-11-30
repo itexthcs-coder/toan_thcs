@@ -122,7 +122,11 @@ from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D
 
 def fmt_dec(val, places=2):
-    d = Decimal(str(val)).quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
+    if isinstance(val, Fraction):
+        val = Decimal(val.numerator) / Decimal(val.denominator)
+    else:
+        val = Decimal(str(val))
+    d = val.quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
     s = format(d, 'f')
     if '.' in s:
         s = s.rstrip('0').rstrip('.')
@@ -195,22 +199,22 @@ def bt_dang2_p2_b3_c8_ds8(self):
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
 
         loigiai_nb_1 = (
-            'Trong $%s$ buổi sáng, có $%s$ buổi Minh chờ xe buýt dưới $3$ phút.\\'
+            'Trong $%s$ buổi sáng, có $%s$ buổi Minh chờ xe buýt dưới $3$ phút.\\\\ '
             'Xác suất thực nghiệm của biến cố này là $\\dfrac{%s}{%s} = %s\\%%$.'
             % (n, f0, f0, n, pct_a)
         )
         loigiai_th_1 = (
-            'Số buổi Minh chờ xe buýt từ $3$ phút đến dưới $9$ phút là $%s + %s = %s$ (buổi).\\'
+            'Số buổi Minh chờ xe buýt từ $3$ phút đến dưới $9$ phút là $%s + %s = %s$ (buổi).\\\\ '
             'Xác suất thực nghiệm của biến cố đó là $\\dfrac{%s}{%s} = %s$.'
             % (f1, f2, f1 + f2, f1 + f2, n, frac_b)
         )
         loigiai_vd_1 = (
-            'Chờ xe buýt không dưới $6$ phút tức là chờ từ $6$ phút trở lên, gồm $%s + %s = %s$ (buổi).\\'
+            'Chờ xe buýt không dưới $6$ phút tức là chờ từ $6$ phút trở lên, gồm $%s + %s = %s$ (buổi).\\\\ '
             'Xác suất thực nghiệm tương ứng là $\\dfrac{%s}{%s} = %s$.'
             % (f2, f3, f2 + f3, f2 + f3, n, dec_c)
         )
         loigiai_vdc_1 = (
-            'Số buổi chờ từ $3$ phút trở lên là $%s + %s + %s = %s$ (buổi), xác suất thực nghiệm là $\\dfrac{%s}{%s}$.\\'
+            'Số buổi chờ từ $3$ phút trở lên là $%s + %s + %s = %s$ (buổi), xác suất thực nghiệm là $\\dfrac{%s}{%s}$.\\\\ '
             'Tỉ số giữa hai xác suất thực nghiệm là $\\dfrac{%s}{%s} : \\dfrac{%s}{%s} = \\dfrac{%s}{%s} \\approx %s$.'
             % (f1, f2, f3, so_buoi_tu3, so_buoi_tu3, n, so_buoi_tu3, n, f0, n, so_buoi_tu3, f0, ti_so_d)
         )

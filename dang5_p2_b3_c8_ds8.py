@@ -122,7 +122,11 @@ from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D
 
 def fmt_dec(val, places=2):
-    d = Decimal(str(val)).quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
+    if isinstance(val, Fraction):
+        val = Decimal(val.numerator) / Decimal(val.denominator)
+    else:
+        val = Decimal(str(val))
+    d = val.quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
     s = format(d, 'f')
     if '.' in s:
         s = s.rstrip('0').rstrip('.')
@@ -184,17 +188,17 @@ def bt_dang5_p2_b3_c8_ds8(self):
             % (n, nam, nu)
         )
         loigiai_th_1 = (
-            'Số học sinh nữ không tham gia câu lạc bộ nghệ thuật là $%s - %s = %s$ (học sinh).\\'
+            'Số học sinh nữ không tham gia câu lạc bộ nghệ thuật là $%s - %s = %s$ (học sinh).\\\\ '
             'Xác suất để chọn được một bạn nữ không tham gia câu lạc bộ là $\\dfrac{%s}{%s} = %s$.'
             % (nu, nu_clb, nu_k_clb, nu_k_clb, n, p_nu_k_tex)
         )
         loigiai_vd_1 = (
-            'Tổng số học sinh tham gia câu lạc bộ nghệ thuật là $%s + %s = %s$ (học sinh).\\'
+            'Tổng số học sinh tham gia câu lạc bộ nghệ thuật là $%s + %s = %s$ (học sinh).\\\\ '
             'Xác suất để chọn được một học sinh có tham gia câu lạc bộ là $\\dfrac{%s}{%s} = %s$.'
             % (nam_clb, nu_clb, tong_clb, tong_clb, n, p_clb_dec)
         )
         loigiai_vdc_1 = (
-            'Số học sinh nam không tham gia câu lạc bộ nghệ thuật là $%s - %s = %s$ (học sinh).\\'
+            'Số học sinh nam không tham gia câu lạc bộ nghệ thuật là $%s - %s = %s$ (học sinh).\\\\ '
             'Xác suất để chọn được một bạn nam không tham gia câu lạc bộ là $\\dfrac{%s}{%s} = %s$.'
             % (nam, nam_clb, nam_k_clb, nam_k_clb, n, p_nam_k_tex)
         )

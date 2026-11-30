@@ -122,7 +122,11 @@ from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D
 
 def fmt_dec(val, places=2):
-    d = Decimal(str(val)).quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
+    if isinstance(val, Fraction):
+        val = Decimal(val.numerator) / Decimal(val.denominator)
+    else:
+        val = Decimal(str(val))
+    d = val.quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
     s = format(d, 'f')
     if '.' in s:
         s = s.rstrip('0').rstrip('.')
@@ -184,12 +188,12 @@ def bt_dang4_p2_b3_c8_ds8(self):
             % (loi1, n, pct_loi1)
         )
         loigiai_vd_1 = (
-            'Số quả xoài đạt tiêu chuẩn xuất khẩu là $%s - %s = %s$ (quả).\\'
+            'Số quả xoài đạt tiêu chuẩn xuất khẩu là $%s - %s = %s$ (quả).\\\\ '
             'Xác suất thực nghiệm của biến cố "Quả xoài đạt tiêu chuẩn xuất khẩu" là $\\dfrac{%s}{%s} = %s$.'
             % (n, tong_loi, n - tong_loi, n - tong_loi, n, p_dat)
         )
         loigiai_vdc_1 = (
-            'Trong số $%s$ quả không đạt chuẩn, có $%s$ quả không đạt trọng lượng.\\'
+            'Trong số $%s$ quả không đạt chuẩn, có $%s$ quả không đạt trọng lượng.\\\\ '
             'Xác suất cần tìm là $\\dfrac{%s}{%s} = %s$.'
             % (tong_loi, loi2, loi2, tong_loi, p_d_val)
         )

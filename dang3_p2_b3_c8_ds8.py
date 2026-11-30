@@ -122,7 +122,11 @@ from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D
 
 def fmt_dec(val, places=2):
-    d = Decimal(str(val)).quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
+    if isinstance(val, Fraction):
+        val = Decimal(val.numerator) / Decimal(val.denominator)
+    else:
+        val = Decimal(str(val))
+    d = val.quantize(Decimal('1.' + '0'*places) if places > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
     s = format(d, 'f')
     if '.' in s:
         s = s.rstrip('0').rstrip('.')
@@ -207,7 +211,7 @@ def bt_dang3_p2_b3_c8_ds8(self):
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
 
         loigiai_nb_1 = (
-            'Tỉ lệ học sinh đi bộ là $100\\%% - (%s\\%% + %s\\%% + %s\\%%) = %s\\%%$.\\'
+            'Tỉ lệ học sinh đi bộ là $100\\%% - (%s\\%% + %s\\%% + %s\\%%) = %s\\%%$.\\\\ '
             'Số học sinh đi bộ đến trường là $%s \\cdot %s\\%% = %s$ (học sinh).'
             % (p_dd, p_dt, p_bm, p_db, n, p_db, so_db)
         )
@@ -216,12 +220,12 @@ def bt_dang3_p2_b3_c8_ds8(self):
             % (p_dt, p_dt, dec_dt)
         )
         loigiai_vd_1 = (
-            'Tỉ lệ học sinh không đi xe đạp điện là $100\\%% - %s\\%% = %s\\%%$.\\'
+            'Tỉ lệ học sinh không đi xe đạp điện là $100\\%% - %s\\%% = %s\\%%$.\\\\ '
             'Xác suất thực nghiệm của biến cố đó là $\\dfrac{%s}{100} = %s$.'
             % (p_dd, 100 - p_dd, 100 - p_dd, frac_k_dd)
         )
         loigiai_vdc_1 = (
-            'Biến cố đối của biến cố "Học sinh tự đi học" là "Học sinh được bố mẹ đưa đón" (chiếm $%s\\%% = %s$).\\'
+            'Biến cố đối của biến cố "Học sinh tự đi học" là "Học sinh được bố mẹ đưa đón" (chiếm $%s\\%% = %s$).\\\\ '
             'Do đó, xác suất thực nghiệm của biến cố "Học sinh tự đi học" là $1 - %s = %s$.'
             % (p_bm, dec_tu_di_sai, dec_tu_di_sai, dec_tu_di)
         )
