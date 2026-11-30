@@ -182,8 +182,8 @@ def bt_dang16_p1_b3_c5_ds8(self):
             '\\end{center}'
         )
         
-        noidungcauhoi = ('Quan sát biểu đồ đoạn thẳng biểu diễn tỉ lệ hộ nghèo của một huyện miền núi từ năm $%s$ đến năm $%s$:\n' % (years[0], years[4]) +
-                         tikz_code + '\n' +
+        noidungcauhoi = ('Quan sát biểu đồ đoạn thẳng biểu diễn tỉ lệ hộ nghèo của một huyện miền núi từ năm $%s$ đến năm $%s$:' % (years[0], years[4]) +
+                         tikz_code + 
                          'Nhận xét nào sau đây đúng về xu thế của tỉ lệ hộ nghèo tại huyện này?')
         
         da_d = ('\\True ' + str(da))

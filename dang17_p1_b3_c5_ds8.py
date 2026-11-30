@@ -185,8 +185,8 @@ def bt_dang17_p1_b3_c5_ds8(self):
             '\\end{center}'
         )
         
-        noidungcauhoi = ('Biểu đồ đoạn thẳng dưới đây biểu diễn doanh thu (tỉ đồng) của Cửa hàng A và Cửa hàng B trong $4$ quý của năm:\n' +
-                         tikz_code + '\n' +
+        noidungcauhoi = ('Biểu đồ đoạn thẳng dưới đây biểu diễn doanh thu (tỉ đồng) của Cửa hàng A và Cửa hàng B trong $4$ quý của năm:' +
+                         tikz_code +
                          'Hai đường biểu diễn doanh thu của hai cửa hàng cắt nhau tại khoảng thời gian nào và mang ý nghĩa gì?')
         
         da_d = ('\\True ' + str(da))

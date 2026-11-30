@@ -171,8 +171,8 @@ def bt_dang18_p1_b3_c5_ds8(self):
             '\\end{center}'
         )
         
-        noidungcauhoi = ('Một trường THCS có tổng cộng $%s$ học sinh. Biểu đồ hình quạt tròn dưới đây thống kê tỉ lệ xếp loại rèn luyện học kì I của toàn trường:\n' % tong_hs +
-                         tikz_code + '\n' +
+        noidungcauhoi = ('Một trường THCS có tổng cộng $%s$ học sinh. Biểu đồ hình quạt tròn dưới đây thống kê tỉ lệ xếp loại rèn luyện học kì I của toàn trường:' % tong_hs +
+                         tikz_code + 
                          'Số học sinh xếp loại rèn luyện mức Khá của trường đó là')
         
         da_d = ('\\True ' + str(da))

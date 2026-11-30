@@ -149,8 +149,8 @@ def bt_dang20_p1_b3_c5_ds8(self):
             '\\end{center}'
         )
         
-        noidungcauhoi = ('Bảng thống kê sau ghi lại số huy chương Vàng và huy chương Bạc của $4$ lớp khối $8$ đạt được trong Hội khỏe Phù Đổng cấp trường:\n' +
-                         bang_latex + '\n' +
+        noidungcauhoi = ('Bảng thống kê sau ghi lại số huy chương Vàng và huy chương Bạc của $4$ lớp khối $8$ đạt được trong Hội khỏe Phù Đổng cấp trường:' +
+                         bang_latex + 
                          'Để so sánh trực quan số lượng từng loại huy chương của mỗi lớp, ta nên chọn loại biểu đồ nào?')
         
         da_d = ('\\True ' + str(da))

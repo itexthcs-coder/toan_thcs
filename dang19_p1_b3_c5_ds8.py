@@ -185,8 +185,8 @@ def bt_dang19_p1_b3_c5_ds8(self):
             '\\end{center}'
         )
         
-        noidungcauhoi = ('Biểu đồ cột kép dưới đây ghi lại lượng điện tiêu thụ (đơn vị: $\\text{kWh}$) của gia đình bác Hùng trong tháng $6$ và tháng $7$ của hai năm $2024$ và $2025$:\n' +
-                         tikz_code + '\n' +
+        noidungcauhoi = ('Biểu đồ cột kép dưới đây ghi lại lượng điện tiêu thụ (đơn vị: $\\text{kWh}$) của gia đình bác Hùng trong tháng $6$ và tháng $7$ của hai năm $2024$ và $2025$:' +
+                         tikz_code + 
                          'Tổng lượng điện gia đình bác Hùng tiết kiệm được trong hai tháng $6$ và $7$ của năm $2025$ so với cùng kì năm $2024$ là bao nhiêu?')
         
         da_d = ('\\True ' + str(da))
@@ -201,7 +201,7 @@ def bt_dang19_p1_b3_c5_ds8(self):
                    '- Lượng điện tiết kiệm được trong tháng $6$ năm $2025$ so với tháng $6$ năm $2024$ là: $%s - %s = %s\\text{ (kWh)}$.\\\\' +
                    '- Lượng điện tiết kiệm được trong tháng $7$ năm $2025$ so với tháng $7$ năm $2024$ là: $%s - %s = %s\\text{ (kWh)}$.\\\\' +
                    'Tổng lượng điện gia đình bác Hùng tiết kiệm được trong hai tháng là:\\\\' +
-                   '$$%s + %s = %s\\text{ (kWh)}.$$\\\\' +
+                   '$%s + %s = %s\\text{ (kWh)}.$\\\\' +
                    'Vậy chọn phương án: %s.'
                    ) % (e24_6, e25_6, d6, e24_7, e25_7, d7, d6, d7, tong_tk, da)
 
