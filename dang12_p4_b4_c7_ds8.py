@@ -86,7 +86,7 @@ Vì tam giác $OPQ$ vuông tại $O$ nên để tam giác $OPQ$ vuông cân thì
 $|%sm + %s| = \\frac{|%sm + %s|}{|m - %s|} \\Leftrightarrow |m - %s| = 1$ (do $|%sm + %s| > 0$).\\
 Suy ra $m - %s = 1$ hoặc $m - %s = -1$, tức là $m = %s$ hoặc $m = %s$.\\
 Cả hai giá trị này đều thỏa mãn $m \\neq %s$ và $m \\neq -\\frac{%s}{%s}$.\\
-Vậy $m \\in \{%s; %s\}$ là các giá trị cần tìm.'''
+Vậy $m \\in \\{%s; %s\\}$ là các giá trị cần tìm.'''
                    % (k, q, q, k,
                       k, q, k, q, k, q,
                       p, k, q, k, q, p, k, q, p, k, q, p,

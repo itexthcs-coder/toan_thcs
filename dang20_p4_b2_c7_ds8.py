@@ -158,7 +158,7 @@ def bt_dang20_p4_b2_c7_ds8(self):
         noidungcauhoi = ('''Một mảnh đất hình thang vuông $ABCD$ ($\\widehat{A} = \\widehat{D} = 90^\\circ$) có đáy nhỏ $AB = %s\\text{ m}$ và chiều cao $AD = %s\\text{ m}$. Người ta mở rộng mảnh đất bằng cách kéo dài đáy lớn $DC$ về phía $C$ thêm một đoạn $CE = %s\\text{ m}$ để được mảnh đất hình thang vuông mới $ABED$ có diện tích bằng $%s\\text{ m}^2$. Tính độ dài đáy lớn $DC$ ban đầu của mảnh đất.'''
                          % (ab, ad, ce, dien_tich_moi))
         
-        loigiai = ('''%s \\\\
+        loigiai = ('''%s 
 Gọi độ dài đáy lớn $DC$ ban đầu của mảnh đất là $x\\text{ (m)}$ (điều kiện: $x > %s$). \\\\
 Sau khi kéo dài đáy lớn $DC$ về phía $C$ thêm $%s\\text{ m}$, độ dài đáy lớn mới $DE$ của mảnh đất là $x + %s\\text{ (m)}$. \\\\
 Mảnh đất mới $ABED$ là hình thang vuông có hai đáy $AB = %s\\text{ m}$, $DE = x + %s\\text{ m}$, chiều cao $AD = %s\\text{ m}$ và diện tích bằng $%s\\text{ m}^2$ nên ta có phương trình: \\\\

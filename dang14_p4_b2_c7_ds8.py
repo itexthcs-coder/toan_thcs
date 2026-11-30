@@ -161,7 +161,7 @@ def bt_dang14_p4_b2_c7_ds8(self):
         noidungcauhoi = ('''Cho tam giác $ABC$ vuông tại $A$ có chu vi bằng $%s\\text{ cm}$. Biết độ dài cạnh huyền $BC$ dài hơn cạnh góc vuông $AC$ là $%s\\text{ cm}$ và cạnh góc vuông $AC$ dài hơn cạnh góc vuông $AB$ là $%s\\text{ cm}$. Tính độ dài ba cạnh của tam giác $ABC$.'''
                          % (chu_vi, d2, d1))
         
-        loigiai = ('''%s \\\\
+        loigiai = ('''%s 
 Gọi độ dài cạnh góc vuông $AB$ là $x\\text{ (cm)}$ (điều kiện: $x > 0$). \\\\
 Vì cạnh $AC$ dài hơn cạnh $AB$ là $%s\\text{ cm}$ nên độ dài cạnh $AC$ là $x + %s\\text{ (cm)}$. \\\\
 Vì cạnh huyền $BC$ dài hơn cạnh $AC$ là $%s\\text{ cm}$ nên độ dài cạnh $BC$ là $x + %s + %s = x + %s\\text{ (cm)}$. \\\\

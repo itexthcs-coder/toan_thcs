@@ -78,7 +78,7 @@ Vì tam giác $OAB$ vuông tại $O$ nên diện tích tam giác $OAB$ là:\\
 $S_{\\triangle OAB} = \\frac{1}{2} \\cdot OA \\cdot OB = \\frac{1}{2} \\cdot \\frac{%s}{|m|} \\cdot %s = \\frac{%s}{|m|}$.\\
 Theo đề bài, $S_{\\triangle OAB} = %s$ nên ta có:\\
 $\\frac{%s}{|m|} = %s \\Leftrightarrow |m| = %s \\Leftrightarrow m = %s$ hoặc $m = -%s$ (thỏa mãn $m \\neq 0$).\\
-Vậy $m \\in \{%s; -%s\}$ là các giá trị cần tìm.'''
+Vậy $m \\in \\{%s; -%s\\}$ là các giá trị cần tìm.'''
                    % (b_val,
                       b_val, b_val, b_val, b_val,
                       b_val, b_val, b_val, b_val, b_val,
