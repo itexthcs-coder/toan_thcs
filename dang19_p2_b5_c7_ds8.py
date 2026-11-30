@@ -187,12 +187,12 @@ def bt_dang19_p2_b5_c7_ds8(self):
         loigiai_vdc_1 = ('''Giải phương trình hoành độ giao điểm: $%dt = %dt + %d \\Leftrightarrow %dt = %d \\Leftrightarrow t = %s$ giờ $= 1$ giờ $%d$ phút. Cộng thêm thời điểm xuất phát lúc $7$ giờ sáng ta được lúc $%d$ giờ $%d$ phút sáng.'''
                          % (v2, v1, d0, v2 - v1, d0, fmt_num(t_meet), m_meet, h_meet, m_meet))
 
-        noidungcauhoi = ('''Hai ô tô cùng xuất phát lúc $7\\text{ giờ}$ sáng từ hai vị trí khác nhau trên cùng một tuyến đường cao tốc thẳng hướng về thành phố B. Quãng đường $s$ (km) từ vị trí mỗi xe đến trạm thu phí đầu tuyến sau $t$ (giờ) kể từ lúc $7\\text{ giờ}$ được cho bởi: \\
+        noidungcauhoi = ('''Hai ô tô cùng xuất phát lúc $7\\text{ giờ}$ sáng từ hai vị trí khác nhau trên cùng một tuyến đường cao tốc thẳng hướng về thành phố B. Quãng đường $s$ (km) từ vị trí mỗi xe đến trạm thu phí đầu tuyến sau $t$ (giờ) kể từ lúc $7\\text{ giờ}$ được cho bởi: \\\\
 \\begin{tabular}{|l|c|c|}
 \\hline
-\\textbf{Phương tiện} & \\textbf{Xe thứ nhất} & \\textbf{Xe thứ hai} \\
+\\textbf{Phương tiện} & \\textbf{Xe thứ nhất} & \\textbf{Xe thứ hai} \\\\
 \\hline
-\\textbf{Phương trình chuyển động} & $s_1 = %dt + %d$ & $s_2 = %dt$ \\
+\\textbf{Phương trình chuyển động} & $s_1 = %dt + %d$ & $s_2 = %dt$ \\\\
 \\hline
 \\end{tabular}'''
                          % (v1, d0, v2))
