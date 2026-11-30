@@ -144,7 +144,7 @@ def bt_dang1_p3_b3_c6_ds8(self):
         noidungcauhoi = ('Tính giá trị của biểu thức $A = \\dfrac{4x - %s}{x - %s} + \\dfrac{x + %s}{%s - x} - \\dfrac{2x - %s}{x - %s}$ tại $x = %s$.' % (a, k, b, k, c, k, x_val))
         
         loigiai = ('Áp dụng quy tắc đổi dấu, ta viết $\\dfrac{x + %s}{%s - x} = \\dfrac{-(x + %s)}{x - %s}$.\\\\'
-                   'Khi đó:\\'
+                   'Khi đó:\\\\'
                    '$$\\begin{aligned}'
                    'A &= \\dfrac{4x - %s}{x - %s} - \\dfrac{x + %s}{x - %s} - \\dfrac{2x - %s}{x - %s} \\\\'
                    '&= \\dfrac{(4x - %s) - (x + %s) - (2x - %s)}{x - %s} \\\\'
