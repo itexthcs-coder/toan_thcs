@@ -181,10 +181,10 @@ def bt_dang6_p1_b1_c4_hh8(self):
 \\fill (F) circle (1pt) node[below right] {$F$};
 \\fill (M) circle (1pt) node[left] {$M$};
 \\fill (N) circle (1pt) node[right] {$N$};
-\path (D)--(M) node[midway, left] {$%s$};
-\path (M)--(E) node[midway, left] {$%s$};
-\path (D)--(N) node[midway, right] {$%s$};
-\path (N)--(F) node[midway, right] {$x$};
+\\path (D)--(M) node[midway, left] {$%s$};
+\\path (M)--(E) node[midway, left] {$%s$};
+\\path (D)--(N) node[midway, right] {$%s$};
+\\path (N)--(F) node[midway, right] {$x$};
 \\end{tikzpicture}
 \\end{center}'''
                          % (dm, me, dn))

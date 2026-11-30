@@ -125,6 +125,7 @@ from mpl_toolkits.mplot3d import Axes3D
 
 
 def bt_dang20_p4_b1_c4_hh8(self):
+    # Khai báo biến
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
@@ -132,8 +133,8 @@ def bt_dang20_p4_b1_c4_hh8(self):
         b = a + 3
         while math.gcd(a, b) != 1:
             b += 1
-        k1 = random.choice([10, 12])
-        k2 = random.choice([15, 20])
+        k1 = random.choice([4, 5, 6])
+        k2 = random.choice([7, 8, 9])
         am = a * k1
         ad = b * k1
         md = ad - am
@@ -141,45 +142,50 @@ def bt_dang20_p4_b1_c4_hh8(self):
         bc = b * k2
         nc = bc - bn
         ts = Rational(a, b)
+        ts_dao = Rational(b - a, b)
 
-        noidungcauhoi = ("""Một khu đất hình thang $ABCD$ có hai mặt tiền song song với nhau là đường số 1 ($AB$) và đường số 2 ($CD$), hai cạnh bên là đường nội bộ $AD = %s\\text{ m}$ và $BC = %s\\text{ m}$. Chủ đầu tư mở thêm một tuyến đường nhánh $MN$ song song với hai mặt tiền $AB$, $CD$, cắt cạnh $AD$ tại $M$ và cắt cạnh $BC$ tại $N$ ($M \\in AD$, $N \\in BC$) để chia khu đất thành hai phân khu (như hình vẽ bên dưới). Biết khoảng cách dọc theo cạnh $AD$ từ mặt tiền đường số 1 đến đường nhánh là $AM = %s\\text{ m}$. Tính độ dài các đoạn mặt tiền nội bộ $BN$ và $NC$ trên cạnh $BC$.
-\\begin{center}
-\\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
-\\coordinate (D) at (0,0);
-\\coordinate (C) at (5,0);
-\\coordinate (A) at (1.2,2.8);
-\\coordinate (B) at (3.6,2.8);
-\\coordinate (M) at ($(A)!0.4!(D)$);
-\\coordinate (N) at ($(B)!0.4!(C)$);
-\\coordinate (I) at (intersection of A--C and M--N);
-\\draw[line width=1pt] (A)--(B)--(C)--(D)--cycle (M)--(N);
-\\draw[line width=1pt, dashed] (A)--(C);
-\\fill (A) circle (1pt) node[above left] {$A$};
-\\fill (B) circle (1pt) node[above right] {$B$};
-\\fill (C) circle (1pt) node[below right] {$C$};
-\\fill (D) circle (1pt) node[below left] {$D$};
-\\fill (M) circle (1pt) node[left] {$M$};
-\\fill (N) circle (1pt) node[right] {$N$};
-\\fill (I) circle (1pt) node[above right] {$I$};
-\\end{tikzpicture}
-\\end{center}"""
-                         % (ad, bc, am))
+        noidungcauhoi = ("""Một khu vườn sinh thái hình thang $ABCD$ có hai bờ rào chính song song với nhau là $AB$ và $CD$, hai lối đi hai bên là $AD = %s\\text{ m}$ và $BC = %s\\text{ m}$. Ban quản lí lắp đặt một đường ống tưới nước $MN$ chạy song song với hai bờ rào $AB$, $CD$ ($M \\in AD$, $N \\in BC$) để chia khu vườn thành hai khu vực trồng cây (như hình vẽ bên dưới). Biết vị trí đặt van nước $M$ cách bờ rào $CD$ một đoạn $MD = %s\\text{ m}$. Tính độ dài các đoạn $BN$ và $NC$ trên lối đi $BC$.
+    \\begin{center}
+    \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
+    \\coordinate (D) at (0,0);
+    \\coordinate (C) at (5.2,0);
+    \\coordinate (A) at (1.1,2.8);
+    \\coordinate (B) at (3.8,2.8);
+    \\coordinate (M) at ($(A)!0.42!(D)$);
+    \\coordinate (N) at ($(B)!0.42!(C)$);
+    \\coordinate (K) at (intersection of B--D and M--N);
+    \\draw[line width=1pt] (A)--(B)--(C)--(D)--cycle (M)--(N);
+    \\draw[line width=1pt, dashed] (B)--(D);
+    \\fill (A) circle (1pt) node[above left] {$A$};
+    \\fill (B) circle (1pt) node[above right] {$B$};
+    \\fill (C) circle (1pt) node[below right] {$C$};
+    \\fill (D) circle (1pt) node[below left] {$D$};
+    \\fill (M) circle (1pt) node[left] {$M$};
+    \\fill (N) circle (1pt) node[right] {$N$};
+    \\fill (K) circle (1pt) node[above left] {$K$};
+    \\end{tikzpicture}
+    \\end{center}"""
+                        % (ad, bc, md))
 
-        loigiai = ("""Nối đường chéo $AC$ cắt tuyến đường nhánh $MN$ tại điểm $I$. \\\\
-Xét $\\Delta ADC$ có $MI // CD$ (vì $MN // CD$), theo định lí Thalès trong tam giác ta có: $\\dfrac{AI}{AC} = \\dfrac{AM}{AD}$ (1). \\\\
-Xét $\\Delta CAB$ có $IN // AB$ (vì $MN // AB$), theo định lí Thalès trong tam giác ta có: $\\dfrac{BN}{BC} = \\dfrac{AI}{AC}$ (2). \\\\
-Từ (1) và (2) suy ra $\\dfrac{BN}{BC} = \\dfrac{AM}{AD}$. \\\\
-Thay $AM = %s\\text{ m}$, $AD = %s\\text{ m}$ và $BC = %s\\text{ m}$ vào tỉ lệ thức trên, ta được: \\\\
-$\\dfrac{BN}{%s} = \\dfrac{%s}{%s} = %s \\Rightarrow BN = %s \\cdot %s = %s\\text{ (m)}$. \\\\
-Độ dài đoạn mặt tiền nội bộ $NC$ là: $NC = BC - BN = %s - %s = %s\\text{ (m)}$. \\\\
-Vậy độ dài các đoạn cần tìm là $BN = %s\\text{ m}$ và $NC = %s\\text{ m}$."""
-                   % (am, ad, bc, bc, am, ad, latex(ts),
-                      bc, latex(ts), bn,
-                      bc, bn, nc, bn, nc))
+        loigiai = ("""Nối đường chéo $BD$ cắt đường ống $MN$ tại điểm $K$. \\\\
+    Ta có: $AM = AD - MD = %s - %s = %s\\text{ (m)}$. \\\\
+    Xét $\\Delta DAB$ có $MK // AB$ (vì $MN // AB$), theo định lí Thalès trong tam giác ta có: $\\dfrac{DK}{DB} = \\dfrac{DM}{DA}$ (1). \\\\
+    Xét $\\Delta BCD$ có $KN // CD$ (vì $MN // CD$), theo định lí Thalès trong tam giác ta có: $\\dfrac{NC}{BC} = \\dfrac{DK}{DB}$ (2). \\\\
+    Từ (1) và (2) suy ra $\\dfrac{NC}{BC} = \\dfrac{DM}{DA}$. \\\\
+    Thay $DM = %s\\text{ m}$, $DA = %s\\text{ m}$ và $BC = %s\\text{ m}$ vào tỉ lệ thức trên, ta được: \\\\
+    $\\dfrac{NC}{%s} = \\dfrac{%s}{%s} = %s \\Rightarrow NC = %s \\cdot %s = %s\\text{ (m)}$. \\\\
+    Độ dài đoạn $BN$ là: $BN = BC - NC = %s - %s = %s\\text{ (m)}$. \\\\
+    Vậy độ dài các đoạn cần tìm là $BN = %s\\text{ m}$ và $NC = %s\\text{ m}$."""
+                % (ad, md, am,
+                    md, ad, bc,
+                    bc, md, ad, latex(ts_dao),
+                    bc, latex(ts_dao), nc,
+                    bc, nc, bn,
+                    bn, nc))
 
     content = ('\\begin{minipage}{\\textwidth} \n' +
-               '\\begin{ex}\n' +
-               str(noidungcauhoi) + '\n\\loigiai{ \n' +
-               str(loigiai) + '}\n' +
-               '\\end{ex}\n \\end{minipage} \n\n')
+            '\\begin{ex}\n' +
+            str(noidungcauhoi) + '\n\\loigiai{ \n' +
+            str(loigiai) + '}\n' +
+            '\\end{ex}\n \\end{minipage} \n\n')
     return content

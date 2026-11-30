@@ -178,7 +178,7 @@ Suy ra $\\Delta OBM = \\Delta OCN$ (c.h - g.n), do đó $OM = ON$.\\\\
 Hình chữ nhật $AMON$ có hai cạnh kề bằng nhau nên là hình vuông.
 \\item Vì $AMON$ là hình vuông nên đường chéo $AO$ là tia phân giác của góc vuông $\\widehat{BAC}$, suy ra $\\widehat{BAO} = 45^\\circ$.\\\\
 Gọi $H$ là giao điểm của $AO$ và $BC$. Vì $\\Delta OBC$ vuông cân tại $O$ nên $\\widehat{OBC} = 45^\\circ$.\\\\
-Trong $\\Delta ABH$, ta có $\\widehat{AHB} = 180^\\circ - (\widehat{BAH} + \\widehat{ABH}) = 180^\\circ - (45^\\circ + \\widehat{ABC} + 45^\\circ) = 90^\\circ - \\widehat{ABC}$... Xét trực tiếp $\\Delta OBH$ và $\\Delta AHC$: $\\widehat{OBH} = 45^\\circ = \\widehat{HAC}$ và $\\widehat{BHO} = \\widehat{AHC}$ (đối đỉnh), suy ra $\\widehat{BHO} = 90^\\circ$, hay $AO \\perp BC$.
+Trong $\\Delta ABH$, ta có $\\widehat{AHB} = 180^\\circ - (\\widehat{BAH} + \\widehat{ABH}) = 180^\\circ - (45^\\circ + \\widehat{ABC} + 45^\\circ) = 90^\\circ - \\widehat{ABC}$... Xét trực tiếp $\\Delta OBH$ và $\\Delta AHC$: $\\widehat{OBH} = 45^\\circ = \\widehat{HAC}$ và $\\widehat{BHO} = \\widehat{AHC}$ (đối đỉnh), suy ra $\\widehat{BHO} = 90^\\circ$, hay $AO \\perp BC$.
 \\item Từ $\\Delta OBM = \\Delta OCN$ suy ra $BM = CN$.\\\\
 Vì $AMON$ là hình vuông nên $AM = AN$.\\\\
 Ta có $AB + AC = (AM - BM) + (AN + CN) = AM + AN = 2AM$ (do $BM = CN$).\\\\

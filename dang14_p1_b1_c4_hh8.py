@@ -170,7 +170,7 @@ def bt_dang14_p1_b1_c4_hh8(self):
 \\coordinate (B) at (0,0);
 \\coordinate (C) at (4.5,0);
 \\coordinate (M) at ($(A)!0.55!(B)$);
-\coordinate (N) at ($(A)!0.55!(C)$);
+\\coordinate (N) at ($(A)!0.55!(C)$);
 \\draw[line width=1pt] (A)--(B)--(C)--cycle (M)--(N);
 \\draw[<->, line width=1pt] (3.3,3.2)--(5.0,0) node[midway, right] {$%s$};
 \\draw[line width=1pt] (0.35,0) arc (0:49:0.35);
@@ -182,9 +182,9 @@ def bt_dang14_p1_b1_c4_hh8(self):
 \\fill (C) circle (1pt) node[below right] {$C$};
 \\fill (M) circle (1pt) node[above left] {$M$};
 \\fill (N) circle (1pt) node[right] {$N$};
-\path (A)--(M) node[midway, above left] {$y$};
-\path (M)--(B) node[midway, above left] {$%s$};
-\path (A)--(N) node[midway, right] {$%s$};
+\\path (A)--(M) node[midway, above left] {$y$};
+\\path (M)--(B) node[midway, above left] {$%s$};
+\\path (A)--(N) node[midway, right] {$%s$};
 \\end{tikzpicture}
 \\end{center}'''
                          % (ac, mb, an))

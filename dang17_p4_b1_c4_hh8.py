@@ -141,44 +141,45 @@ def bt_dang17_p4_b1_c4_hh8(self):
             return str(v / 10).rstrip('0').rstrip('.').replace('.', ',')
 
         noidungcauhoi = ("""Một khung giàn giáo chữ A được dựng bởi hai thanh thép chính $AB = %s\\text{ m}$ và $AC = %s\\text{ m}$ giao nhau tại đỉnh $A$ và đặt trên mặt nền phẳng $BC$. Công nhân lắp hai sàn thao tác ngang $MN$ và $PQ$ ($M, P \\in AB$ và $N, Q \\in AC$) như hình vẽ bên dưới. Khi kiểm tra bằng thước đo, kĩ sư giám sát ghi nhận $AM = %s\\text{ m}$, $AN = %s\\text{ m}$, $MP = %s\\text{ m}$ và $NQ = %s\\text{ m}$. \\\\
-a) Sàn thao tác $MN$ có song song với mặt nền $BC$ không? Vì sao? \\\\
-b) Sàn thao tác $PQ$ có song song với sàn $MN$ không? Nếu chưa song song (giữ nguyên vị trí điểm $P$), cần dịch chuyển điểm $Q$ trên thanh $AC$ một đoạn bằng bao nhiêu mét và theo chiều nào để $PQ // MN$?
-\\begin{center}
-\\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
-\\coordinate (A) at (1.8,3.2);
-\\coordinate (B) at (0,0);
-\\coordinate (C) at (4.2,0);
-\\coordinate (M) at ($(A)!0.3333!(B)$);
-\\coordinate (N) at ($(A)!0.3333!(C)$);
-\\coordinate (P) at ($(A)!0.6667!(B)$);
-\\coordinate (Q) at ($(A)!0.72!(C)$);
-\\draw[line width=1pt] (A)--(B)--(C)--cycle (M)--(N) (P)--(Q);
-\\fill (A) circle (1pt) node[above] {$A$};
-\\fill (B) circle (1pt) node[below left] {$B$};
-\\fill (C) circle (1pt) node[below right] {$C$};
-\\fill (M) circle (1pt) node[left] {$M$};
-\\fill (N) circle (1pt) node[right] {$N$};
-\\fill (P) circle (1pt) node[left] {$P$};
-\\fill (Q) circle (1pt) node[right] {$Q$};
-\\end{tikzpicture}
-\\end{center}"""
-                         % (s10(ab_10), s10(ac_10), s10(am_10), s10(an_10), s10(mp_10), s10(nq_sai_10)))
+    a) Sàn thao tác $MN$ có song song với mặt nền $BC$ không? Vì sao? \\\\
+    b) Sàn thao tác $PQ$ có song song với sàn $MN$ không? Nếu chưa song song (giữ nguyên vị trí điểm $P$), cần dịch chuyển điểm $Q$ trên thanh $AC$ một đoạn bằng bao nhiêu mét và theo chiều nào để $PQ // MN$?
+    \\begin{center}
+    \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
+    \\coordinate (A) at (1.8,3.2);
+    \\coordinate (B) at (0,0);
+    \\coordinate (C) at (4.2,0);
+    \\coordinate (M) at ($(A)!0.3333!(B)$);
+    \\coordinate (N) at ($(A)!0.3333!(C)$);
+    \\coordinate (P) at ($(A)!0.6667!(B)$);
+    \\coordinate (Q) at ($(A)!0.72!(C)$);
+    \\draw[line width=1pt] (A)--(B)--(C)--cycle (M)--(N) (P)--(Q);
+    \\fill (A) circle (1pt) node[above] {$A$};
+    \\fill (B) circle (1pt) node[below left] {$B$};
+    \\fill (C) circle (1pt) node[below right] {$C$};
+    \\fill (M) circle (1pt) node[left] {$M$};
+    \\fill (N) circle (1pt) node[right] {$N$};
+    \\fill (P) circle (1pt) node[left] {$P$};
+    \\fill (Q) circle (1pt) node[right] {$Q$};
+    \\end{tikzpicture}
+    \\end{center}"""
+                        % (s10(ab_10), s10(ac_10), s10(am_10), s10(an_10), s10(mp_10), s10(nq_sai_10)))
 
         loigiai = ("""\\begin{enumEX}[a)]{1}
-\\item Xét $\\Delta ABC$ có $M \\in AB$, $N \\in AC$, ta có: \\\\
-$\\dfrac{AM}{AB} = \\dfrac{%s}{%s} = \\dfrac{1}{3}$ và $\\dfrac{AN}{AC} = \\dfrac{%s}{%s} = \\dfrac{1}{3}$. \\\\
-Vì $\\dfrac{AM}{AB} = \\dfrac{AN}{AC} = \\dfrac{1}{3}$ nên sàn thao tác $MN$ song song với mặt nền $BC$ (theo định lí Thalès đảo).
-\\item Xét $\\Delta APQ$ có $M \\in AP$, $N \\in AQ$, ta có: $\\dfrac{AM}{MP} = \\dfrac{%s}{%s} = 1$, còn $\\dfrac{AN}{NQ} = \\dfrac{%s}{%s} \\neq 1$. \\\\
-Vì $\\dfrac{AM}{MP} \\neq \\dfrac{AN}{NQ}$ nên sàn thao tác $PQ$ không song song với sàn $MN$. \\\\
-Để $PQ // MN$, theo định lí Thalès ta phải có $\\dfrac{AN}{NQ} = \\dfrac{AM}{MP} = 1 \\Rightarrow NQ = AN = %s\\text{ m}$. \\\\
-Do hiện tại $NQ = %s\\text{ m}$ nên ta cần dịch chuyển điểm $Q$ trên thanh $AC$ hướng về phía đỉnh $A$ (lên trên) một đoạn bằng: $%s - %s = %s\\text{ (m)}$."""
-                   % (s10(am_10), s10(ab_10), s10(an_10), s10(ac_10),
-                      s10(am_10), s10(mp_10), s10(an_10), s10(nq_sai_10),
-                      s10(nq_dung_10), s10(nq_sai_10), s10(nq_sai_10), s10(nq_dung_10), s10(lech_10)))
+    \\item Xét $\\Delta ABC$ có $M \\in AB$, $N \\in AC$, ta có: \\\\
+    $\\dfrac{AM}{AB} = \\dfrac{%s}{%s} = \\dfrac{1}{3}$ và $\\dfrac{AN}{AC} = \\dfrac{%s}{%s} = \\dfrac{1}{3}$. \\\\
+    Vì $\\dfrac{AM}{AB} = \\dfrac{AN}{AC} = \\dfrac{1}{3}$ nên sàn thao tác $MN$ song song với mặt nền $BC$ (theo định lí Thalès đảo).
+    \\item Xét $\\Delta APQ$ có $M \\in AP$, $N \\in AQ$, ta có: $\\dfrac{AM}{MP} = \\dfrac{%s}{%s} = 1$, còn $\\dfrac{AN}{NQ} = \\dfrac{%s}{%s} \\neq 1$. \\\\
+    Vì $\\dfrac{AM}{MP} \\neq \\dfrac{AN}{NQ}$ nên sàn thao tác $PQ$ không song song với sàn $MN$. \\\\
+    Để $PQ // MN$, theo định lí Thalès ta phải có $\\dfrac{AN}{NQ} = \\dfrac{AM}{MP} = 1 \\Rightarrow NQ = AN = %s\\text{ m}$. \\\\
+    Do hiện tại $NQ = %s\\text{ m}$ nên ta cần dịch chuyển điểm $Q$ trên thanh $AC$ hướng về phía đỉnh $A$ (lên trên) một đoạn bằng: $%s - %s = %s\\text{ (m)}$.
+    \\end{enumEX}"""
+                % (s10(am_10), s10(ab_10), s10(an_10), s10(ac_10),
+                    s10(am_10), s10(mp_10), s10(an_10), s10(nq_sai_10),
+                    s10(nq_dung_10), s10(nq_sai_10), s10(nq_sai_10), s10(nq_dung_10), s10(lech_10)))
 
     content = ('\\begin{minipage}{\\textwidth} \n' +
-               '\\begin{ex}\n' +
-               str(noidungcauhoi) + '\n\\loigiai{ \n' +
-               str(loigiai) + '}\n' +
-               '\\end{ex}\n \\end{minipage} \n\n')
+            '\\begin{ex}\n' +
+            str(noidungcauhoi) + '\n\\loigiai{ \n' +
+            str(loigiai) + '}\n' +
+            '\\end{ex}\n \\end{minipage} \n\n')
     return content

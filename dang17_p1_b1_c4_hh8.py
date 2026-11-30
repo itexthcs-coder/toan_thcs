@@ -179,12 +179,12 @@ def bt_dang17_p1_b1_c4_hh8(self):
 \\fill (F) circle (1pt) node[left] {$F$};
 \\fill (M) circle (1pt) node[above right] {$M$};
 \\fill (E) circle (1pt) node[below] {$E$};
-\path (H)--(F) node[midway, left] {$%s$};
-\path (F)--(K) node[midway, left] {$%s$};
-\path (H)--(M) node[midway, above right] {$%s$};
-\path (M)--(Q) node[midway, above right] {$%s$};
-\path (K)--(E) node[midway, below] {$%s$};
-\path (E)--(Q) node[midway, below] {$%s$};
+\\path (H)--(F) node[midway, left] {$%s$};
+\\path (F)--(K) node[midway, left] {$%s$};
+\\path (H)--(M) node[midway, above right] {$%s$};
+\\path (M)--(Q) node[midway, above right] {$%s$};
+\\path (K)--(E) node[midway, below] {$%s$};
+\\path (E)--(Q) node[midway, below] {$%s$};
 \\end{tikzpicture}
 \\end{center}'''
                          % (fh, kf, mh, qm, ek, qe))

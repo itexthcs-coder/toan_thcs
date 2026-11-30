@@ -193,10 +193,10 @@ def bt_dang12_p1_b1_c4_hh8(self):
 
         # Nội dung lời giải
         loigiai = ('''Ta có: $AB = AD + DB = %s + %s = %s\\text{ (cm)}$.\\\\
-Xét $\\Delta ABC$ có $DE // BC$ ($D \in AB$, $E \in AC$), theo định lí Thalès trong tam giác ta có:\\\\
+Xét $\\Delta ABC$ có $DE // BC$ ($D \\in AB$, $E \\in AC$), theo định lí Thalès trong tam giác ta có:\\\\
 $\\dfrac{DB}{AB} = \\dfrac{EC}{AC}$.\\\\
 Thay số vào tỉ lệ thức trên, ta được:\\\\
-$\\dfrac{%s}{%s} = \\dfrac{EC}{%s} \Rightarrow EC = \\dfrac{%s \\cdot %s}{%s} = %s\\text{ (cm)}$.\\\\
+$\\dfrac{%s}{%s} = \\dfrac{EC}{%s} \\Rightarrow EC = \\dfrac{%s \\cdot %s}{%s} = %s\\text{ (cm)}$.\\\\
 Vậy độ dài đoạn thẳng $EC$ bằng $%s\\text{ cm}$.'''
                    % (ad, db, ab, db, ab, ac, db, ac, ab, ec, ec))
 

@@ -165,7 +165,7 @@ b) Tìm vị trí của các điểm $M, N, P, Q$ (xác định $x$ theo $a$) đ
 \\item Ta có $AQ = AD - DQ = a - x$, $BM = AB - AM = a - x$, $CN = BC - BN = a - x$, $DP = CD - CP = a - x$.\\\\
 Xét bốn tam giác vuông $\\Delta AMQ, \\Delta BNM, \\Delta CPN, \\Delta DQP$ có các cặp cạnh góc vuông tương ứng bằng nhau ($x$ và $a - x$) nên bằng nhau theo trường hợp (c.g.c).\\\\
 Suy ra $MQ = MN = NP = PQ$, do đó tứ giác $MNPQ$ là hình thoi.\\\\
-Lại có $\\widehat{QMN} = 180^\\circ - (\widehat{AMQ} + \\widehat{BMN}) = 180^\\circ - (\widehat{AMQ} + \\widehat{AQM}) = 180^\\circ - 90^\\circ = 90^\\circ$.\\\\
+Lại có $\\widehat{QMN} = 180^\\circ - (\\widehat{AMQ} + \\widehat{BMN}) = 180^\\circ - (\\widehat{AMQ} + \\widehat{AQM}) = 180^\\circ - 90^\\circ = 90^\\circ$.\\\\
 Hình thoi $MNPQ$ có một góc vuông nên là hình vuông.
 \\item Áp dụng định lí Pythagore vào $\\Delta AMQ$ vuông tại $A$, diện tích hình vuông $MNPQ$ là:\\\\
 $S_{MNPQ} = MQ^2 = AM^2 + AQ^2 = x^2 + (a - x)^2 = 2x^2 - 2ax + a^2 = 2\\left(x - \\dfrac{a}{2}\\right)^2 + \\dfrac{a^2}{2}$.\\\\
