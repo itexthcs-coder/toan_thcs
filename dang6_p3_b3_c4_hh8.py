@@ -169,18 +169,18 @@ def bt_dang6_p3_b3_c4_hh8(self):
         )
 
         noidungcauhoi = (
-            'Cho tam giác $ABC$ có $AB = %s\\text{ cm}$, $AC = %s\\text{ cm}$, $BC = %s\\text{ cm}$. Hai đường phân giác $AD$ ($D \\in BC$) và $BE$ ($E \\in AC$) cắt nhau tại $I$. Tính tỉ số $\\frac{IA}{ID}$ (viết kết quả dưới dạng số thập phân hoặc số nguyên).\n%s'
+            'Cho tam giác $ABC$ có $AB = %s\\text{ cm}$, $AC = %s\\text{ cm}$, $BC = %s\\text{ cm}$. Hai đường phân giác $AD$ ($D \\in BC$) và $BE$ ($E \\in AC$) cắt nhau tại $I$. Tính tỉ số $\\frac{IA}{ID}$ (viết kết quả dưới dạng số thập phân hoặc số nguyên).%s'
             % (ab, ac, bc, hinh_ve)
         )
 
         loigiai = (
             'Trong tam giác $ABC$ có $AD$ là đường phân giác của góc $A$ nên $\\frac{BD}{CD} = \\frac{AB}{AC} = \\frac{%s}{%s}$, kết hợp $BD + CD = %s\\text{ cm}$ suy ra $BD = %s\\text{ cm}$.\\\\'
-            'Xét tam giác $ABD$ có $BI$ là tia phân giác của góc $ABD$ nên theo tính chất đường phân giác của tam giác, ta có:\\'
+            'Xét tam giác $ABD$ có $BI$ là tia phân giác của góc $ABD$ nên theo tính chất đường phân giác của tam giác, ta có:\\\\'
             '$\\frac{IA}{ID} = \\frac{BA}{BD} = \\frac{%s}{%s} = %s$.'
             % (ab, ac, bc, bd, ab, bd, kq_str)
         )
 
-    dapan = '\n\\shortans[0]{$%s$}\n' % (str(kq_str))
+    dapan = '\\shortans[0]{$%s$}\n' % (str(kq_str))
 
     content = ('\\begin{minipage}{\\textwidth} \n' +
                '\\begin{ex}\n' +

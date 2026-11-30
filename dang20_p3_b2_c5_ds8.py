@@ -120,7 +120,7 @@ from PyQt5.QtCore import Qt
 from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D
-
+from decimal import Decimal, ROUND_HALF_UP
 
 def bt_dang20_p3_b2_c5_ds8(self):
     # Dạng 20 (Vận dụng): Tìm số biểu tượng nguyên tối ưu khi cho phép dùng nửa biểu tượng

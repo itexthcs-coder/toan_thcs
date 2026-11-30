@@ -120,7 +120,7 @@ from PyQt5.QtCore import Qt
 from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D
-
+from decimal import Decimal, ROUND_HALF_UP
 
 def bt_dang17_p3_b2_c5_ds8(self):
     # Dạng 17 (Vận dụng): Tính góc ở tâm mới trên biểu đồ quạt tròn khi loại bỏ một hạng mục
@@ -132,7 +132,7 @@ def bt_dang17_p3_b2_c5_ds8(self):
         goc_moi = (Decimal(str(p_vc * 360)) / Decimal(str(tong_moi))).quantize(Decimal('1'), rounding=ROUND_HALF_UP)
         kq_str = str(goc_moi)
         
-        noidungcauhoi = ("""Một biểu đồ hình quạt tròn biểu diễn $4$ loại chi phí của một dự án gồm: Nhân công ($40\\%%$), Vật tư ($30\\%%$), Vận chuyển ($18\\%%$) và Dự phòng ($12\\%%$). Nếu loại bỏ khoản Dự phòng và vẽ lại biểu đồ hình quạt tròn mới chỉ cho $3$ khoản còn lại (giữ nguyên giá trị tiền của từng khoản), thì hình quạt biểu diễn chi phí Vận chuyển mới có góc ở tâm bằng bao nhiêu độ (làm tròn kết quả đến hàng đơn vị)?""" )
+        noidungcauhoi = ("""Một biểu đồ hình quạt tròn biểu diễn $4$ loại chi phí của một dự án gồm: Nhân công ($40\\%$), Vật tư ($30\\%$), Vận chuyển ($18\\%$) và Dự phòng ($12\\%$). Nếu loại bỏ khoản Dự phòng và vẽ lại biểu đồ hình quạt tròn mới chỉ cho $3$ khoản còn lại (giữ nguyên giá trị tiền của từng khoản), thì hình quạt biểu diễn chi phí Vận chuyển mới có góc ở tâm bằng bao nhiêu độ (làm tròn kết quả đến hàng đơn vị)?""" )
         
         loigiai = ("""Khi loại bỏ khoản Dự phòng ($12\\%%$), tổng tỉ trọng của $3$ khoản chi phí còn lại so với tổng ban đầu là:
         $$40\\%% + 30\\%% + 18\\%% = 88\\%%.$$

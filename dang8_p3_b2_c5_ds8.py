@@ -120,7 +120,7 @@ from PyQt5.QtCore import Qt
 from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D
-
+from decimal import Decimal, ROUND_HALF_UP
 
 def bt_dang8_p3_b2_c5_ds8(self):
     # Dạng 8 (Vận dụng): Chuyển đổi biểu đồ quạt tròn sang biểu đồ cột đơn sau khi điều chuyển số liệu
@@ -142,12 +142,12 @@ def bt_dang8_p3_b2_c5_ds8(self):
         \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
         \\draw[line width=1pt] (0,0) circle (1.5);
         \\draw[line width=1pt] (0,0) -- (0:1.5) (0,0) -- (162:1.5) (0,0) -- (270:1.5);
-        \\node at (81:0.9) {$45\\%%$};
-        \\node at (216:0.9) {$30\\%%$};
-        \\node at (315:0.9) {$25\\%%$};
-        \\node[right] at (1.9, 0.6) {Thể thao: $45\\%%$};
-        \\node[right] at (1.9, 0.0) {Nghệ thuật: $30\\%%$};
-        \\node[right] at (1.9, -0.6) {Khoa học: $25\\%%$};
+        \\node at (81:0.9) {$45\\%$};
+        \\node at (216:0.9) {$30\\%$};
+        \\node at (315:0.9) {$25\\%$};
+        \\node[right] at (1.9, 0.6) {Thể thao: $45\\%$};
+        \\node[right] at (1.9, 0.0) {Nghệ thuật: $30\\%$};
+        \\node[right] at (1.9, -0.6) {Khoa học: $25\\%$};
         \\end{tikzpicture}
         \\end{center}""" )
         

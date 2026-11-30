@@ -120,7 +120,7 @@ from PyQt5.QtCore import Qt
 from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D
-
+from decimal import Decimal, ROUND_HALF_UP
 
 def bt_dang4_p3_b2_c5_ds8(self):
     # Dạng 4 (Vận dụng): Bài toán ngược từ biểu đồ quạt tròn khi biết hiệu hai thành phần
@@ -138,12 +138,12 @@ def bt_dang4_p3_b2_c5_ds8(self):
         \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
         \\draw[line width=1pt] (0,0) circle (1.5);
         \\draw[line width=1pt] (0,0) -- (0:1.5) (0,0) -- (151.2:1.5) (0,0) -- (277.2:1.5);
-        \\node at (75.6:0.9) {$42\\%%$};
-        \\node at (214.2:0.9) {$35\\%%$};
-        \\node at (318.6:0.9) {$23\\%%$};
-        \\node[right] at (1.9, 0.6) {Tivi: $42\\%%$};
-        \\node[right] at (1.9, 0.0) {Tủ lạnh: $35\\%%$};
-        \\node[right] at (1.9, -0.6) {Máy giặt: $23\\%%$};
+        \\node at (75.6:0.9) {$42\\%$};
+        \\node at (214.2:0.9) {$35\\%$};
+        \\node at (318.6:0.9) {$23\\%$};
+        \\node[right] at (1.9, 0.6) {Tivi: $42\\%$};
+        \\node[right] at (1.9, 0.0) {Tủ lạnh: $35\\%$};
+        \\node[right] at (1.9, -0.6) {Máy giặt: $23\\%$};
         \\end{tikzpicture}
         \\end{center}""" )
         
