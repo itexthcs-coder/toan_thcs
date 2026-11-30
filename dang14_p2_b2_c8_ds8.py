@@ -163,7 +163,7 @@ def bt_dang14_p2_b2_c8_ds8(self):
     ) % (dau, cam)
 
     noidungcauhoi = (
-        'Một túi đựng $%s$ viên kẹo dâu và $%s$ viên kẹo cam giống hệt nhau. Cần phải thêm vào túi bao nhiêu viên kẹo dâu nữa để khi lấy ngẫu nhiên $1$ viên kẹo từ túi, xác suất lấy được viên kẹo dâu bằng $%s$? Gọi $x$ ($x \\in \\mathbb{N}^*$) là số viên kẹo dâu cần thêm vào. Xét tính đúng, sai của các khẳng định sau:\\n%s'
+        'Một túi đựng $%s$ viên kẹo dâu và $%s$ viên kẹo cam giống hệt nhau. Cần phải thêm vào túi bao nhiêu viên kẹo dâu nữa để khi lấy ngẫu nhiên $1$ viên kẹo từ túi, xác suất lấy được viên kẹo dâu bằng $%s$? Gọi $x$ ($x \\in \\mathbb{N}^*$) là số viên kẹo dâu cần thêm vào. Xét tính đúng, sai của các khẳng định sau: %s'
         % (dau, cam, fmt_frac(p_target), tikz_hinh)
     )
 
@@ -182,7 +182,7 @@ def bt_dang14_p2_b2_c8_ds8(self):
     vd_da_1_d = '\\True Số viên kẹo dâu cần thêm vào là $%s$ viên' % (x_ans)
     vd_da_1_s = 'Số viên kẹo dâu cần thêm vào là $%s$ viên' % (x_ans + 3)
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-    loigiai_vd_1 = 'Giải phương trình $\\dfrac{%s + x}{%s + x} = \\dfrac{%s}{%s} \\Rightarrow %s(%s + x) = %s(%s + x) \\Leftrightarrow %s + %sx = %s + %sx \\Leftrightarrow %sx = %s \\Leftrightarrow x = %s$. \\ Vậy cần thêm $%s$ viên kẹo dâu.' % (dau, tong_dau, tu, mau, mau, dau, tu, tong_dau, mau * dau, mau, tu * tong_dau, tu, mau - tu, tu * tong_dau - mau * dau, x_ans, x_ans)
+    loigiai_vd_1 = 'Giải phương trình $\\dfrac{%s + x}{%s + x} = \\dfrac{%s}{%s} \\Rightarrow %s(%s + x) = %s(%s + x) \\Leftrightarrow %s + %sx = %s + %sx \\Leftrightarrow %sx = %s \\Leftrightarrow x = %s$. \\\\ Vậy cần thêm $%s$ viên kẹo dâu.' % (dau, tong_dau, tu, mau, mau, dau, tu, tong_dau, mau * dau, mau, tu * tong_dau, tu, mau - tu, tu * tong_dau - mau * dau, x_ans, x_ans)
     list_vd_2 = [loigiai_vd_1]
 
     p_cam_sau = Fraction(cam, tong_dau + x_ans)
@@ -190,7 +190,7 @@ def bt_dang14_p2_b2_c8_ds8(self):
     vdc_da_1_d = '\\True Sau khi thêm đủ số kẹo dâu như trên, xác suất lấy được viên kẹo cam là $%s$' % (fmt_frac(p_cam_sau))
     vdc_da_1_s = 'Sau khi thêm đủ số kẹo dâu như trên, xác suất lấy được viên kẹo cam là $%s$' % (fmt_frac(p_cam_sau_sai))
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    loigiai_vdc_1 = 'Sau khi thêm, tổng số kẹo trong túi là $%s + %s = %s$ (viên), trong đó có $%s$ viên kẹo cam. \\ Vậy xác suất lấy được viên kẹo cam là $\\dfrac{%s}{%s} = %s$.' % (tong_dau, x_ans, tong_dau + x_ans, cam, cam, tong_dau + x_ans, fmt_frac(p_cam_sau))
+    loigiai_vdc_1 = 'Sau khi thêm, tổng số kẹo trong túi là $%s + %s = %s$ (viên), trong đó có $%s$ viên kẹo cam. \\\\ Vậy xác suất lấy được viên kẹo cam là $\\dfrac{%s}{%s} = %s$.' % (tong_dau, x_ans, tong_dau + x_ans, cam, cam, tong_dau + x_ans, fmt_frac(p_cam_sau))
     list_vdc_2 = [loigiai_vdc_1]
 
     def count_true_answers(answers):

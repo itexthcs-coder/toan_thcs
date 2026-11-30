@@ -159,7 +159,7 @@ def bt_dang9_p2_b2_c8_ds8(self):
     ) % (xanh, den, do)
 
     noidungcauhoi = (
-        'Trong một hộp kín có $%s$ chiếc bút bi xanh, $%s$ chiếc bút bi đen và $%s$ chiếc bút bi đỏ có cùng kích thước. Bạn An nhắm mắt lấy ngẫu nhiên $1$ chiếc bút. Xét tính đúng, sai của các khẳng định sau:\\n%s'
+        'Trong một hộp kín có $%s$ chiếc bút bi xanh, $%s$ chiếc bút bi đen và $%s$ chiếc bút bi đỏ có cùng kích thước. Bạn An nhắm mắt lấy ngẫu nhiên $1$ chiếc bút. Xét tính đúng, sai của các khẳng định sau: %s'
         % (xanh, den, do, tikz_hinh)
     )
 
@@ -174,7 +174,7 @@ def bt_dang9_p2_b2_c8_ds8(self):
     th_da_1_d = '\\True Xác suất lấy được bút màu xanh cao gấp $%s$ lần xác suất lấy được bút màu đỏ' % (ti_le)
     th_da_1_s = 'Xác suất lấy được bút màu xanh cao gấp $%s$ lần xác suất lấy được bút màu đỏ' % (ti_le_sai)
     list_th_da_1 = [th_da_1_d, th_da_1_s]
-    loigiai_th_1 = 'Xác suất lấy được bút màu xanh là $\\dfrac{%s}{%s}$, xác suất lấy được bút màu đỏ là $\\dfrac{%s}{%s}$. \\ Tỉ số giữa hai xác suất là $\\dfrac{%s}{%s} : \\dfrac{%s}{%s} = \\dfrac{%s}{%s} = %s$.' % (xanh, tong, do, tong, xanh, tong, do, tong, xanh, do, ti_le)
+    loigiai_th_1 = 'Xác suất lấy được bút màu xanh là $\\dfrac{%s}{%s}$, xác suất lấy được bút màu đỏ là $\\dfrac{%s}{%s}$. \\\\ Tỉ số giữa hai xác suất là $\\dfrac{%s}{%s} : \\dfrac{%s}{%s} = \\dfrac{%s}{%s} = %s$.' % (xanh, tong, do, tong, xanh, tong, do, tong, xanh, do, ti_le)
     list_th_2 = [loigiai_th_1]
 
     p_not_den = Fraction(xanh + do, tong)
@@ -182,13 +182,13 @@ def bt_dang9_p2_b2_c8_ds8(self):
     vd_da_1_d = '\\True Xác suất lấy được bút không phải màu đen là $%s$' % (fmt_frac(p_not_den))
     vd_da_1_s = 'Xác suất lấy được bút không phải màu đen là $%s$' % (fmt_frac(p_not_den_sai))
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-    loigiai_vd_1 = 'Số chiếc bút không phải màu đen là $%s + %s = %s$ (chiếc). \\ Vậy xác suất lấy được bút không phải màu đen là $\\dfrac{%s}{%s} = %s$.' % (xanh, do, xanh + do, xanh + do, tong, fmt_frac(p_not_den))
+    loigiai_vd_1 = 'Số chiếc bút không phải màu đen là $%s + %s = %s$ (chiếc). \\\\ Vậy xác suất lấy được bút không phải màu đen là $\\dfrac{%s}{%s} = %s$.' % (xanh, do, xanh + do, xanh + do, tong, fmt_frac(p_not_den))
     list_vd_2 = [loigiai_vd_1]
 
     vdc_da_1_d = '\\True Nếu thêm vào hộp $%s$ chiếc bút bi đỏ nữa thì xác suất lấy được bút màu đen và bút màu đỏ là bằng nhau' % (them_do)
     vdc_da_1_s = 'Nếu thêm vào hộp $%s$ chiếc bút bi đỏ nữa thì xác suất lấy được bút màu đen và bút màu đỏ là bằng nhau' % (them_do + 1)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    loigiai_vdc_1 = 'Khi thêm vào hộp $%s$ chiếc bút bi đỏ thì số bút bi đỏ trong hộp là $%s + %s = %s$ (chiếc), bằng đúng số bút bi đen ($%s$ chiếc). \\ Khi đó xác suất lấy được bút màu đen và bút màu đỏ bằng nhau.' % (them_do, do, them_do, den, den)
+    loigiai_vdc_1 = 'Khi thêm vào hộp $%s$ chiếc bút bi đỏ thì số bút bi đỏ trong hộp là $%s + %s = %s$ (chiếc), bằng đúng số bút bi đen ($%s$ chiếc). \\\\ Khi đó xác suất lấy được bút màu đen và bút màu đỏ bằng nhau.' % (them_do, do, them_do, den, den)
     list_vdc_2 = [loigiai_vdc_1]
 
     def count_true_answers(answers):

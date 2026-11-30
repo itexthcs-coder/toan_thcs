@@ -160,7 +160,7 @@ def bt_dang7_p2_b2_c8_ds8(self):
     ) % (g_nhat, g_nhi, g_ba)
 
     noidungcauhoi = (
-        'Nhân dịp khai trương, một cửa hàng chuẩn bị $100$ phiếu bốc thăm giống nhau gồm: $1$ giải Đặc biệt, $%s$ giải Nhất, $%s$ giải Nhì, $%s$ giải Ba và còn lại là phiếu Chúc bạn may mắn lần sau. Khách hàng đầu tiên bốc ngẫu nhiên $1$ phiếu. Xét tính đúng, sai của các khẳng định sau:\\n%s'
+        'Nhân dịp khai trương, một cửa hàng chuẩn bị $100$ phiếu bốc thăm giống nhau gồm: $1$ giải Đặc biệt, $%s$ giải Nhất, $%s$ giải Nhì, $%s$ giải Ba và còn lại là phiếu Chúc bạn may mắn lần sau. Khách hàng đầu tiên bốc ngẫu nhiên $1$ phiếu. Xét tính đúng, sai của các khẳng định sau: %s'
         % (g_nhat, g_nhi, g_ba, tikz_hinh)
     )
 
@@ -176,7 +176,7 @@ def bt_dang7_p2_b2_c8_ds8(self):
     th_da_1_d = '\\True Xác suất để khách hàng trúng giải (từ giải Ba trở lên) bằng $%s$' % (fmt_frac(p_trung))
     th_da_1_s = 'Xác suất để khách hàng trúng giải (từ giải Ba trở lên) bằng $%s$' % (fmt_frac(p_trung_sai))
     list_th_da_1 = [th_da_1_d, th_da_1_s]
-    loigiai_th_1 = 'Tổng số phiếu trúng giải là $1 + %s + %s + %s = %s$ (phiếu). \\ Vậy xác suất để khách hàng trúng giải là $\\dfrac{%s}{100} = %s$.' % (g_nhat, g_nhi, g_ba, so_trung, so_trung, fmt_frac(p_trung))
+    loigiai_th_1 = 'Tổng số phiếu trúng giải là $1 + %s + %s + %s = %s$ (phiếu). \\\\ Vậy xác suất để khách hàng trúng giải là $\\dfrac{%s}{100} = %s$.' % (g_nhat, g_nhi, g_ba, so_trung, so_trung, fmt_frac(p_trung))
     list_th_2 = [loigiai_th_1]
 
     p_12 = Fraction(g_nhat + g_nhi, 100)
@@ -184,13 +184,13 @@ def bt_dang7_p2_b2_c8_ds8(self):
     vd_da_1_d = '\\True Xác suất để khách hàng trúng giải Nhất hoặc giải Nhì bằng $%s$' % (fmt_frac(p_12))
     vd_da_1_s = 'Xác suất để khách hàng trúng giải Nhất hoặc giải Nhì bằng $%s$' % (fmt_frac(p_12_sai))
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-    loigiai_vd_1 = 'Số phiếu trúng giải Nhất hoặc giải Nhì là $%s + %s = %s$ (phiếu). \\ Vậy xác suất cần tìm là $\\dfrac{%s}{100} = %s$.' % (g_nhat, g_nhi, g_nhat + g_nhi, g_nhat + g_nhi, fmt_frac(p_12))
+    loigiai_vd_1 = 'Số phiếu trúng giải Nhất hoặc giải Nhì là $%s + %s = %s$ (phiếu). \\\\ Vậy xác suất cần tìm là $\\dfrac{%s}{100} = %s$.' % (g_nhat, g_nhi, g_nhat + g_nhi, g_nhat + g_nhi, fmt_frac(p_12))
     list_vd_2 = [loigiai_vd_1]
 
     vdc_da_1_d = '\\True Xác suất để khách hàng không trúng giải Đặc biệt là $\\dfrac{99}{100}$'
     vdc_da_1_s = 'Xác suất để khách hàng không trúng giải Đặc biệt là $\\dfrac{1}{100}$'
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    loigiai_vdc_1 = 'Vì chỉ có $1$ phiếu giải Đặc biệt nên có $100 - 1 = 99$ phiếu không phải giải Đặc biệt. \\ Vậy xác suất để khách hàng không trúng giải Đặc biệt là $\\dfrac{99}{100}$.'
+    loigiai_vdc_1 = 'Vì chỉ có $1$ phiếu giải Đặc biệt nên có $100 - 1 = 99$ phiếu không phải giải Đặc biệt. \\\\ Vậy xác suất để khách hàng không trúng giải Đặc biệt là $\\dfrac{99}{100}$.'
     list_vdc_2 = [loigiai_vdc_1]
 
     def count_true_answers(answers):

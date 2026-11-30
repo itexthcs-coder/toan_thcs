@@ -163,7 +163,7 @@ def bt_dang3_p2_b2_c8_ds8(self):
     ) % (start_num, start_num + 1, end_num)
 
     noidungcauhoi = (
-        'Một hộp chứa các tấm thẻ giống hệt nhau được đánh số liên tiếp từ $%s$ đến $%s$. Rút ngẫu nhiên một tấm thẻ từ hộp. Xét tính đúng, sai của các khẳng định sau:\\n%s'
+        'Một hộp chứa các tấm thẻ giống hệt nhau được đánh số liên tiếp từ $%s$ đến $%s$. Rút ngẫu nhiên một tấm thẻ từ hộp. Xét tính đúng, sai của các khẳng định sau: %s'
         % (start_num, end_num, tikz_hinh)
     )
 
@@ -179,7 +179,7 @@ def bt_dang3_p2_b2_c8_ds8(self):
     th_da_1_d = '\\True Xác suất để rút được thẻ ghi số là bội của $5$ bằng $%s$' % (fmt_frac(p_boi5))
     th_da_1_s = 'Xác suất để rút được thẻ ghi số là bội của $5$ bằng $%s$' % (fmt_frac(p_boi5_sai))
     list_th_da_1 = [th_da_1_d, th_da_1_s]
-    loigiai_th_1 = 'Các số là bội của $5$ từ $%s$ đến $%s$ là: $%s$ (gồm $%s$ số). \\ Vậy xác suất rút được thẻ ghi số là bội của $5$ là $\\dfrac{%s}{%s} = %s$.' % (start_num, end_num, '; '.join(str(x) for x in boi5), len(boi5), len(boi5), tong, fmt_frac(p_boi5))
+    loigiai_th_1 = 'Các số là bội của $5$ từ $%s$ đến $%s$ là: $%s$ (gồm $%s$ số). \\\\ Vậy xác suất rút được thẻ ghi số là bội của $5$ là $\\dfrac{%s}{%s} = %s$.' % (start_num, end_num, '; '.join(str(x) for x in boi5), len(boi5), len(boi5), tong, fmt_frac(p_boi5))
     list_th_2 = [loigiai_th_1]
 
     uoc60 = [x for x in nums if 60 % x == 0]
@@ -188,7 +188,7 @@ def bt_dang3_p2_b2_c8_ds8(self):
     vd_da_1_d = '\\True Xác suất để rút được thẻ ghi số là ước của $60$ bằng $%s$' % (fmt_frac(p_uoc60))
     vd_da_1_s = 'Xác suất để rút được thẻ ghi số là ước của $60$ bằng $%s$' % (fmt_frac(p_uoc60_sai))
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-    loigiai_vd_1 = 'Các ước dương của $60$ nằm trong khoảng từ $%s$ đến $%s$ là: $%s$ (gồm $%s$ số). \\ Vậy xác suất rút được thẻ ghi số là ước của $60$ là $\\dfrac{%s}{%s} = %s$.' % (start_num, end_num, '; '.join(str(x) for x in uoc60), len(uoc60), len(uoc60), tong, fmt_frac(p_uoc60))
+    loigiai_vd_1 = 'Các ước dương của $60$ nằm trong khoảng từ $%s$ đến $%s$ là: $%s$ (gồm $%s$ số). \\\\ Vậy xác suất rút được thẻ ghi số là ước của $60$ là $\\dfrac{%s}{%s} = %s$.' % (start_num, end_num, '; '.join(str(x) for x in uoc60), len(uoc60), len(uoc60), tong, fmt_frac(p_uoc60))
     list_vd_2 = [loigiai_vd_1]
 
     giong_nhau = [x for x in nums if x % 11 == 0]
@@ -197,7 +197,7 @@ def bt_dang3_p2_b2_c8_ds8(self):
     vdc_da_1_d = '\\True Xác suất để rút được thẻ ghi số có hai chữ số giống nhau bằng $%s$' % (fmt_frac(p_gn))
     vdc_da_1_s = 'Xác suất để rút được thẻ ghi số có hai chữ số giống nhau bằng $%s$' % (fmt_frac(p_gn_sai))
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    loigiai_vdc_1 = 'Các số có hai chữ số giống nhau từ $%s$ đến $%s$ là: $%s$ (gồm $%s$ số). \\ Vậy xác suất cần tìm là $\\dfrac{%s}{%s} = %s$.' % (start_num, end_num, '; '.join(str(x) for x in giong_nhau), len(giong_nhau), len(giong_nhau), tong, fmt_frac(p_gn))
+    loigiai_vdc_1 = 'Các số có hai chữ số giống nhau từ $%s$ đến $%s$ là: $%s$ (gồm $%s$ số). \\\\ Vậy xác suất cần tìm là $\\dfrac{%s}{%s} = %s$.' % (start_num, end_num, '; '.join(str(x) for x in giong_nhau), len(giong_nhau), len(giong_nhau), tong, fmt_frac(p_gn))
     list_vdc_2 = [loigiai_vdc_1]
 
     def count_true_answers(answers):

@@ -156,7 +156,7 @@ def bt_dang4_p2_b2_c8_ds8(self):
     ) % (thang, so_ngay)
 
     noidungcauhoi = (
-        'Bạn Minh chọn ngẫu nhiên một ngày trong tháng $%s$ (tháng có $%s$ ngày) để tổ chức sinh nhật muộn. Biết ngày $1$ tháng $%s$ là Chủ nhật. Xét tính đúng, sai của các khẳng định sau:\\n%s'
+        'Bạn Minh chọn ngẫu nhiên một ngày trong tháng $%s$ (tháng có $%s$ ngày) để tổ chức sinh nhật muộn. Biết ngày $1$ tháng $%s$ là Chủ nhật. Xét tính đúng, sai của các khẳng định sau: %s'
         % (thang, so_ngay, thang, tikz_hinh)
     )
 
@@ -171,7 +171,7 @@ def bt_dang4_p2_b2_c8_ds8(self):
     th_da_1_d = '\\True Xác suất để ngày được chọn rơi vào ngày thứ Bảy bằng $%s$' % (fmt_frac(p_t7))
     th_da_1_s = 'Xác suất để ngày được chọn rơi vào ngày thứ Bảy bằng $%s$' % (fmt_frac(p_t7_sai))
     list_th_da_1 = [th_da_1_d, th_da_1_s]
-    loigiai_th_1 = 'Các ngày thứ Bảy trong tháng $%s$ là ngày $7; 14; 21; 28$ (gồm $4$ ngày). \\ Vậy xác suất để ngày được chọn rơi vào ngày thứ Bảy là $\\dfrac{4}{30} = %s$.' % (thang, fmt_frac(p_t7))
+    loigiai_th_1 = 'Các ngày thứ Bảy trong tháng $%s$ là ngày $7; 14; 21; 28$ (gồm $4$ ngày). \\\\ Vậy xác suất để ngày được chọn rơi vào ngày thứ Bảy là $\\dfrac{4}{30} = %s$.' % (thang, fmt_frac(p_t7))
     list_th_2 = [loigiai_th_1]
 
     p_ct = Fraction(9, 30)
@@ -179,7 +179,7 @@ def bt_dang4_p2_b2_c8_ds8(self):
     vd_da_1_d = '\\True Xác suất để ngày được chọn là ngày cuối tuần (thứ Bảy hoặc Chủ nhật) bằng $%s$' % (fmt_frac(p_ct))
     vd_da_1_s = 'Xác suất để ngày được chọn là ngày cuối tuần (thứ Bảy hoặc Chủ nhật) bằng $%s$' % (fmt_frac(p_ct_sai))
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-    loigiai_vd_1 = 'Tổng số ngày cuối tuần (thứ Bảy hoặc Chủ nhật) trong tháng là $5 + 4 = 9$ (ngày). \\ Vậy xác suất cần tìm là $\\dfrac{9}{30} = %s$.' % (fmt_frac(p_ct))
+    loigiai_vd_1 = 'Tổng số ngày cuối tuần (thứ Bảy hoặc Chủ nhật) trong tháng là $5 + 4 = 9$ (ngày). \\\\ Vậy xác suất cần tìm là $\\dfrac{9}{30} = %s$.' % (fmt_frac(p_ct))
     list_vd_2 = [loigiai_vd_1]
 
     p_cp = Fraction(5, 30)
@@ -187,7 +187,7 @@ def bt_dang4_p2_b2_c8_ds8(self):
     vdc_da_1_d = '\\True Xác suất để ngày được chọn có số ngày là số chính phương bằng $%s$' % (fmt_frac(p_cp))
     vdc_da_1_s = 'Xác suất để ngày được chọn có số ngày là số chính phương bằng $%s$' % (fmt_frac(p_cp_sai))
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    loigiai_vdc_1 = 'Các số chính phương từ $1$ đến $30$ là $1; 4; 9; 16; 25$ (gồm $5$ ngày). \\ Vậy xác suất để ngày được chọn có số ngày là số chính phương là $\\dfrac{5}{30} = %s$.' % (fmt_frac(p_cp))
+    loigiai_vdc_1 = 'Các số chính phương từ $1$ đến $30$ là $1; 4; 9; 16; 25$ (gồm $5$ ngày). \\\\ Vậy xác suất để ngày được chọn có số ngày là số chính phương là $\\dfrac{5}{30} = %s$.' % (fmt_frac(p_cp))
     list_vdc_2 = [loigiai_vdc_1]
 
     def count_true_answers(answers):

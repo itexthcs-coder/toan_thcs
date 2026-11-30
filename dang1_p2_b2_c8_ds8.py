@@ -164,7 +164,7 @@ def bt_dang1_p2_b2_c8_ds8(self):
         '\\end{center}'
     )
     noidungcauhoi = (
-        'Gieo một con xúc xắc cân đối và đồng chất có $6$ mặt (đánh số từ $1$ đến $6$) một lần. Xét tính đúng, sai của các khẳng định sau:\\n%s'
+        'Gieo một con xúc xắc cân đối và đồng chất có $6$ mặt (đánh số từ $1$ đến $6$) một lần. Xét tính đúng, sai của các khẳng định sau: %s'
         % (tikz_hinh)
     )
 
@@ -179,7 +179,7 @@ def bt_dang1_p2_b2_c8_ds8(self):
     th_da_1_d = '\\True Xác suất của biến cố "Mặt xuất hiện có số chấm là số nguyên tố" bằng $%s$' % (fmt_frac(p_nt))
     th_da_1_s = 'Xác suất của biến cố "Mặt xuất hiện có số chấm là số nguyên tố" bằng $%s$' % (fmt_frac(p_nt_sai))
     list_th_da_1 = [th_da_1_d, th_da_1_s]
-    loigiai_th_1 = 'Các kết quả thuận lợi cho biến cố "Mặt xuất hiện có số chấm là số nguyên tố" là $2; 3; 5$ (gồm $3$ kết quả). \\ Vậy xác suất của biến cố đó là $\\dfrac{3}{6} = %s$.' % (fmt_frac(p_nt))
+    loigiai_th_1 = 'Các kết quả thuận lợi cho biến cố "Mặt xuất hiện có số chấm là số nguyên tố" là $2; 3; 5$ (gồm $3$ kết quả). \\\\ Vậy xác suất của biến cố đó là $\\dfrac{3}{6} = %s$.' % (fmt_frac(p_nt))
     list_th_2 = [loigiai_th_1]
 
     thuan_loi_k = [i for i in range(1, 7) if i % k == 0]
@@ -189,7 +189,7 @@ def bt_dang1_p2_b2_c8_ds8(self):
     vd_da_1_d = '\\True Xác suất của biến cố "Mặt xuất hiện có số chấm chia hết cho $%s$" bằng $%s$' % (k, fmt_frac(p_k))
     vd_da_1_s = 'Xác suất của biến cố "Mặt xuất hiện có số chấm chia hết cho $%s$" bằng $%s$' % (k, fmt_frac(p_k_sai))
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-    loigiai_vd_1 = 'Các kết quả thuận lợi cho biến cố "Mặt xuất hiện có số chấm chia hết cho $%s$" là $%s$ (gồm $%s$ kết quả). \\ Vậy xác suất của biến cố đó là $\\dfrac{%s}{6} = %s$.' % (k, ds_k_str, len(thuan_loi_k), len(thuan_loi_k), fmt_frac(p_k))
+    loigiai_vd_1 = 'Các kết quả thuận lợi cho biến cố "Mặt xuất hiện có số chấm chia hết cho $%s$" là $%s$ (gồm $%s$ kết quả). \\\\ Vậy xác suất của biến cố đó là $\\dfrac{%s}{6} = %s$.' % (k, ds_k_str, len(thuan_loi_k), len(thuan_loi_k), fmt_frac(p_k))
     list_vd_2 = [loigiai_vd_1]
 
     thuan_loi_m = [i for i in range(1, 7) if i < m]
@@ -198,7 +198,7 @@ def bt_dang1_p2_b2_c8_ds8(self):
     vdc_da_1_d = '\\True Xác suất của biến cố "Mặt xuất hiện có số chấm nhỏ hơn $%s$" bằng $%s$' % (m, fmt_frac(p_m))
     vdc_da_1_s = 'Xác suất của biến cố "Mặt xuất hiện có số chấm nhỏ hơn $%s$" bằng $\\dfrac{1}{2}$' % (m)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    loigiai_vdc_1 = 'Các kết quả thuận lợi cho biến cố "Mặt xuất hiện có số chấm nhỏ hơn $%s$" là $%s$ (gồm $%s$ kết quả). \\ Vậy xác suất của biến cố đó là $\\dfrac{%s}{6} = %s$.' % (m, ds_m_str, len(thuan_loi_m), len(thuan_loi_m), fmt_frac(p_m))
+    loigiai_vdc_1 = 'Các kết quả thuận lợi cho biến cố "Mặt xuất hiện có số chấm nhỏ hơn $%s$" là $%s$ (gồm $%s$ kết quả). \\\\ Vậy xác suất của biến cố đó là $\\dfrac{%s}{6} = %s$.' % (m, ds_m_str, len(thuan_loi_m), len(thuan_loi_m), fmt_frac(p_m))
     list_vdc_2 = [loigiai_vdc_1]
 
     def count_true_answers(answers):

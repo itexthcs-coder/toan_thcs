@@ -180,7 +180,7 @@ def bt_dang19_p2_b2_c8_ds8(self):
         giai_no_d = 'Bỏ điểm $D$, còn $4$ điểm trên đường thẳng $d$ tạo thành $\\dfrac{4 \\cdot 3}{2} = 6$ tam giác không chứa điểm $D$.'
 
     noidungcauhoi = (
-        'Trên một đường thẳng $d$ lấy $%s$ điểm phân biệt $%s$ và lấy một điểm $M$ nằm ngoài đường thẳng $d$. Nối $M$ với từng điểm trên đường thẳng $d$. Chọn ngẫu nhiên một tam giác có các đỉnh là $3$ trong các điểm đã cho. Xét tính đúng, sai của các khẳng định sau:\\n%s'
+        'Trên một đường thẳng $d$ lấy $%s$ điểm phân biệt $%s$ và lấy một điểm $M$ nằm ngoài đường thẳng $d$. Nối $M$ với từng điểm trên đường thẳng $d$. Chọn ngẫu nhiên một tam giác có các đỉnh là $3$ trong các điểm đã cho. Xét tính đúng, sai của các khẳng định sau: %s'
         % (n_base, pts_str, tikz_hinh)
     )
 
@@ -195,7 +195,7 @@ def bt_dang19_p2_b2_c8_ds8(self):
     th_da_1_d = '\\True Xác suất để tam giác được chọn có chứa cạnh $MA$ bằng $%s$' % (fmt_frac(p_ma))
     th_da_1_s = 'Xác suất để tam giác được chọn có chứa cạnh $MA$ bằng $%s$' % (fmt_frac(p_ma_sai))
     list_th_da_1 = [th_da_1_d, th_da_1_s]
-    loigiai_th_1 = '%s \\ Vậy xác suất cần tìm là $\\dfrac{%s}{%s} = %s$.' % (giai_ma, so_ma, tong_tg, fmt_frac(p_ma))
+    loigiai_th_1 = '%s \\\\ Vậy xác suất cần tìm là $\\dfrac{%s}{%s} = %s$.' % (giai_ma, so_ma, tong_tg, fmt_frac(p_ma))
     list_th_2 = [loigiai_th_1]
 
     p_bc = Fraction(1, tong_tg)
@@ -203,7 +203,7 @@ def bt_dang19_p2_b2_c8_ds8(self):
     vd_da_1_d = '\\True Xác suất để tam giác được chọn có đáy là đoạn thẳng $BC$ bằng $%s$' % (fmt_frac(p_bc))
     vd_da_1_s = 'Xác suất để tam giác được chọn có đáy là đoạn thẳng $BC$ bằng $%s$' % (fmt_frac(p_bc_sai))
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-    loigiai_vd_1 = 'Chỉ có duy nhất một tam giác có đáy là đoạn thẳng $BC$, đó là $\\triangle MBC$. \\ Vậy xác suất cần tìm là $%s$.' % (fmt_frac(p_bc))
+    loigiai_vd_1 = 'Chỉ có duy nhất một tam giác có đáy là đoạn thẳng $BC$, đó là $\\triangle MBC$. \\\\ Vậy xác suất cần tìm là $%s$.' % (fmt_frac(p_bc))
     list_vd_2 = [loigiai_vd_1]
 
     p_no_d = Fraction(so_no_d, tong_tg)
@@ -211,7 +211,7 @@ def bt_dang19_p2_b2_c8_ds8(self):
     vdc_da_1_d = '\\True Xác suất để tam giác được chọn không chứa điểm $D$ bằng $%s$' % (fmt_frac(p_no_d))
     vdc_da_1_s = 'Xác suất để tam giác được chọn không chứa điểm $D$ bằng $%s$' % (fmt_frac(p_no_d_sai))
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    loigiai_vdc_1 = '%s \\ Vậy xác suất cần tìm là $\\dfrac{%s}{%s} = %s$.' % (giai_no_d, so_no_d, tong_tg, fmt_frac(p_no_d))
+    loigiai_vdc_1 = '%s \\\\ Vậy xác suất cần tìm là $\\dfrac{%s}{%s} = %s$.' % (giai_no_d, so_no_d, tong_tg, fmt_frac(p_no_d))
     list_vdc_2 = [loigiai_vdc_1]
 
     def count_true_answers(answers):

@@ -162,7 +162,7 @@ def bt_dang18_p2_b2_c8_ds8(self):
     ) % (h1_50, h1_10, h2_50, h2_10)
 
     noidungcauhoi = (
-        'Có hai hộp quà: Hộp I đựng $%s$ phiếu giảm giá $50\\%%$ và $%s$ phiếu giảm giá $10\\%%$; Hộp II đựng $%s$ phiếu giảm giá $50\\%%$ và $%s$ phiếu giảm giá $10\\%%$. Khách hàng chọn $1$ hộp và bốc ngẫu nhiên $1$ phiếu từ hộp đó. Xét tính đúng, sai của các khẳng định sau:\\n%s'
+        'Có hai hộp quà: Hộp I đựng $%s$ phiếu giảm giá $50\\%%$ và $%s$ phiếu giảm giá $10\\%%$; Hộp II đựng $%s$ phiếu giảm giá $50\\%%$ và $%s$ phiếu giảm giá $10\\%%$. Khách hàng chọn $1$ hộp và bốc ngẫu nhiên $1$ phiếu từ hộp đó. Xét tính đúng, sai của các khẳng định sau: %s'
         % (h1_50, h1_10, h2_50, h2_10, tikz_hinh)
     )
 
@@ -172,7 +172,7 @@ def bt_dang18_p2_b2_c8_ds8(self):
     nb_da_1_d = '\\True Nếu chọn Hộp I, xác suất bốc được phiếu giảm giá $50\\%%$ là $%s$' % (p1_dec)
     nb_da_1_s = 'Nếu chọn Hộp I, xác suất bốc được phiếu giảm giá $50\\%%$ là $%s$' % (p1_sai)
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-    loigiai_nb_1 = 'Hộp I có $%s + %s = %s$ phiếu, trong đó có $%s$ phiếu giảm giá $50\\%%$. \\ Vậy xác suất bốc được phiếu giảm giá $50\\%%$ ở Hộp I là $\\dfrac{%s}{%s} = %s$.' % (h1_50, h1_10, t1, h1_50, h1_50, t1, p1_dec)
+    loigiai_nb_1 = 'Hộp I có $%s + %s = %s$ phiếu, trong đó có $%s$ phiếu giảm giá $50\\%%$. \\\\ Vậy xác suất bốc được phiếu giảm giá $50\\%%$ ở Hộp I là $\\dfrac{%s}{%s} = %s$.' % (h1_50, h1_10, t1, h1_50, h1_50, t1, p1_dec)
     list_nb_2 = [loigiai_nb_1]
 
     p2 = Fraction(h2_50, t2)
@@ -181,7 +181,7 @@ def bt_dang18_p2_b2_c8_ds8(self):
     th_da_1_d = '\\True Nếu chọn Hộp II, xác suất bốc được phiếu giảm giá $50\\%%$ là $%s$' % (p2_dec)
     th_da_1_s = 'Nếu chọn Hộp II, xác suất bốc được phiếu giảm giá $50\\%%$ là $%s$' % (p2_sai)
     list_th_da_1 = [th_da_1_d, th_da_1_s]
-    loigiai_th_1 = 'Hộp II có $%s + %s = %s$ phiếu, trong đó có $%s$ phiếu giảm giá $50\\%%$. \\ Vậy xác suất bốc được phiếu giảm giá $50\\%%$ ở Hộp II là $\\dfrac{%s}{%s} = %s$.' % (h2_50, h2_10, t2, h2_50, h2_50, t2, p2_dec)
+    loigiai_th_1 = 'Hộp II có $%s + %s = %s$ phiếu, trong đó có $%s$ phiếu giảm giá $50\\%%$. \\\\ Vậy xác suất bốc được phiếu giảm giá $50\\%%$ ở Hộp II là $\\dfrac{%s}{%s} = %s$.' % (h2_50, h2_10, t2, h2_50, h2_50, t2, p2_dec)
     list_th_2 = [loigiai_th_1]
 
     vd_da_1_d = '\\True Để có cơ hội nhận phiếu giảm giá $50\\%%$ cao hơn, khách hàng nên chọn Hộp I'
@@ -195,7 +195,7 @@ def bt_dang18_p2_b2_c8_ds8(self):
     vdc_da_1_d = '\\True Nếu gộp tất cả các phiếu của cả hai hộp vào một thùng chung rồi bốc ngẫu nhiên $1$ phiếu thì xác suất nhận phiếu giảm giá $50\\%%$ là $%s$' % (fmt_frac(p_gop))
     vdc_da_1_s = 'Nếu gộp tất cả các phiếu của cả hai hộp vào một thùng chung rồi bốc ngẫu nhiên $1$ phiếu thì xác suất nhận phiếu giảm giá $50\\%%$ là $%s$' % (fmt_frac(p_gop_sai))
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    loigiai_vdc_1 = 'Khi gộp chung hai hộp, tổng số phiếu là $%s + %s = %s$ (phiếu), trong đó có $%s + %s = %s$ phiếu giảm giá $50\\%%$. \\ Vậy xác suất cần tìm là $\\dfrac{%s}{%s} = %s$.' % (t1, t2, t1 + t2, h1_50, h2_50, h1_50 + h2_50, h1_50 + h2_50, t1 + t2, fmt_frac(p_gop))
+    loigiai_vdc_1 = 'Khi gộp chung hai hộp, tổng số phiếu là $%s + %s = %s$ (phiếu), trong đó có $%s + %s = %s$ phiếu giảm giá $50\\%%$. \\\\ Vậy xác suất cần tìm là $\\dfrac{%s}{%s} = %s$.' % (t1, t2, t1 + t2, h1_50, h2_50, h1_50 + h2_50, h1_50 + h2_50, t1 + t2, fmt_frac(p_gop))
     list_vdc_2 = [loigiai_vdc_1]
 
     def count_true_answers(answers):

@@ -161,7 +161,7 @@ def bt_dang13_p2_b2_c8_ds8(self):
     ) % (tong_dau, bot)
 
     noidungcauhoi = (
-        'Một bình chứa $%s$ viên bi gồm bi xanh và bi trắng cùng kích thước. Người ta lấy ra khỏi bình $%s$ viên bi xanh. Khi lấy ngẫu nhiên $1$ viên bi trong số bi còn lại trong bình, xác suất lấy được viên bi xanh là $%s$. Xét tính đúng, sai của các khẳng định sau:\\n%s'
+        'Một bình chứa $%s$ viên bi gồm bi xanh và bi trắng cùng kích thước. Người ta lấy ra khỏi bình $%s$ viên bi xanh. Khi lấy ngẫu nhiên $1$ viên bi trong số bi còn lại trong bình, xác suất lấy được viên bi xanh là $%s$. Xét tính đúng, sai của các khẳng định sau: %s'
         % (tong_dau, bot, fmt_frac(p_xanh_sau), tikz_hinh)
     )
 
@@ -180,7 +180,7 @@ def bt_dang13_p2_b2_c8_ds8(self):
     vd_da_1_d = '\\True Ban đầu trong bình có $%s$ viên bi trắng' % (trang_dau)
     vd_da_1_s = 'Ban đầu trong bình có $%s$ viên bi trắng' % (xanh_dau)
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-    loigiai_vd_1 = 'Số viên bi xanh ban đầu là $%s + %s = %s$ (viên). \\ Vậy số viên bi trắng ban đầu trong bình là $%s - %s = %s$ (viên).' % (xanh_sau, bot, xanh_dau, tong_dau, xanh_dau, trang_dau)
+    loigiai_vd_1 = 'Số viên bi xanh ban đầu là $%s + %s = %s$ (viên). \\\\ Vậy số viên bi trắng ban đầu trong bình là $%s - %s = %s$ (viên).' % (xanh_sau, bot, xanh_dau, tong_dau, xanh_dau, trang_dau)
     list_vd_2 = [loigiai_vd_1]
 
     p_trang_dau = Fraction(trang_dau, tong_dau)

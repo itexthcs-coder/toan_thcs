@@ -160,14 +160,14 @@ def bt_dang11_p2_b2_c8_ds8(self):
     ) % (tong, tu, mau)
 
     noidungcauhoi = (
-        'Một giỏ trái cây gồm $%s$ quả táo và cam có kích thước tương đương nhau, trong đó số quả cam bằng $\\dfrac{%s}{%s}$ số quả táo. Mẹ lấy ngẫu nhiên $1$ quả từ giỏ. Xét tính đúng, sai của các khẳng định sau:\\n%s'
+        'Một giỏ trái cây gồm $%s$ quả táo và cam có kích thước tương đương nhau, trong đó số quả cam bằng $\\dfrac{%s}{%s}$ số quả táo. Mẹ lấy ngẫu nhiên $1$ quả từ giỏ. Xét tính đúng, sai của các khẳng định sau: %s'
         % (tong, tu, mau, tikz_hinh)
     )
 
     nb_da_1_d = '\\True Số quả cam trong giỏ là $%s$ quả' % (cam)
     nb_da_1_s = 'Số quả cam trong giỏ là $%s$ quả' % (tao)
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-    loigiai_nb_1 = 'Gọi $x$ là số quả táo ($x \\in \\mathbb{N}^*$). Khi đó số quả cam là $\\dfrac{%s}{%s}x$. \\ Ta có phương trình: $x + \\dfrac{%s}{%s}x = %s \\Leftrightarrow \\dfrac{%s}{%s}x = %s \\Leftrightarrow x = %s$. \\ Vậy trong giỏ có $%s$ quả táo và $%s - %s = %s$ quả cam.' % (tu, mau, tu, mau, tong, tu + mau, mau, tong, tao, tao, tong, tao, cam)
+    loigiai_nb_1 = 'Gọi $x$ là số quả táo ($x \\in \\mathbb{N}^*$). Khi đó số quả cam là $\\dfrac{%s}{%s}x$. \\\\ Ta có phương trình: $x + \\dfrac{%s}{%s}x = %s \\Leftrightarrow \\dfrac{%s}{%s}x = %s \\Leftrightarrow x = %s$. \\\\ Vậy trong giỏ có $%s$ quả táo và $%s - %s = %s$ quả cam.' % (tu, mau, tu, mau, tong, tu + mau, mau, tong, tao, tao, tong, tao, cam)
     list_nb_2 = [loigiai_nb_1]
 
     p_tao = Fraction(tao, tong)
@@ -189,7 +189,7 @@ def bt_dang11_p2_b2_c8_ds8(self):
     vdc_da_1_d = '\\True Nếu mẹ lấy bớt $%s$ quả táo ra khỏi giỏ rồi mới lấy ngẫu nhiên $1$ quả từ giỏ thì xác suất lấy được quả cam và quả táo là bằng nhau' % (bot_tao)
     vdc_da_1_s = 'Nếu mẹ lấy bớt $%s$ quả táo ra khỏi giỏ rồi mới lấy ngẫu nhiên $1$ quả từ giỏ thì xác suất lấy được quả cam và quả táo là bằng nhau' % (bot_tao + 1)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    loigiai_vdc_1 = 'Khi lấy bớt $%s$ quả táo ra khỏi giỏ, số quả táo còn lại là $%s - %s = %s$ (quả), bằng đúng số quả cam ($%s$ quả). \\ Khi đó xác suất lấy được quả cam và quả táo bằng nhau và cùng bằng $\\dfrac{1}{2}$.' % (bot_tao, tao, bot_tao, cam, cam)
+    loigiai_vdc_1 = 'Khi lấy bớt $%s$ quả táo ra khỏi giỏ, số quả táo còn lại là $%s - %s = %s$ (quả), bằng đúng số quả cam ($%s$ quả). \\\\ Khi đó xác suất lấy được quả cam và quả táo bằng nhau và cùng bằng $\\dfrac{1}{2}$.' % (bot_tao, tao, bot_tao, cam, cam)
     list_vdc_2 = [loigiai_vdc_1]
 
     def count_true_answers(answers):

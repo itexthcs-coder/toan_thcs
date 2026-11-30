@@ -158,7 +158,7 @@ def bt_dang17_p2_b2_c8_ds8(self):
     )
 
     noidungcauhoi = (
-        'Cho tập hợp $M = \\{-3; -2; -1; 0; 1; 2; 3; 4\\}$. Chọn ngẫu nhiên một số $x$ từ tập hợp $M$. Xét tính đúng, sai của các khẳng định sau:\\n%s'
+        'Cho tập hợp $M = \\{-3; -2; -1; 0; 1; 2; 3; 4\\}$. Chọn ngẫu nhiên một số $x$ từ tập hợp $M$. Xét tính đúng, sai của các khẳng định sau: %s'
         % (tikz_hinh)
     )
 
@@ -168,7 +168,7 @@ def bt_dang17_p2_b2_c8_ds8(self):
     nb_da_1_d = '\\True Xác suất để số $x$ được chọn là nghiệm của phương trình $x^2 - %s = 0$ bằng $%s$' % (r_sq, fmt_frac(p_pt))
     nb_da_1_s = 'Xác suất để số $x$ được chọn là nghiệm của phương trình $x^2 - %s = 0$ bằng $%s$' % (r_sq, fmt_frac(p_pt_sai))
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-    loigiai_nb_1 = 'Phương trình $x^2 - %s = 0 \\Leftrightarrow x = -%s$ hoặc $x = %s$. Cả hai giá trị này đều thuộc tập $M$. \\ Vậy xác suất cần tìm là $\\dfrac{2}{8} = %s$.' % (r_sq, r_root, r_root, fmt_frac(p_pt))
+    loigiai_nb_1 = 'Phương trình $x^2 - %s = 0 \\Leftrightarrow x = -%s$ hoặc $x = %s$. Cả hai giá trị này đều thuộc tập $M$. \\\\ Vậy xác suất cần tìm là $\\dfrac{2}{8} = %s$.' % (r_sq, r_root, r_root, fmt_frac(p_pt))
     list_nb_2 = [loigiai_nb_1]
 
     nghiem_bpt = [v for v in M if 2*v - 1 > 3]
@@ -177,19 +177,19 @@ def bt_dang17_p2_b2_c8_ds8(self):
     th_da_1_d = '\\True Xác suất để số $x$ được chọn thỏa mãn bất phương trình $2x - 1 > 3$ bằng $%s$' % (fmt_frac(p_bpt))
     th_da_1_s = 'Xác suất để số $x$ được chọn thỏa mãn bất phương trình $2x - 1 > 3$ bằng $%s$' % (fmt_frac(p_bpt_sai))
     list_th_da_1 = [th_da_1_d, th_da_1_s]
-    loigiai_th_1 = 'Ta có $2x - 1 > 3 \\Leftrightarrow 2x > 4 \\Leftrightarrow x > 2$. Trong tập $M$, các giá trị thỏa mãn là $x \\in \\{3; 4\\}$ (gồm $2$ phần tử). \\ Vậy xác suất cần tìm là $\\dfrac{2}{8} = %s$.' % (fmt_frac(p_bpt))
+    loigiai_th_1 = 'Ta có $2x - 1 > 3 \\Leftrightarrow 2x > 4 \\Leftrightarrow x > 2$. Trong tập $M$, các giá trị thỏa mãn là $x \\in \\{3; 4\\}$ (gồm $2$ phần tử). \\\\ Vậy xác suất cần tìm là $\\dfrac{2}{8} = %s$.' % (fmt_frac(p_bpt))
     list_th_2 = [loigiai_th_1]
 
     vd_da_1_d = '\\True Xác suất để giá trị biểu thức $A = \\dfrac{5}{x + 2}$ nhận giá trị nguyên bằng $\\dfrac{3}{8}$'
     vd_da_1_s = 'Xác suất để giá trị biểu thức $A = \\dfrac{5}{x + 2}$ nhận giá trị nguyên bằng $\\dfrac{1}{2}$'
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-    loigiai_vd_1 = 'Để $A = \\dfrac{5}{x + 2}$ nhận giá trị nguyên thì $x + 2 \\in \\text{Ư}(5) = \\{-5; -1; 1; 5\\} \\Rightarrow x \\in \\{-7; -3; -1; 3\\}$. \\ Giao với tập $M$ ta được $x \\in \\{-3; -1; 3\\}$ (gồm $3$ giá trị). Vậy xác suất cần tìm là $\\dfrac{3}{8}$.'
+    loigiai_vd_1 = 'Để $A = \\dfrac{5}{x + 2}$ nhận giá trị nguyên thì $x + 2 \\in \\text{Ư}(5) = \\{-5; -1; 1; 5\\} \\Rightarrow x \\in \\{-7; -3; -1; 3\\}$. \\\\ Giao với tập $M$ ta được $x \\in \\{-3; -1; 3\\}$ (gồm $3$ giá trị). Vậy xác suất cần tìm là $\\dfrac{3}{8}$.'
     list_vd_2 = [loigiai_vd_1]
 
     vdc_da_1_d = '\\True Xác suất để $x^2 \\le 4$ bằng $\\dfrac{5}{8}$'
     vdc_da_1_s = 'Xác suất để $x^2 \\le 4$ bằng $\\dfrac{1}{2}$'
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    loigiai_vdc_1 = 'Trong tập $M$, các số thỏa mãn $x^2 \\le 4$ là $-2; -1; 0; 1; 2$ (gồm $5$ phần tử). \\ Vậy xác suất cần tìm là $\\dfrac{5}{8}$.'
+    loigiai_vdc_1 = 'Trong tập $M$, các số thỏa mãn $x^2 \\le 4$ là $-2; -1; 0; 1; 2$ (gồm $5$ phần tử). \\\\ Vậy xác suất cần tìm là $\\dfrac{5}{8}$.'
     list_vdc_2 = [loigiai_vdc_1]
 
     def count_true_answers(answers):

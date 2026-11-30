@@ -157,7 +157,7 @@ def bt_dang15_p2_b2_c8_ds8(self):
     ) % ('; '.join(str(d) for d in digits))
 
     noidungcauhoi = (
-        'Viết ngẫu nhiên một số tự nhiên có hai chữ số khác nhau từ các chữ số $%s$. Xét tính đúng, sai của các khẳng định sau:\\n%s'
+        'Viết ngẫu nhiên một số tự nhiên có hai chữ số khác nhau từ các chữ số $%s$. Xét tính đúng, sai của các khẳng định sau: %s'
         % ('; '.join(str(d) for d in digits), tikz_hinh)
     )
 
@@ -173,7 +173,7 @@ def bt_dang15_p2_b2_c8_ds8(self):
     th_da_1_d = '\\True Xác suất để số viết được là số chẵn bằng $%s$' % (fmt_frac(p_chan))
     th_da_1_s = 'Xác suất để số viết được là số chẵn bằng $%s$' % (fmt_frac(p_chan_sai))
     list_th_da_1 = [th_da_1_d, th_da_1_s]
-    loigiai_th_1 = 'Các số chẵn viết được là: $%s$ (gồm $%s$ số). \\ Vậy xác suất để số viết được là số chẵn bằng $\\dfrac{%s}{%s} = %s$.' % ('; '.join(str(x) for x in chan), len(chan), len(chan), tong, fmt_frac(p_chan))
+    loigiai_th_1 = 'Các số chẵn viết được là: $%s$ (gồm $%s$ số). \\\\ Vậy xác suất để số viết được là số chẵn bằng $\\dfrac{%s}{%s} = %s$.' % ('; '.join(str(x) for x in chan), len(chan), len(chan), tong, fmt_frac(p_chan))
     list_th_2 = [loigiai_th_1]
 
     chia3 = [x for x in nums if x % 3 == 0]
@@ -182,7 +182,7 @@ def bt_dang15_p2_b2_c8_ds8(self):
     vd_da_1_d = '\\True Xác suất để số viết được chia hết cho $3$ bằng $%s$' % (fmt_frac(p_chia3))
     vd_da_1_s = 'Xác suất để số viết được chia hết cho $3$ bằng $%s$' % (fmt_frac(p_chia3_sai))
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-    loigiai_vd_1 = 'Các số viết được chia hết cho $3$ là: $%s$ (gồm $%s$ số). \\ Vậy xác suất để số viết được chia hết cho $3$ bằng $\\dfrac{%s}{%s} = %s$.' % ('; '.join(str(x) for x in chia3), len(chia3), len(chia3), tong, fmt_frac(p_chia3))
+    loigiai_vd_1 = 'Các số viết được chia hết cho $3$ là: $%s$ (gồm $%s$ số). \\\\ Vậy xác suất để số viết được chia hết cho $3$ bằng $\\dfrac{%s}{%s} = %s$.' % ('; '.join(str(x) for x in chia3), len(chia3), len(chia3), tong, fmt_frac(p_chia3))
     list_vd_2 = [loigiai_vd_1]
 
     lon30 = [x for x in nums if x > 30]
@@ -191,7 +191,7 @@ def bt_dang15_p2_b2_c8_ds8(self):
     vdc_da_1_d = '\\True Xác suất để số viết được lớn hơn $30$ bằng $%s$' % (fmt_frac(p_lon30))
     vdc_da_1_s = 'Xác suất để số viết được lớn hơn $30$ bằng $%s$' % (fmt_frac(p_lon30_sai))
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    loigiai_vdc_1 = 'Các số viết được lớn hơn $30$ là: $%s$ (gồm $%s$ số). \\ Vậy xác suất để số viết được lớn hơn $30$ bằng $\\dfrac{%s}{%s} = %s$.' % ('; '.join(str(x) for x in lon30), len(lon30), len(lon30), tong, fmt_frac(p_lon30))
+    loigiai_vdc_1 = 'Các số viết được lớn hơn $30$ là: $%s$ (gồm $%s$ số). \\\\ Vậy xác suất để số viết được lớn hơn $30$ bằng $\\dfrac{%s}{%s} = %s$.' % ('; '.join(str(x) for x in lon30), len(lon30), len(lon30), tong, fmt_frac(p_lon30))
     list_vdc_2 = [loigiai_vdc_1]
 
     def count_true_answers(answers):

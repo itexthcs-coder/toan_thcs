@@ -168,7 +168,7 @@ def bt_dang2_p2_b2_c8_ds8(self):
     ) % (letters[0], letters[1], letters[2])
 
     noidungcauhoi = (
-        'Viết ngẫu nhiên mỗi chữ cái trong cụm từ "%s" (gồm $%s$ chữ cái) lên một tấm thẻ giống nhau rồi bỏ vào hộp. Rút ngẫu nhiên một tấm thẻ từ hộp. Xét tính đúng, sai của các khẳng định sau:\\n%s'
+        'Viết ngẫu nhiên mỗi chữ cái trong cụm từ "%s" (gồm $%s$ chữ cái) lên một tấm thẻ giống nhau rồi bỏ vào hộp. Rút ngẫu nhiên một tấm thẻ từ hộp. Xét tính đúng, sai của các khẳng định sau: %s'
         % (cum_tu, tong, tikz_hinh)
     )
 
@@ -204,7 +204,7 @@ def bt_dang2_p2_b2_c8_ds8(self):
     vdc_da_1_d = '\\True Xác suất để rút được thẻ không phải chữ %s bằng $%s$' % (c4, fmt_frac(p_not_c4))
     vdc_da_1_s = 'Xác suất để rút được thẻ không phải chữ %s bằng $%s$' % (c4, fmt_frac(p_not_c4_sai))
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    loigiai_vdc_1 = 'Trong $%s$ tấm thẻ có $%s$ tấm thẻ ghi chữ %s, nên có $%s - %s = %s$ tấm thẻ không ghi chữ %s. \\ Vậy xác suất cần tìm là $\\dfrac{%s}{%s} = %s$.' % (tong, n4, c4, tong, n4, tong - n4, c4, tong - n4, tong, fmt_frac(p_not_c4))
+    loigiai_vdc_1 = 'Trong $%s$ tấm thẻ có $%s$ tấm thẻ ghi chữ %s, nên có $%s - %s = %s$ tấm thẻ không ghi chữ %s.\\\\Vậy xác suất cần tìm là $\\dfrac{%s}{%s} = %s$.' % (tong, n4, c4, tong, n4, tong - n4, c4, tong - n4, tong, fmt_frac(p_not_c4))
     list_vdc_2 = [loigiai_vdc_1]
 
     def count_true_answers(answers):

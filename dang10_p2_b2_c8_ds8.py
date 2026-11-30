@@ -161,7 +161,7 @@ def bt_dang10_p2_b2_c8_ds8(self):
     )
 
     noidungcauhoi = (
-        'Một đĩa tròn được chia thành $%s$ hình quạt bằng nhau. Người ta tô màu đỏ cho $%s$ hình quạt, màu vàng cho $%s$ hình quạt, màu xanh cho $%s$ hình quạt và màu tím cho $%s$ hình quạt. Quay đĩa tròn và quan sát màu sắc ở vị trí mũi tên cố định khi đĩa dừng lại. Xét tính đúng, sai của các khẳng định sau:\\n%s'
+        'Một đĩa tròn được chia thành $%s$ hình quạt bằng nhau. Người ta tô màu đỏ cho $%s$ hình quạt, màu vàng cho $%s$ hình quạt, màu xanh cho $%s$ hình quạt và màu tím cho $%s$ hình quạt. Quay đĩa tròn và quan sát màu sắc ở vị trí mũi tên cố định khi đĩa dừng lại. Xét tính đúng, sai của các khẳng định sau: %s'
         % (tong, do, vang, xanh, tim, tikz_hinh)
     )
 
@@ -178,7 +178,7 @@ def bt_dang10_p2_b2_c8_ds8(self):
     th_da_1_d = '\\True Xác suất mũi tên chỉ vào phần màu đỏ là $%s$' % (p_do_dec)
     th_da_1_s = 'Xác suất mũi tên chỉ vào phần màu đỏ là $%s$' % (p_do_sai)
     list_th_da_1 = [th_da_1_d, th_da_1_s]
-    loigiai_th_1 = 'Có $%s$ hình quạt tô màu đỏ trong tổng số $%s$ hình quạt bằng nhau. \\ Vậy xác suất mũi tên chỉ vào phần màu đỏ là $\\dfrac{%s}{%s} = %s = %s$.' % (do, tong, do, tong, fmt_frac(p_do), p_do_dec)
+    loigiai_th_1 = 'Có $%s$ hình quạt tô màu đỏ trong tổng số $%s$ hình quạt bằng nhau. \\\\ Vậy xác suất mũi tên chỉ vào phần màu đỏ là $\\dfrac{%s}{%s} = %s = %s$.' % (do, tong, do, tong, fmt_frac(p_do), p_do_dec)
     list_th_2 = [loigiai_th_1]
 
     vd_da_1_d = '\\True Xác suất mũi tên chỉ vào phần màu vàng bằng xác suất mũi tên chỉ vào phần màu xanh'
@@ -192,7 +192,7 @@ def bt_dang10_p2_b2_c8_ds8(self):
     vdc_da_1_d = '\\True Xác suất mũi tên không chỉ vào phần màu đỏ là $%s$' % (fmt_frac(p_not_do))
     vdc_da_1_s = 'Xác suất mũi tên không chỉ vào phần màu đỏ là $%s$' % (fmt_frac(p_not_do_sai))
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    loigiai_vdc_1 = 'Số hình quạt không tô màu đỏ là $%s - %s = %s$ (hình quạt). \\ Vậy xác suất mũi tên không chỉ vào phần màu đỏ là $\\dfrac{%s}{%s} = %s$.' % (tong, do, tong - do, tong - do, tong, fmt_frac(p_not_do))
+    loigiai_vdc_1 = 'Số hình quạt không tô màu đỏ là $%s - %s = %s$ (hình quạt). \\\\ Vậy xác suất mũi tên không chỉ vào phần màu đỏ là $\\dfrac{%s}{%s} = %s$.' % (tong, do, tong - do, tong - do, tong, fmt_frac(p_not_do))
     list_vdc_2 = [loigiai_vdc_1]
 
     def count_true_answers(answers):

@@ -160,7 +160,7 @@ def bt_dang12_p2_b2_c8_ds8(self):
     ) % (tong_dau, them)
 
     noidungcauhoi = (
-        'Trong tủ đồ chơi của bé Nam có $%s$ chiếc ô tô mô hình, gồm hai loại là ô tô cảnh sát và ô tô cứu hỏa. Bố mua tặng thêm cho Nam $%s$ chiếc ô tô cảnh sát nữa. Sau đó, Nam chọn ngẫu nhiên $1$ chiếc ô tô để chơi thì thấy xác suất chọn được ô tô cứu hỏa là $%s$. Xét tính đúng, sai của các khẳng định sau:\\n%s'
+        'Trong tủ đồ chơi của bé Nam có $%s$ chiếc ô tô mô hình, gồm hai loại là ô tô cảnh sát và ô tô cứu hỏa. Bố mua tặng thêm cho Nam $%s$ chiếc ô tô cảnh sát nữa. Sau đó, Nam chọn ngẫu nhiên $1$ chiếc ô tô để chơi thì thấy xác suất chọn được ô tô cứu hỏa là $%s$. Xét tính đúng, sai của các khẳng định sau: %s'
         % (tong_dau, them, fmt_frac(p_ch), tikz_hinh)
     )
 
@@ -173,7 +173,7 @@ def bt_dang12_p2_b2_c8_ds8(self):
     th_da_1_d = '\\True Số ô tô cứu hỏa hiện có trong tủ là $%s$ chiếc' % (cuu_hoa)
     th_da_1_s = 'Số ô tô cứu hỏa hiện có trong tủ là $%s$ chiếc' % (cuu_hoa + 2)
     list_th_da_1 = [th_da_1_d, th_da_1_s]
-    loigiai_th_1 = 'Gọi $x$ là số ô tô cứu hỏa trong tủ ($x \\in \\mathbb{N}^*$). Vì xác suất chọn được ô tô cứu hỏa lúc sau là $%s$ nên ta có: $\\dfrac{x}{%s} = %s \\Rightarrow x = %s \\cdot %s = %s$. \\ Vậy có $%s$ chiếc ô tô cứu hỏa.' % (fmt_frac(p_ch), tong_sau, fmt_frac(p_ch), tong_sau, fmt_frac(p_ch), cuu_hoa, cuu_hoa)
+    loigiai_th_1 = 'Gọi $x$ là số ô tô cứu hỏa trong tủ ($x \\in \\mathbb{N}^*$). Vì xác suất chọn được ô tô cứu hỏa lúc sau là $%s$ nên ta có: $\\dfrac{x}{%s} = %s \\Rightarrow x = %s \\cdot %s = %s$. \\\\ Vậy có $%s$ chiếc ô tô cứu hỏa.' % (fmt_frac(p_ch), tong_sau, fmt_frac(p_ch), tong_sau, fmt_frac(p_ch), cuu_hoa, cuu_hoa)
     list_th_2 = [loigiai_th_1]
 
     vd_da_1_d = '\\True Lúc đầu, trong tủ có $%s$ chiếc ô tô cảnh sát' % (canh_sat_dau)

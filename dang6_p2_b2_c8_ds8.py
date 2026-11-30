@@ -158,7 +158,7 @@ def bt_dang6_p2_b2_c8_ds8(self):
     ) % (tong, loai_a, loai_b, loi)
 
     noidungcauhoi = (
-        'Một thùng hàng chứa $%s$ bóng đèn LED giống hệt nhau về hình thức, trong đó có $%s$ bóng đạt chuẩn loại A, $%s$ bóng đạt chuẩn loại B và $%s$ bóng bị lỗi. Nhân viên kĩ thuật lấy ngẫu nhiên $1$ bóng đèn để kiểm tra. Xét tính đúng, sai của các khẳng định sau:\\n%s'
+        'Một thùng hàng chứa $%s$ bóng đèn LED giống hệt nhau về hình thức, trong đó có $%s$ bóng đạt chuẩn loại A, $%s$ bóng đạt chuẩn loại B và $%s$ bóng bị lỗi. Nhân viên kĩ thuật lấy ngẫu nhiên $1$ bóng đèn để kiểm tra. Xét tính đúng, sai của các khẳng định sau: %s'
         % (tong, loai_a, loai_b, loi, tikz_hinh)
     )
 
@@ -176,7 +176,7 @@ def bt_dang6_p2_b2_c8_ds8(self):
     th_da_1_d = '\\True Xác suất lấy được bóng đèn đạt chuẩn (loại A hoặc loại B) là $%s$' % (fmt_frac(p_chuan))
     th_da_1_s = 'Xác suất lấy được bóng đèn đạt chuẩn (loại A hoặc loại B) là $%s$' % (fmt_frac(p_chuan_sai))
     list_th_da_1 = [th_da_1_d, th_da_1_s]
-    loigiai_th_1 = 'Số bóng đèn đạt chuẩn là $%s + %s = %s$ (bóng). \\ Vậy xác suất lấy được bóng đèn đạt chuẩn là $\\dfrac{%s}{%s} = %s$.' % (loai_a, loai_b, loai_a + loai_b, loai_a + loai_b, tong, fmt_frac(p_chuan))
+    loigiai_th_1 = 'Số bóng đèn đạt chuẩn là $%s + %s = %s$ (bóng). \\\\ Vậy xác suất lấy được bóng đèn đạt chuẩn là $\\dfrac{%s}{%s} = %s$.' % (loai_a, loai_b, loai_a + loai_b, loai_a + loai_b, tong, fmt_frac(p_chuan))
     list_th_2 = [loigiai_th_1]
 
     p_not_a = Fraction(loai_b + loi, tong)
@@ -184,7 +184,7 @@ def bt_dang6_p2_b2_c8_ds8(self):
     vd_da_1_d = '\\True Xác suất lấy được bóng đèn không phải loại A là $%s$' % (fmt_frac(p_not_a))
     vd_da_1_s = 'Xác suất lấy được bóng đèn không phải loại A là $%s$' % (fmt_frac(p_not_a_sai))
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-    loigiai_vd_1 = 'Số bóng đèn không phải loại A gồm bóng loại B và bóng bị lỗi, có tất cả $%s + %s = %s$ (bóng). \\ Vậy xác suất lấy được bóng đèn không phải loại A là $\\dfrac{%s}{%s} = %s$.' % (loai_b, loi, loai_b + loi, loai_b + loi, tong, fmt_frac(p_not_a))
+    loigiai_vd_1 = 'Số bóng đèn không phải loại A gồm bóng loại B và bóng bị lỗi, có tất cả $%s + %s = %s$ (bóng). \\\\ Vậy xác suất lấy được bóng đèn không phải loại A là $\\dfrac{%s}{%s} = %s$.' % (loai_b, loi, loai_b + loi, loai_b + loi, tong, fmt_frac(p_not_a))
     list_vd_2 = [loigiai_vd_1]
 
     p_a_sau = Fraction(loai_a, tong - loi)
@@ -192,7 +192,7 @@ def bt_dang6_p2_b2_c8_ds8(self):
     vdc_da_1_d = '\\True Nếu bỏ $%s$ bóng bị lỗi ra ngoài rồi mới lấy ngẫu nhiên $1$ bóng thì xác suất lấy được bóng loại A là $%s$' % (loi, fmt_frac(p_a_sau))
     vdc_da_1_s = 'Nếu bỏ $%s$ bóng bị lỗi ra ngoài rồi mới lấy ngẫu nhiên $1$ bóng thì xác suất lấy được bóng loại A là $%s$' % (loi, fmt_frac(p_a_sau_sai))
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    loigiai_vdc_1 = 'Sau khi bỏ $%s$ bóng bị lỗi ra ngoài, trong thùng còn lại $%s - %s = %s$ (bóng). \\ Khi đó xác suất lấy được bóng loại A là $\\dfrac{%s}{%s} = %s$.' % (loi, tong, loi, tong - loi, loai_a, tong - loi, fmt_frac(p_a_sau))
+    loigiai_vdc_1 = 'Sau khi bỏ $%s$ bóng bị lỗi ra ngoài, trong thùng còn lại $%s - %s = %s$ (bóng). \\\\ Khi đó xác suất lấy được bóng loại A là $\\dfrac{%s}{%s} = %s$.' % (loi, tong, loi, tong - loi, loai_a, tong - loi, fmt_frac(p_a_sau))
     list_vdc_2 = [loigiai_vdc_1]
 
     def count_true_answers(answers):

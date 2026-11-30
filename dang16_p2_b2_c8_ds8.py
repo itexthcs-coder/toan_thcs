@@ -161,7 +161,7 @@ def bt_dang16_p2_b2_c8_ds8(self):
     ) % (tot, kha, dat, chua_dat)
 
     noidungcauhoi = (
-        'Bảng thống kê kết quả xếp loại học lực học kì I của lớp 8A được cho ở hình dưới đây. Giáo viên chủ nhiệm chọn ngẫu nhiên $1$ học sinh trong lớp để phỏng vấn. Xét tính đúng, sai của các khẳng định sau:\\n%s'
+        'Bảng thống kê kết quả xếp loại học lực học kì I của lớp 8A được cho ở hình dưới đây. Giáo viên chủ nhiệm chọn ngẫu nhiên $1$ học sinh trong lớp để phỏng vấn. Xét tính đúng, sai của các khẳng định sau: %s'
         % (tikz_hinh)
     )
 
@@ -184,7 +184,7 @@ def bt_dang16_p2_b2_c8_ds8(self):
     vd_da_1_d = '\\True Xác suất chọn được học sinh xếp loại từ Khá trở lên bằng $%s$' % (fmt_frac(p_kha_tot))
     vd_da_1_s = 'Xác suất chọn được học sinh xếp loại từ Khá trở lên bằng $%s$' % (fmt_frac(p_kha_tot_sai))
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-    loigiai_vd_1 = 'Số học sinh xếp loại từ Khá trở lên (gồm Tốt và Khá) là $%s + %s = %s$ (học sinh). \\ Vậy xác suất cần tìm là $\\dfrac{%s}{%s} = %s$.' % (tot, kha, tot + kha, tot + kha, tong, fmt_frac(p_kha_tot))
+    loigiai_vd_1 = 'Số học sinh xếp loại từ Khá trở lên (gồm Tốt và Khá) là $%s + %s = %s$ (học sinh). \\\\ Vậy xác suất cần tìm là $\\dfrac{%s}{%s} = %s$.' % (tot, kha, tot + kha, tot + kha, tong, fmt_frac(p_kha_tot))
     list_vd_2 = [loigiai_vd_1]
 
     p_not_cd = Fraction(tong - chua_dat, tong)
@@ -193,7 +193,7 @@ def bt_dang16_p2_b2_c8_ds8(self):
     vdc_da_1_d = '\\True Xác suất chọn được học sinh không xếp loại Chưa đạt bằng $%s$' % (p_not_cd_dec)
     vdc_da_1_s = 'Xác suất chọn được học sinh không xếp loại Chưa đạt bằng $%s$' % (p_not_cd_sai)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    loigiai_vdc_1 = 'Số học sinh không xếp loại Chưa đạt là $%s - %s = %s$ (học sinh). \\ Vậy xác suất cần tìm là $\\dfrac{%s}{%s} = %s$.' % (tong, chua_dat, tong - chua_dat, tong - chua_dat, tong, p_not_cd_dec)
+    loigiai_vdc_1 = 'Số học sinh không xếp loại Chưa đạt là $%s - %s = %s$ (học sinh). \\\\ Vậy xác suất cần tìm là $\\dfrac{%s}{%s} = %s$.' % (tong, chua_dat, tong - chua_dat, tong - chua_dat, tong, p_not_cd_dec)
     list_vdc_2 = [loigiai_vdc_1]
 
     def count_true_answers(answers):

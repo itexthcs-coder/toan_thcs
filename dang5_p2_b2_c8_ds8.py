@@ -163,7 +163,7 @@ def bt_dang5_p2_b2_c8_ds8(self):
     ) % (nam, nam_dan, nu, nu_dan)
 
     noidungcauhoi = (
-        'Đội văn nghệ của trường gồm $%s$ học sinh, trong đó có $%s$ học sinh nam và $%s$ học sinh nữ. Trong số học sinh nam có $%s$ bạn biết chơi đàn guitar, trong số học sinh nữ có $%s$ bạn biết chơi đàn guitar. Chọn ngẫu nhiên một bạn trong đội để biểu diễn mở màn. Xét tính đúng, sai của các khẳng định sau:\\n%s'
+        'Đội văn nghệ của trường gồm $%s$ học sinh, trong đó có $%s$ học sinh nam và $%s$ học sinh nữ. Trong số học sinh nam có $%s$ bạn biết chơi đàn guitar, trong số học sinh nữ có $%s$ bạn biết chơi đàn guitar. Chọn ngẫu nhiên một bạn trong đội để biểu diễn mở màn. Xét tính đúng, sai của các khẳng định sau: %s'
         % (tong, nam, nu, nam_dan, nu_dan, tikz_hinh)
     )
 
@@ -181,7 +181,7 @@ def bt_dang5_p2_b2_c8_ds8(self):
     th_da_1_d = '\\True Xác suất chọn được một bạn biết chơi đàn guitar là $%s$' % (fmt_frac(p_dan))
     th_da_1_s = 'Xác suất chọn được một bạn biết chơi đàn guitar là $%s$' % (fmt_frac(p_dan_sai))
     list_th_da_1 = [th_da_1_d, th_da_1_s]
-    loigiai_th_1 = 'Tổng số học sinh biết chơi đàn guitar trong đội là $%s + %s = %s$ (bạn). \\ Vậy xác suất chọn được một bạn biết chơi đàn guitar là $\\dfrac{%s}{%s} = %s$.' % (nam_dan, nu_dan, tong_dan, tong_dan, tong, fmt_frac(p_dan))
+    loigiai_th_1 = 'Tổng số học sinh biết chơi đàn guitar trong đội là $%s + %s = %s$ (bạn). \\\\ Vậy xác suất chọn được một bạn biết chơi đàn guitar là $\\dfrac{%s}{%s} = %s$.' % (nam_dan, nu_dan, tong_dan, tong_dan, tong, fmt_frac(p_dan))
     list_th_2 = [loigiai_th_1]
 
     nam_khong_dan = nam - nam_dan
@@ -190,7 +190,7 @@ def bt_dang5_p2_b2_c8_ds8(self):
     vd_da_1_d = '\\True Xác suất chọn được một bạn nam không biết chơi đàn guitar là $%s$' % (fmt_frac(p_nkd))
     vd_da_1_s = 'Xác suất chọn được một bạn nam không biết chơi đàn guitar là $%s$' % (fmt_frac(p_nkd_sai))
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-    loigiai_vd_1 = 'Số học sinh nam không biết chơi đàn guitar là $%s - %s = %s$ (bạn). \\ Vậy xác suất chọn được một bạn nam không biết chơi đàn guitar là $\\dfrac{%s}{%s} = %s$.' % (nam, nam_dan, nam_khong_dan, nam_khong_dan, tong, fmt_frac(p_nkd))
+    loigiai_vd_1 = 'Số học sinh nam không biết chơi đàn guitar là $%s - %s = %s$ (bạn). \\\\ Vậy xác suất chọn được một bạn nam không biết chơi đàn guitar là $\\dfrac{%s}{%s} = %s$.' % (nam, nam_dan, nam_khong_dan, nam_khong_dan, tong, fmt_frac(p_nkd))
     list_vd_2 = [loigiai_vd_1]
 
     p_nud = Fraction(nu_dan, tong)
@@ -198,7 +198,7 @@ def bt_dang5_p2_b2_c8_ds8(self):
     vdc_da_1_d = '\\True Xác suất chọn được một bạn nữ biết chơi đàn guitar bằng $%s$' % (fmt_frac(p_nud))
     vdc_da_1_s = 'Xác suất chọn được một bạn nữ biết chơi đàn guitar bằng $%s$' % (fmt_frac(p_nud_sai))
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    loigiai_vdc_1 = 'Trong tổng số $%s$ học sinh của đội, có $%s$ bạn nữ biết chơi đàn guitar. \\ Do đó xác suất chọn được một bạn nữ biết chơi đàn guitar là $\\dfrac{%s}{%s} = %s$.' % (tong, nu_dan, nu_dan, tong, fmt_frac(p_nud))
+    loigiai_vdc_1 = 'Trong tổng số $%s$ học sinh của đội, có $%s$ bạn nữ biết chơi đàn guitar. \\\\ Do đó xác suất chọn được một bạn nữ biết chơi đàn guitar là $\\dfrac{%s}{%s} = %s$.' % (tong, nu_dan, nu_dan, tong, fmt_frac(p_nud))
     list_vdc_2 = [loigiai_vdc_1]
 
     def count_true_answers(answers):

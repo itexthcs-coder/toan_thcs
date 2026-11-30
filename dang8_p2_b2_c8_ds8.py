@@ -166,7 +166,7 @@ def bt_dang8_p2_b2_c8_ds8(self):
     )
 
     noidungcauhoi = (
-        'Cho $%s$ điểm phân biệt $%s$ nằm trên một đường tròn. Bạn Hùng nối ngẫu nhiên $2$ điểm bất kì trong $%s$ điểm đó để tạo thành một đoạn thẳng. Xét tính đúng, sai của các khẳng định sau:\\n%s'
+        'Cho $%s$ điểm phân biệt $%s$ nằm trên một đường tròn. Bạn Hùng nối ngẫu nhiên $2$ điểm bất kì trong $%s$ điểm đó để tạo thành một đoạn thẳng. Xét tính đúng, sai của các khẳng định sau: %s'
         % (n_pts, ', '.join(pts), n_pts, tikz_hinh)
     )
 
@@ -183,7 +183,7 @@ def bt_dang8_p2_b2_c8_ds8(self):
     th_da_1_s = 'Xác suất để đoạn thẳng được chọn có một đầu mút là điểm $A$ bằng $%s$' % (fmt_frac(p_a_sai))
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     ds_doan_a = ', '.join('A' + p for p in pts[1:])
-    loigiai_th_1 = 'Các đoạn thẳng có một đầu mút là điểm $A$ gồm: $%s$ (có $%s$ đoạn thẳng). \\ Vậy xác suất cần tìm là $\\dfrac{%s}{%s} = %s$.' % (ds_doan_a, so_doan_a, so_doan_a, tong_doan, fmt_frac(p_a))
+    loigiai_th_1 = 'Các đoạn thẳng có một đầu mút là điểm $A$ gồm: $%s$ (có $%s$ đoạn thẳng). \\\\ Vậy xác suất cần tìm là $\\dfrac{%s}{%s} = %s$.' % (ds_doan_a, so_doan_a, so_doan_a, tong_doan, fmt_frac(p_a))
     list_th_2 = [loigiai_th_1]
 
     con_lai = n_pts - 2
@@ -193,7 +193,7 @@ def bt_dang8_p2_b2_c8_ds8(self):
     vd_da_1_d = '\\True Xác suất để đoạn thẳng được chọn không đi qua điểm $B$ và điểm $C$ bằng $%s$' % (fmt_frac(p_no_bc))
     vd_da_1_s = 'Xác suất để đoạn thẳng được chọn không đi qua điểm $B$ và điểm $C$ bằng $%s$' % (fmt_frac(p_no_bc_sai))
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-    loigiai_vd_1 = 'Bỏ đi hai điểm $B$ và $C$, còn lại $%s$ điểm, tạo thành $\\dfrac{%s \\cdot %s}{2} = %s$ đoạn thẳng không đi qua $B$ và $C$. \\ Vậy xác suất cần tìm là $\\dfrac{%s}{%s} = %s$.' % (con_lai, con_lai, con_lai - 1, so_doan_no_bc, so_doan_no_bc, tong_doan, fmt_frac(p_no_bc))
+    loigiai_vd_1 = 'Bỏ đi hai điểm $B$ và $C$, còn lại $%s$ điểm, tạo thành $\\dfrac{%s \\cdot %s}{2} = %s$ đoạn thẳng không đi qua $B$ và $C$. \\\\ Vậy xác suất cần tìm là $\\dfrac{%s}{%s} = %s$.' % (con_lai, con_lai, con_lai - 1, so_doan_no_bc, so_doan_no_bc, tong_doan, fmt_frac(p_no_bc))
     list_vd_2 = [loigiai_vd_1]
 
     p_co_bc = Fraction(tong_doan - so_doan_no_bc, tong_doan)
@@ -201,7 +201,7 @@ def bt_dang8_p2_b2_c8_ds8(self):
     vdc_da_1_d = '\\True Xác suất để đoạn thẳng được chọn có ít nhất một đầu mút là $B$ hoặc $C$ bằng $%s$' % (fmt_frac(p_co_bc))
     vdc_da_1_s = 'Xác suất để đoạn thẳng được chọn có ít nhất một đầu mút là $B$ hoặc $C$ bằng $%s$' % (fmt_frac(p_co_bc_sai))
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    loigiai_vdc_1 = 'Số đoạn thẳng có ít nhất một đầu mút là $B$ hoặc $C$ là $%s - %s = %s$ (đoạn thẳng). \\ Vậy xác suất cần tìm là $\\dfrac{%s}{%s} = %s$.' % (tong_doan, so_doan_no_bc, tong_doan - so_doan_no_bc, tong_doan - so_doan_no_bc, tong_doan, fmt_frac(p_co_bc))
+    loigiai_vdc_1 = 'Số đoạn thẳng có ít nhất một đầu mút là $B$ hoặc $C$ là $%s - %s = %s$ (đoạn thẳng). \\\\ Vậy xác suất cần tìm là $\\dfrac{%s}{%s} = %s$.' % (tong_doan, so_doan_no_bc, tong_doan - so_doan_no_bc, tong_doan - so_doan_no_bc, tong_doan, fmt_frac(p_co_bc))
     list_vdc_2 = [loigiai_vdc_1]
 
     def count_true_answers(answers):

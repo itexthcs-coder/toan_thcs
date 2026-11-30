@@ -171,7 +171,7 @@ def bt_dang20_p2_b2_c8_ds8(self):
     )
 
     noidungcauhoi = (
-        'Một chiếc vali có khóa số gồm $2$ vòng xoay độc lập, mỗi vòng có các chữ số từ $0$ đến $9$. Bạn Hà đặt mật khẩu là một dãy gồm hai chữ số mà chữ số hàng chục là %s và chữ số hàng đơn vị là %s. Một người lạ thử xoay ngẫu nhiên $1$ mã gồm hai chữ số (từ $00$ đến $99$). Xét tính đúng, sai của các khẳng định sau:\\n%s'
+        'Một chiếc vali có khóa số gồm $2$ vòng xoay độc lập, mỗi vòng có các chữ số từ $0$ đến $9$. Bạn Hà đặt mật khẩu là một dãy gồm hai chữ số mà chữ số hàng chục là %s và chữ số hàng đơn vị là %s. Một người lạ thử xoay ngẫu nhiên $1$ mã gồm hai chữ số (từ $00$ đến $99$). Xét tính đúng, sai của các khẳng định sau: %s'
         % (dk_chuc, dk_dv, tikz_hinh)
     )
 
