@@ -146,7 +146,7 @@ def bt_dang1_p3_b3_c6_ds8(self):
                    'A &= \\dfrac{4x - %s}{x - %s} - \\dfrac{x + %s}{x - %s} - \\dfrac{2x - %s}{x - %s} \\\\'
                    '&= \\dfrac{(4x - %s) - (x + %s) - (2x - %s)}{x - %s} \\\\'
                    '&= \\dfrac{4x - %s - x - %s - 2x + %s}{x - %s} = \\dfrac{x + %s}{x - %s}.'
-                   '\\end{aligned}$$\\'
+                   '\\end{aligned}$$'
                    'Thay $x = %s$ (thỏa mãn $x \\neq %s$) vào biểu thức rút gọn, ta được $A = \\dfrac{%s + %s}{%s - %s} = \\dfrac{%s}{10} = %s$.'
                    % (b, k, b, k, a, k, b, k, c, k, a, b, c, k, a, b, c, k, m, k, x_val, k, x_val, m, x_val, k, x_val + m, kq_str))
         
