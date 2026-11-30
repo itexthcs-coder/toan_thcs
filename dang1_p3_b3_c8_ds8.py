@@ -159,7 +159,7 @@ Ta có $P(E) \\approx \\dfrac{k}{%s}$, suy ra $k \\approx %s \\cdot %s = %s$.\\\
 Vậy dự đoán có khoảng $%s$ chiếc bát đạt chuẩn.'''
                    % (n_mau, k_dat, k_dat, n_mau, p_dat_str, p_dat_str, n_lo, n_lo, n_lo, p_dat_str, kq_str, kq_str))
 
-        dapan = '\shortans[0]{$%s$}\n' % (str(kq_str))
+        dapan = '\\shortans[0]{$%s$}\n' % (str(kq_str))
 
     content = ('\\begin{minipage}{\\textwidth} \n' +
                '\\begin{ex}\n' +

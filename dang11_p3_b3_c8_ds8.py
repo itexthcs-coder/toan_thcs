@@ -154,17 +154,17 @@ Số ngày & $%s$ & $%s$ & $%s$ & $%s$ \\
 Dự đoán trong $%s$ ngày tới, số ngày có không quá $1$ vụ vi phạm nhiều hơn số ngày có từ $2$ vụ vi phạm trở lên là khoảng bao nhiêu ngày (làm tròn kết quả đến hàng đơn vị)?'''
                          % (n_ngay, v0, v1, v2, v3, n_toi))
 
-        loigiai = ('''Trong $%s$ ngày giám sát, số ngày có không quá $1$ vụ vi phạm là $%s + %s = %s$ (ngày); số ngày có từ $2$ vụ vi phạm trở lên là $%s + %s = %s$ (ngày).\\
-Xác suất thực nghiệm ngày có không quá $1$ vụ vi phạm là $\\dfrac{%s}{%s}$; xác suất thực nghiệm ngày có từ $2$ vụ vi phạm trở lên là $\\dfrac{%s}{%s}$.\\
+        loigiai = ('''Trong $%s$ ngày giám sát, số ngày có không quá $1$ vụ vi phạm là $%s + %s = %s$ (ngày); số ngày có từ $2$ vụ vi phạm trở lên là $%s + %s = %s$ (ngày).\\\\
+Xác suất thực nghiệm ngày có không quá $1$ vụ vi phạm là $\\dfrac{%s}{%s}$; xác suất thực nghiệm ngày có từ $2$ vụ vi phạm trở lên là $\\dfrac{%s}{%s}$.\\\\
 Chênh lệch số ngày dự đoán trong $%s$ ngày tới là: $%s \\cdot \\dfrac{%s}{%s} - %s \\cdot \\dfrac{%s}{%s} = %s \\cdot \\dfrac{%s}{%s} = %s \\approx %s$ (ngày).'''
                    % (n_ngay, v0, v1, nhom_it, v2, v3, nhom_nhieu, nhom_it, n_ngay, nhom_nhieu, n_ngay,
                       n_toi, n_toi, nhom_it, n_ngay, n_toi, nhom_nhieu, n_ngay, n_toi, nhom_it - nhom_nhieu, n_ngay, val_raw_str, kq_str))
 
-        dapan = '\shortans[0]{$%s$}\n' % (str(kq_str))
+        dapan = '\\shortans[0]{$%s$}\n' % (str(kq_str))
 
-    content = ('\begin{minipage}{\textwidth} \n' +
-               '\begin{ex}\n' +
+    content = ('\\begin{minipage}{\textwidth} \n' +
+               '\\begin{ex}\n' +
                str(noidungcauhoi) + str(dapan) +
-               '\loigiai{ \n' + str(loigiai) + '}\n' +
-               '\end{ex}\n \\end{minipage} \n\n')
+               '\\loigiai{ \n' + str(loigiai) + '}\n' +
+               '\\end{ex}\n \\end{minipage} \n\n')
     return content

@@ -150,7 +150,7 @@ Ta có $P(E) \\approx \\dfrac{%s}{N}$, suy ra $\\dfrac{%s}{N} \\approx %s \\Righ
 Vậy trạm cần theo dõi khoảng $%s$ lượt xe đi qua.'''
                    % (k_loi, n_mau, p_str, p_str, k_ky_vong, k_ky_vong, k_ky_vong, p_str, k_ky_vong, p_str, kq_str, kq_str))
 
-        dapan = '\shortans[0]{$%s$}\n' % (str(kq_str))
+        dapan = '\\shortans[0]{$%s$}\n' % (str(kq_str))
 
     content = ('\\begin{minipage}{\\textwidth} \n' +
                '\\begin{ex}\n' +
