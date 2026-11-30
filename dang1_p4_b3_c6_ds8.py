@@ -133,7 +133,7 @@ def bt_dang1_p4_b3_c6_ds8(self):
         hai_c = 2 * c
         str_px = '+ x' if p == 1 else '+ %sx' % p
         
-        noidungcauhoi = ('Thực hiện phép tính:\\'
+        noidungcauhoi = ('Thực hiện phép tính:\\\\'
                          '$$A = \\dfrac{1}{x - %s} - \\dfrac{1}{x + %s} + \\dfrac{%s}{x^2 %s - %s} \\quad (\\text{với } x \\neq %s, x \\neq -%s).$$'
                          % (a, b, c, str_px, q, a, b))
         

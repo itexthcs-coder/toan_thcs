@@ -138,7 +138,7 @@ def bt_dang8_p4_b3_c6_ds8(self):
                    'M &= \\dfrac{(x + %s)(x - %s)}{x(x - %s)} - \\dfrac{x \\cdot x}{x(x - %s)} + \\dfrac{%s}{x(x - %s)} \\\\'
                    '&= \\dfrac{(x^2 - %s) - x^2 + %s}{x(x - %s)} \\\\'
                    '&= \\dfrac{x^2 - %s - x^2 + %s}{x(x - %s)} = \\dfrac{0}{x(x - %s)} = 0.'
-                   '\\end{aligned}$$\\'
+                   '\\end{aligned}$$'
                    'Vậy giá trị của biểu thức $M$ luôn bằng $0$, không phụ thuộc vào giá trị của biến $x$ (với $x \\neq 0, x \\neq %s$).'
                    % (a, a, a, a, a, a, a, a, a2, a, a2, a2, a, a2, a2, a, a, a))
         

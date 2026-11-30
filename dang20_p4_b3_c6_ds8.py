@@ -157,7 +157,7 @@ def bt_dang20_p4_b3_c6_ds8(self):
                      '\\end{center}' % (dien_tich, tang_dai, giam_rong))
         
         noidungcauhoi = ('Một mảnh vườn hình chữ nhật $ABCD$ có diện tích bằng $%s\\text{ m}^2$ và chiều rộng là $x\\text{ (m)}$ ($x > %s$). Người ta mở rộng chiều dài mảnh vườn thêm $%s\\text{ m}$ và thu hẹp chiều rộng đi $%s\\text{ m}$ để làm lối đi, tạo thành một mảnh vườn mới (minh họa như hình vẽ).\\\\'
-                         '%s\\\\'
+                         '%s'
                          'a) Viết các phân thức biểu thị chiều dài ban đầu và chiều dài mới (sau khi mở rộng) của mảnh vườn.\\\\'
                          'b) Viết phân thức biểu thị tỉ số giữa chiều dài mới và chiều rộng mới của mảnh vườn, sau đó tính giá trị của tỉ số đó khi $x = %s$.'
                          % (dien_tich, giam_rong, tang_dai, giam_rong, tikz_hinh, x_val))
@@ -168,10 +168,10 @@ def bt_dang20_p4_b3_c6_ds8(self):
                    '$$\\dfrac{%s}{x} + %s = \\dfrac{%s}{x}\\text{ (m)}.$$\n'
                    '\\item Chiều rộng mới của mảnh vườn sau khi thu hẹp đi $%s\\text{ m}$ là $x - %s\\text{ (m)}$.\\\\'
                    'Phân thức biểu thị tỉ số giữa chiều dài mới và chiều rộng mới của mảnh vườn là:\\\\'
-                   '$$T = \\dfrac{%s}{x} : (x - %s) = \\dfrac{%s}{x(x - %s)}.$$\\\\'
+                   '$$T = \\dfrac{%s}{x} : (x - %s) = \\dfrac{%s}{x(x - %s)}.$$'
                    'Khi $x = %s$, chiều dài mới là $\\dfrac{%s}{%s} + %s = %s\\text{ (m)}$ và chiều rộng mới là $%s - %s = %s\\text{ (m)}$, do đó tỉ số cần tìm là:\\\\'
                    '$$T = \\dfrac{%s}{%s} = %s.$$\n'
-                   '\\end{enumEX} \n'
+                   '\\end{enumEX}'
                    % (dien_tich, tang_dai, dien_tich, tang_dai, tu_dai_moi,
                       giam_rong, giam_rong, tu_dai_moi, giam_rong, tu_dai_moi, giam_rong,
                       x_val, dien_tich, x_val, tang_dai, dai_moi, x_val, giam_rong, rong_moi,
