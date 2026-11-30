@@ -162,7 +162,7 @@ Chênh lệch số ngày dự đoán trong $%s$ ngày tới là: $%s \\cdot \\df
 
         dapan = '\\shortans[0]{$%s$}\n' % (str(kq_str))
 
-    content = ('\\begin{minipage}{\textwidth} \n' +
+    content = ('\\begin{minipage}{\\textwidth} \n' +
                '\\begin{ex}\n' +
                str(noidungcauhoi) + str(dapan) +
                '\\loigiai{ \n' + str(loigiai) + '}\n' +

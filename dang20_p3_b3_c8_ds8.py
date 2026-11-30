@@ -140,7 +140,7 @@ def bt_dang20_p3_b3_c8_ds8(self):
         kq_str = str(kq)
         val_raw_str = str(val_raw.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)).rstrip('0').rstrip('.').replace('.', ',')
 
-        noidungcauhoi = ('''Hai tổ kiểm tra chất lượng độc lập cùng kiểm tra một loại linh kiện điện tử, kết quả được ghi trong bảng sau:\\
+        noidungcauhoi = ('''Hai tổ kiểm tra chất lượng độc lập cùng kiểm tra một loại linh kiện điện tử, kết quả được ghi trong bảng sau:\\\\
 \\begin{center}
 \\begin{tabular}{|l|c|c|}
 \\hline

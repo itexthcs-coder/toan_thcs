@@ -148,7 +148,7 @@ Vậy nông trại cần gieo khoảng $%s$ hạt giống loại này.'''
 
         dapan = '\\shortans[0]{$%s$}\n' % (str(kq_str))
 
-    content = ('\\begin{minipage}{\textwidth} \n' +
+    content = ('\\begin{minipage}{\\textwidth} \n' +
                '\\begin{ex}\n' +
                str(noidungcauhoi) + str(dapan) +
                '\\loigiai{ \n' + str(loigiai) + '}\n' +
