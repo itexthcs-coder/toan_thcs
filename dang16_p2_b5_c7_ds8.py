@@ -205,7 +205,7 @@ def bt_dang16_p2_b5_c7_ds8(self):
         noidungcauhoi = ('''Một hãng taxi công nghệ áp dụng hai gói cước cho hành khách tính theo quãng đường di chuyển $x$ (km, $x > 0$) và tổng số tiền phải trả $y$ (nghìn đồng): \\
 \\begin{tabular}{|l|c|c|}
 \\hline
-\\textbf{Tên gói cước} & \textbf{Gói Tiêu chuẩn} & \textbf{Gói Tiết kiệm} \\
+\\textbf{Tên gói cước} & \\textbf{Gói Tiêu chuẩn} & \\textbf{Gói Tiết kiệm} \\
 \\hline
 \\textbf{Công thức tính cước} & $y = %dx + %d$ & $y = %dx + %d$ \\
 \\hline

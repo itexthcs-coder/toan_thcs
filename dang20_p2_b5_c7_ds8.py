@@ -208,7 +208,7 @@ def bt_dang20_p2_b5_c7_ds8(self):
         noidungcauhoi = ('''Trong một bài kiểm tra thực tế về thời lượng pin khi phát video liên tục ở độ sáng tối đa, phần trăm pin còn lại $y$ ($\\%%$) của hai chiếc điện thoại A và B sau $t$ (giờ) sử dụng được mô hình hóa gần đúng bởi các hàm số bậc nhất: \\
 \\begin{tabular}{|l|c|c|}
 \\hline
-\\textbf{Thiết bị} & \textbf{Điện thoại A} & \textbf{Điện thoại B} \\
+\\textbf{Thiết bị} & \\textbf{Điện thoại A} & \\textbf{Điện thoại B} \\
 \\hline
 \\textbf{Hàm số phần trăm pin} & $y_A = -%st + %d$ & $y_B = -%st + %d$ \\
 \\hline
