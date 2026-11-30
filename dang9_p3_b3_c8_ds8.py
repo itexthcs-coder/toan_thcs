@@ -120,7 +120,7 @@ from PyQt5.QtCore import Qt
 from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D
-
+from decimal import Decimal, ROUND_HALF_UP
 
 def bt_dang9_p3_b3_c8_ds8(self):
     # Dạng 9: Dự báo tỉ lệ hạt nảy mầm và tính lượng hạt giống cần gieo trồng
