@@ -184,8 +184,8 @@ def bt_dang18_p2_b2_c8_ds8(self):
     loigiai_th_1 = 'Hộp II có $%s + %s = %s$ phiếu, trong đó có $%s$ phiếu giảm giá $50\\%%$. \\\\ Vậy xác suất bốc được phiếu giảm giá $50\\%%$ ở Hộp II là $\\dfrac{%s}{%s} = %s$.' % (h2_50, h2_10, t2, h2_50, h2_50, t2, p2_dec)
     list_th_2 = [loigiai_th_1]
 
-    vd_da_1_d = '\\True Để có cơ hội nhận phiếu giảm giá $50\\%%$ cao hơn, khách hàng nên chọn Hộp I'
-    vd_da_1_s = 'Để có cơ hội nhận phiếu giảm giá $50\\%%$ cao hơn, khách hàng nên chọn Hộp II vì Hộp II có nhiều phiếu giảm giá $50\\%%$ hơn'
+    vd_da_1_d = '\\True Để có cơ hội nhận phiếu giảm giá $50\\%$ cao hơn, khách hàng nên chọn Hộp I'
+    vd_da_1_s = 'Để có cơ hội nhận phiếu giảm giá $50\\%$ cao hơn, khách hàng nên chọn Hộp II vì Hộp II có nhiều phiếu giảm giá $50\\%$ hơn'
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = 'Vì $%s > %s$ nên xác suất nhận phiếu giảm giá $50\\%%$ ở Hộp I cao hơn ở Hộp II. Do đó khách hàng nên chọn Hộp I.' % (p1_dec, p2_dec)
     list_vd_2 = [loigiai_vd_1]
