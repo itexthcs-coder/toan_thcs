@@ -177,8 +177,8 @@ def bt_dang4_p1_b3_c8_ds8(self):
         random.shuffle(list_1)
         
         str_val = str(val_dec.normalize()).replace('.', ',')
-        loigiai = ('Trong $%s$ lần quan sát ta thấy biến cố $E$ xảy ra $%s$ lần.\\'
-                   'Do đó, xác suất thực nghiệm của biến cố $E$ là $\\dfrac{%s}{%s} = %s = %s\\%%$.\\'
+        loigiai = ('Trong $%s$ lần quan sát ta thấy biến cố $E$ xảy ra $%s$ lần.\\\\'
+                   'Do đó, xác suất thực nghiệm của biến cố $E$ là $\\dfrac{%s}{%s} = %s = %s\\%%$.\\\\'
                    'Vậy xác suất của biến cố $E$ được ước lượng là $%s\\%%$.'
                    % (n, k, k, n, str_val, str_pct, str_pct))
 

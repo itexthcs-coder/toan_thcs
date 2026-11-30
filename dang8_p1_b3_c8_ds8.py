@@ -193,8 +193,8 @@ def bt_dang8_p1_b3_c8_ds8(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('Khi gieo một con xúc xắc cân đối và đồng chất, có $6$ kết quả có thể xảy ra là $1; 2; 3; 4; 5; 6$ và các kết quả này là đồng khả năng.\\'
-                   'Có $%s$ kết quả thuận lợi cho biến cố $E$ là: $%s$.\\'
+        loigiai = ('Khi gieo một con xúc xắc cân đối và đồng chất, có $6$ kết quả có thể xảy ra là $1; 2; 3; 4; 5; 6$ và các kết quả này là đồng khả năng.\\\\'
+                   'Có $%s$ kết quả thuận lợi cho biến cố $E$ là: $%s$.\\\\'
                    'Vậy xác suất của biến cố $E$ là $P(E) = \\dfrac{%s}{6} = %s$.'
                    % (so_tl, str_tl, so_tl, latex(ps_dung)))
 

@@ -176,9 +176,9 @@ def bt_dang17_p1_b3_c8_ds8(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('Trong hộp có $%s$ quả bóng nên có $%s$ kết quả có thể và các kết quả này là đồng khả năng.\\'
-                   'Số quả bóng không có màu trắng (gồm bóng màu cam và bóng màu xanh) là $%s - %s = %s$ (quả).\\'
-                   'Do đó có $%s$ kết quả thuận lợi cho biến cố $E$.\\'
+        loigiai = ('Trong hộp có $%s$ quả bóng nên có $%s$ kết quả có thể và các kết quả này là đồng khả năng.\\\\'
+                   'Số quả bóng không có màu trắng (gồm bóng màu cam và bóng màu xanh) là $%s - %s = %s$ (quả).\\\\'
+                   'Do đó có $%s$ kết quả thuận lợi cho biến cố $E$.\\\\'
                    'Vậy xác suất của biến cố $E$ là $P(E) = \\dfrac{%s}{%s} = %s$.'
                    % (tong, tong, tong, trang, k_khong_trang, k_khong_trang, k_khong_trang, tong, latex(ps_dung)))
 

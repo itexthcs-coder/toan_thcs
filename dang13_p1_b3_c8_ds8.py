@@ -178,8 +178,8 @@ def bt_dang13_p1_b3_c8_ds8(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('Số khách hàng thanh toán bằng tiền mặt là $%s - %s = %s$ (khách hàng).\\'
-                   'Xác suất thực nghiệm của biến cố $E$ là $\\dfrac{%s}{%s} = %s$.\\'
+        loigiai = ('Số khách hàng thanh toán bằng tiền mặt là $%s - %s = %s$ (khách hàng).\\\\'
+                   'Xác suất thực nghiệm của biến cố $E$ là $\\dfrac{%s}{%s} = %s$.\\\\'
                    'Vậy xác suất của biến cố $E$ được ước lượng là $%s$.'
                    % (n, k_ck, k_tm, k_tm, n, str_tm, str_tm))
 

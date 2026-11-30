@@ -176,8 +176,8 @@ def bt_dang9_p1_b3_c8_ds8(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('Trong $%s$ người được theo dõi sau tiêm có $%s$ trường hợp có phản ứng sốt nhẹ.\\'
-                   'Do đó, xác suất thực nghiệm của biến cố $E$ là $\\dfrac{%s}{%s} = %s$.\\'
+        loigiai = ('Trong $%s$ người được theo dõi sau tiêm có $%s$ trường hợp có phản ứng sốt nhẹ.\\\\'
+                   'Do đó, xác suất thực nghiệm của biến cố $E$ là $\\dfrac{%s}{%s} = %s$.\\\\'
                    'Vậy xác suất của biến cố $E$ được ước lượng là $%s$.'
                    % (n, k, k, n, str_dung, str_dung))
 

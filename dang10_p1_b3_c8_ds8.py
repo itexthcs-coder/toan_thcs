@@ -170,8 +170,8 @@ def bt_dang10_p1_b3_c8_ds8(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('Các số tự nhiên có một chữ số lớn hơn $0$ gồm $9$ số: $1; 2; 3; 4; 5; 6; 7; 8; 9$.\\'
-                   'Trong các số trên, các số %s là: $%s$.\\'
+        loigiai = ('Các số tự nhiên có một chữ số lớn hơn $0$ gồm $9$ số: $1; 2; 3; 4; 5; 6; 7; 8; 9$.\\\\'
+                   'Trong các số trên, các số %s là: $%s$.\\\\'
                    'Vậy có $%s$ kết quả thuận lợi cho biến cố $E$.'
                    % (ten_loai, str_ds, so_tl))
 

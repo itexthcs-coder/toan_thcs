@@ -183,8 +183,8 @@ def bt_dang11_p1_b3_c8_ds8(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('Tổng số học sinh lớp 8A là $%s + %s + %s + %s + %s = %s$ (học sinh).\\'
-                   'Số học sinh đọc ít nhất $3$ quyển sách (gồm các bạn đọc $3$ quyển và từ $4$ quyển trở lên) là $%s + %s = %s$ (học sinh).\\'
+        loigiai = ('Tổng số học sinh lớp 8A là $%s + %s + %s + %s + %s = %s$ (học sinh).\\\\'
+                   'Số học sinh đọc ít nhất $3$ quyển sách (gồm các bạn đọc $3$ quyển và từ $4$ quyển trở lên) là $%s + %s = %s$ (học sinh).\\\\'
                    'Vậy xác suất thực nghiệm của biến cố $E$ là $\\dfrac{%s}{%s} = %s$.'
                    % (s0, s1, s2, s3, s4, tong, s3, s4, k_dung, k_dung, tong, latex(ps_dung)))
 

@@ -183,8 +183,8 @@ def bt_dang14_p1_b3_c8_ds8(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('Tổng số ly trà sữa cửa hàng đã bán ra trong buổi sáng là $%s + %s + %s + %s + %s = %s$ (ly).\\'
-                   'Số ly có mức đường từ $30\\%%$ đến $70\\%%$ là $%s + %s + %s = %s$ (ly).\\'
+        loigiai = ('Tổng số ly trà sữa cửa hàng đã bán ra trong buổi sáng là $%s + %s + %s + %s + %s = %s$ (ly).\\\\'
+                   'Số ly có mức đường từ $30\\%%$ đến $70\\%%$ là $%s + %s + %s = %s$ (ly).\\\\'
                    'Vậy xác suất thực nghiệm của biến cố $E$ là $\\dfrac{%s}{%s} = %s$.'
                    % (m0, m30, m50, m70, m100, tong, m30, m50, m70, k_dung, k_dung, tong, latex(ps_dung)))
 

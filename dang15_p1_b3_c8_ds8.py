@@ -194,8 +194,8 @@ def bt_dang15_p1_b3_c8_ds8(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('Trong các kết quả tổng số chấm từ $2$ đến $12$, các số nguyên tố gồm: $2; 3; 5; 7; 11$.\\'
-                   'Số lần xuất hiện tổng số chấm là số nguyên tố trong $100$ lần gieo là $%s + %s + %s + %s + %s = %s$ (lần).\\'
+        loigiai = ('Trong các kết quả tổng số chấm từ $2$ đến $12$, các số nguyên tố gồm: $2; 3; 5; 7; 11$.\\\\'
+                   'Số lần xuất hiện tổng số chấm là số nguyên tố trong $100$ lần gieo là $%s + %s + %s + %s + %s = %s$ (lần).\\\\'
                    'Vậy xác suất thực nghiệm của biến cố $E$ là $\\dfrac{%s}{100} = %s$.'
                    % (f2, f3, f5, f7, f11, k_nt, k_nt, str_nt))
 

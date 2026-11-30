@@ -164,7 +164,7 @@ def bt_dang1_p1_b3_c8_ds8(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('Giả sử trong $%s$ lần thực nghiệm hoặc $%s$ lần theo dõi (quan sát) một hiện tượng ta thấy biến cố $%s$ xảy ra $%s$ lần.\\'
+        loigiai = ('Giả sử trong $%s$ lần thực nghiệm hoặc $%s$ lần theo dõi (quan sát) một hiện tượng ta thấy biến cố $%s$ xảy ra $%s$ lần.\\\\'
                    'Khi đó xác suất thực nghiệm của biến cố $%s$ bằng $\\dfrac{%s}{%s}$, tức là bằng tỉ số giữa số lần xuất hiện biến cố $%s$ và số lần thực hiện thực nghiệm hoặc theo dõi hiện tượng đó.'
                    % (bien_n, bien_n, bien_E, bien_k, bien_E, bien_k, bien_n, bien_E))
 

@@ -185,7 +185,7 @@ def bt_dang12_p1_b3_c8_ds8(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('Trong $%s$ ngày theo dõi, số ngày có nhiều nhất $20$ lượt xe qua trạm (gồm các ngày có từ $0$ đến $10$ lượt xe và từ $11$ đến $20$ lượt xe) là $%s + %s = %s$ (ngày).\\'
+        loigiai = ('Trong $%s$ ngày theo dõi, số ngày có nhiều nhất $20$ lượt xe qua trạm (gồm các ngày có từ $0$ đến $10$ lượt xe và từ $11$ đến $20$ lượt xe) là $%s + %s = %s$ (ngày).\\\\'
                    'Vậy xác suất thực nghiệm của biến cố $E$ là $\\dfrac{%s}{%s} = %s$.'
                    % (n, c1, c2, k_dung, k_dung, n, latex(ps_dung)))
 

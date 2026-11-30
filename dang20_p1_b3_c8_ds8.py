@@ -187,8 +187,8 @@ def bt_dang20_p1_b3_c8_ds8(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('Xác suất thực nghiệm linh kiện bị lỗi của xưởng A là $\\dfrac{%s}{%s} = %s\\%%$.\\'
-                   'Xác suất thực nghiệm linh kiện bị lỗi của xưởng B là $\\dfrac{%s}{%s} = %s\\%%$.\\'
+        loigiai = ('Xác suất thực nghiệm linh kiện bị lỗi của xưởng A là $\\dfrac{%s}{%s} = %s\\%%$.\\\\'
+                   'Xác suất thực nghiệm linh kiện bị lỗi của xưởng B là $\\dfrac{%s}{%s} = %s\\%%$.\\\\'
                    'Vì $%s\\%% > %s\\%%$ nên xác suất thực nghiệm linh kiện bị lỗi của xưởng B cao hơn xưởng A.'
                    % (kA, nA, str_pctA, kB, nB, str_pctB, str_pctB, str_pctA))
 

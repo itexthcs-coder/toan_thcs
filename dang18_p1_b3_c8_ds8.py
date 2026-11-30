@@ -174,10 +174,10 @@ def bt_dang18_p1_b3_c8_ds8(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('Các số tự nhiên có hai chữ số nhỏ hơn $%s$ là $10; 11; 12; \\dots; %s$.\\'
-                   'Số các kết quả có thể xảy ra là $(%s - 10) : 1 + 1 = %s$ (kết quả) và các kết quả này là đồng khả năng.\\'
-                   'Trong các số trên, các số chính phương gồm: $%s$.\\'
-                   'Do đó có $%s$ kết quả thuận lợi cho biến cố $E$.\\'
+        loigiai = ('Các số tự nhiên có hai chữ số nhỏ hơn $%s$ là $10; 11; 12; \\dots; %s$.\\\\'
+                   'Số các kết quả có thể xảy ra là $(%s - 10) : 1 + 1 = %s$ (kết quả) và các kết quả này là đồng khả năng.\\\\'
+                   'Trong các số trên, các số chính phương gồm: $%s$.\\\\'
+                   'Do đó có $%s$ kết quả thuận lợi cho biến cố $E$.\\\\'
                    'Vậy xác suất của biến cố $E$ là $P(E) = \\dfrac{%s}{%s} = %s$.'
                    % (gioi_han, gioi_han - 1, gioi_han - 1, tong, str_cp, so_cp, so_cp, tong, latex(ps_dung)))
 

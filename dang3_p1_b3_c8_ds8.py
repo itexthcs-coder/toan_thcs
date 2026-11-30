@@ -184,7 +184,7 @@ def bt_dang3_p1_b3_c8_ds8(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('Trong $n = %s$ lần tung đồng xu, ta thấy biến cố “Xuất hiện mặt sấp”'' xảy ra $k = %s$ lần.\\'
+        loigiai = ('Trong $n = %s$ lần tung đồng xu, ta thấy biến cố “Xuất hiện mặt sấp”'' xảy ra $k = %s$ lần.\\\\'
                    'Vậy xác suất thực nghiệm của biến cố “Xuất hiện mặt sấp”'' là $\\dfrac{%s}{%s} = %s$.'
                    % (n, k_sap, k_sap, n, latex(ps_dung)))
 

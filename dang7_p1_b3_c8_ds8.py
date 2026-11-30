@@ -185,9 +185,9 @@ def bt_dang7_p1_b3_c8_ds8(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('Tổng số viên bi trong túi là $%s + %s + %s = %s$ (viên).\\'
-                   'Do các viên bi có kích thước và khối lượng giống hệt nhau nên khả năng được chọn của mỗi viên bi là như nhau.\\'
-                   'Có $%s$ viên bi màu đỏ nên có $%s$ kết quả thuận lợi cho biến cố $E$.\\'
+        loigiai = ('Tổng số viên bi trong túi là $%s + %s + %s = %s$ (viên).\\\\'
+                   'Do các viên bi có kích thước và khối lượng giống hệt nhau nên khả năng được chọn của mỗi viên bi là như nhau.\\\\'
+                   'Có $%s$ viên bi màu đỏ nên có $%s$ kết quả thuận lợi cho biến cố $E$.\\\\'
                    'Vậy xác suất của biến cố $E$ là $P(E) = \\dfrac{%s}{%s} = %s$.'
                    % (xanh, do, vang, tong, do, do, do, tong, latex(ps_dung)))
 

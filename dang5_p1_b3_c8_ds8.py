@@ -181,7 +181,7 @@ def bt_dang5_p1_b3_c8_ds8(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('Trong $%s$ ngày theo dõi có $%s$ ngày mưa rào, tức là biến cố $E$ xảy ra $%s$ lần.\\'
+        loigiai = ('Trong $%s$ ngày theo dõi có $%s$ ngày mưa rào, tức là biến cố $E$ xảy ra $%s$ lần.\\\\'
                    'Vậy xác suất thực nghiệm của biến cố $E$ là $\\dfrac{%s}{%s} = %s$.'
                    % (n, d_mua, d_mua, d_mua, n, latex(ps_dung)))
 

@@ -185,8 +185,8 @@ def bt_dang19_p1_b3_c8_ds8(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('Số bạn nữ chưa biết lập trình Python là $%s - %s = %s$ (bạn).\\'
-                   'Chọn ngẫu nhiên $1$ thành viên trong $%s$ thành viên của câu lạc bộ nên có $%s$ kết quả có thể đồng khả năng, trong đó có $%s$ kết quả thuận lợi cho biến cố cần tìm.\\'
+        loigiai = ('Số bạn nữ chưa biết lập trình Python là $%s - %s = %s$ (bạn).\\\\'
+                   'Chọn ngẫu nhiên $1$ thành viên trong $%s$ thành viên của câu lạc bộ nên có $%s$ kết quả có thể đồng khả năng, trong đó có $%s$ kết quả thuận lợi cho biến cố cần tìm.\\\\'
                    'Vậy xác suất để chọn được một bạn nữ chưa biết lập trình Python là $\\dfrac{%s}{%s} = %s$.'
                    % (nu, nu_biet, nu_chua, tong, tong, nu_chua, nu_chua, tong, latex(ps_dung)))
 

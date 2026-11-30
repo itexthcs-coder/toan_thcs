@@ -191,9 +191,9 @@ def bt_dang16_p1_b3_c8_ds8(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('Có $12$ kết quả có thể là $1; 2; 3; \\dots; 12$ và các kết quả này là đồng khả năng.\\'
-                   'Trong các số từ $1$ đến $12$, các số là bội của $%s$ hoặc bội của $%s$ gồm: $%s$ (lưu ý không đếm lặp các số vừa là bội của $%s$ vừa là bội của $%s$).\\'
-                   'Do đó có $%s$ kết quả thuận lợi cho biến cố $E$.\\'
+        loigiai = ('Có $12$ kết quả có thể là $1; 2; 3; \\dots; 12$ và các kết quả này là đồng khả năng.\\\\'
+                   'Trong các số từ $1$ đến $12$, các số là bội của $%s$ hoặc bội của $%s$ gồm: $%s$ (lưu ý không đếm lặp các số vừa là bội của $%s$ vừa là bội của $%s$).\\\\'
+                   'Do đó có $%s$ kết quả thuận lợi cho biến cố $E$.\\\\'
                    'Vậy xác suất của biến cố $E$ là $P(E) = \\dfrac{%s}{12} = %s$.'
                    % (b1, b2, str_tl, b1, b2, so_tl, so_tl, latex(ps_dung)))
 
