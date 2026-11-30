@@ -128,73 +128,82 @@ def bt_dang4_p4_b3_c8_ds8(self):
     dang = random.choice(lisdang)
     
     if dang == '1':
-        def fmt_int(n):
-            return '{:,}'.format(int(n)).replace(',', '\\,')
-        
-        def fmt_dec(val, places=None):
-            if places is not None:
-                d = Decimal(str(val)).quantize(Decimal(places), rounding=ROUND_HALF_UP)
-                s = format(d, 'f')
-            else:
-                s = str(val)
-            return s.replace('.', ',')
-        
-        def round_int(val):
-            return int(Decimal(str(val)).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
-        
-        def round_ten(val):
-            return int(Decimal(str(val)).quantize(Decimal('1E1'), rounding=ROUND_HALF_UP))
-        nam_b = random.choice([60, 65, 70])
-        nu_b = random.choice([50, 55, 60])
-        nam_t = random.choice([35, 40, 45])
-        nu_t = random.choice([30, 35, 40])
-        nam_n = random.choice([70, 75, 80])
-        nu_n = random.choice([55, 60, 65])
-        
-        hl_nam_b = nam_b - random.choice([10, 12, 15])
-        hl_nu_b = nu_b - random.choice([9, 11, 12])
-        hl_nam_t = nam_t - random.choice([8, 10, 12])
-        hl_nu_t = nu_t - random.choice([6, 7, 8])
-        hl_nam_n = nam_n - random.choice([12, 14, 15])
-        hl_nu_n = nu_n - random.choice([10, 12, 14])
-        
-        tot_nam = nam_b + nam_t + nam_n
-        tot_nu = nu_b + nu_t + nu_n
-        tot_hl_nam = hl_nam_b + hl_nam_t + hl_nam_n
-        tot_hl_nu = hl_nu_b + hl_nu_t + hl_nu_n
-        
-        tot_nv = tot_nam + tot_nu
-        tot_hl = tot_hl_nam + tot_hl_nu
-        
-        tot_trung = nam_t + nu_t
-        hl_trung = hl_nam_t + hl_nu_t
-        khl_trung = tot_trung - hl_trung
-        
-        frac_e = Fraction(khl_trung, tot_trung)
-        p_e_str = fmt_dec(Decimal(khl_trung) / Decimal(tot_trung), '0.001')
-        
-        n_moi = random.choice([200, 220, 250, 280])
-        du_doan_hl = round_int(Decimal(n_moi) * Decimal(tot_hl) / Decimal(tot_nv))
-        
-        noidungcauhoi = ('''Công ty công nghệ X khảo sát mức độ hài lòng về môi trường làm việc của toàn bộ nhân viên tại 3 chi nhánh Bắc, Trung, Nam. Bảng thống kê dưới đây bị mờ một số ô dữ liệu:\\\\
+        while True:
+            nam_b = random.choice([60, 65, 70])
+            nu_b = random.choice([50, 55, 60])
+            nam_t = random.choice([35, 40, 45])
+            nu_t = random.choice([30, 35, 40])
+            nam_n = random.choice([70, 75, 80])
+            nu_n = random.choice([55, 60, 65])
+            
+            hl_nam_b = nam_b - random.choice([10, 12, 15])
+            hl_nu_b = nu_b - random.choice([9, 11, 12])
+            hl_nam_t = nam_t - random.choice([8, 10, 12])
+            hl_nu_t = nu_t - random.choice([6, 7, 8])
+            hl_nam_n = nam_n - random.choice([12, 14, 15])
+            hl_nu_n = nu_n - random.choice([10, 12, 14])
+            
+            tot_nam = nam_b + nam_t + nam_n
+            tot_nu = nu_b + nu_t + nu_n
+            tot_hl_nam = hl_nam_b + hl_nam_t + hl_nam_n
+            tot_hl_nu = hl_nu_b + hl_nu_t + hl_nu_n
+            
+            tot_nv = tot_nam + tot_nu
+            tot_hl = tot_hl_nam + tot_hl_nu
+            
+            tot_trung = nam_t + nu_t
+            hl_trung = hl_nam_t + hl_nu_t
+            khl_trung = tot_trung - hl_trung
+            
+            n_moi = random.choice([200, 220, 250, 280])
+            
+            # Tính toán chính xác bằng Decimal
+            val_p_e = Decimal(khl_trung) / Decimal(tot_trung)
+            p_e_round = val_p_e.quantize(Decimal('0.001'), rounding=ROUND_HALF_UP)
+            
+            val_du_doan = Decimal(n_moi * tot_hl) / Decimal(tot_nv)
+            du_doan_hl = val_du_doan.quantize(Decimal('1'), rounding=ROUND_HALF_UP)
+            
+            # Tránh trường hợp phần thập phân của dự đoán quá sát 0.5
+            phan_le_dd = abs(val_du_doan - int(val_du_doan))
+            if phan_le_dd == 0 or abs(phan_le_dd - Decimal('0.5')) > Decimal('0.02'):
+                break
+
+        # Xử lý hiển thị chuẩn dấu (= hay \approx) cho ý b
+        if val_p_e == p_e_round:
+            p_e_str = str(p_e_round).rstrip('0').rstrip('.').replace('.', ',')
+            bieu_thuc_b = f"= {p_e_str}"
+        else:
+            p_e_str = format(p_e_round, 'f').replace('.', ',')
+            bieu_thuc_b = f"\\approx {p_e_str}"
+
+        # Xử lý hiển thị chuẩn dấu (= hay \approx) cho ý c
+        du_doan_str = str(du_doan_hl)
+        if val_du_doan == du_doan_hl:
+            bieu_thuc_c = f"= {du_doan_str}"
+        else:
+            val_dd_2tp = str(val_du_doan.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)).replace('.', ',')
+            bieu_thuc_c = f"\\approx {val_dd_2tp} \\approx {du_doan_str}"
+
+        noidungcauhoi = ('''Công ty công nghệ X khảo sát mức độ hài lòng về môi trường làm việc của toàn bộ nhân viên tại $3$ chi nhánh Bắc, Trung, Nam. Bảng thống kê dưới đây bị mờ một số ô dữ liệu:\\\\
 \\begin{center}
 \\begin{tabular}{|l|c|c|c|c|}
 \\hline
 Chi nhánh & Số nhân viên Nam & Số nhân viên Nữ & Số Nam hài lòng & Số Nữ hài lòng \\\\
 \\hline
-Miền Bắc & $%s$ & $%s$ & $%s$ & $%s$ \\\\
+Miền Bắc & $\%s$ & $\%s$ & $\%s$ & $\%s$ \\\\
 \\hline
-Miền Trung & $%s$ & $?$ & $?$ & $%s$ \\\\
+Miền Trung & $\%s$ & $?$ & $?$ & $\%s$ \\\\
 \\hline
-Miền Nam & $%s$ & $%s$ & $%s$ & $%s$ \\\\
+Miền Nam & $\%s$ & $\%s$ & $\%s$ & $\%s$ \\\\
 \\hline
-Tổng cộng & $%s$ & $%s$ & $%s$ & $%s$ \\\\
+Tổng cộng & $\%s$ & $\%s$ & $\%s$ & $\%s$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}
 a) Tìm các giá trị còn thiếu trong bảng trên.\\\\
-b) Chọn ngẫu nhiên một nhân viên ở chi nhánh Miền Trung, hãy ước lượng xác suất của biến cố $E$: "Nhân viên được chọn không hài lòng với môi trường làm việc" (làm tròn đến hàng phần nghìn).\\\\
-c) Nếu công ty tuyển dụng thêm $%s$ nhân viên mới theo đúng cơ cấu hiện tại, dự đoán có bao nhiêu nhân viên mới sẽ hài lòng với môi trường làm việc?'''
+b) Chọn ngẫu nhiên một nhân viên ở chi nhánh Miền Trung, hãy ước lượng xác suất của biến cố $E$: ``Nhân viên được chọn không hài lòng với môi trường làm việc'' (làm tròn kết quả đến hàng phần nghìn).\\\\
+c) Nếu công ty tuyển dụng thêm $%s$ nhân viên mới theo đúng cơ cấu hiện tại, dự đoán có bao nhiêu nhân viên mới sẽ hài lòng với môi trường làm việc (làm tròn kết quả đến hàng đơn vị)?'''
                          % (nam_b, nu_b, hl_nam_b, hl_nu_b,
                             nam_t, hl_nu_t,
                             nam_n, nu_n, hl_nam_n, hl_nu_n,
@@ -207,29 +216,28 @@ Số nhân viên Nam hài lòng ở chi nhánh Miền Trung là: $%s - (%s + %s)
 \\item Tổng số nhân viên ở chi nhánh Miền Trung là: $%s + %s = %s$ (nhân viên).\\\\
 Số nhân viên hài lòng ở chi nhánh Miền Trung là: $%s + %s = %s$ (nhân viên).\\\\
 Suy ra số nhân viên không hài lòng ở chi nhánh Miền Trung là: $%s - %s = %s$ (nhân viên).\\\\
-Xác suất thực nghiệm của biến cố $E$ là $\\dfrac{%s}{%s} \\approx %s$.\\\\
+Xác suất thực nghiệm của biến cố $E$ là $\\dfrac{%s}{%s} %s$.\\\\
 Vậy xác suất của biến cố $E$ được ước lượng là $%s$.
 \\item Tổng số nhân viên hiện tại của công ty là: $%s + %s = %s$ (nhân viên).\\\\
 Tổng số nhân viên hài lòng hiện tại của công ty là: $%s + %s = %s$ (nhân viên).\\\\
 Xác suất một nhân viên bất kì của công ty hài lòng với môi trường làm việc được ước lượng là $\\dfrac{%s}{%s}$.\\\\
-Nếu công ty tuyển dụng thêm $%s$ nhân viên mới, số nhân viên mới dự đoán sẽ hài lòng là: $%s \\cdot \\dfrac{%s}{%s} \\approx %s$ (nhân viên).
+Nếu công ty tuyển dụng thêm $%s$ nhân viên mới, số nhân viên mới dự đoán sẽ hài lòng là: $%s \\cdot \\dfrac{%s}{%s} %s$ (nhân viên).
 \\end{enumEX}'''
                    % (tot_nu, nu_b, nu_n, nu_t,
                       tot_hl_nam, hl_nam_b, hl_nam_n, hl_nam_t,
                       nam_t, nu_t, tot_trung,
                       hl_nam_t, hl_nu_t, hl_trung,
                       tot_trung, hl_trung, khl_trung,
-                      khl_trung, tot_trung, p_e_str, p_e_str,
+                      khl_trung, tot_trung, bieu_thuc_b, p_e_str,
                       tot_nam, tot_nu, tot_nv,
                       tot_hl_nam, tot_hl_nu, tot_hl,
                       tot_hl, tot_nv,
-                      n_moi, n_moi, tot_hl, tot_nv, du_doan_hl))
+                      n_moi, n_moi, tot_hl, tot_nv, bieu_thuc_c))
 
-    
     # Xuất câu tự luận
-    content = ('\\begin{minipage}{\\textwidth} \n' +
+    content = ('\\begin{minipage}{\\textwidth}\n' +
                '\\begin{ex}\n' +
                str(noidungcauhoi) + '\n\\loigiai{\n' +
                str(loigiai) + '\n}\n' +
-               '\\end{ex}\n \\end{minipage} \n\n')
+               '\\end{ex}\n\\end{minipage}\n\n')
     return content

@@ -131,69 +131,63 @@ def bt_dang3_p4_b3_c8_ds8(self):
         def fmt_int(n):
             return '{:,}'.format(int(n)).replace(',', '\\,')
         
-        def fmt_dec(val, places=None):
-            if places is not None:
-                d = Decimal(str(val)).quantize(Decimal(places), rounding=ROUND_HALF_UP)
-                s = format(d, 'f')
+        while True:
+            n1 = random.choice([400, 500])
+            if n1 == 400:
+                c1 = random.choice([80, 84, 92, 96])
+                c3 = random.choice([68, 72, 76, 80])
+                c4 = random.choice([20, 24, 28, 32])
+                c2 = n1 - c1 - c3 - c4
+                n2 = random.choice([1200, 1250, 1500, 1600])
             else:
-                s = str(val)
-            return s.replace('.', ',')
-        
-        def round_int(val):
-            return int(Decimal(str(val)).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
-        
-        def round_ten(val):
-            return int(Decimal(str(val)).quantize(Decimal('1E1'), rounding=ROUND_HALF_UP))
-        n1 = random.choice([400, 500])
-        if n1 == 400:
-            c1 = random.choice([80, 84, 92, 96])
-            c3 = random.choice([68, 72, 76, 80])
-            c4 = random.choice([20, 24, 28, 32])
-            c2 = n1 - c1 - c3 - c4
-            n2 = random.choice([1200, 1250, 1500, 1600])
-        else:
-            c1 = random.choice([105, 115, 125, 130])
-            c3 = random.choice([85, 90, 95, 100])
-            c4 = random.choice([25, 30, 35, 40])
-            c2 = n1 - c1 - c3 - c4
-            n2 = random.choice([1400, 1600, 1800, 2000])
-        
-        voucher = random.choice([15000, 20000, 25000, 30000])
-        k_tre = c3 + c4
-        p_dec = Decimal(k_tre) / Decimal(n1)
-        p_str = fmt_dec(p_dec)
-        so_don_tre = round_int(Decimal(n2) * p_dec)
+                c1 = random.choice([105, 115, 125, 130])
+                c3 = random.choice([85, 90, 95, 100])
+                c4 = random.choice([25, 30, 35, 40])
+                c2 = n1 - c1 - c3 - c4
+                n2 = random.choice([1400, 1600, 1800, 2000])
+            
+            voucher = random.choice([15000, 20000, 25000, 30000])
+            k_tre = c3 + c4
+            p_dec = Decimal(k_tre) / Decimal(n1)
+            val_don_tre = Decimal(n2) * p_dec
+            so_don_tre = val_don_tre.quantize(Decimal('1'), rounding=ROUND_HALF_UP)
+            
+            # Đảm bảo số đơn trễ ra số nguyên chẵn đẹp để nhân tiền không gây tranh cãi làm tròn
+            if val_don_tre == so_don_tre:
+                so_don_tre = int(so_don_tre)
+                break
+
+        p_str = str(p_dec.normalize()).replace('.', ',')
         tong_tien = so_don_tre * voucher
         
-        noidungcauhoi = ('''Một kho vận theo dõi thời gian giao hàng của $%s$ đơn hàng nội thành trong tuần đầu tiên của tháng và thu được bảng số liệu sau:\\\\
+        noidungcauhoi = ('''Một kho vận theo dõi thời gian giao hàng của $\%s$ đơn hàng nội thành trong tuần đầu tiên của tháng và thu được bảng số liệu sau:\\\\
 \\begin{center}
 \\begin{tabular}{|l|c|c|c|c|}
 \\hline
 Thời gian giao (phút) & Dưới $20$ & Từ $20$ đến $30$ & Từ $31$ đến $45$ & Trên $45$ \\\\
 \\hline
-Số đơn hàng & $%s$ & $%s$ & $%s$ & $%s$ \\\\
+Số đơn hàng & $\%s$ & $\%s$ & $\%s$ & $\%s$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}
-Theo cam kết với khách hàng, mọi đơn hàng giao quá $30$ phút sẽ được tặng mã giảm giá $%s$ đồng. Nếu tuần tiếp theo kho vận xử lý $%s$ đơn hàng nội thành, hãy dự đoán số tiền mã giảm giá mà kho vận phải chi trả.'''
-                         % (fmt_int(n1), c1, c2, c3, c4, fmt_int(voucher), fmt_int(n2)))
+Theo cam kết với khách hàng, mọi đơn hàng giao quá $30$ phút sẽ được tặng mã giảm giá $\%s$ đồng. Nếu tuần tiếp theo kho vận xử lý $\%s$ đơn hàng nội thành, hãy dự đoán số tiền mã giảm giá mà kho vận phải chi trả.'''
+                         % (fmt_int(n1), fmt_int(c1), fmt_int(c2), fmt_int(c3), fmt_int(c4), fmt_int(voucher), fmt_int(n2)))
         
-        loigiai = ('''Gọi $E$ là biến cố "Đơn hàng nội thành được giao quá $30$ phút".\\\\
+        loigiai = ('''Gọi $E$ là biến cố ``Đơn hàng nội thành được giao quá $30$ phút''.\\\\
 Trong $%s$ đơn hàng được theo dõi, số đơn hàng giao quá $30$ phút (gồm từ $31$ đến $45$ phút và trên $45$ phút) là: $%s + %s = %s$ (đơn hàng).\\\\
 Xác suất thực nghiệm của biến cố $E$ là $\\dfrac{%s}{%s} = %s$.\\\\
 Do đó, xác suất một đơn hàng giao quá $30$ phút được ước lượng là $P(E) \\approx %s$.\\\\
 Nếu tuần tiếp theo kho vận xử lý $%s$ đơn hàng nội thành, số đơn hàng giao quá $30$ phút được dự đoán là: $%s \\cdot %s = %s$ (đơn hàng).\\\\
 Vậy số tiền mã giảm giá mà kho vận phải chi trả dự đoán là: $%s \\cdot %s = %s$ (đồng).'''
-                   % (fmt_int(n1), c3, c4, k_tre,
-                      k_tre, fmt_int(n1), p_str, p_str,
+                   % (fmt_int(n1), fmt_int(c3), fmt_int(c4), fmt_int(k_tre),
+                      fmt_int(k_tre), fmt_int(n1), p_str, p_str,
                       fmt_int(n2), fmt_int(n2), p_str, fmt_int(so_don_tre),
                       fmt_int(so_don_tre), fmt_int(voucher), fmt_int(tong_tien)))
 
-    
     # Xuất câu tự luận
-    content = ('\\begin{minipage}{\\textwidth} \n' +
+    content = ('\\begin{minipage}{\\textwidth}\n' +
                '\\begin{ex}\n' +
                str(noidungcauhoi) + '\n\\loigiai{\n' +
                str(loigiai) + '\n}\n' +
-               '\\end{ex}\n \\end{minipage} \n\n')
+               '\\end{ex}\n\\end{minipage}\n\n')
     return content

@@ -128,40 +128,30 @@ def bt_dang19_p4_b3_c8_ds8(self):
     dang = random.choice(lisdang)
     
     if dang == '1':
-        def fmt_int(n):
-            return '{:,}'.format(int(n)).replace(',', '\\,')
-        
-        def fmt_dec(val, places=None):
-            if places is not None:
-                d = Decimal(str(val)).quantize(Decimal(places), rounding=ROUND_HALF_UP)
-                s = format(d, 'f')
+        while True:
+            n_tung = random.choice([160, 200])
+            if n_tung == 160:
+                s0 = random.choice([18, 19, 21])
+                s1 = random.choice([58, 61, 62])
+                s2 = random.choice([58, 62])
+                s3 = n_tung - s0 - s1 - s2
             else:
-                s = str(val)
-            return s.replace('.', ',')
-        
-        def round_int(val):
-            return int(Decimal(str(val)).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
-        
-        def round_ten(val):
-            return int(Decimal(str(val)).quantize(Decimal('1E1'), rounding=ROUND_HALF_UP))
-        n_tung = random.choice([160, 200])
-        if n_tung == 160:
-            s0 = random.choice([18, 19, 21])
-            s1 = random.choice([58, 61, 62])
-            s2 = random.choice([58, 62])
-            s3 = n_tung - s0 - s1 - s2
-        else:
-            s0 = random.choice([23, 24, 26])
-            s1 = random.choice([74, 76, 77])
-            s2 = random.choice([73, 74, 76])
-            s3 = n_tung - s0 - s1 - s2
+                s0 = random.choice([23, 24, 26])
+                s1 = random.choice([74, 76, 77])
+                s2 = random.choice([73, 74, 76])
+                s3 = n_tung - s0 - s1 - s2
+                
+            k_g = s2 + s3
+            p_tn = Decimal(k_g) / Decimal(n_tung)
+            p_lt = Decimal('0.5')
+            chenh_lech = abs(p_tn - p_lt)
             
-        k_g = s2 + s3
-        p_tn = Decimal(k_g) / Decimal(n_tung)
-        p_tn_str = fmt_dec(p_tn)
-        p_lt = Decimal('0.5')
-        chenh_lech = abs(p_tn - p_lt)
-        chenh_lech_str = fmt_dec(chenh_lech)
+            # Tránh trường hợp xác suất thực nghiệm trùng khít 0,5 khiến độ chênh lệch bằng 0
+            if chenh_lech > 0:
+                break
+
+        p_tn_str = str(p_tn.normalize()).replace('.', ',')
+        chenh_lech_str = str(chenh_lech.normalize()).replace('.', ',')
         
         noidungcauhoi = ('''Bạn Minh tung đồng thời $3$ đồng xu cân đối và đồng chất trong $%s$ lần. Kết quả về số mặt ngửa ($N$) xuất hiện trong mỗi lần tung được thống kê lại như sau:\\\\
 \\begin{center}
@@ -173,26 +163,25 @@ Số lần & $%s$ & $%s$ & $%s$ & $%s$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}
-a) Tính xác suất thực nghiệm của biến cố $G$: "Có ít nhất $2$ đồng xu xuất hiện mặt ngửa".\\\\
+a) Tính xác suất thực nghiệm của biến cố $G$: ``Có ít nhất $2$ đồng xu xuất hiện mặt ngửa''.\\\\
 b) Tính xác suất lí thuyết của biến cố $G$ bằng cách liệt kê các kết quả đồng khả năng khi tung $3$ đồng xu (kí hiệu $N$ là mặt ngửa, $S$ là mặt sấp), từ đó tính độ chênh lệch giữa xác suất thực nghiệm và xác suất lí thuyết.'''
                          % (n_tung, s0, s1, s2, s3))
         
         loigiai = ('''\\begin{enumEX}[a)]{1}
-\\item Trong $%s$ lần tung, số lần có ít nhất $2$ đồng xu xuất hiện mặt ngửa ($2$ mặt ngửa hoặc $3$ mặt ngửa) là: $%s + %s = %s$ (lần).\\\\
-Vậy xác suất thực nghiệm của biến cố $G$ là $\\dfrac{%s}{%s} = %s$.
+\\item Trong $\%s$ lần tung, số lần có ít nhất $2$ đồng xu xuất hiện mặt ngửa ($2$ mặt ngửa hoặc $3$ mặt ngửa) là: $\%s + \%s = \%s$ (lần).\\\\
+Vậy xác suất thực nghiệm của biến cố $G$ là $\\dfrac{\%s}{\%s} = \%s$.
 \\item Khi tung đồng thời $3$ đồng xu cân đối và đồng chất, có $8$ kết quả có thể đồng khả năng là: $NNN; NNS; NSN; SNN; NSS; SNS; SSN; SSS$.\\\\
-Có $4$ kết quả thuận lợi cho biến cố $G$ ("Có ít nhất $2$ đồng xu xuất hiện mặt ngửa") là: $NNN; NNS; NSN; SNN$.\\\\
+Có $4$ kết quả thuận lợi cho biến cố $G$ (``Có ít nhất $2$ đồng xu xuất hiện mặt ngửa'') là: $NNN; NNS; NSN; SNN$.\\\\
 Xác suất lí thuyết của biến cố $G$ là: $P(G) = \\dfrac{4}{8} = 0,5$.\\\\
-Độ chênh lệch giữa xác suất thực nghiệm và xác suất lí thuyết của biến cố $G$ là: $|%s - 0,5| = %s$.
+Độ chênh lệch giữa xác suất thực nghiệm và xác suất lí thuyết của biến cố $G$ là: $\\left|%s - 0,5\\right| = %s$.
 \\end{enumEX}'''
                    % (n_tung, s2, s3, k_g, k_g, n_tung, p_tn_str,
                       p_tn_str, chenh_lech_str))
 
-    
     # Xuất câu tự luận
-    content = ('\\begin{minipage}{\\textwidth} \n' +
+    content = ('\\begin{minipage}{\\textwidth}\n' +
                '\\begin{ex}\n' +
                str(noidungcauhoi) + '\n\\loigiai{\n' +
                str(loigiai) + '\n}\n' +
-               '\\end{ex}\n \\end{minipage} \n\n')
+               '\\end{ex}\n\\end{minipage}\n\n')
     return content

@@ -128,41 +128,29 @@ def bt_dang16_p4_b3_c8_ds8(self):
     dang = random.choice(lisdang)
     
     if dang == '1':
-        def fmt_int(n):
-            return '{:,}'.format(int(n)).replace(',', '\\,')
-        
-        def fmt_dec(val, places=None):
-            if places is not None:
-                d = Decimal(str(val)).quantize(Decimal(places), rounding=ROUND_HALF_UP)
-                s = format(d, 'f')
-            else:
-                s = str(val)
-            return s.replace('.', ',')
-        
-        def round_int(val):
-            return int(Decimal(str(val)).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
-        
-        def round_ten(val):
-            return int(Decimal(str(val)).quantize(Decimal('1E1'), rounding=ROUND_HALF_UP))
-        n_quay = random.choice([100, 110, 120])
-        f1 = random.choice([12, 13, 14])
-        f2 = random.choice([13, 14, 15]) # số nguyên tố (x)
-        f3 = random.choice([11, 12, 13]) # số nguyên tố
-        f4 = random.choice([14, 15, 16])
-        f5 = random.choice([12, 13, 14]) # số nguyên tố
-        f6 = random.choice([13, 14, 15])
-        f8 = random.choice([12, 13, 14])
-        f7 = n_quay - (f1 + f2 + f3 + f4 + f5 + f6 + f8) # y (không nguyên tố nếu 7? Chú ý 7 là số nguyên tố!)
-        # Chọn ẩn x ở số 2 (nguyên tố) và y ở số 6 (hợp số) để xác định duy nhất x, y!
-        # Đề bài: bảng có 1..8, ẩn x ở ô số 2, ẩn y ở ô số 6!
-        f7_val = random.choice([12, 13, 14])
-        f2_val = random.choice([13, 14, 15])
-        f6_val = n_quay - (f1 + f2_val + f3 + f4 + f5 + f7_val + f8)
+        while True:
+            n_quay = random.choice([100, 110, 120])
+            f1 = random.choice([11, 12, 13, 14])
+            f2_val = random.choice([13, 14, 15]) # ẩn x (số 2 - nguyên tố)
+            f3 = random.choice([11, 12, 13])     # số 3 - nguyên tố
+            f4 = random.choice([13, 14, 15, 16])
+            f5 = random.choice([12, 13, 14])     # số 5 - nguyên tố
+            f7_val = random.choice([12, 13, 14]) # số 7 - nguyên tố
+            f8 = random.choice([11, 12, 13, 14])
+            f6_val = n_quay - (f1 + f2_val + f3 + f4 + f5 + f7_val + f8) # ẩn y (số 6 - hợp số)
+            
+            # Đảm bảo tần số y hợp lý (không quá nhỏ hoặc bằng 0) và khác x
+            if 9 <= f6_val <= 18 and f6_val != f2_val:
+                break
         
         k_nt = f2_val + f3 + f5 + f7_val # các số nguyên tố: 2, 3, 5, 7
+        ucln = math.gcd(k_nt, n_quay)
+        tu_nt = k_nt // ucln
+        mau_nt = n_quay // ucln
+
         k_uoc8 = f1 + f2_val + f4 + f8   # các ước của 8: 1, 2, 4, 8
         n_tiep = n_quay * 2
-        du_doan_uoc8 = round_int(Decimal(n_tiep) * Decimal(k_uoc8) / Decimal(n_quay))
+        du_doan_uoc8 = k_uoc8 * 2        # vì n_tiep = 2 * n_quay nên kết quả luôn nguyên chính xác
         
         noidungcauhoi = ('''Một đĩa tròn được chia thành $8$ hình quạt bằng nhau có ghi các số từ $1$ đến $8$. Bạn Nam thực hiện quay mũi tên trên đĩa tròn đó $n$ lần và ghi lại kết quả số lần mũi tên chỉ vào các số như sau:\\\\
 \\begin{center}
@@ -174,22 +162,22 @@ Số lần xuất hiện & $%s$ & $x$ & $%s$ & $%s$ & $%s$ & $y$ & $%s$ & $%s$ \
 \\hline
 \\end{tabular}
 \\end{center}
-Biết rằng bạn Nam đã quay tổng cộng $%s$ lần và xác suất thực nghiệm của biến cố "Mũi tên chỉ vào số nguyên tố" bằng $\\dfrac{%s}{%s}$.\\\\
+Biết rằng bạn Nam đã quay tổng cộng $%s$ lần và xác suất thực nghiệm của biến cố ``Mũi tên chỉ vào số nguyên tố'' bằng $\\dfrac{\%s}{\%s}$.\\\\
 a) Tìm các giá trị $x$ và $y$.\\\\
-b) Nếu bạn Nam tiếp tục quay thêm $%s$ lần nữa, hãy dự đoán số lần mũi tên chỉ vào số là ước của $8$.'''
+b) Nếu bạn Nam tiếp tục quay thêm $\%s$ lần nữa, hãy dự đoán số lần mũi tên chỉ vào số là ước của $8$.'''
                          % (f1, f3, f4, f5, f7_val, f8,
-                            n_quay, k_nt, n_quay, n_tiep))
+                            n_quay, tu_nt, mau_nt, n_tiep))
         
         tong_6_so = f1 + f3 + f4 + f5 + f7_val + f8
         tong_xy = n_quay - tong_6_so
         tong_nt_biet = f3 + f5 + f7_val
         
         loigiai = ('''\\begin{enumEX}[a)]{1}
-\\item Vì bạn Nam đã quay tổng cộng $%s$ lần nên ta có:\\\\
-$%s + x + %s + %s + %s + y + %s + %s = %s \\Leftrightarrow x + y + %s = %s \\Leftrightarrow x + y = %s$.\\\\
+\\item Vì bạn Nam đã quay tổng cộng $\%s$ lần nên ta có:\\\\
+$\%s + x + \%s + \%s + \%s + y + \%s + \%s = \%s \\Leftrightarrow x + y + \%s = \%s \\Leftrightarrow x + y = \%s$.\\\\
 Trên đĩa tròn từ $1$ đến $8$, các số nguyên tố là $2; 3; 5; 7$.\\\\
-Số lần mũi tên chỉ vào số nguyên tố là: $x + %s + %s + %s = x + %s$.\\\\
-Vì xác suất thực nghiệm của biến cố "Mũi tên chỉ vào số nguyên tố" bằng $\\dfrac{%s}{%s}$ trong $%s$ lần quay nên số lần biến cố này xảy ra là $%s$.\\\\
+Số lần mũi tên chỉ vào số nguyên tố là: $x + \%s + \%s + \%s = x + \%s$.\\\\
+Vì xác suất thực nghiệm của biến cố ``Mũi tên chỉ vào số nguyên tố'' bằng $\\dfrac{%s}{%s}$ trong $%s$ lần quay nên số lần biến cố này xảy ra là: $%s \\cdot \\dfrac{%s}{%s} = %s$ (lần).\\\\
 Suy ra $x + %s = %s \\Leftrightarrow x = %s$.\\\\
 Thay $x = %s$ vào $x + y = %s$, ta được $y = %s - %s = %s$.\\\\
 Vậy $x = %s$ và $y = %s$.
@@ -200,18 +188,17 @@ Nếu bạn Nam tiếp tục quay thêm $%s$ lần nữa, số lần mũi tên c
 \\end{enumEX}'''
                    % (n_quay, f1, f3, f4, f5, f7_val, f8, n_quay, tong_6_so, n_quay, tong_xy,
                       f3, f5, f7_val, tong_nt_biet,
-                      k_nt, n_quay, n_quay, k_nt,
+                      tu_nt, mau_nt, n_quay, n_quay, tu_nt, mau_nt, k_nt,
                       tong_nt_biet, k_nt, f2_val,
                       f2_val, tong_xy, tong_xy, f2_val, f6_val,
                       f2_val, f6_val,
                       n_quay, f1, f2_val, f4, f8, k_uoc8,
                       k_uoc8, n_quay, n_tiep, n_tiep, k_uoc8, n_quay, du_doan_uoc8))
 
-    
     # Xuất câu tự luận
-    content = ('\\begin{minipage}{\\textwidth} \n' +
+    content = ('\\begin{minipage}{\\textwidth}\n' +
                '\\begin{ex}\n' +
                str(noidungcauhoi) + '\n\\loigiai{\n' +
                str(loigiai) + '\n}\n' +
-               '\\end{ex}\n \\end{minipage} \n\n')
+               '\\end{ex}\n\\end{minipage}\n\n')
     return content

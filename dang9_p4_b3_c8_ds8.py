@@ -131,52 +131,70 @@ def bt_dang9_p4_b3_c8_ds8(self):
         def fmt_int(n):
             return '{:,}'.format(int(n)).replace(',', '\\,')
         
-        def fmt_dec(val, places=None):
-            if places is not None:
-                d = Decimal(str(val)).quantize(Decimal(places), rounding=ROUND_HALF_UP)
-                s = format(d, 'f')
-            else:
-                s = str(val)
+        def fmt_dec_clean(val):
+            s = format(Decimal(str(val)), 'f')
+            if '.' in s:
+                s = s.rstrip('0').rstrip('.')
             return s.replace('.', ',')
+
+        while True:
+            n_ks = random.choice([120, 150, 160, 200])
+            if n_ks == 120:
+                s1 = random.choice([9, 12, 15, 18])
+                s2 = random.choice([30, 33, 36, 39])
+                s4 = random.choice([18, 24, 30])
+                s3 = n_ks - (s1 + s2 + s4)
+                n_khoa = random.choice([840, 900, 960, 1020])
+            elif n_ks == 150:
+                s1 = random.choice([12, 15, 18, 21])
+                s2 = random.choice([39, 42, 45, 48])
+                s4 = random.choice([24, 30, 36])
+                s3 = n_ks - (s1 + s2 + s4)
+                n_khoa = random.choice([850, 900, 950, 1050])
+            elif n_ks == 160:
+                s1 = random.choice([12, 16, 20, 24])
+                s2 = random.choice([40, 44, 48, 52])
+                s4 = random.choice([24, 32, 40])
+                s3 = n_ks - (s1 + s2 + s4)
+                n_khoa = random.choice([880, 920, 960, 1000])
+            else:
+                s1 = random.choice([16, 20, 24, 28])
+                s2 = random.choice([52, 56, 60, 64])
+                s4 = random.choice([30, 36, 40, 44])
+                s3 = n_ks - (s1 + s2 + s4)
+                n_khoa = random.choice([850, 900, 950, 1000])
+
+            sv_hb = s3 + s4
+            sv_duoi_90 = s1 + s2 + s3
+
+            # Kiểm tra điều kiện:
+            # 1. Các tần số đều dương và hợp lý (s3 > 25)
+            # 2. Xác suất p_hb và p_duoi_90 đều là số thập phân hữu hạn tối đa 3 chữ số
+            # 3. Kết quả dự đoán toàn khoa là số nguyên chẵn đẹp
+            if s3 > 25 and (sv_hb * 1000) % n_ks == 0 and (sv_duoi_90 * 1000) % n_ks == 0:
+                p_hb = Decimal(sv_hb) / Decimal(n_ks)
+                p_duoi_90 = Decimal(sv_duoi_90) / Decimal(n_ks)
+                val_du_doan = Decimal(n_khoa) * p_duoi_90
+                if val_du_doan == int(val_du_doan):
+                    du_doan_duoi_90 = int(val_du_doan)
+                    break
+
+        p_hb_str = fmt_dec_clean(p_hb)
+        p_hb_pct = fmt_dec_clean(p_hb * 100)
+        p_duoi_90_str = fmt_dec_clean(p_duoi_90)
         
-        def round_int(val):
-            return int(Decimal(str(val)).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
-        
-        def round_ten(val):
-            return int(Decimal(str(val)).quantize(Decimal('1E1'), rounding=ROUND_HALF_UP))
-        n_ks = random.choice([120, 150, 160])
-        if n_ks == 120:
-            s1, s2, s3, s4 = 12, 36, 48, 24
-            n_khoa = random.choice([850, 900, 960])
-        elif n_ks == 150:
-            s1, s2, s3, s4 = 15, 45, 60, 30
-            n_khoa = random.choice([850, 950, 1050])
-        else:
-            s1, s2, s3, s4 = 16, 48, 64, 32
-            n_khoa = random.choice([880, 920, 1000])
-            
-        sv_hb = s3 + s4
-        p_hb = Decimal(sv_hb) / Decimal(n_ks)
-        p_hb_str = fmt_dec(p_hb)
-        p_hb_pct = fmt_dec(p_hb * 100)
-        
-        sv_duoi_90 = s1 + s2 + s3
-        p_duoi_90 = Decimal(sv_duoi_90) / Decimal(n_ks)
-        p_duoi_90_str = fmt_dec(p_duoi_90)
-        du_doan_duoi_90 = round_int(Decimal(n_khoa) * p_duoi_90)
-        
-        noidungcauhoi = ('''Kết quả đánh giá điểm rèn luyện cuối học kì I của $%s$ sinh viên khoa Kinh tế được cho trong bảng tần số ghép nhóm sau:\\\\
+        noidungcauhoi = ('''Kết quả đánh giá điểm rèn luyện cuối học kì I của $\%s$ sinh viên khoa Kinh tế được cho trong bảng tần số ghép nhóm sau:\\\\
 \\begin{center}
 \\begin{tabular}{|l|c|c|c|c|}
 \\hline
 Khoảng điểm & $[50; 65)$ & $[65; 80)$ & $[80; 90)$ & $[90; 100]$ \\\\
 \\hline
-Số sinh viên & $%s$ & $%s$ & $%s$ & $%s$ \\\\
+Số sinh viên & $\%s$ & $\%s$ & $\%s$ & $\%s$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}
 Theo quy chế, sinh viên đạt từ $80$ điểm trở lên mới đủ điều kiện xét học bổng khuyến khích.\\\\
-a) Chọn ngẫu nhiên một sinh viên trong nhóm khảo sát, tính xác suất thực nghiệm của biến cố $H$: "Sinh viên được chọn đủ điều kiện xét học bổng".\\\\
+a) Chọn ngẫu nhiên một sinh viên trong nhóm khảo sát, tính xác suất thực nghiệm của biến cố $H$: ``Sinh viên được chọn đủ điều kiện xét học bổng''.\\\\
 b) Toàn khoa Kinh tế có $%s$ sinh viên. Hãy dự đoán có khoảng bao nhiêu sinh viên của toàn khoa không đạt loại Xuất sắc (dưới $90$ điểm)?'''
                          % (n_ks, s1, s2, s3, s4, fmt_int(n_khoa)))
         
@@ -193,11 +211,10 @@ Với toàn khoa có $%s$ sinh viên, số sinh viên không đạt loại Xuấ
                       sv_duoi_90, n_ks, p_duoi_90_str,
                       fmt_int(n_khoa), fmt_int(n_khoa), p_duoi_90_str, fmt_int(du_doan_duoi_90)))
 
-    
     # Xuất câu tự luận
-    content = ('\\begin{minipage}{\\textwidth} \n' +
+    content = ('\\begin{minipage}{\\textwidth}\n' +
                '\\begin{ex}\n' +
                str(noidungcauhoi) + '\n\\loigiai{\n' +
                str(loigiai) + '\n}\n' +
-               '\\end{ex}\n \\end{minipage} \n\n')
+               '\\end{ex}\n\\end{minipage}\n\n')
     return content
