@@ -164,18 +164,18 @@ def bt_dang16_p4_b3_c8_ds8(self):
         n_tiep = n_quay * 2
         du_doan_uoc8 = round_int(Decimal(n_tiep) * Decimal(k_uoc8) / Decimal(n_quay))
         
-        noidungcauhoi = ('''Một đĩa tròn được chia thành $8$ hình quạt bằng nhau có ghi các số từ $1$ đến $8$. Bạn Nam thực hiện quay mũi tên trên đĩa tròn đó $n$ lần và ghi lại kết quả số lần mũi tên chỉ vào các số như sau:\\
+        noidungcauhoi = ('''Một đĩa tròn được chia thành $8$ hình quạt bằng nhau có ghi các số từ $1$ đến $8$. Bạn Nam thực hiện quay mũi tên trên đĩa tròn đó $n$ lần và ghi lại kết quả số lần mũi tên chỉ vào các số như sau:\\\\
 \\begin{center}
 \\begin{tabular}{|l|c|c|c|c|c|c|c|c|}
 \\hline
-Số trên đĩa & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ \\
+Số trên đĩa & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ \\\\
 \\hline
-Số lần xuất hiện & $%s$ & $x$ & $%s$ & $%s$ & $%s$ & $y$ & $%s$ & $%s$ \\
+Số lần xuất hiện & $%s$ & $x$ & $%s$ & $%s$ & $%s$ & $y$ & $%s$ & $%s$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}
-Biết rằng bạn Nam đã quay tổng cộng $%s$ lần và xác suất thực nghiệm của biến cố "Mũi tên chỉ vào số nguyên tố" bằng $\\dfrac{%s}{%s}$.\\
-a) Tìm các giá trị $x$ và $y$.\\
+Biết rằng bạn Nam đã quay tổng cộng $%s$ lần và xác suất thực nghiệm của biến cố "Mũi tên chỉ vào số nguyên tố" bằng $\\dfrac{%s}{%s}$.\\\\
+a) Tìm các giá trị $x$ và $y$.\\\\
 b) Nếu bạn Nam tiếp tục quay thêm $%s$ lần nữa, hãy dự đoán số lần mũi tên chỉ vào số là ước của $8$.'''
                          % (f1, f3, f4, f5, f7_val, f8,
                             n_quay, k_nt, n_quay, n_tiep))
@@ -185,17 +185,17 @@ b) Nếu bạn Nam tiếp tục quay thêm $%s$ lần nữa, hãy dự đoán s�
         tong_nt_biet = f3 + f5 + f7_val
         
         loigiai = ('''\\begin{enumEX}[a)]{1}
-\\item Vì bạn Nam đã quay tổng cộng $%s$ lần nên ta có:\\
-$%s + x + %s + %s + %s + y + %s + %s = %s \\Leftrightarrow x + y + %s = %s \\Leftrightarrow x + y = %s$.\\
-Trên đĩa tròn từ $1$ đến $8$, các số nguyên tố là $2; 3; 5; 7$.\\
-Số lần mũi tên chỉ vào số nguyên tố là: $x + %s + %s + %s = x + %s$.\\
-Vì xác suất thực nghiệm của biến cố "Mũi tên chỉ vào số nguyên tố" bằng $\\dfrac{%s}{%s}$ trong $%s$ lần quay nên số lần biến cố này xảy ra là $%s$.\\
-Suy ra $x + %s = %s \\Leftrightarrow x = %s$.\\
-Thay $x = %s$ vào $x + y = %s$, ta được $y = %s - %s = %s$.\\
+\\item Vì bạn Nam đã quay tổng cộng $%s$ lần nên ta có:\\\\
+$%s + x + %s + %s + %s + y + %s + %s = %s \\Leftrightarrow x + y + %s = %s \\Leftrightarrow x + y = %s$.\\\\
+Trên đĩa tròn từ $1$ đến $8$, các số nguyên tố là $2; 3; 5; 7$.\\\\
+Số lần mũi tên chỉ vào số nguyên tố là: $x + %s + %s + %s = x + %s$.\\\\
+Vì xác suất thực nghiệm của biến cố "Mũi tên chỉ vào số nguyên tố" bằng $\\dfrac{%s}{%s}$ trong $%s$ lần quay nên số lần biến cố này xảy ra là $%s$.\\\\
+Suy ra $x + %s = %s \\Leftrightarrow x = %s$.\\\\
+Thay $x = %s$ vào $x + y = %s$, ta được $y = %s - %s = %s$.\\\\
 Vậy $x = %s$ và $y = %s$.
-\\item Các số trên đĩa là ước của $8$ gồm: $1; 2; 4; 8$.\\
-Số lần mũi tên chỉ vào ước của $8$ trong $%s$ lần quay đầu là: $%s + %s + %s + %s = %s$ (lần).\\
-Xác suất mũi tên chỉ vào số là ước của $8$ được ước lượng là $\\dfrac{%s}{%s}$.\\
+\\item Các số trên đĩa là ước của $8$ gồm: $1; 2; 4; 8$.\\\\
+Số lần mũi tên chỉ vào ước của $8$ trong $%s$ lần quay đầu là: $%s + %s + %s + %s = %s$ (lần).\\\\
+Xác suất mũi tên chỉ vào số là ước của $8$ được ước lượng là $\\dfrac{%s}{%s}$.\\\\
 Nếu bạn Nam tiếp tục quay thêm $%s$ lần nữa, số lần mũi tên chỉ vào số là ước của $8$ được dự đoán là: $%s \\cdot \\dfrac{%s}{%s} = %s$ (lần).
 \\end{enumEX}'''
                    % (n_quay, f1, f3, f4, f5, f7_val, f8, n_quay, tong_6_so, n_quay, tong_xy,

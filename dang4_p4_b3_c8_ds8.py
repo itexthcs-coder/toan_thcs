@@ -176,24 +176,24 @@ def bt_dang4_p4_b3_c8_ds8(self):
         n_moi = random.choice([200, 220, 250, 280])
         du_doan_hl = round_int(Decimal(n_moi) * Decimal(tot_hl) / Decimal(tot_nv))
         
-        noidungcauhoi = ('''Công ty công nghệ X khảo sát mức độ hài lòng về môi trường làm việc của toàn bộ nhân viên tại 3 chi nhánh Bắc, Trung, Nam. Bảng thống kê dưới đây bị mờ một số ô dữ liệu:\\
+        noidungcauhoi = ('''Công ty công nghệ X khảo sát mức độ hài lòng về môi trường làm việc của toàn bộ nhân viên tại 3 chi nhánh Bắc, Trung, Nam. Bảng thống kê dưới đây bị mờ một số ô dữ liệu:\\\\
 \\begin{center}
 \\begin{tabular}{|l|c|c|c|c|}
 \\hline
-Chi nhánh & Số nhân viên Nam & Số nhân viên Nữ & Số Nam hài lòng & Số Nữ hài lòng \\
+Chi nhánh & Số nhân viên Nam & Số nhân viên Nữ & Số Nam hài lòng & Số Nữ hài lòng \\\\
 \\hline
-Miền Bắc & $%s$ & $%s$ & $%s$ & $%s$ \\
+Miền Bắc & $%s$ & $%s$ & $%s$ & $%s$ \\\\
 \\hline
-Miền Trung & $%s$ & $?$ & $?$ & $%s$ \\
+Miền Trung & $%s$ & $?$ & $?$ & $%s$ \\\\
 \\hline
-Miền Nam & $%s$ & $%s$ & $%s$ & $%s$ \\
+Miền Nam & $%s$ & $%s$ & $%s$ & $%s$ \\\\
 \\hline
-Tổng cộng & $%s$ & $%s$ & $%s$ & $%s$ \\
+Tổng cộng & $%s$ & $%s$ & $%s$ & $%s$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}
-a) Tìm các giá trị còn thiếu trong bảng trên.\\
-b) Chọn ngẫu nhiên một nhân viên ở chi nhánh Miền Trung, hãy ước lượng xác suất của biến cố $E$: "Nhân viên được chọn không hài lòng với môi trường làm việc" (làm tròn đến hàng phần nghìn).\\
+a) Tìm các giá trị còn thiếu trong bảng trên.\\\\
+b) Chọn ngẫu nhiên một nhân viên ở chi nhánh Miền Trung, hãy ước lượng xác suất của biến cố $E$: "Nhân viên được chọn không hài lòng với môi trường làm việc" (làm tròn đến hàng phần nghìn).\\\\
 c) Nếu công ty tuyển dụng thêm $%s$ nhân viên mới theo đúng cơ cấu hiện tại, dự đoán có bao nhiêu nhân viên mới sẽ hài lòng với môi trường làm việc?'''
                          % (nam_b, nu_b, hl_nam_b, hl_nu_b,
                             nam_t, hl_nu_t,
@@ -202,16 +202,16 @@ c) Nếu công ty tuyển dụng thêm $%s$ nhân viên mới theo đúng cơ c�
                             n_moi))
         
         loigiai = ('''\\begin{enumEX}[a)]{1}
-\\item Số nhân viên Nữ ở chi nhánh Miền Trung là: $%s - (%s + %s) = %s$ (nhân viên).\\
+\\item Số nhân viên Nữ ở chi nhánh Miền Trung là: $%s - (%s + %s) = %s$ (nhân viên).\\\\
 Số nhân viên Nam hài lòng ở chi nhánh Miền Trung là: $%s - (%s + %s) = %s$ (nhân viên).
-\\item Tổng số nhân viên ở chi nhánh Miền Trung là: $%s + %s = %s$ (nhân viên).\\
-Số nhân viên hài lòng ở chi nhánh Miền Trung là: $%s + %s = %s$ (nhân viên).\\
-Suy ra số nhân viên không hài lòng ở chi nhánh Miền Trung là: $%s - %s = %s$ (nhân viên).\\
-Xác suất thực nghiệm của biến cố $E$ là $\\dfrac{%s}{%s} \\approx %s$.\\
+\\item Tổng số nhân viên ở chi nhánh Miền Trung là: $%s + %s = %s$ (nhân viên).\\\\
+Số nhân viên hài lòng ở chi nhánh Miền Trung là: $%s + %s = %s$ (nhân viên).\\\\
+Suy ra số nhân viên không hài lòng ở chi nhánh Miền Trung là: $%s - %s = %s$ (nhân viên).\\\\
+Xác suất thực nghiệm của biến cố $E$ là $\\dfrac{%s}{%s} \\approx %s$.\\\\
 Vậy xác suất của biến cố $E$ được ước lượng là $%s$.
-\\item Tổng số nhân viên hiện tại của công ty là: $%s + %s = %s$ (nhân viên).\\
-Tổng số nhân viên hài lòng hiện tại của công ty là: $%s + %s = %s$ (nhân viên).\\
-Xác suất một nhân viên bất kì của công ty hài lòng với môi trường làm việc được ước lượng là $\\dfrac{%s}{%s}$.\\
+\\item Tổng số nhân viên hiện tại của công ty là: $%s + %s = %s$ (nhân viên).\\\\
+Tổng số nhân viên hài lòng hiện tại của công ty là: $%s + %s = %s$ (nhân viên).\\\\
+Xác suất một nhân viên bất kì của công ty hài lòng với môi trường làm việc được ước lượng là $\\dfrac{%s}{%s}$.\\\\
 Nếu công ty tuyển dụng thêm $%s$ nhân viên mới, số nhân viên mới dự đoán sẽ hài lòng là: $%s \\cdot \\dfrac{%s}{%s} \\approx %s$ (nhân viên).
 \\end{enumEX}'''
                    % (tot_nu, nu_b, nu_n, nu_t,

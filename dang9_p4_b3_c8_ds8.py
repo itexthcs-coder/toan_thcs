@@ -165,26 +165,26 @@ def bt_dang9_p4_b3_c8_ds8(self):
         p_duoi_90_str = fmt_dec(p_duoi_90)
         du_doan_duoi_90 = round_int(Decimal(n_khoa) * p_duoi_90)
         
-        noidungcauhoi = ('''Kết quả đánh giá điểm rèn luyện cuối học kì I của $%s$ sinh viên khoa Kinh tế được cho trong bảng tần số ghép nhóm sau:\\
+        noidungcauhoi = ('''Kết quả đánh giá điểm rèn luyện cuối học kì I của $%s$ sinh viên khoa Kinh tế được cho trong bảng tần số ghép nhóm sau:\\\\
 \\begin{center}
 \\begin{tabular}{|l|c|c|c|c|}
 \\hline
-Khoảng điểm & $[50; 65)$ & $[65; 80)$ & $[80; 90)$ & $[90; 100]$ \\
+Khoảng điểm & $[50; 65)$ & $[65; 80)$ & $[80; 90)$ & $[90; 100]$ \\\\
 \\hline
-Số sinh viên & $%s$ & $%s$ & $%s$ & $%s$ \\
+Số sinh viên & $%s$ & $%s$ & $%s$ & $%s$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}
-Theo quy chế, sinh viên đạt từ $80$ điểm trở lên mới đủ điều kiện xét học bổng khuyến khích.\\
-a) Chọn ngẫu nhiên một sinh viên trong nhóm khảo sát, tính xác suất thực nghiệm của biến cố $H$: "Sinh viên được chọn đủ điều kiện xét học bổng".\\
+Theo quy chế, sinh viên đạt từ $80$ điểm trở lên mới đủ điều kiện xét học bổng khuyến khích.\\\\
+a) Chọn ngẫu nhiên một sinh viên trong nhóm khảo sát, tính xác suất thực nghiệm của biến cố $H$: "Sinh viên được chọn đủ điều kiện xét học bổng".\\\\
 b) Toàn khoa Kinh tế có $%s$ sinh viên. Hãy dự đoán có khoảng bao nhiêu sinh viên của toàn khoa không đạt loại Xuất sắc (dưới $90$ điểm)?'''
                          % (n_ks, s1, s2, s3, s4, fmt_int(n_khoa)))
         
         loigiai = ('''\\begin{enumEX}[a)]{1}
-\\item Số sinh viên đạt từ $80$ điểm trở lên trong nhóm khảo sát là: $%s + %s = %s$ (sinh viên).\\
+\\item Số sinh viên đạt từ $80$ điểm trở lên trong nhóm khảo sát là: $%s + %s = %s$ (sinh viên).\\\\
 Vậy xác suất thực nghiệm của biến cố $H$ là $\\dfrac{%s}{%s} = %s = %s\\%%$.
-\\item Số sinh viên đạt dưới $90$ điểm trong nhóm khảo sát là: $%s + %s + %s = %s$ (sinh viên) (hoặc $%s - %s = %s$).\\
-Xác suất một sinh viên của khoa không đạt loại Xuất sắc được ước lượng là $\\dfrac{%s}{%s} = %s$.\\
+\\item Số sinh viên đạt dưới $90$ điểm trong nhóm khảo sát là: $%s + %s + %s = %s$ (sinh viên) (hoặc $%s - %s = %s$).\\\\
+Xác suất một sinh viên của khoa không đạt loại Xuất sắc được ước lượng là $\\dfrac{%s}{%s} = %s$.\\\\
 Với toàn khoa có $%s$ sinh viên, số sinh viên không đạt loại Xuất sắc được dự đoán là: $%s \\cdot %s = %s$ (sinh viên).
 \\end{enumEX}'''
                    % (s3, s4, sv_hb,

@@ -165,24 +165,24 @@ def bt_dang3_p4_b3_c8_ds8(self):
         so_don_tre = round_int(Decimal(n2) * p_dec)
         tong_tien = so_don_tre * voucher
         
-        noidungcauhoi = ('''Một kho vận theo dõi thời gian giao hàng của $%s$ đơn hàng nội thành trong tuần đầu tiên của tháng và thu được bảng số liệu sau:\\
+        noidungcauhoi = ('''Một kho vận theo dõi thời gian giao hàng của $%s$ đơn hàng nội thành trong tuần đầu tiên của tháng và thu được bảng số liệu sau:\\\\
 \\begin{center}
 \\begin{tabular}{|l|c|c|c|c|}
 \\hline
-Thời gian giao (phút) & Dưới $20$ & Từ $20$ đến $30$ & Từ $31$ đến $45$ & Trên $45$ \\
+Thời gian giao (phút) & Dưới $20$ & Từ $20$ đến $30$ & Từ $31$ đến $45$ & Trên $45$ \\\\
 \\hline
-Số đơn hàng & $%s$ & $%s$ & $%s$ & $%s$ \\
+Số đơn hàng & $%s$ & $%s$ & $%s$ & $%s$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}
 Theo cam kết với khách hàng, mọi đơn hàng giao quá $30$ phút sẽ được tặng mã giảm giá $%s$ đồng. Nếu tuần tiếp theo kho vận xử lý $%s$ đơn hàng nội thành, hãy dự đoán số tiền mã giảm giá mà kho vận phải chi trả.'''
                          % (fmt_int(n1), c1, c2, c3, c4, fmt_int(voucher), fmt_int(n2)))
         
-        loigiai = ('''Gọi $E$ là biến cố "Đơn hàng nội thành được giao quá $30$ phút".\\
-Trong $%s$ đơn hàng được theo dõi, số đơn hàng giao quá $30$ phút (gồm từ $31$ đến $45$ phút và trên $45$ phút) là: $%s + %s = %s$ (đơn hàng).\\
-Xác suất thực nghiệm của biến cố $E$ là $\\dfrac{%s}{%s} = %s$.\\
-Do đó, xác suất một đơn hàng giao quá $30$ phút được ước lượng là $P(E) \\approx %s$.\\
-Nếu tuần tiếp theo kho vận xử lý $%s$ đơn hàng nội thành, số đơn hàng giao quá $30$ phút được dự đoán là: $%s \\cdot %s = %s$ (đơn hàng).\\
+        loigiai = ('''Gọi $E$ là biến cố "Đơn hàng nội thành được giao quá $30$ phút".\\\\
+Trong $%s$ đơn hàng được theo dõi, số đơn hàng giao quá $30$ phút (gồm từ $31$ đến $45$ phút và trên $45$ phút) là: $%s + %s = %s$ (đơn hàng).\\\\
+Xác suất thực nghiệm của biến cố $E$ là $\\dfrac{%s}{%s} = %s$.\\\\
+Do đó, xác suất một đơn hàng giao quá $30$ phút được ước lượng là $P(E) \\approx %s$.\\\\
+Nếu tuần tiếp theo kho vận xử lý $%s$ đơn hàng nội thành, số đơn hàng giao quá $30$ phút được dự đoán là: $%s \\cdot %s = %s$ (đơn hàng).\\\\
 Vậy số tiền mã giảm giá mà kho vận phải chi trả dự đoán là: $%s \\cdot %s = %s$ (đồng).'''
                    % (fmt_int(n1), c3, c4, k_tre,
                       k_tre, fmt_int(n1), p_str, p_str,

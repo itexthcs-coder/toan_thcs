@@ -158,29 +158,29 @@ def bt_dang7_p4_b3_c8_ds8(self):
         p_tot = Decimal(d_tot) / Decimal(n_q1)
         du_doan_tot = round_int(Decimal(365) * p_tot)
         
-        noidungcauhoi = ('''Trạm quan trắc khí tượng ghi nhận chỉ số chất lượng không khí (AQI) vào lúc $8\\text{h}00$ sáng hằng ngày tại một khu đô thị trong quý I của năm không nhuận (gồm tháng $1, 2, 3$) như sau:\\
+        noidungcauhoi = ('''Trạm quan trắc khí tượng ghi nhận chỉ số chất lượng không khí (AQI) vào lúc $8\\text{h}00$ sáng hằng ngày tại một khu đô thị trong quý I của năm không nhuận (gồm tháng $1, 2, 3$) như sau:\\\\
 \\begin{center}
 \\begin{tabular}{|l|c|c|c|c|}
 \\hline
-Mức độ AQI & Tốt ($0 - 50$) & Trung bình ($51 - 100$) & Kém ($101 - 150$) & Xấu ($> 150$) \\
+Mức độ AQI & Tốt ($0 - 50$) & Trung bình ($51 - 100$) & Kém ($101 - 150$) & Xấu ($> 150$) \\\\
 \\hline
-Số ngày & $%s$ & $%s$ & $%s$ & $?$ \\
+Số ngày & $%s$ & $%s$ & $%s$ & $?$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}
-a) Xác định số ngày có chỉ số AQI ở mức "Xấu" trong quý I.\\
-b) Ước lượng xác suất để vào một buổi sáng bất kì, chất lượng không khí ở mức ảnh hưởng đến sức khỏe (tức là mức "Kém" hoặc "Xấu").\\
+a) Xác định số ngày có chỉ số AQI ở mức "Xấu" trong quý I.\\\\
+b) Ước lượng xác suất để vào một buổi sáng bất kì, chất lượng không khí ở mức ảnh hưởng đến sức khỏe (tức là mức "Kém" hoặc "Xấu").\\\\
 c) Dự đoán trong cả năm đó ($365$ ngày), có khoảng bao nhiêu ngày chất lượng không khí ở mức "Tốt"?'''
                          % (d_tot, d_tb, d_kem))
         
         loigiai = ('''\\begin{enumEX}[a)]{1}
-\\item Trong năm không nhuận, tháng $1$ có $31$ ngày, tháng $2$ có $28$ ngày và tháng $3$ có $31$ ngày.\\
-Tổng số ngày trong quý I là: $31 + 28 + 31 = 90$ (ngày).\\
+\\item Trong năm không nhuận, tháng $1$ có $31$ ngày, tháng $2$ có $28$ ngày và tháng $3$ có $31$ ngày.\\\\
+Tổng số ngày trong quý I là: $31 + 28 + 31 = 90$ (ngày).\\\\
 Số ngày có chỉ số AQI ở mức "Xấu" trong quý I là: $90 - (%s + %s + %s) = %s$ (ngày).
-\\item Số ngày chất lượng không khí ở mức "Kém" hoặc "Xấu" trong quý I là: $%s + %s = %s$ (ngày).\\
-Xác suất thực nghiệm của biến cố "Chất lượng không khí ở mức ảnh hưởng đến sức khỏe" là $\\dfrac{%s}{90} = \\dfrac{%s}{%s} = %s$.\\
+\\item Số ngày chất lượng không khí ở mức "Kém" hoặc "Xấu" trong quý I là: $%s + %s = %s$ (ngày).\\\\
+Xác suất thực nghiệm của biến cố "Chất lượng không khí ở mức ảnh hưởng đến sức khỏe" là $\\dfrac{%s}{90} = \\dfrac{%s}{%s} = %s$.\\\\
 Vậy xác suất cần tìm được ước lượng là $%s$.
-\\item Xác suất một ngày chất lượng không khí ở mức "Tốt" được ước lượng là $\\dfrac{%s}{90}$.\\
+\\item Xác suất một ngày chất lượng không khí ở mức "Tốt" được ước lượng là $\\dfrac{%s}{90}$.\\\\
 Trong cả năm đó ($365$ ngày), số ngày chất lượng không khí ở mức "Tốt" được dự đoán là: $365 \\cdot \\dfrac{%s}{90} \\approx %s$ (ngày).
 \\end{enumEX}'''
                    % (d_tot, d_tb, d_kem, d_xau,

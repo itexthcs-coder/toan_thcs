@@ -163,26 +163,26 @@ def bt_dang19_p4_b3_c8_ds8(self):
         chenh_lech = abs(p_tn - p_lt)
         chenh_lech_str = fmt_dec(chenh_lech)
         
-        noidungcauhoi = ('''Bạn Minh tung đồng thời $3$ đồng xu cân đối và đồng chất trong $%s$ lần. Kết quả về số mặt ngửa ($N$) xuất hiện trong mỗi lần tung được thống kê lại như sau:\\
+        noidungcauhoi = ('''Bạn Minh tung đồng thời $3$ đồng xu cân đối và đồng chất trong $%s$ lần. Kết quả về số mặt ngửa ($N$) xuất hiện trong mỗi lần tung được thống kê lại như sau:\\\\
 \\begin{center}
 \\begin{tabular}{|l|c|c|c|c|}
 \\hline
-Số mặt ngửa xuất hiện & $0$ & $1$ & $2$ & $3$ \\
+Số mặt ngửa xuất hiện & $0$ & $1$ & $2$ & $3$ \\\\
 \\hline
-Số lần & $%s$ & $%s$ & $%s$ & $%s$ \\
+Số lần & $%s$ & $%s$ & $%s$ & $%s$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}
-a) Tính xác suất thực nghiệm của biến cố $G$: "Có ít nhất $2$ đồng xu xuất hiện mặt ngửa".\\
+a) Tính xác suất thực nghiệm của biến cố $G$: "Có ít nhất $2$ đồng xu xuất hiện mặt ngửa".\\\\
 b) Tính xác suất lí thuyết của biến cố $G$ bằng cách liệt kê các kết quả đồng khả năng khi tung $3$ đồng xu (kí hiệu $N$ là mặt ngửa, $S$ là mặt sấp), từ đó tính độ chênh lệch giữa xác suất thực nghiệm và xác suất lí thuyết.'''
                          % (n_tung, s0, s1, s2, s3))
         
         loigiai = ('''\\begin{enumEX}[a)]{1}
-\\item Trong $%s$ lần tung, số lần có ít nhất $2$ đồng xu xuất hiện mặt ngửa ($2$ mặt ngửa hoặc $3$ mặt ngửa) là: $%s + %s = %s$ (lần).\\
+\\item Trong $%s$ lần tung, số lần có ít nhất $2$ đồng xu xuất hiện mặt ngửa ($2$ mặt ngửa hoặc $3$ mặt ngửa) là: $%s + %s = %s$ (lần).\\\\
 Vậy xác suất thực nghiệm của biến cố $G$ là $\\dfrac{%s}{%s} = %s$.
-\\item Khi tung đồng thời $3$ đồng xu cân đối và đồng chất, có $8$ kết quả có thể đồng khả năng là: $NNN; NNS; NSN; SNN; NSS; SNS; SSN; SSS$.\\
-Có $4$ kết quả thuận lợi cho biến cố $G$ ("Có ít nhất $2$ đồng xu xuất hiện mặt ngửa") là: $NNN; NNS; NSN; SNN$.\\
-Xác suất lí thuyết của biến cố $G$ là: $P(G) = \\dfrac{4}{8} = 0,5$.\\
+\\item Khi tung đồng thời $3$ đồng xu cân đối và đồng chất, có $8$ kết quả có thể đồng khả năng là: $NNN; NNS; NSN; SNN; NSS; SNS; SSN; SSS$.\\\\
+Có $4$ kết quả thuận lợi cho biến cố $G$ ("Có ít nhất $2$ đồng xu xuất hiện mặt ngửa") là: $NNN; NNS; NSN; SNN$.\\\\
+Xác suất lí thuyết của biến cố $G$ là: $P(G) = \\dfrac{4}{8} = 0,5$.\\\\
 Độ chênh lệch giữa xác suất thực nghiệm và xác suất lí thuyết của biến cố $G$ là: $|%s - 0,5| = %s$.
 \\end{enumEX}'''
                    % (n_tung, s2, s3, k_g, k_g, n_tung, p_tn_str,

@@ -162,28 +162,28 @@ def bt_dang14_p4_b3_c8_ds8(self):
         p_th_str = fmt_dec(p_th)
         du_doan_th = round_int(Decimal(n_ca) * p_th)
         
-        noidungcauhoi = ('''Một dây chuyền đóng gói tự động cài đặt định mức mỗi gói cà phê nặng $500\\text{ g}$. Nhân viên kĩ thuật cân kiểm tra ngẫu nhiên $%s$ gói cà phê và ghi lại sai số so với định mức chuẩn trong bảng sau:\\
+        noidungcauhoi = ('''Một dây chuyền đóng gói tự động cài đặt định mức mỗi gói cà phê nặng $500\\text{ g}$. Nhân viên kĩ thuật cân kiểm tra ngẫu nhiên $%s$ gói cà phê và ghi lại sai số so với định mức chuẩn trong bảng sau:\\\\
 \\begin{center}
 \\begin{tabular}{|l|c|c|c|c|c|}
 \\hline
-Khối lượng thực tế ($\\text{g}$) & Dưới $495$ & Từ $495$ đến $499$ & Đúng $500$ & Từ $501$ đến $505$ & Trên $505$ \\
+Khối lượng thực tế ($\\text{g}$) & Dưới $495$ & Từ $495$ đến $499$ & Đúng $500$ & Từ $501$ đến $505$ & Trên $505$ \\\\
 \\hline
-Số gói & $%s$ & $%s$ & $%s$ & $%s$ & $%s$ \\
+Số gói & $%s$ & $%s$ & $%s$ & $%s$ & $%s$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}
-Theo tiêu chuẩn chất lượng, gói cà phê đạt chuẩn khi khối lượng nằm trong khoảng từ $495\\text{ g}$ đến $505\\text{ g}$.\\
-a) Ước lượng xác suất một gói cà phê đóng gói bởi dây chuyền này không đạt tiêu chuẩn chất lượng.\\
+Theo tiêu chuẩn chất lượng, gói cà phê đạt chuẩn khi khối lượng nằm trong khoảng từ $495\\text{ g}$ đến $505\\text{ g}$.\\\\
+a) Ước lượng xác suất một gói cà phê đóng gói bởi dây chuyền này không đạt tiêu chuẩn chất lượng.\\\\
 b) Trong một ca làm việc đóng gói được $%s$ gói cà phê, dự đoán có khoảng bao nhiêu gói bị thiếu hụt khối lượng (nhỏ hơn $500\\text{ g}$)?'''
                          % (n_goi, g1, g2, g3, g4, g5, fmt_int(n_ca)))
         
         loigiai = ('''\\begin{enumEX}[a)]{1}
-\\item Các gói cà phê không đạt tiêu chuẩn chất lượng có khối lượng dưới $495\\text{ g}$ hoặc trên $505\\text{ g}$.\\
-Số gói không đạt tiêu chuẩn trong $%s$ gói kiểm tra là: $%s + %s = %s$ (gói).\\
-Xác suất thực nghiệm của biến cố "Gói cà phê không đạt tiêu chuẩn chất lượng" là $\\dfrac{%s}{%s} = %s = %s\\%%$.\\
+\\item Các gói cà phê không đạt tiêu chuẩn chất lượng có khối lượng dưới $495\\text{ g}$ hoặc trên $505\\text{ g}$.\\\\
+Số gói không đạt tiêu chuẩn trong $%s$ gói kiểm tra là: $%s + %s = %s$ (gói).\\\\
+Xác suất thực nghiệm của biến cố "Gói cà phê không đạt tiêu chuẩn chất lượng" là $\\dfrac{%s}{%s} = %s = %s\\%%$.\\\\
 Vậy xác suất cần tìm được ước lượng là $%s$ (hay $%s\\%%$).
-\\item Số gói bị thiếu hụt khối lượng (nhỏ hơn $500\\text{ g}$) trong $%s$ gói kiểm tra là: $%s + %s = %s$ (gói).\\
-Xác suất một gói cà phê bị thiếu hụt khối lượng được ước lượng là $\\dfrac{%s}{%s} = %s$.\\
+\\item Số gói bị thiếu hụt khối lượng (nhỏ hơn $500\\text{ g}$) trong $%s$ gói kiểm tra là: $%s + %s = %s$ (gói).\\\\
+Xác suất một gói cà phê bị thiếu hụt khối lượng được ước lượng là $\\dfrac{%s}{%s} = %s$.\\\\
 Trong một ca làm việc đóng gói $%s$ gói cà phê, số gói bị thiếu hụt khối lượng được dự đoán là: $%s \\cdot %s = %s$ (gói).
 \\end{enumEX}'''
                    % (n_goi, g1, g5, khong_chuan,
