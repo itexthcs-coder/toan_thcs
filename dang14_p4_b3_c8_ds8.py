@@ -190,8 +190,8 @@ b) Trong một ca làm việc đóng gói được $%s$ gói cà phê, dự đo�
         loigiai = ('''\\begin{enumEX}[a)]{1}
 \\item Các gói cà phê không đạt tiêu chuẩn chất lượng có khối lượng dưới $495\\text{ g}$ hoặc trên $505\\text{ g}$.\\\\
 Số gói không đạt tiêu chuẩn trong $%s$ gói kiểm tra là: $%s + %s = %s$ (gói).\\\\
-Xác suất thực nghiệm của biến cố ``Gói cà phê không đạt tiêu chuẩn chất lượng'' là $\\dfrac{%s}{%s} = %s = %s\\%%$.\\\\
-Vậy xác suất cần tìm được ước lượng là $%s$ (hay $%s\\%%$).
+Xác suất thực nghiệm của biến cố ``Gói cà phê không đạt tiêu chuẩn chất lượng'' là $\\dfrac{%s}{%s} = %s = %s\\%$.\\\\
+Vậy xác suất cần tìm được ước lượng là $%s$ (hay $%s\\%$).
 \\item Số gói bị thiếu hụt khối lượng (nhỏ hơn $500\\text{ g}$) trong $%s$ gói kiểm tra là: $%s + %s = %s$ (gói).\\\\
 Xác suất một gói cà phê bị thiếu hụt khối lượng được ước lượng là $\\dfrac{%s}{%s} = %s$.\\\\
 Trong một ca làm việc đóng gói $%s$ gói cà phê, số gói bị thiếu hụt khối lượng được dự đoán là: $%s \\cdot %s = %s$ (gói).
