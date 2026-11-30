@@ -152,11 +152,11 @@ def bt_dang19_p1_b3_c6_ds8(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('Ta có:\\'
+        loigiai = ('Ta có:\\\\'
                    '$$\\begin{aligned}'
-                   'X &= \\dfrac{%s}{x - %s} - \\dfrac{x}{x - %s} \\\\'
+                   'X &= \\dfrac{%s}{x - %s} - \\dfrac{x}{x - %s} \\\\\\'
                    '&= \\dfrac{%s - x}{x - %s} = \\dfrac{-(x - %s)}{x - %s} = -1.'
-                   '\\end{aligned}$$\\'
+                   '\\end{aligned}$$\\\\'
                    'Vậy $X = -1$.'
                    % (a, a, a, a, a, a, a))
         

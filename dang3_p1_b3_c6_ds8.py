@@ -158,7 +158,7 @@ def bt_dang3_p1_b3_c6_ds8(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('Muốn trừ phân thức $\\dfrac{%s}{%s}$ cho phân thức $\\dfrac{%s}{%s}$, ta cộng $\\dfrac{%s}{%s}$ với phân thức đối của $\\dfrac{%s}{%s}$:\\'
+        loigiai = ('Muốn trừ phân thức $\\dfrac{%s}{%s}$ cho phân thức $\\dfrac{%s}{%s}$, ta cộng $\\dfrac{%s}{%s}$ với phân thức đối của $\\dfrac{%s}{%s}$:\\\\'
                    '$$\\dfrac{%s}{%s} - \\dfrac{%s}{%s} = \\dfrac{%s}{%s} + \\dfrac{-%s}{%s}.$$'
                    % (A, B, C, D, A, B, C, D, A, B, C, D, A, B, C, D))
         

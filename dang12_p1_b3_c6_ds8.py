@@ -154,8 +154,8 @@ def bt_dang12_p1_b3_c6_ds8(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('Mẫu thức chung là $(x - %s)(x + %s) = x^2 - %s$.\\'
-                   'Ta có:\\'
+        loigiai = ('Mẫu thức chung là $(x - %s)(x + %s) = x^2 - %s$.\\\\'
+                   'Ta có:\\\\'
                    '$$\\dfrac{1}{x - %s} - \\dfrac{1}{x + %s} = \\dfrac{x + %s}{(x - %s)(x + %s)} - \\dfrac{x - %s}{(x - %s)(x + %s)} = \\dfrac{(x + %s) - (x - %s)}{x^2 - %s} = \\dfrac{%s}{x^2 - %s}.$$'
                    % (a, a, a2, a, a, a, a, a, a, a, a, a, a, a2, hai_a, a2))
         

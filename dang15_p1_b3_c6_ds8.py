@@ -153,7 +153,7 @@ def bt_dang15_p1_b3_c6_ds8(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('Coi $x - %s = \\dfrac{x - %s}{1}$, mẫu thức chung là $x + %s$. Ta có:\\'
+        loigiai = ('Coi $x - %s = \\dfrac{x - %s}{1}$, mẫu thức chung là $x + %s$. Ta có:\\\\'
                    '$$x - %s + \\dfrac{%s}{x + %s} = \\dfrac{(x - %s)(x + %s)}{x + %s} + \\dfrac{%s}{x + %s} = \\dfrac{x^2 - %s + %s}{x + %s} = \\dfrac{x^2}{x + %s}.$$'
                    % (a, a, a, a, a2, a, a, a, a, a2, a, a2, a2, a, a))
         

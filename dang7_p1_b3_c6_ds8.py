@@ -155,9 +155,9 @@ def bt_dang7_p1_b3_c6_ds8(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('Ta tìm mẫu thức chung của hai mẫu thức $%sx^2y$ và $%sxy^3$:\\'
-                   '- Phần hệ số: $\\text{BCNN}(%s, %s) = %s$.\\'
-                   '- Phần biến: Lũy thừa với số mũ lớn nhất của $x$ là $x^2$, của $y$ là $y^3$.\\'
+        loigiai = ('Ta tìm mẫu thức chung của hai mẫu thức $%sx^2y$ và $%sxy^3$:\\\\'
+                   '- Phần hệ số: $\\text{BCNN}(%s, %s) = %s$.\\\\'
+                   '- Phần biến: Lũy thừa với số mũ lớn nhất của $x$ là $x^2$, của $y$ là $y^3$.\\\\'
                    'Vậy mẫu thức chung đơn giản nhất là $%sx^2y^3$.'
                    % (h1, h2, h1, h2, bcnn, bcnn))
         

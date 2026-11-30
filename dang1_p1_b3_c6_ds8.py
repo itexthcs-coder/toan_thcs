@@ -159,8 +159,8 @@ def bt_dang1_p1_b3_c6_ds8(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('Muốn cộng hai phân thức có cùng mẫu thức, ta cộng các tử thức với nhau và giữ nguyên mẫu thức:\\'
-                   '$$\\dfrac{%s}{%s} + \\dfrac{%s}{%s} = \\dfrac{%s + %s}{%s}.$$\\'
+        loigiai = ('Muốn cộng hai phân thức có cùng mẫu thức, ta cộng các tử thức với nhau và giữ nguyên mẫu thức:\\\\'
+                   '$$\\dfrac{%s}{%s} + \\dfrac{%s}{%s} = \\dfrac{%s + %s}{%s}.$$\\\\'
                    'Vậy khẳng định đúng là $\\dfrac{%s}{%s} + \\dfrac{%s}{%s} = \\dfrac{%s + %s}{%s}$.'
                    % (A, M, B, M, A, B, M, A, M, B, M, A, B, M))
         

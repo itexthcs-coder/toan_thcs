@@ -173,7 +173,7 @@ def bt_dang13_p1_b2_c6_ds8(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('Đổi dấu biểu thức $(%s) = -(%s)$, sau đó chia cả tử và mẫu cho nhân tử chung $%sx(%s)$:\\\n'
+        loigiai = ('Đổi dấu biểu thức $(%s) = -(%s)$, sau đó chia cả tử và mẫu cho nhân tử chung $%sx(%s)$:\\\\'
                    '$\\dfrac{%sx(%s)}{%sx^2(%s)^2} = \\dfrac{-%sx(%s)}{%sx^2(%s)^2} = %s$.'
                    % (tu_nt, mau_nt, ucln, mau_nt, hs_tu, tu_nt, hs_mau, mau_nt, hs_tu, mau_nt, hs_mau, mau_nt, da_dung))
 

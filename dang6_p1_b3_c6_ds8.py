@@ -156,7 +156,7 @@ def bt_dang6_p1_b3_c6_ds8(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('Ta có:\\'
+        loigiai = ('Ta có:\\\\'
                    '$$\\dfrac{%sx + %s}{x - %s} - \\dfrac{%sx + %s}{x - %s} = \\dfrac{(%sx + %s) - (%sx + %s)}{x - %s} = \\dfrac{%sx + %s - %sx - %s}{x - %s} = \\dfrac{%sx}{x - %s}.$$'
                    % (a, k, c, b, k, c, a, k, b, k, c, a, k, b, k, c, hieu_a, c))
         

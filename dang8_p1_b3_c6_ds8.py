@@ -154,8 +154,8 @@ def bt_dang8_p1_b3_c6_ds8(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('Hai phân thức đối nhau có tổng bằng $0$.\\'
-                   'Ta có: $%s + %s = \\dfrac{(x - %sy) + (%sy - x)}{x + %sy} = \\dfrac{0}{x + %sy} = 0$.\\'
+        loigiai = ('Hai phân thức đối nhau có tổng bằng $0$.\\\\'
+                   'Ta có: $%s + %s = \\dfrac{(x - %sy) + (%sy - x)}{x + %sy} = \\dfrac{0}{x + %sy} = 0$.\\\\'
                    'Vậy cặp phân thức có tổng bằng $0$ là $%s$ và $%s$.'
                    % (pt1, pt2, a, a, a, a, pt1, pt2))
         

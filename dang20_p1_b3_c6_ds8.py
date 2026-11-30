@@ -145,10 +145,10 @@ def bt_dang20_p1_b3_c6_ds8(self):
         s.remove(das2)
         das3 = random.choice(s)
         
-        noidungcauhoi = ('Bạn %s thực hiện phép tính $\\dfrac{x + %s}{x - %s} - \\dfrac{x - %s}{x - %s}$ qua các bước sau:\\'
-                         '- Bước 1: $= \\dfrac{(x + %s) - (x - %s)}{x - %s}$\\'
-                         '- Bước 2: $= \\dfrac{x + %s - x - %s}{x - %s}$\\'
-                         '- Bước 3: $= \\dfrac{%s}{x - %s}$\\'
+        noidungcauhoi = ('Bạn %s thực hiện phép tính $\\dfrac{x + %s}{x - %s} - \\dfrac{x - %s}{x - %s}$ qua các bước sau:\\\\'
+                         '- Bước 1: $= \\dfrac{(x + %s) - (x - %s)}{x - %s}$\\\\'
+                         '- Bước 2: $= \\dfrac{x + %s - x - %s}{x - %s}$\\\\'
+                         '- Bước 3: $= \\dfrac{%s}{x - %s}$\\\\'
                          'Khẳng định nào sau đây đúng về lời giải của bạn %s?'
                          % (ten_hs, a, c, b, c, a, b, c, a, b, c, a - b, c, ten_hs))
         
@@ -160,8 +160,8 @@ def bt_dang20_p1_b3_c6_ds8(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('Khi bỏ dấu ngoặc có dấu "$-$" đứng trước, ta phải đổi dấu tất cả các hạng tử trong ngoặc:\\'
-                   '$$\\dfrac{(x + %s) - (x - %s)}{x - %s} = \\dfrac{x + %s - x + %s}{x - %s} = \\dfrac{%s}{x - %s}.$$\\'
+        loigiai = ('Khi bỏ dấu ngoặc có dấu "$-$" đứng trước, ta phải đổi dấu tất cả các hạng tử trong ngoặc:\\\\'
+                   '$$\\dfrac{(x + %s) - (x - %s)}{x - %s} = \\dfrac{x + %s - x + %s}{x - %s} = \\dfrac{%s}{x - %s}.$$\\\\'
                    'Ở Bước 2, bạn %s viết thành $-%s$ (không đổi dấu hạng tử $-%s$) nên làm sai từ Bước 2.'
                    % (a, b, c, a, b, c, a + b, c, ten_hs, b, b))
         

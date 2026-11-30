@@ -155,8 +155,8 @@ def bt_dang14_p1_b3_c6_ds8(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('Phân tích mẫu thức thứ nhất: $2x + %s = 2(x + %s)$.\\'
-                   'Mẫu thức chung là $2(x + %s)$. Ta có:\\'
+        loigiai = ('Phân tích mẫu thức thứ nhất: $2x + %s = 2(x + %s)$.\\\\'
+                   'Mẫu thức chung là $2(x + %s)$. Ta có:\\\\'
                    '$$\\dfrac{%s}{2x + %s} - \\dfrac{%s}{x + %s} = \\dfrac{%s}{2(x + %s)} - \\dfrac{%s \\cdot 2}{2(x + %s)} = \\dfrac{%s - %s}{2(x + %s)} = \\dfrac{1}{2(x + %s)}.$$'
                    % (hai_a, a, a, tu1, hai_a, b, a, tu1, a, b, a, tu1, 2 * b, a, a))
         

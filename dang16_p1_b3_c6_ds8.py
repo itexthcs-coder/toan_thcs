@@ -153,8 +153,8 @@ def bt_dang16_p1_b3_c6_ds8(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('Phân tích mẫu thức thứ nhất: $x^2 - %s = (x - %s)(x + %s)$.\\'
-                   'Mẫu thức chung là $(x - %s)(x + %s)$. Ta có:\\'
+        loigiai = ('Phân tích mẫu thức thứ nhất: $x^2 - %s = (x - %s)(x + %s)$.\\\\'
+                   'Mẫu thức chung là $(x - %s)(x + %s)$. Ta có:\\\\'
                    '$$\\dfrac{2x}{x^2 - %s} - \\dfrac{1}{x + %s} = \\dfrac{2x}{(x - %s)(x + %s)} - \\dfrac{x - %s}{(x - %s)(x + %s)} = \\dfrac{2x - x + %s}{(x - %s)(x + %s)} = \\dfrac{x + %s}{(x - %s)(x + %s)} = \\dfrac{1}{x - %s}.$$'
                    % (a2, a, a, a, a, a2, a, a, a, a, a, a, a, a, a, a, a, a, a))
         

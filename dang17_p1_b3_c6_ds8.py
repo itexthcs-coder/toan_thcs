@@ -155,10 +155,10 @@ def bt_dang17_p1_b3_c6_ds8(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('Áp dụng tính chất giao hoán và kết hợp, ta nhóm các phân thức có cùng mẫu thức:\\'
+        loigiai = ('Áp dụng tính chất giao hoán và kết hợp, ta nhóm các phân thức có cùng mẫu thức:\\\\'
                    '$$\\begin{aligned}'
-                   'P &= \\left(\\dfrac{2x + %s}{x - %s} - \\dfrac{x + %s}{x - %s}\\right) + \\left(\\dfrac{%s}{x + %s} - \\dfrac{%s}{x + %s}\\right) \\\\'
-                   '&= \\dfrac{2x + %s - x - %s}{x - %s} + 0 \\\\'
+                   'P &= \\left(\\dfrac{2x + %s}{x - %s} - \\dfrac{x + %s}{x - %s}\\right) + \\left(\\dfrac{%s}{x + %s} - \\dfrac{%s}{x + %s}\\right) \\\\\\'
+                   '&= \\dfrac{2x + %s - x - %s}{x - %s} + 0 \\\\\\'
                    '&= \\dfrac{x - %s}{x - %s} = 1.'
                    '\\end{aligned}$$'
                    % (a, a, hai_a, a, k, b, k, b, a, hai_a, a, a, a))

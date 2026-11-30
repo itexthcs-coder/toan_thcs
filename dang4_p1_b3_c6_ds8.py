@@ -158,7 +158,7 @@ def bt_dang4_p1_b3_c6_ds8(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('Nếu trước dấu ngoặc có dấu "$-$" thì khi bỏ dấu ngoặc ta phải đổi dấu tất cả các số hạng trong dấu ngoặc:\\'
+        loigiai = ('Nếu trước dấu ngoặc có dấu "$-$" thì khi bỏ dấu ngoặc ta phải đổi dấu tất cả các số hạng trong dấu ngoặc:\\\\'
                    '$$%s = %s.$$' % (bt_goc, bt_dung))
         
     content = ('\\begin{minipage}{\\textwidth} \n' +

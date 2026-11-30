@@ -155,10 +155,10 @@ def bt_dang18_p1_b3_c6_ds8(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('Áp dụng quy tắc dấu ngoặc từ trong ra ngoài, ta có:\\'
+        loigiai = ('Áp dụng quy tắc dấu ngoặc từ trong ra ngoài, ta có:\\\\'
                    '$$\\begin{aligned}'
-                   'Q &= \\dfrac{%s}{x - %s} - \\left( \\dfrac{%s}{x + %s} - \\dfrac{%s}{x + %s} + \\dfrac{%s}{x - %s} \\right) \\\\'
-                   '&= \\dfrac{%s}{x - %s} - \\dfrac{%s}{x + %s} + \\dfrac{%s}{x + %s} - \\dfrac{%s}{x - %s} \\\\'
+                   'Q &= \\dfrac{%s}{x - %s} - \\left( \\dfrac{%s}{x + %s} - \\dfrac{%s}{x + %s} + \\dfrac{%s}{x - %s} \\right) \\\\\\'
+                   '&= \\dfrac{%s}{x - %s} - \\dfrac{%s}{x + %s} + \\dfrac{%s}{x + %s} - \\dfrac{%s}{x - %s} \\\\\\'
                    '&= \\left(\\dfrac{%s}{x - %s} - \\dfrac{%s}{x - %s}\\right) + \\left(\\dfrac{%s}{x + %s} - \\dfrac{%s}{x + %s}\\right) = 0.'
                    '\\end{aligned}$$'
                    % (p, a, q, b, q, b, p, a, p, a, q, b, q, b, p, a, p, a, p, a, q, b, q, b))

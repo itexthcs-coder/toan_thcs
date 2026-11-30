@@ -154,8 +154,8 @@ def bt_dang13_p1_b3_c6_ds8(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('Áp dụng quy tắc đổi dấu, ta viết $\\dfrac{%s}{%s - x} = \\dfrac{-%s}{x - %s}$.\\'
-                   'Khi đó:\\'
+        loigiai = ('Áp dụng quy tắc đổi dấu, ta viết $\\dfrac{%s}{%s - x} = \\dfrac{-%s}{x - %s}$.\\\\'
+                   'Khi đó:\\\\'
                    '$$\\dfrac{%sx}{x - %s} + \\dfrac{%s}{%s - x} = \\dfrac{%sx}{x - %s} + \\dfrac{-%s}{x - %s} = \\dfrac{%sx - %s}{x - %s} = \\dfrac{%s(x - %s)}{x - %s} = %s.$$'
                    % (ka, a, ka, a, k, a, ka, a, k, a, ka, a, k, ka, a, k, a, a, k))
         

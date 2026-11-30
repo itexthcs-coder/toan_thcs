@@ -157,8 +157,8 @@ def bt_dang2_p1_b3_c6_ds8(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('Phân thức đối của phân thức $\\dfrac{A}{B}$ là $\\dfrac{-A}{B}$.\\'
-                   'Do đó, phân thức đối của phân thức $%s$ là:\\'
+        loigiai = ('Phân thức đối của phân thức $\\dfrac{A}{B}$ là $\\dfrac{-A}{B}$.\\\\'
+                   'Do đó, phân thức đối của phân thức $%s$ là:\\\\'
                    '$$\\dfrac{-(%sx - %s)}{x + %s} = \\dfrac{-%sx + %s}{x + %s} = %s.$$'
                    % (pt_goc, a, b, c, a, b, c, pt_doi))
         

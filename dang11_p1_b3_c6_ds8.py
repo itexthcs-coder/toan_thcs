@@ -162,8 +162,8 @@ def bt_dang11_p1_b3_c6_ds8(self):
         ntp1 = '%sy' % (mtc // h1) if (mtc // h1) > 1 else 'y'
         ntp2 = '%sx' % (mtc // h2) if (mtc // h2) > 1 else 'x'
         
-        loigiai = ('Mẫu thức chung của hai phân thức là $%sx^2y^2$.\\'
-                   'Quy đồng mẫu thức rồi cộng hai phân thức ta được:\\'
+        loigiai = ('Mẫu thức chung của hai phân thức là $%sx^2y^2$.\\\\'
+                   'Quy đồng mẫu thức rồi cộng hai phân thức ta được:\\\\'
                    '$$\\dfrac{%s}{%sx^2y} + \\dfrac{%s}{%sxy^2} = \\dfrac{%s \\cdot %s}{%sx^2y^2} + \\dfrac{%s \\cdot %s}{%sx^2y^2} = \\dfrac{%sy + %sx}{%sx^2y^2}.$$'
                    % (mtc, t1, h1, t2, h2, t1, ntp1, mtc, t2, ntp2, mtc, nt1, nt2, mtc))
         
