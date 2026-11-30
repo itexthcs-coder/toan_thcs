@@ -133,19 +133,19 @@ def bt_dang19_p4_b3_c6_ds8(self):
         ]
         v1, v2, v_tong, m1_str, m2_str, m_tong_str, nd_moi_str, x_val, nd_so = random.choice(bo)
         
-        noidungcauhoi = ('Để chăm sóc cây trồng thủy canh, người ta pha $%s$ lít dung dịch dinh dưỡng có nồng độ khoáng chất là $x\\%%$ ($x > 0$). Sau đó, người ta đổ thêm $%s$ lít dung dịch cùng loại có nồng độ khoáng chất là $2x\\%%$ vào bể chứa.\\'
-                         'a) Viết biểu thức biểu thị tổng lượng khoáng chất nguyên chất (tính theo lít) có trong bể sau khi pha trộn.\\'
+        noidungcauhoi = ('Để chăm sóc cây trồng thủy canh, người ta pha $%s$ lít dung dịch dinh dưỡng có nồng độ khoáng chất là $x\\%%$ ($x > 0$). Sau đó, người ta đổ thêm $%s$ lít dung dịch cùng loại có nồng độ khoáng chất là $2x\\%%$ vào bể chứa.\\\\'
+                         'a) Viết biểu thức biểu thị tổng lượng khoáng chất nguyên chất (tính theo lít) có trong bể sau khi pha trộn.\\\\'
                          'b) Viết phân thức biểu thị nồng độ phần trăm khoáng chất của dung dịch mới sau khi pha trộn và tính nồng độ đó khi $x = %s$.'
                          % (v1, v2, x_val))
         
         loigiai = ('\\begin{enumEX}[a)]{1} \n'
-                   '\\item Lượng khoáng chất nguyên chất có trong $%s$ lít dung dịch đầu là $\\dfrac{%sx}{100} = %s$ (lít).\\'
-                   'Lượng khoáng chất nguyên chất có trong $%s$ lít dung dịch đổ thêm là $\\dfrac{%s \\cdot 2x}{100} = %s$ (lít).\\'
-                   'Tổng lượng khoáng chất nguyên chất có trong bể sau khi pha trộn là:\\'
+                   '\\item Lượng khoáng chất nguyên chất có trong $%s$ lít dung dịch đầu là $\\dfrac{%sx}{100} = %s$ (lít).\\\\'
+                   'Lượng khoáng chất nguyên chất có trong $%s$ lít dung dịch đổ thêm là $\\dfrac{%s \\cdot 2x}{100} = %s$ (lít).\\\\'
+                   'Tổng lượng khoáng chất nguyên chất có trong bể sau khi pha trộn là:\\\\'
                    '$$%s + %s = %s\\text{ (lít)}.$$\n'
-                   '\\item Tổng thể tích dung dịch sau khi pha trộn là $%s + %s = %s$ (lít).\\'
-                   'Nồng độ phần trăm khoáng chất của dung dịch mới là:\\'
-                   '$$C = \\dfrac{%s}{%s} \\cdot 100\\%% = %s\\%%.$$\\'
+                   '\\item Tổng thể tích dung dịch sau khi pha trộn là $%s + %s = %s$ (lít).\\\\'
+                   'Nồng độ phần trăm khoáng chất của dung dịch mới là:\\\\'
+                   '$$C = \\dfrac{%s}{%s} \\cdot 100\\%% = %s\\%%.$$\\\\'
                    'Khi $x = %s$, nồng độ phần trăm khoáng chất của dung dịch mới là $%s\\%%$.\n'
                    '\\end{enumEX} \n'
                    % (v1, v1, m1_str, v2, v2, m2_str, m1_str, m2_str, m_tong_str,

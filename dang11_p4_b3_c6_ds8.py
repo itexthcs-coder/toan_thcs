@@ -133,14 +133,14 @@ def bt_dang11_p4_b3_c6_ds8(self):
         noidungcauhoi = ('Cho biểu thức $N = \\dfrac{x^2 + 2x + %s}{x + 1} - 1$ (với $x > -1$). Chứng minh rằng $N \\ge %s$ với mọi $x > -1$ và chỉ ra dấu "$=$" xảy ra khi nào.'
                          % (const_tu, gt_min))
         
-        loigiai = ('Với $x > -1$, ta biến đổi biểu thức $N$ như sau:\\'
+        loigiai = ('Với $x > -1$, ta biến đổi biểu thức $N$ như sau\\\\'
                    '$$\\begin{aligned}'
                    'N &= \\dfrac{(x^2 + 2x + 1) + %s}{x + 1} - 1 = \\dfrac{(x + 1)^2 + %s}{x + 1} - 1 \\\\'
                    '&= (x + 1) + \\dfrac{%s}{x + 1} - 1.'
-                   '\\end{aligned}$$\\'
-                   'Ta xét hiệu $N - %s$:\\'
-                   '$$N - %s = (x + 1) - %s + \\dfrac{%s}{x + 1} = \\dfrac{(x + 1)^2 - %s(x + 1) + %s}{x + 1} = \\dfrac{(x + 1 - %s)^2}{x + 1}.$$\\'
-                   'Vì $(x + 1 - %s)^2 \\ge 0$ và $x + 1 > 0$ (do $x > -1$) nên $\\dfrac{(x + 1 - %s)^2}{x + 1} \\ge 0$, suy ra $N \\ge %s$ với mọi $x > -1$.\\'
+                   '\\end{aligned}$$\\\\'
+                   'Ta xét hiệu $N - %s$:\\\\'
+                   '$$N - %s = (x + 1) - %s + \\dfrac{%s}{x + 1} = \\dfrac{(x + 1)^2 - %s(x + 1) + %s}{x + 1} = \\dfrac{(x + 1 - %s)^2}{x + 1}.$$\\\\'
+                   'Vì $(x + 1 - %s)^2 \\ge 0$ và $x + 1 > 0$ (do $x > -1$) nên $\\dfrac{(x + 1 - %s)^2}{x + 1} \\ge 0$, suy ra $N \\ge %s$ với mọi $x > -1$.\\\\'
                    'Dấu "$=$" xảy ra khi và chỉ khi $x + 1 - %s = 0 \\Leftrightarrow x = %s$ (thỏa mãn $x > -1$).'
                    % (b ** 2, b ** 2, b ** 2, gt_min, gt_min, 2 * b, b ** 2, 2 * b, b ** 2, b, b, b, gt_min, b, x_dat))
         

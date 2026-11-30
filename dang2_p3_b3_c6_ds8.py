@@ -139,11 +139,11 @@ def bt_dang2_p3_b3_c6_ds8(self):
         
         noidungcauhoi = ('Có bao nhiêu giá trị nguyên của $x$ để biểu thức $B = \\dfrac{3x - %s}{x - %s} + \\dfrac{x + %s}{x - %s}$ nhận giá trị nguyên?' % (a, k, b, k))
         
-        loigiai = ('Điều kiện xác định: $x \\neq %s$.\\'
-                   'Ta có:\\'
-                   '$$B = \\dfrac{(3x - %s) + (x + %s)}{x - %s} = \\dfrac{4x + %s}{x - %s} = \\dfrac{4(x - %s) + %s}{x - %s} = 4 + \\dfrac{%s}{x - %s}.$$\\'
-                   'Với $x \\in \\mathbb{Z}$, để $B$ nhận giá trị nguyên thì $x - %s$ phải là ước nguyên của $%s$.\\'
-                   'Số $%s$ có tất cả $%s$ ước nguyên (gồm cả ước âm và ước dương), mỗi ước đều cho một giá trị nguyên của $x$ thỏa mãn $x \\neq %s$.\\'
+        loigiai = ('Điều kiện xác định: $x \\neq %s$.\\\\'
+                   'Ta có:\\\\'
+                   '$$B = \\dfrac{(3x - %s) + (x + %s)}{x - %s} = \\dfrac{4x + %s}{x - %s} = \\dfrac{4(x - %s) + %s}{x - %s} = 4 + \\dfrac{%s}{x - %s}.$$\\\\'
+                   'Với $x \\in \\mathbb{Z}$, để $B$ nhận giá trị nguyên thì $x - %s$ phải là ước nguyên của $%s$.\\\\'
+                   'Số $%s$ có tất cả $%s$ ước nguyên (gồm cả ước âm và ước dương), mỗi ước đều cho một giá trị nguyên của $x$ thỏa mãn $x \\neq %s$.\\\\'
                    'Vậy có $%s$ giá trị nguyên của $x$ thỏa mãn yêu cầu bài toán.'
                    % (k, a, b, k, c_tu, k, k, N, k, N, k, k, N, N, so_uoc, k, so_uoc))
         

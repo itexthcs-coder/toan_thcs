@@ -131,10 +131,10 @@ def bt_dang7_p3_b3_c6_ds8(self):
         
         noidungcauhoi = ('Cho ba số $x, y, z$ khác $0$ thỏa mãn $x + y + z = 0$. Tính giá trị của biểu thức $P = \\dfrac{%sx^2}{yz} + \\dfrac{%sy^2}{zx} + \\dfrac{%sz^2}{xy}$.' % (str_k, str_k, str_k))
         
-        loigiai = ('Quy đồng mẫu thức chung $xyz$, ta có:\\'
-                   '$$P = \\dfrac{%sx^3 + %sy^3 + %sz^3}{xyz} = \\dfrac{%s(x^3 + y^3 + z^3)}{xyz}.$$\\'
-                   'Vì $x + y + z = 0$ nên $x + y = -z$. Ta biến đổi:\\'
-                   '$$x^3 + y^3 + z^3 = (x + y)^3 - 3xy(x + y) + z^3 = (-z)^3 - 3xy(-z) + z^3 = 3xyz.$$\\'
+        loigiai = ('Quy đồng mẫu thức chung $xyz$, ta có:\\\\'
+                   '$$P = \\dfrac{%sx^3 + %sy^3 + %sz^3}{xyz} = \\dfrac{%s(x^3 + y^3 + z^3)}{xyz}.$$\\\\'
+                   'Vì $x + y + z = 0$ nên $x + y = -z$. Ta biến đổi:\\\\'
+                   '$$x^3 + y^3 + z^3 = (x + y)^3 - 3xy(x + y) + z^3 = (-z)^3 - 3xy(-z) + z^3 = 3xyz.$$\\\\'
                    'Do đó $P = \\dfrac{%s \\cdot 3xyz}{xyz} = %s$.'
                    % (str_k, str_k, str_k, str_k, str_k, kq))
         

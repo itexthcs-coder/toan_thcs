@@ -145,10 +145,10 @@ def bt_dang16_p3_b3_c6_ds8(self):
         
         noidungcauhoi = ('Một ca nô chạy xuôi dòng một khúc sông dài $%s\\text{ km}$, sau đó chạy ngược dòng trở về điểm xuất phát. Biết vận tốc của dòng nước là $%s\\text{ km/h}$ và vận tốc riêng của ca nô là $x\\text{ (km/h)}$ ($x > %s$). Khi vận tốc riêng của ca nô là $%s\\text{ km/h}$, tổng thời gian cả đi và về của ca nô là bao nhiêu giờ?' % (s_km, v_nuoc, v_nuoc, x_val))
         
-        loigiai = ('Vận tốc ca nô khi xuôi dòng là $x + %s\\text{ (km/h)}$, khi ngược dòng là $x - %s\\text{ (km/h)}$.\\'
-                   'Phân thức biểu thị tổng thời gian cả đi và về của ca nô là:\\'
-                   '$$t = \\dfrac{%s}{x + %s} + \\dfrac{%s}{x - %s} = \\dfrac{%s(x - %s) + %s(x + %s)}{x^2 - %s} = \\dfrac{%sx}{x^2 - %s}\\text{ (giờ)}.$$\\'
-                   'Thay $x = %s$ vào biểu thức trên, ta được tổng thời gian cả đi và về của ca nô là:\\'
+        loigiai = ('Vận tốc ca nô khi xuôi dòng là $x + %s\\text{ (km/h)}$, khi ngược dòng là $x - %s\\text{ (km/h)}$.\\\\'
+                   'Phân thức biểu thị tổng thời gian cả đi và về của ca nô là:\\\\'
+                   '$$t = \\dfrac{%s}{x + %s} + \\dfrac{%s}{x - %s} = \\dfrac{%s(x - %s) + %s(x + %s)}{x^2 - %s} = \\dfrac{%sx}{x^2 - %s}\\text{ (giờ)}.$$\\\\'
+                   'Thay $x = %s$ vào biểu thức trên, ta được tổng thời gian cả đi và về của ca nô là:\\\\'
                    '$$t = \\dfrac{%s \\cdot %s}{%s^2 - %s} = \\dfrac{%s}{%s} = %s\\text{ (giờ)}.$$'
                    % (v_nuoc, v_nuoc, s_km, v_nuoc, s_km, v_nuoc, s_km, v_nuoc, s_km, v_nuoc, v0_2, hai_s, v0_2, x_val, hai_s, x_val, x_val, v0_2, tu_so, mau_so, kq_str))
         

@@ -151,13 +151,13 @@ def bt_dang8_p3_b3_c6_ds8(self):
         
         noidungcauhoi = ('Tính giá trị của biểu thức $Q = \\dfrac{%sx}{x^2 - %s} - \\left[ \\dfrac{2}{x - %s} - \\left( \\dfrac{2}{x + %s} - \\dfrac{%sx}{x^2 - %s} \\right) \\right]$ tại $x = %s$.' % (hai_a, a2, a, a, hai_a, a2, x_val))
         
-        loigiai = ('Điều kiện xác định: $x \\neq \\pm %s$.\\'
-                   'Áp dụng quy tắc dấu ngoặc từ trong ra ngoài:\\'
+        loigiai = ('Điều kiện xác định: $x \\neq \\pm %s$.\\\\'
+                   'Áp dụng quy tắc dấu ngoặc từ trong ra ngoài:\\\\'
                    '$$\\begin{aligned}'
-                   'Q &= \\dfrac{%sx}{x^2 - %s} - \\left( \\dfrac{2}{x - %s} - \\dfrac{2}{x + %s} + \\dfrac{%sx}{x^2 - %s} \\right) \\\\'
-                   '&= \\dfrac{%sx}{x^2 - %s} - \\dfrac{2}{x - %s} + \\dfrac{2}{x + %s} - \\dfrac{%sx}{x^2 - %s} \\\\'
+                   'Q &= \\dfrac{%sx}{x^2 - %s} - \\left( \\dfrac{2}{x - %s} - \\dfrac{2}{x + %s} + \\dfrac{%sx}{x^2 - %s} \\right) \\\\\\'
+                   '&= \\dfrac{%sx}{x^2 - %s} - \\dfrac{2}{x - %s} + \\dfrac{2}{x + %s} - \\dfrac{%sx}{x^2 - %s} \\\\\\'
                    '&= \\dfrac{2}{x + %s} - \\dfrac{2}{x - %s} = \\dfrac{2(x - %s) - 2(x + %s)}{x^2 - %s} = \\dfrac{%s}{x^2 - %s}.'
-                   '\\end{aligned}$$\\'
+                   '\\end{aligned}$$\\\\'
                    'Thay $x = %s$ vào biểu thức rút gọn, ta được $Q = \\dfrac{%s}{%s - %s} = \\dfrac{%s}{%s} = %s$.'
                    % (a, hai_a, a2, a, a, hai_a, a2, hai_a, a2, a, a, hai_a, a2, a, a, a, a, a2, tu_so, a2, x_val, tu_so, x_val ** 2, a2, tu_so, mau_so, kq_str))
         

@@ -132,11 +132,11 @@ def bt_dang14_p4_b3_c6_ds8(self):
         noidungcauhoi = ('Cho hai biểu thức $U = \\dfrac{3x + m}{x - %s} + \\dfrac{x + %s}{%s - x}$ và $V = 2$ (với $x \\neq %s$). Tìm giá trị của tham số $m$ để $U = V$ với mọi $x \\neq %s$.'
                          % (a, b, a, a, a))
         
-        loigiai = ('Với $x \\neq %s$, áp dụng quy tắc đổi dấu ta viết $\\dfrac{x + %s}{%s - x} = \\dfrac{-(x + %s)}{x - %s}$.\\'
-                   'Khi đó:\\'
-                   '$$U = \\dfrac{(3x + m) - (x + %s)}{x - %s} = \\dfrac{2x + m - %s}{x - %s}.$$\\'
-                   'Để $U = V = 2$ với mọi $x \\neq %s$, ta cần có:\\'
-                   '$$\\dfrac{2x + m - %s}{x - %s} = 2 \\Leftrightarrow 2x + m - %s = 2(x - %s) \\Leftrightarrow 2x + m - %s = 2x - %s \\Leftrightarrow m - %s = -%s \\Leftrightarrow m = %s.$$\\'
+        loigiai = ('Với $x \\neq %s$, áp dụng quy tắc đổi dấu ta viết $\\dfrac{x + %s}{%s - x} = \\dfrac{-(x + %s)}{x - %s}$.\\\\'
+                   'Khi đó:\\\\'
+                   '$$U = \\dfrac{(3x + m) - (x + %s)}{x - %s} = \\dfrac{2x + m - %s}{x - %s}.$$\\\\'
+                   'Để $U = V = 2$ với mọi $x \\neq %s$, ta cần có:\\\\'
+                   '$$\\dfrac{2x + m - %s}{x - %s} = 2 \\Leftrightarrow 2x + m - %s = 2(x - %s) \\Leftrightarrow 2x + m - %s = 2x - %s \\Leftrightarrow m - %s = -%s \\Leftrightarrow m = %s.$$\\\\'
                    'Vậy $m = %s$ là giá trị cần tìm.'
                    % (a, b, a, b, a, b, a, b, a, a, b, a, b, a, b, 2 * a, b, 2 * a, m_nghiem, m_nghiem))
         

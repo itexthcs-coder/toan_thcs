@@ -134,11 +134,11 @@ def bt_dang11_p3_b3_c6_ds8(self):
         
         noidungcauhoi = ('Với $x > %s$, tìm giá trị nhỏ nhất của biểu thức $K = x + \\dfrac{%s}{x - %s}$.' % (a, b2, a))
         
-        loigiai = ('Ta viết lại biểu thức $K$ dưới dạng:\\'
-                   '$$K = (x - %s) + \\dfrac{%s}{x - %s} + %s.$$\\'
-                   'Vì $x > %s$ nên $x - %s > 0$ và $\\dfrac{%s}{x - %s} > 0$. Áp dụng bất đẳng thức Cô-si cho hai số dương này, ta có:\\'
-                   '$$(x - %s) + \\dfrac{%s}{x - %s} \\ge 2\\sqrt{(x - %s) \\cdot \\dfrac{%s}{x - %s}} = 2 \\cdot %s = %s.$$\\'
-                   'Suy ra $K \\ge %s + %s = %s$. Dấu "$=$" xảy ra khi $(x - %s)^2 = %s \\Leftrightarrow x = %s$ (vì $x > %s$).\\'
+        loigiai = ('Ta viết lại biểu thức $K$ dưới dạng:\\\\'
+                   '$$K = (x - %s) + \\dfrac{%s}{x - %s} + %s.$$\\\\'
+                   'Vì $x > %s$ nên $x - %s > 0$ và $\\dfrac{%s}{x - %s} > 0$. Áp dụng bất đẳng thức Cô-si cho hai số dương này, ta có:\\\\'
+                   '$$(x - %s) + \\dfrac{%s}{x - %s} \\ge 2\\sqrt{(x - %s) \\cdot \\dfrac{%s}{x - %s}} = 2 \\cdot %s = %s.$$\\\\'
+                   'Suy ra $K \\ge %s + %s = %s$. Dấu "$=$" xảy ra khi $(x - %s)^2 = %s \\Leftrightarrow x = %s$ (vì $x > %s$).\\\\'
                    'Vậy giá trị nhỏ nhất của $K$ là $%s$.'
                    % (a, b2, a, a, a, a, b2, a, a, b2, a, a, b2, a, b, 2 * b, 2 * b, a, kq, a, b2, x_dat, a, kq))
         

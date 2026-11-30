@@ -128,12 +128,12 @@ def bt_dang8_p4_b3_c6_ds8(self):
         a = random.choice([2, 3, 4, 5, 6])
         a2 = a ** 2
         
-        noidungcauhoi = ('Chứng minh rằng giá trị của biểu thức sau không phụ thuộc vào giá trị của biến $x$ (với $x \\neq 0, x \\neq %s$):\\'
+        noidungcauhoi = ('Chứng minh rằng giá trị của biểu thức sau không phụ thuộc vào giá trị của biến $x$ (với $x \\neq 0, x \\neq %s$):\\\\'
                          '$$M = \\dfrac{x + %s}{x} - \\dfrac{x}{x - %s} + \\dfrac{%s}{x^2 - %sx}.$$'
                          % (a, a, a, a2, a))
         
-        loigiai = ('Với $x \\neq 0$ và $x \\neq %s$, phân tích mẫu thức thứ ba thành nhân tử: $x^2 - %sx = x(x - %s)$.\\'
-                   'Chọn mẫu thức chung là $x(x - %s)$, quy đồng và thực hiện phép tính ta được:\\'
+        loigiai = ('Với $x \\neq 0$ và $x \\neq %s$, phân tích mẫu thức thứ ba thành nhân tử: $x^2 - %sx = x(x - %s)$.\\\\'
+                   'Chọn mẫu thức chung là $x(x - %s)$, quy đồng và thực hiện phép tính ta được:\\\\'
                    '$$\\begin{aligned}'
                    'M &= \\dfrac{(x + %s)(x - %s)}{x(x - %s)} - \\dfrac{x \\cdot x}{x(x - %s)} + \\dfrac{%s}{x(x - %s)} \\\\'
                    '&= \\dfrac{(x^2 - %s) - x^2 + %s}{x(x - %s)} \\\\'

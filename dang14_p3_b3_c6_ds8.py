@@ -133,9 +133,9 @@ def bt_dang14_p3_b3_c6_ds8(self):
         
         noidungcauhoi = ('Cho số thực $x \\neq 0$ thỏa mãn $x + \\dfrac{1}{x} = %s$. Tính giá trị của biểu thức $T = x^2 + \\dfrac{1}{x^2}%s$.' % (m, str_k))
         
-        loigiai = ('Ta có:\\'
-                   '$$\\left(x + \\dfrac{1}{x}\\right)^2 = x^2 + 2 \\cdot x \\cdot \\dfrac{1}{x} + \\dfrac{1}{x^2} = x^2 + \\dfrac{1}{x^2} + 2.$$\\'
-                   'Suy ra $x^2 + \\dfrac{1}{x^2} = \\left(x + \\dfrac{1}{x}\\right)^2 - 2 = %s^2 - 2 = %s$.\\'
+        loigiai = ('Ta có:\\\\'
+                   '$$\\left(x + \\dfrac{1}{x}\\right)^2 = x^2 + 2 \\cdot x \\cdot \\dfrac{1}{x} + \\dfrac{1}{x^2} = x^2 + \\dfrac{1}{x^2} + 2.$$\\\\'
+                   'Suy ra $x^2 + \\dfrac{1}{x^2} = \\left(x + \\dfrac{1}{x}\\right)^2 - 2 = %s^2 - 2 = %s$.\\\\'
                    'Vậy $T = %s%s = %s$.'
                    % (m, m ** 2 - 2, m ** 2 - 2, str_k, kq))
         

@@ -144,22 +144,22 @@ def bt_dang7_p4_b3_c6_ds8(self):
             tu3 = '(x - %s)' % b
             tu3_mo = '- x + %s' % b
             
-        noidungcauhoi = ('Cho biểu thức $Q = \\dfrac{2x - 1}{x - %s} + \\dfrac{x + %s}{x - %s} - %s$ (với $x \\neq %s$).\\'
-                         'a) Rút gọn biểu thức $Q$.\\'
+        noidungcauhoi = ('Cho biểu thức $Q = \\dfrac{2x - 1}{x - %s} + \\dfrac{x + %s}{x - %s} - %s$ (với $x \\neq %s$).\\\\'
+                         'a) Rút gọn biểu thức $Q$.\\\\'
                          'b) Tìm tất cả các giá trị nguyên của $x$ để $Q$ nhận giá trị nguyên.'
                          % (k, a, k, pt3, k))
         
         loigiai = ('\\begin{enumEX}[a)]{1} \n'
-                   '\\item Với $x \\neq %s$, ta có:\\'
+                   '\\item Với $x \\neq %s$, ta có:\\\\'
                    '$$Q = \\dfrac{(2x - 1) + (x + %s) - %s}{x - %s} = \\dfrac{2x - 1 + x + %s %s}{x - %s} = \\dfrac{2x + %s}{x - %s}.$$\n'
-                   '\\item Ta tách biểu thức $Q$ như sau:\\'
-                   '$$Q = \\dfrac{2(x - %s) + %s}{x - %s} = 2 + \\dfrac{%s}{x - %s}.$$\\'
-                   'Với $x \\in \\mathbb{Z}$, để $Q$ nhận giá trị nguyên thì $x - %s$ phải là ước nguyên của $%s$.\\'
-                   'Vì $\\text{Ư}(%s) = \\{-%s; -1; 1; %s\\}$ nên ta có các trường hợp sau:\\'
-                   '- $x - %s = -%s \\Leftrightarrow x = %s$ (thỏa mãn $x \\neq %s$).\\'
-                   '- $x - %s = -1 \\Leftrightarrow x = %s$ (thỏa mãn $x \\neq %s$).\\'
-                   '- $x - %s = 1 \\Leftrightarrow x = %s$ (thỏa mãn $x \\neq %s$).\\'
-                   '- $x - %s = %s \\Leftrightarrow x = %s$ (thỏa mãn $x \\neq %s$).\\'
+                   '\\item Ta tách biểu thức $Q$ như sau:\\\\'
+                   '$$Q = \\dfrac{2(x - %s) + %s}{x - %s} = 2 + \\dfrac{%s}{x - %s}.$$\\\\'
+                   'Với $x \\in \\mathbb{Z}$, để $Q$ nhận giá trị nguyên thì $x - %s$ phải là ước nguyên của $%s$.\\\\'
+                   'Vì $\\text{Ư}(%s) = \\{-%s; -1; 1; %s\\}$ nên ta có các trường hợp sau:\\\\'
+                   '- $x - %s = -%s \\Leftrightarrow x = %s$ (thỏa mãn $x \\neq %s$).\\\\'
+                   '- $x - %s = -1 \\Leftrightarrow x = %s$ (thỏa mãn $x \\neq %s$).\\\\'
+                   '- $x - %s = 1 \\Leftrightarrow x = %s$ (thỏa mãn $x \\neq %s$).\\\\'
+                   '- $x - %s = %s \\Leftrightarrow x = %s$ (thỏa mãn $x \\neq %s$).\\\\'
                    'Vậy $x \\in \\{%s; %s; %s; %s\\}$.\n'
                    '\\end{enumEX} \n'
                    % (k, a, tu3, k, a, tu3_mo, k, c, k,

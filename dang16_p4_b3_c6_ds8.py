@@ -149,19 +149,19 @@ def bt_dang16_p4_b3_c6_ds8(self):
                      '\\end{tikzpicture}\n'
                      '\\end{center}' % (nghi_phut, s1, s2, dv))
         
-        noidungcauhoi = ('Một xe khách đi từ thành phố $A$ đến thành phố $B$. Chặng đầu dài $%s\\text{ km}$, xe chạy trong nội thành với vận tốc $x\\text{ (km/h)}$ ($x > 0$). Chặng thứ hai dài $%s\\text{ km}$ trên đường cao tốc, xe tăng vận tốc thêm $%s\\text{ km/h}$. Giữa hai chặng xe dừng nghỉ $%s$ phút (minh họa như hình vẽ).\\'
-                         '%s\\'
-                         'a) Viết các phân thức biểu thị thời gian xe chạy trên chặng đầu và thời gian xe chạy trên đường cao tốc.\\'
+        noidungcauhoi = ('Một xe khách đi từ thành phố $A$ đến thành phố $B$. Chặng đầu dài $%s\\text{ km}$, xe chạy trong nội thành với vận tốc $x\\text{ (km/h)}$ ($x > 0$). Chặng thứ hai dài $%s\\text{ km}$ trên đường cao tốc, xe tăng vận tốc thêm $%s\\text{ km/h}$. Giữa hai chặng xe dừng nghỉ $%s$ phút (minh họa như hình vẽ).\\\\'
+                         '%s\\\\'
+                         'a) Viết các phân thức biểu thị thời gian xe chạy trên chặng đầu và thời gian xe chạy trên đường cao tốc.\\\\'
                          'b) Viết biểu thức biểu thị tổng thời gian xe đi từ thành phố $A$ đến thành phố $B$ (kể cả thời gian nghỉ) và tính tổng thời gian đó khi $x = %s\\text{ km/h}$.'
                          % (s1, s2, dv, nghi_phut, tikz_hinh, x_val))
         
         loigiai = ('\\begin{enumEX}[a)]{1} \n'
-                   '\\item Thời gian xe chạy trên chặng đầu là $\\dfrac{%s}{x}$ (giờ).\\'
+                   '\\item Thời gian xe chạy trên chặng đầu là $\\dfrac{%s}{x}$ (giờ).\\\\'
                    'Vận tốc xe chạy trên đường cao tốc là $x + %s\\text{ (km/h)}$, nên thời gian xe chạy trên đường cao tốc là $\\dfrac{%s}{x + %s}$ (giờ).\n'
-                   '\\item Đổi $%s$ phút $= \\dfrac{%s}{%s}$ giờ.\\'
-                   'Biểu thức biểu thị tổng thời gian xe đi từ thành phố $A$ đến thành phố $B$ (kể cả thời gian nghỉ) là:\\'
-                   '$$T = \\dfrac{%s}{x} + \\dfrac{%s}{x + %s} + \\dfrac{%s}{%s}\\text{ (giờ)}.$$\\'
-                   'Khi $x = %s\\text{ km/h}$, tổng thời gian xe đi là:\\'
+                   '\\item Đổi $%s$ phút $= \\dfrac{%s}{%s}$ giờ.\\\\'
+                   'Biểu thức biểu thị tổng thời gian xe đi từ thành phố $A$ đến thành phố $B$ (kể cả thời gian nghỉ) là:\\\\'
+                   '$$T = \\dfrac{%s}{x} + \\dfrac{%s}{x + %s} + \\dfrac{%s}{%s}\\text{ (giờ)}.$$\\\\'
+                   'Khi $x = %s\\text{ km/h}$, tổng thời gian xe đi là:\\\\'
                    '$$T = \\dfrac{%s}{%s} + \\dfrac{%s}{%s + %s} + \\dfrac{%s}{%s} = %s = %s\\text{ (giờ)}.$$\n'
                    '\\end{enumEX} \n'
                    % (s1, dv, s2, dv, nghi_phut, nghi_tu, nghi_mau, s1, s2, dv, nghi_tu, nghi_mau,

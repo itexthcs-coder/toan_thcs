@@ -137,10 +137,10 @@ def bt_dang9_p3_b3_c6_ds8(self):
         
         noidungcauhoi = ('Tìm số thực $m$ để biểu thức $M = \\dfrac{mx + %s}{x - %s} + \\dfrac{%sx - %s}{%s - x}$ không phụ thuộc vào giá trị của biến $x$ (với $x \\neq %s$).' % (a, k, b, c, k, k))
         
-        loigiai = ('Áp dụng quy tắc đổi dấu, ta có $\\dfrac{%sx - %s}{%s - x} = \\dfrac{-%sx + %s}{x - %s}$.\\'
-                   'Khi đó:\\'
-                   '$$M = \\dfrac{(mx + %s) + (-%sx + %s)}{x - %s} = \\dfrac{(m - %s)x + %s}{x - %s} = (m - %s) + \\dfrac{%s(m - %s) + %s}{x - %s}.$$\\'
-                   'Để biểu thức $M$ không phụ thuộc vào biến $x$ thì tử thức của phần phân thức phải bằng $0$:\\'
+        loigiai = ('Áp dụng quy tắc đổi dấu, ta có $\\dfrac{%sx - %s}{%s - x} = \\dfrac{-%sx + %s}{x - %s}$.\\\\'
+                   'Khi đó:\\\\'
+                   '$$M = \\dfrac{(mx + %s) + (-%sx + %s)}{x - %s} = \\dfrac{(m - %s)x + %s}{x - %s} = (m - %s) + \\dfrac{%s(m - %s) + %s}{x - %s}.$$\\\\'
+                   'Để biểu thức $M$ không phụ thuộc vào biến $x$ thì tử thức của phần phân thức phải bằng $0$:\\\\'
                    '$$%s(m - %s) + %s = 0 \\Leftrightarrow m - %s = -%s \\Leftrightarrow m = %s.$$'
                    % (b, c, k, b, c, k, a, b, c, k, b, tong_ac, k, b, k, b, tong_ac, k, k, b, tong_ac, b, h, m_nghiem))
         

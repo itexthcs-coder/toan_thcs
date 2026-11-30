@@ -134,10 +134,10 @@ def bt_dang6_p3_b3_c6_ds8(self):
         
         noidungcauhoi = ('Tìm giá trị của $x$ thỏa mãn đẳng thức $\\dfrac{2}{x - %s} + \\dfrac{3}{x + %s} = \\dfrac{4x + %s}{x^2 - %s}$.' % (a, a, c, a2))
         
-        loigiai = ('Điều kiện xác định: $x \\neq \\pm %s$.\\'
-                   'Quy đồng mẫu thức vế trái với mẫu thức chung $x^2 - %s = (x - %s)(x + %s)$, ta có:\\'
-                   '$$\\dfrac{2(x + %s) + 3(x - %s)}{x^2 - %s} = \\dfrac{4x + %s}{x^2 - %s} \\Leftrightarrow \\dfrac{5x - %s}{x^2 - %s} = \\dfrac{4x + %s}{x^2 - %s}.$$\\'
-                   'Suy ra $5x - %s = 4x + %s \\Leftrightarrow x = %s$ (thỏa mãn điều kiện $x \\neq \\pm %s$).\\'
+        loigiai = ('Điều kiện xác định: $x \\neq \\pm %s$.\\\\'
+                   'Quy đồng mẫu thức vế trái với mẫu thức chung $x^2 - %s = (x - %s)(x + %s)$, ta có:\\\\'
+                   '$$\\dfrac{2(x + %s) + 3(x - %s)}{x^2 - %s} = \\dfrac{4x + %s}{x^2 - %s} \\Leftrightarrow \\dfrac{5x - %s}{x^2 - %s} = \\dfrac{4x + %s}{x^2 - %s}.$$\\\\'
+                   'Suy ra $5x - %s = 4x + %s \\Leftrightarrow x = %s$ (thỏa mãn điều kiện $x \\neq \\pm %s$).\\\\'
                    'Vậy $x = %s$.'
                    % (a, a2, a, a, a, a, a2, c, a2, a, a2, c, a2, a, c, x_nghiem, a, x_nghiem))
         

@@ -129,17 +129,17 @@ def bt_dang9_p4_b3_c6_ds8(self):
         a2 = a ** 2
         hai_a = 2 * a
         
-        noidungcauhoi = ('Tìm phân thức $X$ (với $x \\neq \\pm %s$) thỏa mãn đẳng thức:\\'
+        noidungcauhoi = ('Tìm phân thức $X$ (với $x \\neq \\pm %s$) thỏa mãn đẳng thức:\\\\'
                          '$$X - \\dfrac{x}{x + %s} = \\dfrac{%s}{x^2 - %s} - \\dfrac{%s}{x - %s}.$$'
                          % (a, a, a2, a2, a, a))
         
-        loigiai = ('Với $x \\neq \\pm %s$, chuyển vế ta được:\\'
+        loigiai = ('Với $x \\neq \\pm %s$, chuyển vế ta được:\\\\'
                    '$$\\begin{aligned}'
                    'X &= \\dfrac{x}{x + %s} + \\dfrac{%s}{x^2 - %s} - \\dfrac{%s}{x - %s} \\\\'
                    '&= \\dfrac{x(x - %s)}{(x - %s)(x + %s)} + \\dfrac{%s}{(x - %s)(x + %s)} - \\dfrac{%s(x + %s)}{(x - %s)(x + %s)} \\\\'
                    '&= \\dfrac{x^2 - %sx + %s - %sx - %s}{x^2 - %s} \\\\'
                    '&= \\dfrac{x^2 - %sx}{x^2 - %s} = \\dfrac{x(x - %s)}{x^2 - %s}.'
-                   '\\end{aligned}$$\\'
+                   '\\end{aligned}$$\\\\'
                    'Vậy $X = \\dfrac{x(x - %s)}{x^2 - %s}$.'
                    % (a, a, a2, a2, a, a, a, a, a, a2, a, a, a, a, a, a, a, a2, a, a2, a2, hai_a, a2, hai_a, a2, hai_a, a2))
         

@@ -144,21 +144,21 @@ def bt_dang10_p4_b3_c6_ds8(self):
         else:
             str_q = '- %sx' % abs(q)
             
-        noidungcauhoi = ('Tìm các số thực $a, b, c$ sao cho đẳng thức sau đúng với mọi $x \\neq 0, x \\neq 1, x \\neq -1$:\\'
+        noidungcauhoi = ('Tìm các số thực $a, b, c$ sao cho đẳng thức sau đúng với mọi $x \\neq 0, x \\neq 1, x \\neq -1$:\\\\'
                          '$$\\dfrac{%s %s - %s}{x(x - 1)(x + 1)} = \\dfrac{a}{x} + \\dfrac{b}{x - 1} + \\dfrac{c}{x + 1}.$$'
                          % (str_p, str_q, a))
         
-        loigiai = ('Quy đồng mẫu thức vế phải với mẫu thức chung $x(x - 1)(x + 1)$, ta có:\\'
+        loigiai = ('Quy đồng mẫu thức vế phải với mẫu thức chung $x(x - 1)(x + 1)$, ta có:\\\\'
                    '$$\\begin{aligned}'
                    '\\dfrac{a}{x} + \\dfrac{b}{x - 1} + \\dfrac{c}{x + 1} &= \\dfrac{a(x - 1)(x + 1) + bx(x + 1) + cx(x - 1)}{x(x - 1)(x + 1)} \\\\'
                    '&= \\dfrac{a(x^2 - 1) + b(x^2 + x) + c(x^2 - x)}{x(x - 1)(x + 1)} \\\\'
                    '&= \\dfrac{(a + b + c)x^2 + (b - c)x - a}{x(x - 1)(x + 1)}.'
-                   '\\end{aligned}$$\\'
-                   'Đồng nhất hệ số của các lũy thừa cùng bậc của $x$ trên tử thức hai vế, ta được:\\'
-                   '$-a = -%s \\Rightarrow a = %s$;\\'
-                   '$a + b + c = %s \\Rightarrow b + c = %s - %s = %s$;\\'
-                   '$b - c = %s$.\\'
-                   'Từ $b + c = %s$ và $b - c = %s$, suy ra $2b = %s \\Rightarrow b = %s$ và $c = %s$.\\'
+                   '\\end{aligned}$$\\\\'
+                   'Đồng nhất hệ số của các lũy thừa cùng bậc của $x$ trên tử thức hai vế, ta được:\\\\'
+                   '$-a = -%s \\Rightarrow a = %s$;\\\\'
+                   '$a + b + c = %s \\Rightarrow b + c = %s - %s = %s$;\\\\'
+                   '$b - c = %s$.\\\\'
+                   'Từ $b + c = %s$ và $b - c = %s$, suy ra $2b = %s \\Rightarrow b = %s$ và $c = %s$.\\\\'
                    'Vậy $a = %s, b = %s, c = %s$.'
                    % (a, a, p, p, a, b + c, q, b + c, q, 2 * b, b, c, a, b, c))
         

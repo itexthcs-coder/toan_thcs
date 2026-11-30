@@ -132,9 +132,9 @@ def bt_dang10_p3_b3_c6_ds8(self):
         
         noidungcauhoi = ('Cho hai số $x, y$ ($x \\neq y$) thỏa mãn $x + y = %s$. Tính giá trị của biểu thức $N = \\dfrac{%sx^2}{x - y} + \\dfrac{%sy^2}{y - x}$.' % (s_val, k, k))
         
-        loigiai = ('Áp dụng quy tắc đổi dấu, ta có $\\dfrac{%sy^2}{y - x} = \\dfrac{-%sy^2}{x - y}$.\\'
-                   'Do đó:\\'
-                   '$$N = \\dfrac{%sx^2}{x - y} - \\dfrac{%sy^2}{x - y} = \\dfrac{%s(x^2 - y^2)}{x - y} = \\dfrac{%s(x - y)(x + y)}{x - y} = %s(x + y).$$\\'
+        loigiai = ('Áp dụng quy tắc đổi dấu, ta có $\\dfrac{%sy^2}{y - x} = \\dfrac{-%sy^2}{x - y}$.\\\\'
+                   'Do đó:\\\\'
+                   '$$N = \\dfrac{%sx^2}{x - y} - \\dfrac{%sy^2}{x - y} = \\dfrac{%s(x^2 - y^2)}{x - y} = \\dfrac{%s(x - y)(x + y)}{x - y} = %s(x + y).$$\\\\'
                    'Thay $x + y = %s$ vào biểu thức rút gọn, ta được $N = %s \\cdot %s = %s$.'
                    % (k, k, k, k, k, k, k, s_val, k, s_val, kq))
         

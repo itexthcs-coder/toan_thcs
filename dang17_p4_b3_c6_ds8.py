@@ -133,17 +133,17 @@ def bt_dang17_p4_b3_c6_ds8(self):
         tien_nhap, ton_kho, doanh_thu, x_val, gia_nhap, gia_ban, lai_tb = random.choice(bo_dep)
         tu_rut_gon = '%sx + %s' % (doanh_thu - tien_nhap, tien_nhap * ton_kho)
         
-        noidungcauhoi = ('Một cửa hàng nhập về một lô hàng gồm $x$ chiếc áo ($x > %s$) với tổng số tiền nhập là $%s$ nghìn đồng. Trong tuần đầu, cửa hàng bán được $x - %s$ chiếc áo với tổng doanh thu là $%s$ nghìn đồng.\\'
-                         'a) Viết các phân thức biểu thị giá nhập trung bình của mỗi chiếc áo và giá bán trung bình của mỗi chiếc áo trong tuần đầu.\\'
+        noidungcauhoi = ('Một cửa hàng nhập về một lô hàng gồm $x$ chiếc áo ($x > %s$) với tổng số tiền nhập là $%s$ nghìn đồng. Trong tuần đầu, cửa hàng bán được $x - %s$ chiếc áo với tổng doanh thu là $%s$ nghìn đồng.\\\\'
+                         'a) Viết các phân thức biểu thị giá nhập trung bình của mỗi chiếc áo và giá bán trung bình của mỗi chiếc áo trong tuần đầu.\\\\'
                          'b) Viết phân thức biểu thị tiền lãi trung bình trên mỗi chiếc áo đã bán trong tuần đầu và tính giá trị của phân thức đó khi $x = %s$.'
                          % (ton_kho, tien_nhap, ton_kho, doanh_thu, x_val))
         
         loigiai = ('\\begin{enumEX}[a)]{1} \n'
-                   '\\item Giá nhập trung bình của mỗi chiếc áo là $\\dfrac{%s}{x}$ (nghìn đồng).\\'
+                   '\\item Giá nhập trung bình của mỗi chiếc áo là $\\dfrac{%s}{x}$ (nghìn đồng).\\\\'
                    'Giá bán trung bình của mỗi chiếc áo trong tuần đầu là $\\dfrac{%s}{x - %s}$ (nghìn đồng).\n'
-                   '\\item Phân thức biểu thị tiền lãi trung bình trên mỗi chiếc áo đã bán trong tuần đầu là:\\'
-                   '$$L = \\dfrac{%s}{x - %s} - \\dfrac{%s}{x} = \\dfrac{%sx - %s(x - %s)}{x(x - %s)} = \\dfrac{%s}{x(x - %s)}\\text{ (nghìn đồng)}.$$\\'
-                   'Khi $x = %s$, tiền lãi trung bình trên mỗi chiếc áo đã bán là:\\'
+                   '\\item Phân thức biểu thị tiền lãi trung bình trên mỗi chiếc áo đã bán trong tuần đầu là:\\\\'
+                   '$$L = \\dfrac{%s}{x - %s} - \\dfrac{%s}{x} = \\dfrac{%sx - %s(x - %s)}{x(x - %s)} = \\dfrac{%s}{x(x - %s)}\\text{ (nghìn đồng)}.$$\\\\'
+                   'Khi $x = %s$, tiền lãi trung bình trên mỗi chiếc áo đã bán là:\\\\'
                    '$$L = \\dfrac{%s}{%s - %s} - \\dfrac{%s}{%s} = %s - %s = %s\\text{ (nghìn đồng)}.$$\n'
                    '\\end{enumEX} \n'
                    % (tien_nhap, doanh_thu, ton_kho, doanh_thu, ton_kho, tien_nhap, doanh_thu, tien_nhap, ton_kho, ton_kho, tu_rut_gon, ton_kho,

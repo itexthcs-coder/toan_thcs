@@ -136,12 +136,12 @@ def bt_dang4_p3_b3_c6_ds8(self):
         
         noidungcauhoi = ('Tính giá trị của biểu thức $C = \\dfrac{x^3 - %s}{x^2 + %sx + %s} - \\dfrac{x^2 - %s}{x + %s}%s$ tại $x = %s$.' % (a3, a, a2, a2, a, str_k, x_val))
         
-        loigiai = ('Điều kiện xác định: $x \\neq -%s$.\\'
-                   'Phân tích tử thức thành nhân tử và rút gọn từng phân thức:\\'
+        loigiai = ('Điều kiện xác định: $x \\neq -%s$.\\\\'
+                   'Phân tích tử thức thành nhân tử và rút gọn từng phân thức:\\\\'
                    '$$\\begin{aligned}'
-                   'C &= \\dfrac{(x - %s)(x^2 + %sx + %s)}{x^2 + %sx + %s} - \\dfrac{(x - %s)(x + %s)}{x + %s}%s \\\\'
+                   'C &= \\dfrac{(x - %s)(x^2 + %sx + %s)}{x^2 + %sx + %s} - \\dfrac{(x - %s)(x + %s)}{x + %s}%s \\\\\\'
                    '&= (x - %s) - (x - %s)%s = %s.'
-                   '\\end{aligned}$$\\'
+                   '\\end{aligned}$$\\\\'
                    'Vậy với mọi $x \\neq -%s$ (bao gồm $x = %s$), giá trị của biểu thức $C$ luôn bằng $%s$.'
                    % (a, a, a, a2, a, a2, a, a, a, str_k, a, a, str_k, k, a, x_val, k))
         

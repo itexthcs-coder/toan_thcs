@@ -147,12 +147,12 @@ def bt_dang13_p3_b3_c6_ds8(self):
         
         noidungcauhoi = ('Tính giá trị của biểu thức $S = \\dfrac{x^2 - %sx + %s}{x^2 - %s} + \\dfrac{x + %s}{%s - x}$ tại $x = %s$.' % (hai_a, a2, a2, a, a, x_val))
         
-        loigiai = ('Điều kiện xác định: $x \\neq \\pm %s$.\\'
-                   'Rút gọn phân thức thứ nhất và đổi dấu phân thức thứ hai, ta có:\\'
+        loigiai = ('Điều kiện xác định: $x \\neq \\pm %s$.\\\\'
+                   'Rút gọn phân thức thứ nhất và đổi dấu phân thức thứ hai, ta có:\\\\'
                    '$$\\begin{aligned}'
-                   'S &= \\dfrac{(x - %s)^2}{(x - %s)(x + %s)} - \\dfrac{x + %s}{x - %s} = \\dfrac{x - %s}{x + %s} - \\dfrac{x + %s}{x - %s} \\\\'
+                   'S &= \\dfrac{(x - %s)^2}{(x - %s)(x + %s)} - \\dfrac{x + %s}{x - %s} = \\dfrac{x - %s}{x + %s} - \\dfrac{x + %s}{x - %s} \\\\\\'
                    '&= \\dfrac{(x - %s)^2 - (x + %s)^2}{x^2 - %s} = \\dfrac{-%sx}{x^2 - %s}.'
-                   '\\end{aligned}$$\\'
+                   '\\end{aligned}$$\\\\'
                    'Thay $x = %s$ vào biểu thức rút gọn, ta được $S = \\dfrac{-%s \\cdot %s}{%s - %s} = \\dfrac{%s}{%s} = %s$.'
                    % (a, a, a, a, a, a, a, a, a, a, a, a, a2, bon_a, a2, x_val, bon_a, x_val, x_val ** 2, a2, tu_so, mau_so, kq_str))
         

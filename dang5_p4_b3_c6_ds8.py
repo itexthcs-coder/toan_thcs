@@ -130,16 +130,16 @@ def bt_dang5_p4_b3_c6_ds8(self):
         a4 = a ** 4
         a8 = a ** 8
         
-        noidungcauhoi = ('Rút gọn biểu thức:\\'
+        noidungcauhoi = ('Rút gọn biểu thức:\\\\'
                          '$$E = \\dfrac{1}{x - %s} + \\dfrac{1}{x + %s} + \\dfrac{2x}{x^2 + %s} + \\dfrac{4x^3}{x^4 + %s} \\quad (\\text{với } x \\neq \\pm %s).$$'
                          % (a, a, a2, a4, a))
         
-        loigiai = ('Áp dụng tính chất kết hợp, ta nhóm và cộng lần lượt từng cặp hai phân thức từ trái sang phải:\\'
+        loigiai = ('Áp dụng tính chất kết hợp, ta nhóm và cộng lần lượt từng cặp hai phân thức từ trái sang phải:\\\\'
                    '$$\\begin{aligned}'
                    'E &= \\left(\\dfrac{1}{x - %s} + \\dfrac{1}{x + %s}\\right) + \\dfrac{2x}{x^2 + %s} + \\dfrac{4x^3}{x^4 + %s} \\\\'
                    '&= \\dfrac{(x + %s) + (x - %s)}{x^2 - %s} + \\dfrac{2x}{x^2 + %s} + \\dfrac{4x^3}{x^4 + %s} \\\\'
                    '&= \\left(\\dfrac{2x}{x^2 - %s} + \\dfrac{2x}{x^2 + %s}\\right) + \\dfrac{4x^3}{x^4 + %s} \\\\'
-                   '&= \\dfrac{2x(x^2 + %s) + 2x(x^2 - %s)}{x^4 - %s} + \\dfrac{4x^3}{x^4 + %s} \\\\'
+                   '&= \\dfrac{2x(x^2 + %s) + 2x(x^2 - %s)}{x^4 - %s} + \\dfrac{4x^3}{x^4 + %s} \\\\\\'
                    '&= \\dfrac{4x^3}{x^4 - %s} + \\dfrac{4x^3}{x^4 + %s} \\\\'
                    '&= \\dfrac{4x^3(x^4 + %s) + 4x^3(x^4 - %s)}{x^8 - %s} = \\dfrac{8x^7}{x^8 - %s}.'
                    '\\end{aligned}$$'

@@ -137,9 +137,9 @@ def bt_dang1_p4_b3_c6_ds8(self):
                          '$$A = \\dfrac{1}{x - %s} - \\dfrac{1}{x + %s} + \\dfrac{%s}{x^2 %s - %s} \\quad (\\text{với } x \\neq %s, x \\neq -%s).$$'
                          % (a, b, c, str_px, q, a, b))
         
-        loigiai = ('Phân tích mẫu thức của phân thức thứ ba thành nhân tử:\\'
-                   '$$x^2 %s - %s = (x - %s)(x + %s).$$\\'
-                   'Chọn mẫu thức chung là $(x - %s)(x + %s)$, quy đồng mẫu thức rồi thực hiện phép tính, ta được:\\'
+        loigiai = ('Phân tích mẫu thức của phân thức thứ ba thành nhân tử:\\\\'
+                   '$$x^2 %s - %s = (x - %s)(x + %s).$$\\\\'
+                   'Chọn mẫu thức chung là $(x - %s)(x + %s)$, quy đồng mẫu thức rồi thực hiện phép tính, ta được:\\\\'
                    '$$\\begin{aligned}'
                    'A &= \\dfrac{x + %s}{(x - %s)(x + %s)} - \\dfrac{x - %s}{(x - %s)(x + %s)} + \\dfrac{%s}{(x - %s)(x + %s)} \\\\'
                    '&= \\dfrac{(x + %s) - (x - %s) + %s}{(x - %s)(x + %s)} \\\\'

@@ -131,16 +131,16 @@ def bt_dang4_p4_b3_c6_ds8(self):
         str_2axy = '2xy' if a == 1 else '%sxy' % (2 * a)
         str_2ay = '2y' if a == 1 else '%sy' % (2 * a)
         
-        noidungcauhoi = ('Rút gọn biểu thức:\\'
+        noidungcauhoi = ('Rút gọn biểu thức:\\\\'
                          '$$D = \\dfrac{x^2 - %s}{x^2 + %s + %s} + \\dfrac{%s}{x + %s} - \\dfrac{x - %s}{x + %s} \\quad (\\text{với } x \\neq -%s).$$'
                          % (str_a2y2, str_2axy, str_a2y2, str_2ay, str_ay, str_ay, str_ay, str_ay))
         
-        loigiai = ('Phân tích tử thức và mẫu thức của phân thức thứ nhất thành nhân tử:\\'
-                   '$$\\dfrac{x^2 - %s}{x^2 + %s + %s} = \\dfrac{(x - %s)(x + %s)}{(x + %s)^2} = \\dfrac{x - %s}{x + %s}.$$\\'
-                   'Thay vào biểu thức $D$ và thực hiện cộng, trừ các phân thức cùng mẫu, ta được:\\'
+        loigiai = ('Phân tích tử thức và mẫu thức của phân thức thứ nhất thành nhân tử:\\\\'
+                   '$$\\dfrac{x^2 - %s}{x^2 + %s + %s} = \\dfrac{(x - %s)(x + %s)}{(x + %s)^2} = \\dfrac{x - %s}{x + %s}.$$\\\\'
+                   'Thay vào biểu thức $D$ và thực hiện cộng, trừ các phân thức cùng mẫu, ta được:\\\\'
                    '$$\\begin{aligned}'
                    'D &= \\dfrac{x - %s}{x + %s} + \\dfrac{%s}{x + %s} - \\dfrac{x - %s}{x + %s} \\\\'
-                   '&= \\left(\\dfrac{x - %s}{x + %s} - \\dfrac{x - %s}{x + %s}\\right) + \\dfrac{%s}{x + %s} \\\\'
+                   '&= \\left(\\dfrac{x - %s}{x + %s} - \\dfrac{x - %s}{x + %s}\\right) + \\dfrac{%s}{x + %s} \\\\\\'
                    '&= 0 + \\dfrac{%s}{x + %s} = \\dfrac{%s}{x + %s}.'
                    '\\end{aligned}$$'
                    % (str_a2y2, str_2axy, str_a2y2, str_ay, str_ay, str_ay, str_ay, str_ay,

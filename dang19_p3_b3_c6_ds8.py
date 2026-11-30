@@ -137,9 +137,9 @@ def bt_dang19_p3_b3_c6_ds8(self):
         
         noidungcauhoi = ('Anh Nam lái xe đi từ tỉnh A đến tỉnh B. Chặng đầu dài $%s\\text{ km}$ anh đi trong khu dân cư với vận tốc $x\\text{ (km/h)}$ ($x > 0$). Chặng sau dài $%s\\text{ km}$ trên đường cao tốc, anh tăng vận tốc thêm $%s\\text{ km/h}$. Khi $x = %s\\text{ km/h}$, tổng thời gian anh Nam đi từ tỉnh A đến tỉnh B là bao nhiêu giờ?' % (s1, s2, dv, x_val))
         
-        loigiai = ('Thời gian đi chặng đầu là $\\dfrac{%s}{x}$ (giờ), thời gian đi chặng sau là $\\dfrac{%s}{x + %s}$ (giờ).\\'
-                   'Phân thức biểu thị tổng thời gian anh Nam đi từ tỉnh A đến tỉnh B là:\\'
-                   '$$t = \\dfrac{%s}{x} + \\dfrac{%s}{x + %s} = \\dfrac{%s(x + %s) + %sx}{x(x + %s)} = \\dfrac{%s}{x(x + %s)}\\text{ (giờ)}.$$\\'
+        loigiai = ('Thời gian đi chặng đầu là $\\dfrac{%s}{x}$ (giờ), thời gian đi chặng sau là $\\dfrac{%s}{x + %s}$ (giờ).\\\\'
+                   'Phân thức biểu thị tổng thời gian anh Nam đi từ tỉnh A đến tỉnh B là:\\\\'
+                   '$$t = \\dfrac{%s}{x} + \\dfrac{%s}{x + %s} = \\dfrac{%s(x + %s) + %sx}{x(x + %s)} = \\dfrac{%s}{x(x + %s)}\\text{ (giờ)}.$$\\\\'
                    'Thay $x = %s$ vào biểu thức trên, ta được tổng thời gian đi là $\\dfrac{%s}{%s} + \\dfrac{%s}{%s} = %s$ (giờ).'
                    % (s1, s2, dv, s1, s2, dv, s1, dv, s2, dv, tu_tong, dv, x_val, s1, x_val, s2, x_val + dv, kq_str))
         

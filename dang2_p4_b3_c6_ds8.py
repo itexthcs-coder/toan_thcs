@@ -130,13 +130,13 @@ def bt_dang2_p4_b3_c6_ds8(self):
         a2 = a ** 2
         a3 = a ** 3
         
-        noidungcauhoi = ('Rút gọn biểu thức:\\'
+        noidungcauhoi = ('Rút gọn biểu thức:\\\\'
                          '$$B = \\dfrac{x^2 + %sx + %s}{x^3 - %s} - \\dfrac{1}{x - %s} + \\dfrac{%s}{%s - x} \\quad (\\text{với } x \\neq %s).$$'
                          % (a, a2, a3, a, k, a, a))
         
-        loigiai = ('Phân tích mẫu thức thứ nhất theo hằng đẳng thức hiệu hai lập phương và áp dụng quy tắc đổi dấu cho phân thức thứ ba:\\'
-                   '$$x^3 - %s = (x - %s)(x^2 + %sx + %s) \\quad \\text{và} \\quad \\dfrac{%s}{%s - x} = \\dfrac{-%s}{x - %s}.$$\\'
-                   'Khi đó, ta có:\\'
+        loigiai = ('Phân tích mẫu thức thứ nhất theo hằng đẳng thức hiệu hai lập phương và áp dụng quy tắc đổi dấu cho phân thức thứ ba:\\\\'
+                   '$$x^3 - %s = (x - %s)(x^2 + %sx + %s) \\quad \\text{và} \\quad \\dfrac{%s}{%s - x} = \\dfrac{-%s}{x - %s}.$$\\\\'
+                   'Khi đó, ta có:\\\\'
                    '$$\\begin{aligned}'
                    'B &= \\dfrac{x^2 + %sx + %s}{(x - %s)(x^2 + %sx + %s)} - \\dfrac{1}{x - %s} - \\dfrac{%s}{x - %s} \\\\'
                    '&= \\dfrac{1}{x - %s} - \\dfrac{1}{x - %s} - \\dfrac{%s}{x - %s} = \\dfrac{-%s}{x - %s}.'

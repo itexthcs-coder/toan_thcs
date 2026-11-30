@@ -134,17 +134,17 @@ def bt_dang18_p4_b3_c6_ds8(self):
         chi_tieu, chenh_ns, x_val, tg1, tg2, som_hon = random.choice(bo)
         tu_so = chi_tieu * chenh_ns
         
-        noidungcauhoi = ('Hai phân xưởng cùng được giao chỉ tiêu sản xuất $%s$ sản phẩm. Mỗi ngày phân xưởng I sản xuất được $x$ sản phẩm ($x > 0$), phân xưởng II sản xuất nhiều hơn phân xưởng I là $%s$ sản phẩm.\\'
-                         'a) Viết các phân thức biểu thị thời gian để phân xưởng I và phân xưởng II hoàn thành chỉ tiêu.\\'
+        noidungcauhoi = ('Hai phân xưởng cùng được giao chỉ tiêu sản xuất $%s$ sản phẩm. Mỗi ngày phân xưởng I sản xuất được $x$ sản phẩm ($x > 0$), phân xưởng II sản xuất nhiều hơn phân xưởng I là $%s$ sản phẩm.\\\\'
+                         'a) Viết các phân thức biểu thị thời gian để phân xưởng I và phân xưởng II hoàn thành chỉ tiêu.\\\\'
                          'b) Viết phân thức biểu thị số ngày phân xưởng II hoàn thành chỉ tiêu sớm hơn phân xưởng I và tính giá trị đó khi $x = %s$.'
                          % (chi_tieu, chenh_ns, x_val))
         
         loigiai = ('\\begin{enumEX}[a)]{1} \n'
-                   '\\item Thời gian để phân xưởng I hoàn thành chỉ tiêu là $\\dfrac{%s}{x}$ (ngày).\\'
+                   '\\item Thời gian để phân xưởng I hoàn thành chỉ tiêu là $\\dfrac{%s}{x}$ (ngày).\\\\'
                    'Mỗi ngày phân xưởng II sản xuất được $x + %s$ sản phẩm nên thời gian để phân xưởng II hoàn thành chỉ tiêu là $\\dfrac{%s}{x + %s}$ (ngày).\n'
-                   '\\item Phân thức biểu thị số ngày phân xưởng II hoàn thành chỉ tiêu sớm hơn phân xưởng I là:\\'
-                   '$$T = \\dfrac{%s}{x} - \\dfrac{%s}{x + %s} = \\dfrac{%s(x + %s) - %sx}{x(x + %s)} = \\dfrac{%s}{x(x + %s)}\\text{ (ngày)}.$$\\'
-                   'Khi $x = %s$, phân xưởng II hoàn thành chỉ tiêu sớm hơn phân xưởng I số ngày là:\\'
+                   '\\item Phân thức biểu thị số ngày phân xưởng II hoàn thành chỉ tiêu sớm hơn phân xưởng I là:\\\\'
+                   '$$T = \\dfrac{%s}{x} - \\dfrac{%s}{x + %s} = \\dfrac{%s(x + %s) - %sx}{x(x + %s)} = \\dfrac{%s}{x(x + %s)}\\text{ (ngày)}.$$\\\\'
+                   'Khi $x = %s$, phân xưởng II hoàn thành chỉ tiêu sớm hơn phân xưởng I số ngày là:\\\\'
                    '$$T = \\dfrac{%s}{%s} - \\dfrac{%s}{%s + %s} = %s - %s = %s\\text{ (ngày)}.$$\n'
                    '\\end{enumEX} \n'
                    % (chi_tieu, chenh_ns, chi_tieu, chenh_ns, chi_tieu, chi_tieu, chenh_ns, chi_tieu, chenh_ns, chi_tieu, chenh_ns, tu_so, chenh_ns,

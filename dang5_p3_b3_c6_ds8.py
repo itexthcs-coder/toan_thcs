@@ -147,9 +147,9 @@ def bt_dang5_p3_b3_c6_ds8(self):
             
         noidungcauhoi = ('Tính giá trị của biểu thức $D = %s$ tại $x = %s$.' % (bt_str, x_val))
         
-        loigiai = ('Điều kiện xác định: $%s$.\\'
-                   'Sử dụng công thức tách $\\dfrac{2}{A(A + 2)} = \\dfrac{1}{A} - \\dfrac{1}{A + 2}$, ta có:\\'
-                   '$$D = %s.$$\\'
+        loigiai = ('Điều kiện xác định: $%s$.\\\\'
+                   'Sử dụng công thức tách $\\dfrac{2}{A(A + 2)} = \\dfrac{1}{A} - \\dfrac{1}{A + 2}$, ta có:\\\\'
+                   '$$D = %s.$$\\\\'
                    'Thay $x = %s$ vào biểu thức rút gọn, ta được $D = %s$.'
                    % (dk_str, buoc_tach, x_val, buoc_tinh))
         

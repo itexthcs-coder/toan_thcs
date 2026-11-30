@@ -132,20 +132,20 @@ def bt_dang6_p4_b3_c6_ds8(self):
         bon_a2 = 4 * a2
         x_nghiem = 3 * a
         
-        noidungcauhoi = ('Cho biểu thức $P = \\dfrac{x + %s}{x - %s} - \\dfrac{x - %s}{x + %s} - \\dfrac{%s}{x^2 - %s}$ (với $x \\neq \\pm %s$).\\'
-                         'a) Rút gọn biểu thức $P$.\\'
+        noidungcauhoi = ('Cho biểu thức $P = \\dfrac{x + %s}{x - %s} - \\dfrac{x - %s}{x + %s} - \\dfrac{%s}{x^2 - %s}$ (với $x \\neq \\pm %s$).\\\\'
+                         'a) Rút gọn biểu thức $P$.\\\\'
                          'b) Tìm giá trị của $x$ để $P = 1$.'
                          % (a, a, a, a, bon_a2, a2, a))
         
         loigiai = ('\\begin{enumEX}[a)]{1} \n'
-                   '\\item Với $x \\neq \\pm %s$, mẫu thức chung là $x^2 - %s = (x - %s)(x + %s)$. Ta có:\\'
+                   '\\item Với $x \\neq \\pm %s$, mẫu thức chung là $x^2 - %s = (x - %s)(x + %s)$. Ta có:\\\\'
                    '$$\\begin{aligned}'
                    'P &= \\dfrac{(x + %s)^2 - (x - %s)^2 - %s}{(x - %s)(x + %s)} \\\\'
                    '&= \\dfrac{(x^2 + %sx + %s) - (x^2 - %sx + %s) - %s}{(x - %s)(x + %s)} \\\\'
                    '&= \\dfrac{%sx - %s}{(x - %s)(x + %s)} = \\dfrac{%s(x - %s)}{(x - %s)(x + %s)} = \\dfrac{%s}{x + %s}.'
                    '\\end{aligned}$$\n'
-                   '\\item Để $P = 1$, ta có:\\'
-                   '$$\\dfrac{%s}{x + %s} = 1 \\Leftrightarrow x + %s = %s \\Leftrightarrow x = %s.$$\\'
+                   '\\item Để $P = 1$, ta có:\\\\'
+                   '$$\\dfrac{%s}{x + %s} = 1 \\Leftrightarrow x + %s = %s \\Leftrightarrow x = %s.$$\\\\'
                    'Giá trị $x = %s$ thỏa mãn điều kiện $x \\neq \\pm %s$. Vậy $x = %s$.\n'
                    '\\end{enumEX} \n'
                    % (a, a2, a, a, a, a, bon_a2, a, a, hai_a, a2, hai_a, a2, bon_a2, a, a,

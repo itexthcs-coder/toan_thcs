@@ -130,11 +130,11 @@ def bt_dang3_p4_b3_c6_ds8(self):
         hai_a = 2 * a
         tu_cuoi = '%sx - %s' % (2 - hai_a, 2 * a + hai_a * a)
         
-        noidungcauhoi = ('Rút gọn biểu thức:\\'
+        noidungcauhoi = ('Rút gọn biểu thức:\\\\'
                          '$$C = \\dfrac{2x}{x^2 - %s} - \\left( \\dfrac{1}{x - %s} - \\dfrac{1}{x + %s} \\right) + \\dfrac{%s}{%s - x} \\quad (\\text{với } x \\neq \\pm %s).$$'
                          % (a2, a, a, hai_a, a, a))
         
-        loigiai = ('Áp dụng quy tắc dấu ngoặc và quy tắc đổi dấu $\\dfrac{%s}{%s - x} = \\dfrac{-%s}{x - %s}$, ta có:\\'
+        loigiai = ('Áp dụng quy tắc dấu ngoặc và quy tắc đổi dấu $\\dfrac{%s}{%s - x} = \\dfrac{-%s}{x - %s}$, ta có:\\\\'
                    '$$\\begin{aligned}'
                    'C &= \\dfrac{2x}{x^2 - %s} - \\dfrac{1}{x - %s} + \\dfrac{1}{x + %s} - \\dfrac{%s}{x - %s} \\\\'
                    '&= \\dfrac{2x - (x + %s) + (x - %s)}{x^2 - %s} - \\dfrac{%s}{x - %s} \\\\'

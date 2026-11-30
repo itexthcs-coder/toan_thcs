@@ -144,9 +144,9 @@ def bt_dang20_p3_b3_c6_ds8(self):
         
         noidungcauhoi = ('Trong một mạch điện mắc song song gồm hai điện trở $R_1 = x\\text{ (}\\Omega\\text{)}$ ($x > 0$) và $R_2 = x + %s\\text{ (}\\Omega\\text{)}$, điện trở tương đương $R$ của đoạn mạch thỏa mãn công thức $\\dfrac{1}{R} = \\dfrac{1}{R_1} + \\dfrac{1}{R_2}$. Tính điện trở tương đương $R$ (đơn vị: $\\Omega$) khi $x = %s$.' % (d_ohm, x_val))
         
-        loigiai = ('Ta có:\\'
-                   '$$\\dfrac{1}{R} = \\dfrac{1}{x} + \\dfrac{1}{x + %s} = \\dfrac{(x + %s) + x}{x(x + %s)} = \\dfrac{2x + %s}{x(x + %s)}.$$\\'
-                   'Suy ra điện trở tương đương của đoạn mạch là $R = \\dfrac{x(x + %s)}{2x + %s}\\text{ (}\\Omega\\text{)}$.\\'
+        loigiai = ('Ta có:\\\\'
+                   '$$\\dfrac{1}{R} = \\dfrac{1}{x} + \\dfrac{1}{x + %s} = \\dfrac{(x + %s) + x}{x(x + %s)} = \\dfrac{2x + %s}{x(x + %s)}.$$\\\\'
+                   'Suy ra điện trở tương đương của đoạn mạch là $R = \\dfrac{x(x + %s)}{2x + %s}\\text{ (}\\Omega\\text{)}$.\\\\'
                    'Thay $x = %s$ vào biểu thức trên, ta được $R = \\dfrac{%s \\cdot (%s + %s)}{2 \\cdot %s + %s} = \\dfrac{%s}{%s} = %s\\text{ (}\\Omega\\text{)}$.'
                    % (d_ohm, d_ohm, d_ohm, d_ohm, d_ohm, d_ohm, d_ohm, x_val, x_val, x_val, d_ohm, x_val, d_ohm, tu_so, mau_so, kq_str))
         

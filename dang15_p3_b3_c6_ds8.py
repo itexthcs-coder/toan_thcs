@@ -137,13 +137,13 @@ def bt_dang15_p3_b3_c6_ds8(self):
         
         noidungcauhoi = ('Tính giá trị của biểu thức $U = \\dfrac{1}{x - %s} - \\dfrac{1}{x + %s} - \\dfrac{%s}{x^2 - %s} + \\dfrac{%s}{x - %s}$ tại $x = %s$.' % (a, a, hai_a, a2, k, a, x_val))
         
-        loigiai = ('Điều kiện xác định: $x \\neq \\pm %s$.\\'
-                   'Nhóm ba phân thức đầu tiên và quy đồng với mẫu thức chung $x^2 - %s = (x - %s)(x + %s)$:\\'
+        loigiai = ('Điều kiện xác định: $x \\neq \\pm %s$.\\\\'
+                   'Nhóm ba phân thức đầu tiên và quy đồng với mẫu thức chung $x^2 - %s = (x - %s)(x + %s)$:\\\\'
                    '$$\\begin{aligned}'
-                   'U &= \\left(\\dfrac{1}{x - %s} - \\dfrac{1}{x + %s} - \\dfrac{%s}{x^2 - %s}\\right) + \\dfrac{%s}{x - %s} \\\\'
-                   '&= \\dfrac{(x + %s) - (x - %s) - %s}{x^2 - %s} + \\dfrac{%s}{x - %s} \\\\'
+                   'U &= \\left(\\dfrac{1}{x - %s} - \\dfrac{1}{x + %s} - \\dfrac{%s}{x^2 - %s}\\right) + \\dfrac{%s}{x - %s} \\\\\\'
+                   '&= \\dfrac{(x + %s) - (x - %s) - %s}{x^2 - %s} + \\dfrac{%s}{x - %s} \\\\\\'
                    '&= 0 + \\dfrac{%s}{x - %s} = \\dfrac{%s}{x - %s}.'
-                   '\\end{aligned}$$\\'
+                   '\\end{aligned}$$\\\\'
                    'Thay $x = %s$ vào biểu thức rút gọn, ta được $U = \\dfrac{%s}{%s - %s} = %s$.'
                    % (a, a2, a, a, a, a, hai_a, a2, k, a, a, a, hai_a, a2, k, a, k, a, k, a, x_val, k, x_val, a, kq))
         

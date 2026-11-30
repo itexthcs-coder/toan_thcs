@@ -137,9 +137,9 @@ def bt_dang18_p3_b3_c6_ds8(self):
         
         noidungcauhoi = ('Một phân xưởng theo kế hoạch phải may $%s$ bộ quần áo trong $x$ ngày ($x > %s$). Nhờ cải tiến kỹ thuật nên phân xưởng hoàn thành kế hoạch sớm hơn $%s$ ngày. Hỏi khi $x = %s$, mỗi ngày thực tế phân xưởng may nhiều hơn kế hoạch bao nhiêu bộ quần áo?' % (tong_sp, som_ngay, som_ngay, x_val))
         
-        loigiai = ('Số bộ quần áo mỗi ngày may theo kế hoạch là $\\dfrac{%s}{x}$ (bộ), theo thực tế là $\\dfrac{%s}{x - %s}$ (bộ).\\'
-                   'Phân thức biểu thị số bộ quần áo mỗi ngày thực tế may nhiều hơn kế hoạch là:\\'
-                   '$$\\dfrac{%s}{x - %s} - \\dfrac{%s}{x} = \\dfrac{%sx - %s(x - %s)}{x(x - %s)} = \\dfrac{%s}{x(x - %s)}\\text{ (bộ)}.$$\\'
+        loigiai = ('Số bộ quần áo mỗi ngày may theo kế hoạch là $\\dfrac{%s}{x}$ (bộ), theo thực tế là $\\dfrac{%s}{x - %s}$ (bộ).\\\\'
+                   'Phân thức biểu thị số bộ quần áo mỗi ngày thực tế may nhiều hơn kế hoạch là:\\\\'
+                   '$$\\dfrac{%s}{x - %s} - \\dfrac{%s}{x} = \\dfrac{%sx - %s(x - %s)}{x(x - %s)} = \\dfrac{%s}{x(x - %s)}\\text{ (bộ)}.$$\\\\'
                    'Thay $x = %s$ vào biểu thức trên, mỗi ngày thực tế phân xưởng may nhiều hơn kế hoạch là $\\dfrac{%s}{%s \\cdot (%s - %s)} = %s$ (bộ).'
                    % (tong_sp, tong_sp, som_ngay, tong_sp, som_ngay, tong_sp, tong_sp, tong_sp, som_ngay, som_ngay, tu_so, som_ngay, x_val, tu_so, x_val, x_val, som_ngay, kq))
         

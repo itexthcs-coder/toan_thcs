@@ -139,11 +139,11 @@ def bt_dang12_p3_b3_c6_ds8(self):
         
         noidungcauhoi = ('Tính tổng tất cả các giá trị nguyên của $x$ để biểu thức $H = \\dfrac{2x + %s}{x - %s} - \\dfrac{x - %s}{x - %s}$ nhận giá trị nguyên.' % (a, k, b, k))
         
-        loigiai = ('Điều kiện xác định: $x \\neq %s$.\\'
-                   'Ta có:\\'
-                   '$$H = \\dfrac{(2x + %s) - (x - %s)}{x - %s} = \\dfrac{x + %s}{x - %s} = \\dfrac{(x - %s) + %s}{x - %s} = 1 + \\dfrac{%s}{x - %s}.$$\\'
-                   'Với $x \\in \\mathbb{Z}$, $H$ nhận giá trị nguyên khi và chỉ khi $x - %s$ là ước nguyên của $%s$.\\'
-                   'Vì các ước nguyên của $%s$ luôn chia thành từng cặp đối nhau nên tổng của $%s$ ước nguyên đó bằng $0$.\\'
+        loigiai = ('Điều kiện xác định: $x \\neq %s$.\\\\'
+                   'Ta có:\\\\'
+                   '$$H = \\dfrac{(2x + %s) - (x - %s)}{x - %s} = \\dfrac{x + %s}{x - %s} = \\dfrac{(x - %s) + %s}{x - %s} = 1 + \\dfrac{%s}{x - %s}.$$\\\\'
+                   'Với $x \\in \\mathbb{Z}$, $H$ nhận giá trị nguyên khi và chỉ khi $x - %s$ là ước nguyên của $%s$.\\\\'
+                   'Vì các ước nguyên của $%s$ luôn chia thành từng cặp đối nhau nên tổng của $%s$ ước nguyên đó bằng $0$.\\\\'
                    'Do đó tổng tất cả $%s$ giá trị nguyên của $x$ bằng $0 + %s \\cdot %s = %s$.'
                    % (k, a, b, k, c_tu, k, k, N, k, N, k, k, N, N, so_uoc, so_uoc, so_uoc, k, tong_x))
         

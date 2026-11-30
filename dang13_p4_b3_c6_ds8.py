@@ -130,16 +130,16 @@ def bt_dang13_p4_b3_c6_ds8(self):
         gt_b3 = m ** 3 + 3 * m
         kq = gt_b3 + 2 * gt_b2
         
-        noidungcauhoi = ('Cho số thực $x \\neq 0$ thỏa mãn $x - \\dfrac{1}{x} = %s$. Tính giá trị của biểu thức:\\'
+        noidungcauhoi = ('Cho số thực $x \\neq 0$ thỏa mãn $x - \\dfrac{1}{x} = %s$. Tính giá trị của biểu thức:\\\\'
                          '$$K = x^3 - \\dfrac{1}{x^3} + 2\\left(x^2 + \\dfrac{1}{x^2}\\right).$$'
                          % m)
         
-        loigiai = ('Ta tính lần lượt giá trị của $x^2 + \\dfrac{1}{x^2}$ và $x^3 - \\dfrac{1}{x^3}$ từ giả thiết $x - \\dfrac{1}{x} = %s$:\\'
-                   '- Bình phương hai vế của $x - \\dfrac{1}{x} = %s$, ta được:\\'
-                   '$$\\left(x - \\dfrac{1}{x}\\right)^2 = %s^2 \\Leftrightarrow x^2 - 2 + \\dfrac{1}{x^2} = %s \\Leftrightarrow x^2 + \\dfrac{1}{x^2} = %s.$$\\'
-                   '- Lập phương hai vế của $x - \\dfrac{1}{x} = %s$, ta được:\\'
-                   '$$\\left(x - \\dfrac{1}{x}\\right)^3 = %s^3 \\Leftrightarrow x^3 - \\dfrac{1}{x^3} - 3 \\cdot x \\cdot \\dfrac{1}{x}\\left(x - \\dfrac{1}{x}\\right) = %s \\Leftrightarrow x^3 - \\dfrac{1}{x^3} - 3 \\cdot %s = %s \\Leftrightarrow x^3 - \\dfrac{1}{x^3} = %s.$$\\'
-                   'Thay các kết quả trên vào biểu thức $K$, ta được:\\'
+        loigiai = ('Ta tính lần lượt giá trị của $x^2 + \\dfrac{1}{x^2}$ và $x^3 - \\dfrac{1}{x^3}$ từ giả thiết $x - \\dfrac{1}{x} = %s$:\\\\'
+                   '- Bình phương hai vế của $x - \\dfrac{1}{x} = %s$, ta được:\\\\'
+                   '$$\\left(x - \\dfrac{1}{x}\\right)^2 = %s^2 \\Leftrightarrow x^2 - 2 + \\dfrac{1}{x^2} = %s \\Leftrightarrow x^2 + \\dfrac{1}{x^2} = %s.$$\\\\'
+                   '- Lập phương hai vế của $x - \\dfrac{1}{x} = %s$, ta được:\\\\'
+                   '$$\\left(x - \\dfrac{1}{x}\\right)^3 = %s^3 \\Leftrightarrow x^3 - \\dfrac{1}{x^3} - 3 \\cdot x \\cdot \\dfrac{1}{x}\\left(x - \\dfrac{1}{x}\\right) = %s \\Leftrightarrow x^3 - \\dfrac{1}{x^3} - 3 \\cdot %s = %s \\Leftrightarrow x^3 - \\dfrac{1}{x^3} = %s.$$\\\\'
+                   'Thay các kết quả trên vào biểu thức $K$, ta được:\\\\'
                    '$$K = %s + 2 \\cdot %s = %s.$$'
                    % (m, m, m, m ** 2, gt_b2, m, m, m ** 3, m, m ** 3, gt_b3, gt_b3, gt_b2, kq))
         

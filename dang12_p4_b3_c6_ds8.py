@@ -128,15 +128,15 @@ def bt_dang12_p4_b3_c6_ds8(self):
         k = random.choice([1, 2, 3, 4])
         str_k = '1' if k == 1 else '%s' % k
         
-        noidungcauhoi = ('Cho ba số $a, b, c$ đôi một khác nhau. Chứng minh rằng:\\'
+        noidungcauhoi = ('Cho ba số $a, b, c$ đôi một khác nhau. Chứng minh rằng:\\\\'
                          '$$\\dfrac{%s}{(a - b)(a - c)} + \\dfrac{%s}{(b - a)(b - c)} + \\dfrac{%s}{(c - a)(c - b)} = 0.$$'
                          % (str_k, str_k, str_k))
         
-        loigiai = ('Áp dụng quy tắc đổi dấu để đưa các mẫu thức về cùng mẫu thức chung $(a - b)(b - c)(c - a)$:\\'
-                   '- $a - c = -(c - a) \\Rightarrow \\dfrac{%s}{(a - b)(a - c)} = \\dfrac{-%s}{(a - b)(c - a)} = \\dfrac{-%s(b - c)}{(a - b)(b - c)(c - a)}$.\\'
-                   '- $b - a = -(a - b) \\Rightarrow \\dfrac{%s}{(b - a)(b - c)} = \\dfrac{-%s}{(a - b)(b - c)} = \\dfrac{-%s(c - a)}{(a - b)(b - c)(c - a)}$.\\'
-                   '- $c - b = -(b - c) \\Rightarrow \\dfrac{%s}{(c - a)(c - b)} = \\dfrac{-%s}{(b - c)(c - a)} = \\dfrac{-%s(a - b)}{(a - b)(b - c)(c - a)}$.\\'
-                   'Cộng ba phân thức trên lại, ta được:\\'
+        loigiai = ('Áp dụng quy tắc đổi dấu để đưa các mẫu thức về cùng mẫu thức chung $(a - b)(b - c)(c - a)$:\\\\'
+                   '- $a - c = -(c - a) \\Rightarrow \\dfrac{%s}{(a - b)(a - c)} = \\dfrac{-%s}{(a - b)(c - a)} = \\dfrac{-%s(b - c)}{(a - b)(b - c)(c - a)}$.\\\\'
+                   '- $b - a = -(a - b) \\Rightarrow \\dfrac{%s}{(b - a)(b - c)} = \\dfrac{-%s}{(a - b)(b - c)} = \\dfrac{-%s(c - a)}{(a - b)(b - c)(c - a)}$.\\\\'
+                   '- $c - b = -(b - c) \\Rightarrow \\dfrac{%s}{(c - a)(c - b)} = \\dfrac{-%s}{(b - c)(c - a)} = \\dfrac{-%s(a - b)}{(a - b)(b - c)(c - a)}$.\\\\'
+                   'Cộng ba phân thức trên lại, ta được:\\\\'
                    '$$\\text{VT} = \\dfrac{-%s[(b - c) + (c - a) + (a - b)]}{(a - b)(b - c)(c - a)} = \\dfrac{-%s \\cdot 0}{(a - b)(b - c)(c - a)} = 0 \\text{ (điều phải chứng minh)}.$$'
                    % (str_k, str_k, str_k, str_k, str_k, str_k, str_k, str_k, str_k, str_k, str_k))
         

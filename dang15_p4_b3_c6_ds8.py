@@ -128,20 +128,20 @@ def bt_dang15_p4_b3_c6_ds8(self):
         k = random.choice([1, 2, 3])
         str_k = '' if k == 1 else '%s' % k
         
-        noidungcauhoi = ('Cho ba số $x, y, z$ đôi một khác nhau. Rút gọn biểu thức:\\'
+        noidungcauhoi = ('Cho ba số $x, y, z$ đôi một khác nhau. Rút gọn biểu thức:\\\\'
                          '$$S = \\dfrac{%sx^2}{(x - y)(x - z)} + \\dfrac{%sy^2}{(y - x)(y - z)} + \\dfrac{%sz^2}{(z - x)(z - y)}.$$'
                          % (str_k, str_k, str_k))
         
-        loigiai = ('Đưa các phân thức về cùng mẫu thức chung $(x - y)(y - z)(z - x)$ bằng quy tắc đổi dấu:\\'
-                   '$$S = \\dfrac{-%sx^2(y - z) - %sy^2(z - x) - %sz^2(x - y)}{(x - y)(y - z)(z - x)}.$$\\'
-                   'Ta phân tích tử thức thành nhân tử:\\'
+        loigiai = ('Đưa các phân thức về cùng mẫu thức chung $(x - y)(y - z)(z - x)$ bằng quy tắc đổi dấu:\\\\'
+                   '$$S = \\dfrac{-%sx^2(y - z) - %sy^2(z - x) - %sz^2(x - y)}{(x - y)(y - z)(z - x)}.$$\\\\'
+                   'Ta phân tích tử thức thành nhân tử:\\\\'
                    '$$\\begin{aligned}'
                    'T &= -%s[x^2(y - z) + y^2(z - x) + z^2(x - y)] \\\\'
                    '&= -%s[x^2(y - z) + y^2z - xy^2 + xz^2 - yz^2] \\\\'
                    '&= -%s[x^2(y - z) - x(y^2 - z^2) + yz(y - z)] \\\\'
                    '&= -%s(y - z)[x^2 - x(y + z) + yz] \\\\'
                    '&= -%s(y - z)(x - y)(x - z) = %s(x - y)(y - z)(z - x).'
-                   '\\end{aligned}$$\\'
+                   '\\end{aligned}$$\\\\'
                    'Vậy $S = \\dfrac{%s(x - y)(y - z)(z - x)}{(x - y)(y - z)(z - x)} = %s$.'
                    % (str_k, str_k, str_k, str_k, str_k, str_k, str_k, str_k, str_k, str_k, k))
         

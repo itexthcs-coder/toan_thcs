@@ -141,10 +141,10 @@ def bt_dang3_p3_b3_c6_ds8(self):
         
         noidungcauhoi = ('Biết rằng $\\dfrac{%sx %s %s}{(x - 1)(x + 2)} = \\dfrac{a}{x - 1} + \\dfrac{b}{x + 2}$ với mọi $x \\neq 1, x \\neq -2$. Tính giá trị của biểu thức $%sa + %sb$.' % (p, dau_q, abs_q, m, n))
         
-        loigiai = ('Quy đồng mẫu thức vế phải với mẫu thức chung $(x - 1)(x + 2)$, ta có:\\'
-                   '$$\\dfrac{a}{x - 1} + \\dfrac{b}{x + 2} = \\dfrac{a(x + 2) + b(x - 1)}{(x - 1)(x + 2)} = \\dfrac{(a + b)x + (2a - b)}{(x - 1)(x + 2)}.$$\\'
-                   'Đồng nhất hệ số ở tử thức hai vế, ta được $a + b = %s$ và $2a - b = %s$.\\'
-                   'Cộng từng vế hai đẳng thức trên: $3a = %s \\Leftrightarrow a = %s$, suy ra $b = %s - %s = %s$.\\'
+        loigiai = ('Quy đồng mẫu thức vế phải với mẫu thức chung $(x - 1)(x + 2)$, ta có:\\\\'
+                   '$$\\dfrac{a}{x - 1} + \\dfrac{b}{x + 2} = \\dfrac{a(x + 2) + b(x - 1)}{(x - 1)(x + 2)} = \\dfrac{(a + b)x + (2a - b)}{(x - 1)(x + 2)}.$$\\\\'
+                   'Đồng nhất hệ số ở tử thức hai vế, ta được $a + b = %s$ và $2a - b = %s$.\\\\'
+                   'Cộng từng vế hai đẳng thức trên: $3a = %s \\Leftrightarrow a = %s$, suy ra $b = %s - %s = %s$.\\\\'
                    'Vậy $%sa + %sb = %s \\cdot %s + %s \\cdot %s = %s$.'
                    % (p, q, p + q, a, p, a, b, m, n, m, a, n, b, kq))
         

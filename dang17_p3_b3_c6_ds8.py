@@ -137,10 +137,10 @@ def bt_dang17_p3_b3_c6_ds8(self):
         
         noidungcauhoi = ('Một nhóm học sinh gồm $x$ bạn ($x > %s$) dự định cùng nhau thuê một chiếc xe du lịch với giá $%s$ nghìn đồng và chia đều chi phí cho mỗi người. Đến ngày khởi hành có $%s$ bạn bận việc nên không tham gia được. Hỏi nếu ban đầu nhóm có $%s$ bạn thì mỗi bạn còn lại phải đóng thêm bao nhiêu nghìn đồng so với dự định?' % (bot_nguoi, tong_tien, bot_nguoi, x_val))
         
-        loigiai = ('Số tiền dự định mỗi bạn phải đóng là $\\dfrac{%s}{x}$ (nghìn đồng).\\'
-                   'Số tiền thực tế mỗi bạn còn lại phải đóng là $\\dfrac{%s}{x - %s}$ (nghìn đồng).\\'
-                   'Phân thức biểu thị số tiền mỗi bạn còn lại phải đóng thêm là:\\'
-                   '$$\\dfrac{%s}{x - %s} - \\dfrac{%s}{x} = \\dfrac{%sx - %s(x - %s)}{x(x - %s)} = \\dfrac{%s}{x(x - %s)}\\text{ (nghìn đồng)}.$$\\'
+        loigiai = ('Số tiền dự định mỗi bạn phải đóng là $\\dfrac{%s}{x}$ (nghìn đồng).\\\\'
+                   'Số tiền thực tế mỗi bạn còn lại phải đóng là $\\dfrac{%s}{x - %s}$ (nghìn đồng).\\\\'
+                   'Phân thức biểu thị số tiền mỗi bạn còn lại phải đóng thêm là:\\\\'
+                   '$$\\dfrac{%s}{x - %s} - \\dfrac{%s}{x} = \\dfrac{%sx - %s(x - %s)}{x(x - %s)} = \\dfrac{%s}{x(x - %s)}\\text{ (nghìn đồng)}.$$\\\\'
                    'Thay $x = %s$ vào biểu thức trên, số tiền mỗi bạn phải đóng thêm là $\\dfrac{%s}{%s \\cdot (%s - %s)} = %s$ (nghìn đồng).'
                    % (tong_tien, tong_tien, bot_nguoi, tong_tien, bot_nguoi, tong_tien, tong_tien, tong_tien, bot_nguoi, bot_nguoi, tu_so, bot_nguoi, x_val, tu_so, x_val, x_val, bot_nguoi, kq))
         
