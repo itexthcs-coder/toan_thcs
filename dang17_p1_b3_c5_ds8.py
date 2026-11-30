@@ -154,7 +154,6 @@ def bt_dang17_p1_b3_c5_ds8(self):
             '    \\node[left] at (0,\\y) {$\\lbl$};\n' +
             '}\n' +
             '\\node[below left] at (0,0) {$0$};\n' +
-            # Đường A (nét liền)
             '\\coordinate (A1) at (1.0,%s);\n' % ya[0] +
             '\\coordinate (A2) at (2.2,%s);\n' % ya[1] +
             '\\coordinate (A3) at (3.4,%s);\n' % ya[2] +
@@ -164,7 +163,6 @@ def bt_dang17_p1_b3_c5_ds8(self):
             '\\fill (A2) circle (1pt) node[below] {$%s$};\n' % a_vals[1] +
             '\\fill (A3) circle (1pt) node[above] {$%s$};\n' % a_vals[2] +
             '\\fill (A4) circle (1pt) node[above] {$%s$};\n' % a_vals[3] +
-            # Đường B (nét đứt)
             '\\coordinate (B1) at (1.0,%s);\n' % yb[0] +
             '\\coordinate (B2) at (2.2,%s);\n' % yb[1] +
             '\\coordinate (B3) at (3.4,%s);\n' % yb[2] +
@@ -178,7 +176,6 @@ def bt_dang17_p1_b3_c5_ds8(self):
             '\\node[below] at (2.2,0) {Quý II};\n' +
             '\\node[below] at (3.4,0) {Quý III};\n' +
             '\\node[below] at (4.6,0) {Quý IV};\n' +
-            # Chú thích
             '\\draw[line width=1pt] (5.3,3.8) -- (6.0,3.8) node[right] {Cửa hàng A};\n' +
             '\\draw[line width=1pt, dashed] (5.3,3.1) -- (6.0,3.1) node[right] {Cửa hàng B};\n' +
             '\\end{tikzpicture}\n' +

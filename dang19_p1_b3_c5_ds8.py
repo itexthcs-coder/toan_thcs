@@ -166,19 +166,16 @@ def bt_dang19_p1_b3_c5_ds8(self):
             '    \\node[left] at (0,\\y) {$\\lbl$};\n' +
             '}\n' +
             '\\node[below left] at (0,0) {$0$};\n' +
-            # Tháng 6
             '\\draw[line width=1pt, fill=black!15] (0.8,0) rectangle (1.5,%s);\n' % y24_6 +
             '\\node[above] at (1.15,%s) {$%s$};\n' % (y24_6, e24_6) +
             '\\draw[line width=1pt, fill=black!45] (1.5,0) rectangle (2.2,%s);\n' % y25_6 +
             '\\node[above] at (1.85,%s) {$%s$};\n' % (y25_6, e25_6) +
             '\\node[below] at (1.5,0) {Tháng $6$};\n' +
-            # Tháng 7
             '\\draw[line width=1pt, fill=black!15] (2.9,0) rectangle (3.6,%s);\n' % y24_7 +
             '\\node[above] at (3.25,%s) {$%s$};\n' % (y24_7, e24_7) +
             '\\draw[line width=1pt, fill=black!45] (3.6,0) rectangle (4.3,%s);\n' % y25_7 +
             '\\node[above] at (3.95,%s) {$%s$};\n' % (y25_7, e25_7) +
             '\\node[below] at (3.6,0) {Tháng $7$};\n' +
-            # Chú thích
             '\\draw[line width=1pt, fill=black!15] (5.4,3.2) rectangle (5.8,3.5) node[right, yshift=-4pt] {Năm $2024$};\n' +
             '\\draw[line width=1pt, fill=black!45] (5.4,2.4) rectangle (5.8,2.7) node[right, yshift=-4pt] {Năm $2025$};\n' +
             '\\end{tikzpicture}\n' +

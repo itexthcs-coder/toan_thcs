@@ -156,7 +156,7 @@ def bt_dang16_p1_b3_c5_ds8(self):
             '\\begin{center}\n' +
             '\\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]\n' +
             '\\draw[line width=1pt, ->] (0,0) -- (6.2,0) node[below] {Năm};\n' +
-            '\\draw[line width=1pt, ->] (0,0) -- (0,4.5) node[left] {Tỉ lệ ($\\%%$)};\n' +
+            '\\draw[line width=1pt, ->] (0,0) -- (0,4.5) node[left] {Tỉ lệ ($\\%$)};\n' +
             '\\foreach \\y/\\lbl in {1/5, 2/10, 3/15, 4/20}{\n' +
             '    \\draw[line width=1pt, dashed] (0,\\y) -- (5.8,\\y);\n' +
             '    \\node[left] at (0,\\y) {$\\lbl$};\n' +
