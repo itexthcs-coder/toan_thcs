@@ -151,7 +151,7 @@ def bt_dang6_p4_b3_c5_ds8(self):
         
         noidungcauhoi = ('Số liệu từ biểu đồ cột kép ghi lại trị giá xuất khẩu và trị giá nhập khẩu hàng hóa (đơn vị: tỉ USD) của một quốc gia trong $4$ năm từ $2022$ đến $2025$ được cho trong bảng sau (biết Cán cân thương mại = Trị giá xuất khẩu $-$ Trị giá nhập khẩu; nếu dương gọi là xuất siêu):\n' +
                          bang_latex + '\n' +
-                         'a) Tính tổng kim ngạch xuất nhập khẩu (tổng trị giá xuất khẩu và nhập khẩu) của quốc gia đó trong từng năm.\\\n' +
+                         'a) Tính tổng kim ngạch xuất nhập khẩu (tổng trị giá xuất khẩu và nhập khẩu) của quốc gia đó trong từng năm.\\\\' +
                          'b) Tính mức xuất siêu của quốc gia đó trong từng năm từ $2022$ đến $2025$. Năm nào quốc gia đạt mức xuất siêu cao nhất?')
         
         loigiai = ('\\begin{enumEX}[a)]{1}\n' +

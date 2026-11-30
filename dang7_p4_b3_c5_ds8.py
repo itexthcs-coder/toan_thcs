@@ -167,7 +167,7 @@ def bt_dang7_p4_b3_c5_ds8(self):
         
         noidungcauhoi = ('Một tập đoàn công nghệ có tổng cộng $%s$ nhân sự làm việc tại ba khối: Kĩ thuật (KT), Kinh doanh (KD) và Hành chính (HC). Biểu đồ hình quạt tròn biểu diễn cơ cấu nhân sự các khối và biểu đồ cột biểu diễn tỉ lệ nhân sự có trình độ từ Đại học trở lên ở từng khối:\n' % fmt_int(tong_ns) +
                          tikz_code + '\n' +
-                         'a) Tính số lượng nhân sự của từng khối trong tập đoàn.\\\n' +
+                         'a) Tính số lượng nhân sự của từng khối trong tập đoàn.\\\\' +
                          'b) Tính tổng số nhân sự có trình độ từ Đại học trở lên của toàn tập đoàn và cho biết nhóm này chiếm bao nhiêu phần trăm tổng số nhân sự toàn tập đoàn.')
         
         loigiai = ('\\begin{enumEX}[a)]{1}\n' +

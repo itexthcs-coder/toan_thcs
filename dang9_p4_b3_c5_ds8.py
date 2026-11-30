@@ -135,7 +135,7 @@ def bt_dang9_p4_b3_c5_ds8(self):
         noidungcauhoi = ('Liên đội một trường THCS tiến hành khảo sát $%s$ học sinh khối $8$ và khối $9$ về thói quen đọc sách tại thư viện với hai câu hỏi:\n' % tong_hs +
                          '- \\textit{Câu hỏi 1:} "Em thường đọc thể loại sách nào nhất? (Chỉ chọn $1$ thể loại)". Kết quả: Truyện văn học ($%s$ bạn), Sách khoa học – khám phá ($%s$ bạn), Sách kĩ năng sống ($%s$ bạn), Báo – tạp chí học đường ($%s$ bạn).\n' % (c1, c2, c3, c4) +
                          '- \\textit{Câu hỏi 2:} "Em thường đến thư viện vào những khung giờ nào? (Có thể chọn nhiều phương án)". Kết quả: Giờ ra chơi buổi sáng ($%s$ lượt), Giờ nghỉ trưa ($%s$ lượt), Sau giờ tan học buổi chiều ($%s$ lượt).\n' % (l1, l2, l3) +
-                         'a) Với dữ liệu thu được ở Câu hỏi $1$, hãy chọn loại biểu đồ thích hợp nhất để biểu diễn cơ cấu tỉ lệ học sinh chọn từng thể loại sách và tính các tỉ lệ phần trăm tương ứng.\\\n' +
+                         'a) Với dữ liệu thu được ở Câu hỏi $1$, hãy chọn loại biểu đồ thích hợp nhất để biểu diễn cơ cấu tỉ lệ học sinh chọn từng thể loại sách và tính các tỉ lệ phần trăm tương ứng.\\\\' +
                          'b) Có thể dùng biểu đồ hình quạt tròn để biểu diễn kết quả ở Câu hỏi $2$ không? Giải thích vì sao và đề xuất loại biểu đồ phù hợp thay thế.')
         
         loigiai = ('\\begin{enumEX}[a)]{1}\n' +

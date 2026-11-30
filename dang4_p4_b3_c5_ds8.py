@@ -164,7 +164,7 @@ def bt_dang4_p4_b3_c5_ds8(self):
         
         noidungcauhoi = ('Biểu đồ cột dưới đây thống kê số lượng học sinh khối $8$ của một trường THCS tham gia bình chọn màu áo đồng phục kỉ niệm thành lập trường (mỗi học sinh chỉ được chọn đúng một màu áo):\n' +
                          tikz_code + '\n' +
-                         'a) Lập bảng thống kê tỉ lệ phần trăm số học sinh bình chọn cho từng màu áo.\\\n' +
+                         'a) Lập bảng thống kê tỉ lệ phần trăm số học sinh bình chọn cho từng màu áo.\\\\' +
                          'b) Nếu biểu diễn bảng tỉ lệ phần trăm trên bằng biểu đồ hình quạt tròn, hãy tính số đo góc ở tâm của từng hình quạt tương ứng với bốn màu áo đó.')
         
         loigiai = ('\\begin{enumEX}[a)]{1}\n' +

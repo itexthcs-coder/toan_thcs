@@ -167,7 +167,7 @@ def bt_dang13_p4_b3_c5_ds8(self):
         
         noidungcauhoi = ('Biểu đồ cột kép dưới đây biểu diễn số học sinh đạt danh hiệu Học sinh Giỏi và Học sinh Tiên tiến của bốn lớp khối $8$ (sĩ số các lớp lần lượt là $8\\text{A}: 40$ em; $8\\text{B}: 42$ em; $8\\text{C}: 38$ em; $8\\text{D}: 40$ em):\n' +
                          tikz_code + '\n' +
-                         'a) Tính tỉ lệ phần trăm học sinh đạt danh hiệu (bao gồm cả Giỏi và Tiên tiến) trên tổng sĩ số của từng lớp (làm tròn đến chữ số thập phân thứ hai). Lớp nào có tỉ lệ học sinh đạt danh hiệu cao nhất?\\\n' +
+                         'a) Tính tỉ lệ phần trăm học sinh đạt danh hiệu (bao gồm cả Giỏi và Tiên tiến) trên tổng sĩ số của từng lớp (làm tròn đến chữ số thập phân thứ hai). Lớp nào có tỉ lệ học sinh đạt danh hiệu cao nhất?\\\\' +
                          'b) Nhà trường dự định khen thưởng $150\\,000$ đồng cho mỗi Học sinh Giỏi và $100\\,000$ đồng cho mỗi Học sinh Tiên tiến. Tính tổng kinh phí khen thưởng dành cho cả khối $8$.')
         
         loigiai = ('\\begin{enumEX}[a)]{1}\n' +

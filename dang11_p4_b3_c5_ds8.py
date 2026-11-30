@@ -143,17 +143,17 @@ def bt_dang11_p4_b3_c5_ds8(self):
             '\\draw[line width=1pt, fill=black!10] (0,0) -- (0:1.6) arc (0:99:1.6) -- cycle;\n' +
             '\\draw[line width=1pt, fill=black!30] (0,0) -- (99:1.6) arc (99:336.6:1.6) -- cycle;\n' +
             '\\draw[line width=1pt, fill=white] (0,0) -- (336.6:1.6) arc (336.6:360:1.6) -- cycle;\n' +
-            '\\node at (49:1.0) {$27,5\\%%$};\n' +
-            '\\node at (218:0.95) {$66,0\\%%$};\n' +
-            '\\node at (348:1.25) {$6,5\\%%$};\n' +
+            '\\node at (49:1.0) {$27,5\\%$};\n' +
+            '\\node at (218:0.95) {$66,0\\%$};\n' +
+            '\\node at (348:1.25) {$6,5\\%$};\n' +
             '\\node[below] at (0,-1.8) {Năm $2005$ ($82,4$ triệu người)};\n' +
             '\\begin{scope}[xshift=4.6cm]\n' +
             '\\draw[line width=1pt, fill=black!10] (0,0) -- (0:1.6) arc (0:79.2:1.6) -- cycle;\n' +
             '\\draw[line width=1pt, fill=black!30] (0,0) -- (79.2:1.6) arc (79.2:324:1.6) -- cycle;\n' +
             '\\draw[line width=1pt, fill=white] (0,0) -- (324:1.6) arc (324:360:1.6) -- cycle;\n' +
-            '\\node at (39:1.0) {$22,0\\%%$};\n' +
-            '\\node at (201:0.95) {$68,0\\%%$};\n' +
-            '\\node at (342:1.2) {$10,0\\%%$};\n' +
+            '\\node at (39:1.0) {$22,0\\%$};\n' +
+            '\\node at (201:0.95) {$68,0\\%$};\n' +
+            '\\node at (342:1.2) {$10,0\\%$};\n' +
             '\\node[below] at (0,-1.8) {Năm $2025$ ($101,5$ triệu người)};\n' +
             '\\end{scope}\n' +
             '\\draw[line width=1pt, fill=black!10] (6.8,0.8) rectangle (7.2,1.1) node[right, yshift=-4pt] {$0 - 14$ tuổi};\n' +
@@ -165,8 +165,8 @@ def bt_dang11_p4_b3_c5_ds8(self):
         
         noidungcauhoi = ('Hai biểu đồ hình quạt tròn dưới đây biểu diễn cơ cấu dân số theo nhóm tuổi của một quốc gia vào năm $2005$ và năm $2025$:\n' +
                          tikz_code + '\n' +
-                         'a) Tính số lượng người thuộc nhóm từ $65$ tuổi trở lên của quốc gia đó vào năm $2005$ và năm $2025$ (làm tròn đến chữ số thập phân thứ hai theo đơn vị triệu người).\\\n' +
-                         'b) Theo quy ước của Liên Hợp Quốc, một quốc gia bước vào giai đoạn "dân số già" khi tỉ lệ người từ $65$ tuổi trở lên đạt từ $10\\%%$ trở lên. Dựa vào biểu đồ, hãy nhận xét xu hướng biến đổi cơ cấu dân số của quốc gia này sau $20$ năm.')
+                         'a) Tính số lượng người thuộc nhóm từ $65$ tuổi trở lên của quốc gia đó vào năm $2005$ và năm $2025$ (làm tròn đến chữ số thập phân thứ hai theo đơn vị triệu người).\\\\' +
+                         'b) Theo quy ước của Liên Hợp Quốc, một quốc gia bước vào giai đoạn "dân số già" khi tỉ lệ người từ $65$ tuổi trở lên đạt từ $10\\%$ trở lên. Dựa vào biểu đồ, hãy nhận xét xu hướng biến đổi cơ cấu dân số của quốc gia này sau $20$ năm.')
         
         loigiai = ('\\begin{enumEX}[a)]{1}\n' +
                    '\\item - Năm $2005$, số người thuộc nhóm từ $65$ tuổi trở lên là:\\\\' +

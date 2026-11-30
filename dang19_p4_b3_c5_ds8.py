@@ -161,7 +161,7 @@ def bt_dang19_p4_b3_c5_ds8(self):
         
         noidungcauhoi = ('Biểu đồ cột kép dưới đây thống kê tình trạng dinh dưỡng (dựa trên chỉ số BMI) của $250$ học sinh nam và $250$ học sinh nữ khối $8$ tại một trường THCS:\n' +
                          tikz_code + '\n' +
-                         'a) Tính tỉ lệ phần trăm học sinh bị Thừa cân – Béo phì ở nhóm học sinh nam và ở nhóm học sinh nữ. Nhóm nào có tỉ lệ thừa cân – béo phì cao hơn?\\\n' +
+                         'a) Tính tỉ lệ phần trăm học sinh bị Thừa cân – Béo phì ở nhóm học sinh nam và ở nhóm học sinh nữ. Nhóm nào có tỉ lệ thừa cân – béo phì cao hơn?\\\\' +
                          'b) Nếu gộp chung toàn bộ $500$ học sinh khối $8$ để vẽ một biểu đồ hình quạt tròn thể hiện cơ cấu tình trạng dinh dưỡng của cả khối, hãy tính tỉ lệ phần trăm của từng nhóm (Thiếu cân, Bình thường, Thừa cân – Béo phì).')
         
         loigiai = ('\\begin{enumEX}[a)]{1}\n' +

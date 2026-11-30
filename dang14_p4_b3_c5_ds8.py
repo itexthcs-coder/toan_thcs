@@ -141,7 +141,7 @@ def bt_dang14_p4_b3_c5_ds8(self):
         noidungcauhoi = ('Quan sát biểu đồ khí hậu của một địa phương nhiệt đới gió mùa ở Việt Nam người ta thu được các số liệu đặc trưng sau:\n' +
                          '- Nhiệt độ trung bình tháng cao nhất rơi vào Tháng $6$ ($29,5^\\circ\\text{C}$), thấp nhất rơi vào Tháng $1$ ($16,5^\\circ\\text{C}$).\n' +
                          '- Lượng mưa trung bình tháng vượt trên $100\\text{ mm}$ kéo dài từ Tháng $5$ đến Tháng $10$ (tổng lượng mưa $6$ tháng này đạt $%s\\text{ mm}$), trong khi tổng lượng mưa $6$ tháng còn lại trong năm chỉ đạt $%s\\text{ mm}$.\n' % (m_mua, m_kho) +
-                         'a) Tính biên độ nhiệt năm (hiệu giữa nhiệt độ trung bình tháng cao nhất và tháng thấp nhất) và tổng lượng mưa cả năm của địa phương này.\\\n' +
+                         'a) Tính biên độ nhiệt năm (hiệu giữa nhiệt độ trung bình tháng cao nhất và tháng thấp nhất) và tổng lượng mưa cả năm của địa phương này.\\\\' +
                          'b) Tính tỉ lệ phần trăm lượng mưa của mùa mưa (từ Tháng $5$ đến Tháng $10$) so với tổng lượng mưa cả năm (làm tròn đến chữ số thập phân thứ nhất) và nhận xét về sự phân mùa khí hậu của địa phương.')
         
         loigiai = ('\\begin{enumEX}[a)]{1}\n' +

@@ -148,7 +148,7 @@ def bt_dang12_p4_b3_c5_ds8(self):
         
         noidungcauhoi = ('Bảng thống kê dưới đây ghi lại số lượng cây xanh được trồng mới trong chiến dịch "Tết trồng cây" của bốn xã thuộc một huyện:\n' +
                          bang_latex + '\n' +
-                         'a) Nếu muốn biểu diễn bảng số liệu trên bằng biểu đồ tranh sao cho không phải vẽ quá nhiều biểu tượng và chỉ dùng biểu tượng đầy đủ hoặc nửa biểu tượng, em hãy chọn một quy ước giá trị cho mỗi biểu tượng và giải thích cách chọn.\\\n' +
+                         'a) Nếu muốn biểu diễn bảng số liệu trên bằng biểu đồ tranh sao cho không phải vẽ quá nhiều biểu tượng và chỉ dùng biểu tượng đầy đủ hoặc nửa biểu tượng, em hãy chọn một quy ước giá trị cho mỗi biểu tượng và giải thích cách chọn.\\\\' +
                          'b) Với quy ước vừa chọn, hãy xác định số biểu tượng cần vẽ cho từng xã và tính tỉ lệ phần trăm số cây xã Thành Công trồng được so với tổng số cây của cả bốn xã (làm tròn đến chữ số thập phân thứ nhất).')
         
         loigiai = ('\\begin{enumEX}[a)]{1}\n' +

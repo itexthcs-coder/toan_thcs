@@ -133,7 +133,7 @@ def bt_dang18_p4_b3_c5_ds8(self):
         # Biểu đồ 2: triệu tấn -> 1,8 triệu tấn, mỗi 1 cm = 0,5 triệu tấn -> cao 3,6 cm
         
         noidungcauhoi = ('Một công ty vận tải biển thống kê khối lượng hàng hóa thông qua cảng trong $4$ năm: Năm $2022$ đạt $1\\,200\\,000$ tấn; Năm $2023$ đạt $1\\,350\\,000$ tấn; Năm $2024$ đạt $1\\,500\\,000$ tấn; Năm $2025$ đạt $1\\,800\\,000$ tấn.\n' +
-                         'a) Hãy quy đổi các số liệu trên sang đơn vị triệu tấn và lập bảng thống kê tương ứng.\\\n' +
+                         'a) Hãy quy đổi các số liệu trên sang đơn vị triệu tấn và lập bảng thống kê tương ứng.\\\\' +
                          'b) Nếu vẽ hai biểu đồ đoạn thẳng có cùng độ rộng trên trục ngang: Biểu đồ $1$ dùng đơn vị nghìn tấn với trục đứng chia mỗi $1\\text{ cm}$ ứng với $200$ nghìn tấn; Biểu đồ $2$ dùng đơn vị triệu tấn với trục đứng chia mỗi $1\\text{ cm}$ ứng với $0,5$ triệu tấn. Hãy so sánh độ cao của điểm biểu diễn năm $2025$ trên hai biểu đồ và giải thích vì sao độ dốc của đường biểu diễn ở Biểu đồ $1$ lại lớn hơn Biểu đồ $2$.')
         
         loigiai = ('\\begin{enumEX}[a)]{1}\n' +

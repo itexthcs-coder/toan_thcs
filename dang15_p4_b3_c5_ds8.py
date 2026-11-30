@@ -149,10 +149,10 @@ def bt_dang15_p4_b3_c5_ds8(self):
             '\\draw[line width=1pt, fill=black!25] (0,0) -- (126:1.9) arc (126:234:1.9) -- cycle;\n' +
             '\\draw[line width=1pt, fill=black!40] (0,0) -- (234:1.9) arc (234:288:1.9) -- cycle;\n' +
             '\\draw[line width=1pt, fill=white] (0,0) -- (288:1.9) arc (288:360:1.9) -- cycle;\n' +
-            '\\node at (63:1.2) {$35\\%%$};\n' +
-            '\\node at (180:1.15) {$x\\%%$};\n' +
-            '\\node at (261:1.25) {$15\\%%$};\n' +
-            '\\node at (324:1.25) {$y\\%%$};\n' +
+            '\\node at (63:1.2) {$35\\%$};\n' +
+            '\\node at (180:1.15) {$x\\%$};\n' +
+            '\\node at (261:1.25) {$15\\%$};\n' +
+            '\\node at (324:1.25) {$y\\%$};\n' +
             '\\draw[line width=1pt, fill=black!10] (2.6,1.2) rectangle (3.0,1.5) node[right, yshift=-4pt] {Xe đạp thường};\n' +
             '\\draw[line width=1pt, fill=black!25] (2.6,0.4) rectangle (3.0,0.7) node[right, yshift=-4pt] {Xe đạp điện};\n' +
             '\\draw[line width=1pt, fill=black!40] (2.6,-0.4) rectangle (3.0,-0.1) node[right, yshift=-4pt] {Đi bộ};\n' +
@@ -163,7 +163,7 @@ def bt_dang15_p4_b3_c5_ds8(self):
         
         noidungcauhoi = ('Một cuộc khảo sát về phương tiện đến trường của toàn thể học sinh một trường THCS được biểu diễn bằng biểu đồ hình quạt tròn dưới đây. Biết rằng số học sinh đi xe đạp điện nhiều gấp đôi số học sinh đi bộ và nhiều hơn số học sinh đi bộ là $%s$ em:\n' % hieu_hs +
                          tikz_code + '\n' +
-                         'a) Tìm các giá trị $x$, $y$ và tính tổng số học sinh của trường THCS đó.\\\n' +
+                         'a) Tìm các giá trị $x$, $y$ và tính tổng số học sinh của trường THCS đó.\\\\' +
                          'b) Lập bảng thống kê số lượng học sinh cụ thể ứng với từng nhóm phương tiện đến trường.')
         
         loigiai = ('\\begin{enumEX}[a)]{1}\n' +

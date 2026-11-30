@@ -150,7 +150,7 @@ def bt_dang1_p4_b3_c5_ds8(self):
         
         noidungcauhoi = ('Số liệu từ biểu đồ đoạn thẳng ghi lại số giờ chiếu nắng trung bình tháng (đơn vị: giờ) trong năm tại hai thành phố Sydney (Úc) và Tokyo (Nhật Bản) được cho trong bảng thống kê sau:\n' +
                          bang_latex + '\n' +
-                         'a) Tính tổng số giờ chiếu nắng trong cả năm của mỗi thành phố. Thành phố nào có tổng số giờ chiếu nắng trong năm nhiều hơn và nhiều hơn bao nhiêu giờ?\\\n' +
+                         'a) Tính tổng số giờ chiếu nắng trong cả năm của mỗi thành phố. Thành phố nào có tổng số giờ chiếu nắng trong năm nhiều hơn và nhiều hơn bao nhiêu giờ?\\\\' +
                          'b) Tìm ba tháng có số giờ chiếu nắng thấp nhất tại Sydney và ba tháng có số giờ chiếu nắng thấp nhất tại Tokyo. Vận dụng kiến thức Địa lí, hãy giải thích vì sao thời điểm ít nắng nhất trong năm của hai thành phố lại rơi vào các mùa khác nhau.')
         
         loigiai = ('\\begin{enumEX}[a)]{1}\n' +

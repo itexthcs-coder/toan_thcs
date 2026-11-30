@@ -162,8 +162,8 @@ def bt_dang10_p4_b3_c5_ds8(self):
         
         noidungcauhoi = ('Biểu đồ đoạn thẳng dưới đây ghi lại sản lượng điện tiêu thụ hàng tháng (đơn vị: $\\text{kWh}$) của một xưởng sản xuất cơ khí nhỏ trong $6$ tháng đầu năm $2025$:\n' +
                          tikz_code + '\n' +
-                         'a) Lập bảng thống kê lượng điện tiêu thụ của xưởng trong $6$ tháng đầu năm và tính lượng điện tiêu thụ trung bình mỗi tháng.\\\n' +
-                         'b) Biết đơn giá điện sản xuất bình quân là $2\\,200$ đồng/$\\text{kWh}$. Trong $6$ tháng cuối năm, xưởng lắp đặt hệ thống điện mặt trời áp mái giúp giảm $15\\%%$ lượng điện phải mua từ lưới điện so với $6$ tháng đầu năm. Tính số tiền điện xưởng tiết kiệm được trong $6$ tháng cuối năm.')
+                         'a) Lập bảng thống kê lượng điện tiêu thụ của xưởng trong $6$ tháng đầu năm và tính lượng điện tiêu thụ trung bình mỗi tháng.\\\\' +
+                         'b) Biết đơn giá điện sản xuất bình quân là $2\\,200$ đồng/$\\text{kWh}$. Trong $6$ tháng cuối năm, xưởng lắp đặt hệ thống điện mặt trời áp mái giúp giảm $15\\%$ lượng điện phải mua từ lưới điện so với $6$ tháng đầu năm. Tính số tiền điện xưởng tiết kiệm được trong $6$ tháng cuối năm.')
         
         loigiai = ('\\begin{enumEX}[a)]{1}\n' +
                    '\\item Bảng thống kê lượng điện tiêu thụ của xưởng trong $6$ tháng đầu năm $2025$:\\\\' +

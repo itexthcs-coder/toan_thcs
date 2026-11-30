@@ -160,7 +160,7 @@ def bt_dang17_p4_b3_c5_ds8(self):
         
         noidungcauhoi = ('Trên cùng một hệ trục tọa độ biểu diễn đồ thị quãng đường – thời gian của hai người đi xe đạp từ địa điểm $A$ đến địa điểm $B$ cách nhau $36\\text{ km}$: người thứ nhất xuất phát lúc $7\\text{h}00$, đi đều và đến $B$ lúc $10\\text{h}00$; người thứ hai xuất phát lúc $7\\text{h}30$, đi đều với vận tốc $18\\text{ km/h}$ không nghỉ cho đến khi tới $B$:\n' +
                          tikz_code + '\n' +
-                         'a) Xác định thời điểm người thứ hai đến $B$ và tính vận tốc của người thứ nhất.\\\n' +
+                         'a) Xác định thời điểm người thứ hai đến $B$ và tính vận tốc của người thứ nhất.\\\\' +
                          'b) Dựa vào đồ thị đoạn thẳng của hai người, xác định thời điểm hai đường biểu diễn cắt nhau (tức là thời điểm người thứ hai đuổi kịp người thứ nhất) và vị trí gặp nhau cách $A$ bao nhiêu ki-lô-mét.')
         
         loigiai = ('\\begin{enumEX}[a)]{1}\n' +

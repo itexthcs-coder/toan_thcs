@@ -150,9 +150,9 @@ def bt_dang20_p4_b3_c5_ds8(self):
             '\\draw[line width=1pt, fill=black!15] (0,0) -- (0:1.6) arc (0:162:1.6) -- cycle;\n' +
             '\\draw[line width=1pt, fill=black!35] (0,0) -- (162:1.6) arc (162:288:1.6) -- cycle;\n' +
             '\\draw[line width=1pt, fill=white] (0,0) -- (288:1.6) arc (288:360:1.6) -- cycle;\n' +
-            '\\node at (81:0.95) {$45\\%%$};\n' +
-            '\\node at (225:0.95) {$35\\%%$};\n' +
-            '\\node at (324:1.1) {$20\\%%$};\n' +
+            '\\node at (81:0.95) {$45\\%$};\n' +
+            '\\node at (225:0.95) {$35\\%$};\n' +
+            '\\node at (324:1.1) {$20\\%$};\n' +
             '\\node[below] at (0,-1.8) {Cơ cấu diện tích};\n' +
             '\\begin{scope}[xshift=4.2cm, yshift=-1.4cm]\n' +
             '\\draw[line width=1pt, ->] (0,0) -- (4.6,0) node[below] {Cây trồng};\n' +
@@ -167,7 +167,7 @@ def bt_dang20_p4_b3_c5_ds8(self):
         
         noidungcauhoi = ('Tổng diện tích gieo trồng cây lương thực có hạt của một tỉnh năm $2025$ là $%s\\text{ ha}$. Biểu đồ hình quạt tròn cho biết cơ cấu diện tích và biểu đồ cột cho biết năng suất trung bình của từng loại cây trồng trong năm:\n' % fmt_int(tong_dt) +
                          tikz_code + '\n' +
-                         'a) Tính diện tích gieo trồng (đơn vị: $\\text{ha}$) của từng loại cây trồng trong năm $2025$.\\\n' +
+                         'a) Tính diện tích gieo trồng (đơn vị: $\\text{ha}$) của từng loại cây trồng trong năm $2025$.\\\\' +
                          'b) Tính tổng sản lượng lương thực có hạt (đơn vị: tấn) mà tỉnh đó thu hoạch được trong năm $2025$.')
         
         loigiai = ('\\begin{enumEX}[a)]{1}\n' +

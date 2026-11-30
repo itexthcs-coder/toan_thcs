@@ -166,7 +166,7 @@ def bt_dang2_p4_b3_c5_ds8(self):
         
         noidungcauhoi = ('Tổng ngân sách chi thường xuyên của một địa phương năm $2025$ là $%s$ tỉ đồng. Biểu đồ hình quạt tròn dưới đây cho biết cơ cấu phân bổ ngân sách cho các lĩnh vực:' % fmt_int(tong_25) +
                          tikz_code + 
-                         'a) Lập bảng thống kê số tiền ngân sách (đơn vị: tỉ đồng) phân bổ cho từng lĩnh vực trong năm $2025$.\\\n' +
+                         'a) Lập bảng thống kê số tiền ngân sách (đơn vị: tỉ đồng) phân bổ cho từng lĩnh vực trong năm $2025$.\\\\' +
                          'b) Sang năm $2026$, địa phương dự kiến tăng tổng ngân sách thêm $8\\%$ so với năm $2025$, đồng thời điều chỉnh tỉ trọng chi cho Giáo dục và đào tạo lên mức $36\\%$. Tính số tiền ngân sách dành cho Giáo dục và đào tạo năm $2026$ và mức tăng thêm so với năm $2025$.')
         
         loigiai = ('\\begin{enumEX}[a)]{1}\n' +

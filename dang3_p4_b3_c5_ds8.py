@@ -158,7 +158,7 @@ def bt_dang3_p4_b3_c5_ds8(self):
         
         noidungcauhoi = ('Trong báo cáo tổng kết cuối năm, một siêu thị điện máy đưa ra biểu đồ cột so sánh doanh thu bán máy điều hòa của hai chi nhánh: Chi nhánh $1$ đạt $%s$ tỉ đồng, Chi nhánh $2$ đạt $%s$ tỉ đồng. Trên biểu đồ này, gốc của trục đứng được đặt tại $12,0$ tỉ đồng, mỗi $0,1$ tỉ đồng ứng với $1\\text{ cm}$ chiều cao:\n' % (fmt_vn(dt1), fmt_vn(dt2)) +
                          tikz_code + '\n' +
-                         'a) Tính chiều cao thực tế của hai cột trên biểu đồ đã vẽ. Từ đó giải thích vì sao nhìn vào biểu đồ này người xem dễ hiểu lầm rằng doanh thu của Chi nhánh $1$ cao gấp $%s$ lần Chi nhánh $2$.\\\n' % k +
+                         'a) Tính chiều cao thực tế của hai cột trên biểu đồ đã vẽ. Từ đó giải thích vì sao nhìn vào biểu đồ này người xem dễ hiểu lầm rằng doanh thu của Chi nhánh $1$ cao gấp $%s$ lần Chi nhánh $2$.\\\\' % k +
                          'b) Tính tỉ số doanh thu thực tế giữa Chi nhánh $1$ và Chi nhánh $2$ (làm tròn đến chữ số thập phân thứ hai) và nêu cách điều chỉnh trục đứng để biểu đồ phản ánh trung thực sự chênh lệch.')
         
         loigiai = ('\\begin{enumEX}[a)]{1}\n' +

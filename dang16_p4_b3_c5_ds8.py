@@ -160,7 +160,7 @@ def bt_dang16_p4_b3_c5_ds8(self):
         
         noidungcauhoi = ('Biểu đồ cột kép dưới đây ghi lại doanh thu và tổng chi phí vận hành (đơn vị: triệu đồng) của một cửa hàng sách trong $4$ quý năm $2025$:\n' +
                          tikz_code + '\n' +
-                         'a) Tính lợi nhuận ($\\text{Doanh thu} - \\text{Chi phí}$) và tỉ suất lợi nhuận trên doanh thu ($\\dfrac{\\text{Lợi nhuận}}{\\text{Doanh thu}} \\cdot 100\\%%$) của cửa hàng trong Quý III (làm tròn tỉ suất lợi nhuận đến chữ số thập phân thứ hai).\\\n' +
+                         'a) Tính lợi nhuận ($\\text{Doanh thu} - \\text{Chi phí}$) và tỉ suất lợi nhuận trên doanh thu ($\\dfrac{\\text{Lợi nhuận}}{\\text{Doanh thu}} \\cdot 100\\%$) của cửa hàng trong Quý III (làm tròn tỉ suất lợi nhuận đến chữ số thập phân thứ hai).\\\\' +
                          'b) Nhận xét xu hướng biến động doanh thu và lợi nhuận của cửa hàng qua $4$ quý; giải thích vì sao Quý III lại có doanh thu và lợi nhuận cao nhất trong năm đối với ngành kinh doanh sách.')
         
         loigiai = ('\\begin{enumEX}[a)]{1}\n' +
