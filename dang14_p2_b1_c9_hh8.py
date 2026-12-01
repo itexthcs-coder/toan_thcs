@@ -173,25 +173,25 @@ def bt_dang14_p2_b1_c9_hh8(self):
         '\\fill (A) circle (1pt) node[below left] {$A$};'
         '\\fill (B) circle (1pt) node[above] {$B$};'
         '\\fill (C) circle (1pt) node[right] {$C$};'
-        '\\fill (A1) circle (1pt) node[below left] {$A^{\prime}$};'
-        '\\fill (B1) circle (1pt) node[above] {$B^{\prime}$};'
-        '\\fill (C1) circle (1pt) node[right] {$C^{\prime}$};'
+        '\\fill (A1) circle (1pt) node[below left] {$A^{\\prime}$};'
+        '\\fill (B1) circle (1pt) node[above] {$B^{\\prime}$};'
+        '\\fill (C1) circle (1pt) node[right] {$C^{\\prime}$};'
         '\\end{tikzpicture}'
         '\\end{center}'
     )
 
     noidungcauhoi = (
-        'Cho $\\Delta ABC \\backsim \\Delta A^{\prime}B^{\prime}C^{\prime}$ theo tỉ số đồng dạng $k = %s$. '
-        'Biết độ dài ba cạnh của $\\Delta A^{\prime}B^{\prime}C^{\prime}$ tỉ lệ với $3 : 4 : 5$ và chu vi của $\\Delta A^{\prime}B^{\prime}C^{\prime}$ bằng $%s\\text{ cm}$.%s'
+        'Cho $\\Delta ABC \\backsim \\Delta A^{\\prime}B^{\\prime}C^{\\prime}$ theo tỉ số đồng dạng $k = %s$. '
+        'Biết độ dài ba cạnh của $\\Delta A^{\\prime}B^{\\prime}C^{\\prime}$ tỉ lệ với $3 : 4 : 5$ và chu vi của $\\Delta A^{\\prime}B^{\\prime}C^{\\prime}$ bằng $%s\\text{ cm}$.%s'
         % (fmt_num(k), P1, tikz)
     )
 
-    nb_da_1_d = '\\True Độ dài các cạnh của $\\Delta A^{\prime}B^{\prime}C^{\prime}$ lần lượt là $%s\\text{ cm}$, $%s\\text{ cm}$, $%s\\text{ cm}$' % (a1, b1, c1)
-    nb_da_1_s = 'Độ dài các cạnh của $\\Delta A^{\prime}B^{\prime}C^{\prime}$ lần lượt là $%s\\text{ cm}$, $%s\\text{ cm}$, $%s\\text{ cm}$' % (a, b, c)
+    nb_da_1_d = '\\True Độ dài các cạnh của $\\Delta A^{\\prime}B^{\\prime}C^{\\prime}$ lần lượt là $%s\\text{ cm}$, $%s\\text{ cm}$, $%s\\text{ cm}$' % (a1, b1, c1)
+    nb_da_1_s = 'Độ dài các cạnh của $\\Delta A^{\\prime}B^{\\prime}C^{\\prime}$ lần lượt là $%s\\text{ cm}$, $%s\\text{ cm}$, $%s\\text{ cm}$' % (a, b, c)
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        'Gọi độ dài ba cạnh của $\\Delta A^{\prime}B^{\prime}C^{\prime}$ lần lượt là $x, y, z$ ($x, y, z > 0$).\\ '
-        'Ta có $\\dfrac{x}{3} = \\dfrac{y}{4} = \\dfrac{z}{5} = \\dfrac{x + y + z}{3 + 4 + 5} = \\dfrac{%s}{12} = %s$.\\ '
+        'Gọi độ dài ba cạnh của $\\Delta A^{\\prime}B^{\\prime}C^{\\prime}$ lần lượt là $x, y, z$ ($x, y, z > 0$).\\\\ '
+        'Ta có $\\dfrac{x}{3} = \\dfrac{y}{4} = \\dfrac{z}{5} = \\dfrac{x + y + z}{3 + 4 + 5} = \\dfrac{%s}{12} = %s$.\\\\ '
         'Suy ra $x = %s\\text{ cm}$, $y = %s\\text{ cm}$, $z = %s\\text{ cm}$.'
         % (P1, unit, a1, b1, c1)
     )
@@ -201,8 +201,8 @@ def bt_dang14_p2_b1_c9_hh8(self):
     th_da_1_s = 'Cạnh ngắn nhất của $\\Delta ABC$ có độ dài bằng $%s\\text{ cm}$' % a1
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1 = (
-        'Vì $\\Delta ABC \\backsim \\Delta A^{\prime}B^{\prime}C^{\prime}$ theo tỉ số đồng dạng $k = %s$ nên cạnh ngắn nhất của $\\Delta ABC$ '
-        'tương ứng với cạnh ngắn nhất của $\\Delta A^{\prime}B^{\prime}C^{\prime}$ và có độ dài bằng $%s \\cdot %s = %s\\text{ cm}$.'
+        'Vì $\\Delta ABC \\backsim \\Delta A^{\\prime}B^{\\prime}C^{\\prime}$ theo tỉ số đồng dạng $k = %s$ nên cạnh ngắn nhất của $\\Delta ABC$ '
+        'tương ứng với cạnh ngắn nhất của $\\Delta A^{\\prime}B^{\\prime}C^{\\prime}$ và có độ dài bằng $%s \\cdot %s = %s\\text{ cm}$.'
         % (fmt_num(k), a1, fmt_num(k), a)
     )
     list_th_2 = [loigiai_th_1]
@@ -211,7 +211,7 @@ def bt_dang14_p2_b1_c9_hh8(self):
     vd_da_1_s = 'Chu vi của $\\Delta ABC$ bằng $%s\\text{ cm}$' % (P + 6)
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = (
-        'Ba cạnh của $\\Delta ABC$ lần lượt là $%s\\text{ cm}$, $%s\\text{ cm}$, $%s\\text{ cm}$.\\ '
+        'Ba cạnh của $\\Delta ABC$ lần lượt là $%s\\text{ cm}$, $%s\\text{ cm}$, $%s\\text{ cm}$.\\\\ '
         'Vậy chu vi của $\\Delta ABC$ bằng $%s + %s + %s = %s\\text{ cm}$.'
         % (a, b, c, a, b, c, P)
     )
@@ -221,7 +221,7 @@ def bt_dang14_p2_b1_c9_hh8(self):
     vdc_da_1_s = '$\\Delta ABC$ là một tam giác đều'
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        'Xét $\\Delta ABC$ có $%s^2 + %s^2 = %s + %s = %s = %s^2$.\\ '
+        'Xét $\\Delta ABC$ có $%s^2 + %s^2 = %s + %s = %s = %s^2$.\\\\ '
         'Theo định lí Pythagore đảo, $\\Delta ABC$ là một tam giác vuông.'
         % (a, b, a**2, b**2, c**2, c)
     )

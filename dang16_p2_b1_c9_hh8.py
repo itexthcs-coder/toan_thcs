@@ -191,7 +191,7 @@ def bt_dang16_p2_b1_c9_hh8(self):
     nb_da_1_s = '$\\Delta ABC \\backsim \\Delta DEF$'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        'Vì cái cây $AB$ và bạn học sinh $DE$ cùng thẳng đứng trên mặt đất phẳng nên $AB // DE$ và $\\widehat{B} = \\widehat{D} = 90^\\circ$.\\ '
+        'Vì cái cây $AB$ và bạn học sinh $DE$ cùng thẳng đứng trên mặt đất phẳng nên $AB // DE$ và $\\widehat{B} = \\widehat{D} = 90^\\circ$.\\\\ '
         'Kết hợp với các tia nắng song song ($AC // EF$), hai tam giác vuông $\\Delta ABC$ và $\\Delta EDF$ có các góc tương ứng bằng nhau '
         'và các cạnh tương ứng tỉ lệ nên $\\Delta ABC \\backsim \\Delta EDF$.'
     )
@@ -210,7 +210,7 @@ def bt_dang16_p2_b1_c9_hh8(self):
     vd_da_1_s = 'Chiều cao $AB$ của cái cây bằng $%s\\text{ m}$' % fmt_num(h_cay_sai)
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = (
-        'Vì $\\Delta ABC \\backsim \\Delta EDF$ nên $\\dfrac{AB}{ED} = \\dfrac{BC}{DF} = %s$.\\ '
+        'Vì $\\Delta ABC \\backsim \\Delta EDF$ nên $\\dfrac{AB}{ED} = \\dfrac{BC}{DF} = %s$.\\\\ '
         'Suy ra $AB = ED \\cdot %s = %s \\cdot %s = %s\\text{ m}$.'
         % (fmt_num(k), fmt_num(k), fmt_num(h_hs), fmt_num(k), fmt_num(h_cay))
     )

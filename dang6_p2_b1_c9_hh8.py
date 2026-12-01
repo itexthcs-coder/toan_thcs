@@ -186,7 +186,7 @@ def bt_dang6_p2_b1_c9_hh8(self):
     nb_da_1_s = '$\\Delta ADE \\backsim \\Delta ABC$ theo tỉ số đồng dạng $k = %s$' % fmt_num(k_sai)
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        'Vì $D$ thuộc cạnh $AB$ và $\\dfrac{AD}{DB} = \\dfrac{%s}{%s}$ nên $\\dfrac{AD}{AD + DB} = \\dfrac{%s}{%s + %s} \\Rightarrow \\dfrac{AD}{AB} = %s$.\\ '
+        'Vì $D$ thuộc cạnh $AB$ và $\\dfrac{AD}{DB} = \\dfrac{%s}{%s}$ nên $\\dfrac{AD}{AD + DB} = \\dfrac{%s}{%s + %s} \\Rightarrow \\dfrac{AD}{AB} = %s$.\\\\ '
         'Do $DE // BC$ nên $\\Delta ADE \\backsim \\Delta ABC$ theo tỉ số đồng dạng $k = \\dfrac{AD}{AB} = %s$.'
         % (m, n, m, m, n, fmt_num(k), fmt_num(k))
     )

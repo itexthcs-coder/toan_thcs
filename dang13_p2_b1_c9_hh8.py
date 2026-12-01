@@ -197,8 +197,8 @@ def bt_dang13_p2_b1_c9_hh8(self):
     vd_da_1_s = 'Hai tam giác cân có một góc bằng $%s^\\circ$ thì luôn đồng dạng với nhau' % ang
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = (
-        'Nếu một tam giác cân có góc ở đỉnh bằng $%s^\\circ$ thì các góc của nó là $%s^\\circ, %s^\\circ, %s^\\circ$.\\ '
-        'Nếu một tam giác cân khác có góc ở đáy bằng $%s^\\circ$ thì các góc của nó là $%s^\\circ, %s^\\circ, %s^\\circ$.\\ '
+        'Nếu một tam giác cân có góc ở đỉnh bằng $%s^\\circ$ thì các góc của nó là $%s^\\circ, %s^\\circ, %s^\\circ$.\\\\ '
+        'Nếu một tam giác cân khác có góc ở đáy bằng $%s^\\circ$ thì các góc của nó là $%s^\\circ, %s^\\circ, %s^\\circ$.\\\\ '
         'Hai tam giác này không có các góc tương ứng bằng nhau nên chưa chắc đồng dạng.'
         % (ang, ang, ang_base, ang_base, ang, ang_top, ang, ang)
     )
@@ -208,7 +208,7 @@ def bt_dang13_p2_b1_c9_hh8(self):
     vdc_da_1_s = 'Nếu $\\Delta ABC \\backsim \\Delta MNP$ và $\\Delta ABC$ có chu vi gấp đôi thì các góc cũng gấp đôi'
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        'Giả sử $\\Delta ABC$ cân tại $A$ nên $AB = AC$. Vì $\\Delta ABC \\backsim \\Delta MNP$ nên $\\dfrac{AB}{MN} = \\dfrac{AC}{MP}$.\\ '
+        'Giả sử $\\Delta ABC$ cân tại $A$ nên $AB = AC$. Vì $\\Delta ABC \\backsim \\Delta MNP$ nên $\\dfrac{AB}{MN} = \\dfrac{AC}{MP}$.\\\\ '
         'Suy ra $MN = MP$, do đó $\\Delta MNP$ cân tại $M$.'
     )
     list_vdc_2 = [loigiai_vdc_1]

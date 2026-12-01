@@ -194,7 +194,7 @@ def bt_dang4_p2_b1_c9_hh8(self):
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
         'Xét $\\Delta ABC$ có $MN // BC$ ($M \\in AB, N \\in AC$), theo định lí về đường thẳng song song với một cạnh của tam giác '
-        'ta có $\\Delta AMN \\backsim \\Delta ABC$.\\ '
+        'ta có $\\Delta AMN \\backsim \\Delta ABC$.\\\\ '
         'Tỉ số đồng dạng là $k = \\dfrac{AM}{AB} = \\dfrac{%s}{%s} = %s$.'
         % (AM, AB, fmt_num(k))
     )
@@ -204,7 +204,7 @@ def bt_dang4_p2_b1_c9_hh8(self):
     th_da_1_s = 'Độ dài đoạn thẳng $AN$ bằng $%s\\text{ cm}$' % AN_sai
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1 = (
-        'Vì $\\Delta AMN \\backsim \\Delta ABC$ theo tỉ số đồng dạng $k = %s$ nên $\\dfrac{AN}{AC} = %s$.\\ '
+        'Vì $\\Delta AMN \\backsim \\Delta ABC$ theo tỉ số đồng dạng $k = %s$ nên $\\dfrac{AN}{AC} = %s$.\\\\ '
         'Suy ra $AN = AC \\cdot %s = %s \\cdot %s = %s\\text{ cm}$.'
         % (fmt_num(k), fmt_num(k), fmt_num(k), AC, fmt_num(k), AN)
     )
@@ -214,7 +214,7 @@ def bt_dang4_p2_b1_c9_hh8(self):
     vd_da_1_s = 'Độ dài đoạn thẳng $MN$ bằng $%s\\text{ cm}$' % (MN + 3)
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = (
-        'Vì $\\Delta AMN \\backsim \\Delta ABC$ theo tỉ số đồng dạng $k = %s$ nên $\\dfrac{MN}{BC} = %s$.\\ '
+        'Vì $\\Delta AMN \\backsim \\Delta ABC$ theo tỉ số đồng dạng $k = %s$ nên $\\dfrac{MN}{BC} = %s$.\\\\ '
         'Suy ra $MN = BC \\cdot %s = %s \\cdot %s = %s\\text{ cm}$.'
         % (fmt_num(k), fmt_num(k), fmt_num(k), BC, fmt_num(k), MN)
     )

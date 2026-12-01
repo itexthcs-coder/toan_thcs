@@ -170,26 +170,26 @@ def bt_dang19_p2_b1_c9_hh8(self):
         '\\fill (O) circle (1pt) node[above] {$O$};'
         '\\fill (A) circle (1pt) node[above left] {$A$};'
         '\\fill (B) circle (1pt) node[below left] {$B$};'
-        '\\fill (A1) circle (1pt) node[below right] {$A^{\prime}$};'
-        '\\fill (B1) circle (1pt) node[above right] {$B^{\prime}$};'
+        '\\fill (A1) circle (1pt) node[below right] {$A^{\\prime}$};'
+        '\\fill (B1) circle (1pt) node[above right] {$B^{\\prime}$};'
         '\\end{tikzpicture}'
         '\\end{center}'
     )
 
     noidungcauhoi = (
-        'Một mô hình máy ảnh lỗ kim có dạng hộp kín chiều dài (khoảng cách từ lỗ kim $O$ đến màn hứng ảnh $A^{\prime}B^{\prime}$) là $%s\\text{ cm}$. '
+        'Một mô hình máy ảnh lỗ kim có dạng hộp kín chiều dài (khoảng cách từ lỗ kim $O$ đến màn hứng ảnh $A^{\\prime}B^{\\prime}$) là $%s\\text{ cm}$. '
         'Người ta đặt mô hình này cách một tòa nhà cao tầng $AB$ một khoảng $%s\\text{ m}$ để chụp ảnh tòa nhà. '
-        'Ánh sáng truyền thẳng qua lỗ kim $O$ tạo thành hai tam giác đồng dạng $\\Delta OAB$ và $\\Delta OA^{\prime}B^{\prime}$ '
-        '($AB // A^{\prime}B^{\prime}$), ảnh của tòa nhà trên màn hứng có chiều cao $A^{\prime}B^{\prime} = %s\\text{ cm}$.%s'
+        'Ánh sáng truyền thẳng qua lỗ kim $O$ tạo thành hai tam giác đồng dạng $\\Delta OAB$ và $\\Delta OA^{\\prime}B^{\\prime}$ '
+        '($AB // A^{\\prime}B^{\\prime}$), ảnh của tòa nhà trên màn hứng có chiều cao $A^{\\prime}B^{\\prime} = %s\\text{ cm}$.%s'
         % (d_hop_cm, d_nha_m, h_anh_cm, tikz)
     )
 
-    nb_da_1_d = '\\True $\\Delta OAB \\backsim \\Delta OA^{\prime}B^{\prime}$'
-    nb_da_1_s = '$\\Delta OAB \\backsim \\Delta OB^{\prime}A^{\prime}$'
+    nb_da_1_d = '\\True $\\Delta OAB \\backsim \\Delta OA^{\\prime}B^{\\prime}$'
+    nb_da_1_s = '$\\Delta OAB \\backsim \\Delta OB^{\\prime}A^{\\prime}$'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        'Vì tòa nhà $AB$ và màn hứng ảnh $A^{\prime}B^{\prime}$ song song với nhau ($AB // A^{\prime}B^{\prime}$) và đường thẳng $AB$ cắt phần kéo dài '
-        'của hai cạnh $OA^{\prime}, OB^{\prime}$ nên $\\Delta OAB \\backsim \\Delta OA^{\prime}B^{\prime}$.'
+        'Vì tòa nhà $AB$ và màn hứng ảnh $A^{\\prime}B^{\\prime}$ song song với nhau ($AB // A^{\\prime}B^{\\prime}$) và đường thẳng $AB$ cắt phần kéo dài '
+        'của hai cạnh $OA^{\\prime}, OB^{\\prime}$ nên $\\Delta OAB \\backsim \\Delta OA^{\\prime}B^{\\prime}$.'
     )
     list_nb_2 = [loigiai_nb_1]
 
@@ -202,11 +202,11 @@ def bt_dang19_p2_b1_c9_hh8(self):
     )
     list_th_2 = [loigiai_th_1]
 
-    vd_da_1_d = '\\True Tỉ số đồng dạng của $\\Delta OAB$ với $\\Delta OA^{\prime}B^{\prime}$ bằng $%s$' % k
-    vd_da_1_s = 'Tỉ số đồng dạng của $\\Delta OAB$ với $\\Delta OA^{\prime}B^{\prime}$ bằng $%s$' % (k // 10)
+    vd_da_1_d = '\\True Tỉ số đồng dạng của $\\Delta OAB$ với $\\Delta OA^{\\prime}B^{\\prime}$ bằng $%s$' % k
+    vd_da_1_s = 'Tỉ số đồng dạng của $\\Delta OAB$ với $\\Delta OA^{\\prime}B^{\\prime}$ bằng $%s$' % (k // 10)
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = (
-        'Tỉ số đồng dạng của $\\Delta OAB$ với $\\Delta OA^{\prime}B^{\prime}$ bằng tỉ số khoảng cách từ lỗ kim đến tòa nhà '
+        'Tỉ số đồng dạng của $\\Delta OAB$ với $\\Delta OA^{\\prime}B^{\\prime}$ bằng tỉ số khoảng cách từ lỗ kim đến tòa nhà '
         'và từ lỗ kim đến màn hứng: $k = \\dfrac{%s}{%s} = %s$.'
         % (d_nha_m, fmt_num(d_hop_m), k)
     )
@@ -216,7 +216,7 @@ def bt_dang19_p2_b1_c9_hh8(self):
     vdc_da_1_s = 'Chiều cao thực tế $AB$ của tòa nhà bằng $%s\\text{ m}$' % fmt_num(h_nha_m + 6)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        'Vì $\\Delta OAB \\backsim \\Delta OA^{\prime}B^{\prime}$ theo tỉ số đồng dạng $k = %s$ nên $\\dfrac{AB}{A^{\prime}B^{\prime}} = %s$.\\ '
+        'Vì $\\Delta OAB \\backsim \\Delta OA^{\\prime}B^{\\prime}$ theo tỉ số đồng dạng $k = %s$ nên $\\dfrac{AB}{A^{\\prime}B^{\\prime}} = %s$.\\ '
         'Suy ra $AB = %s \\cdot %s = %s\\text{ m}$.'
         % (k, k, fmt_num(h_anh_m), k, fmt_num(h_nha_m))
     )

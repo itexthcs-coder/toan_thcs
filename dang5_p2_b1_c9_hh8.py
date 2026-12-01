@@ -212,8 +212,8 @@ def bt_dang5_p2_b1_c9_hh8(self):
     vdc_da_1_s = 'Nếu $EC = %s\\text{ cm}$ thì $AC = %s\\text{ cm}$' % (EC, EC_sai)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        'Vì điểm $A$ nằm giữa hai điểm $E$ và $C$ nên $EC = AE + AC$.\\ '
-        'Mà $AE = %s AC$, suy ra $EC = %s AC + AC = %s AC$.\\ '
+        'Vì điểm $A$ nằm giữa hai điểm $E$ và $C$ nên $EC = AE + AC$.\\\\ '
+        'Mà $AE = %s AC$, suy ra $EC = %s AC + AC = %s AC$.\\\\ '
         'Với $EC = %s\\text{ cm}$, ta có $AC = \\dfrac{%s}{%s} = %s\\text{ cm}$.'
         % (fmt_num(k), fmt_num(k), fmt_num(k + 1), EC, EC, fmt_num(k + 1), AC)
     )

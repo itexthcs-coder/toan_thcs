@@ -197,8 +197,8 @@ def bt_dang9_p2_b1_c9_hh8(self):
     th_da_1_s = 'Tỉ số đồng dạng của $\\Delta AMN$ với $\\Delta ABC$ bằng $%s$' % fmt_num(k_sai)
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1 = (
-        'Gọi $D$ là trung điểm của $BC$. Vì $G$ là trọng tâm $\\Delta ABC$ nên $\\dfrac{AG}{AD} = \\dfrac{2}{3}$.\\ '
-        'Xét $\\Delta ABD$ có $MG // BD$ nên $\\Delta AMG \\backsim \\Delta ABD \\Rightarrow \\dfrac{AM}{AB} = \\dfrac{AG}{AD} = \\dfrac{2}{3}$.\\ '
+        'Gọi $D$ là trung điểm của $BC$. Vì $G$ là trọng tâm $\\Delta ABC$ nên $\\dfrac{AG}{AD} = \\dfrac{2}{3}$.\\\\ '
+        'Xét $\\Delta ABD$ có $MG // BD$ nên $\\Delta AMG \\backsim \\Delta ABD \\Rightarrow \\dfrac{AM}{AB} = \\dfrac{AG}{AD} = \\dfrac{2}{3}$.\\\\ '
         'Vậy tỉ số đồng dạng của $\\Delta AMN$ với $\\Delta ABC$ bằng $\\dfrac{2}{3}$.'
     )
     list_th_2 = [loigiai_th_1]
@@ -207,7 +207,7 @@ def bt_dang9_p2_b1_c9_hh8(self):
     vd_da_1_s = 'Độ dài đoạn thẳng $MN$ bằng $%s\\text{ cm}$' % MN_sai
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = (
-        'Vì $\\Delta AMN \\backsim \\Delta ABC$ theo tỉ số đồng dạng $k = \\dfrac{2}{3}$ nên $\\dfrac{MN}{BC} = \\dfrac{2}{3}$.\\ '
+        'Vì $\\Delta AMN \\backsim \\Delta ABC$ theo tỉ số đồng dạng $k = \\dfrac{2}{3}$ nên $\\dfrac{MN}{BC} = \\dfrac{2}{3}$.\\\\ '
         'Suy ra $MN = \\dfrac{2}{3} \\cdot %s = %s\\text{ cm}$.'
         % (BC, MN)
     )
@@ -217,7 +217,7 @@ def bt_dang9_p2_b1_c9_hh8(self):
     vdc_da_1_s = 'Nếu chu vi $\\Delta ABC$ bằng $%s\\text{ cm}$ thì chu vi $\\Delta AMN$ bằng $%s\\text{ cm}$' % (P_abc, P_abc // 3)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        'Vì $\\Delta AMN \\backsim \\Delta ABC$ theo tỉ số đồng dạng $k = \\dfrac{2}{3}$ nên tỉ số chu vi của $\\Delta AMN$ và $\\Delta ABC$ bằng $\\dfrac{2}{3}$.\\ '
+        'Vì $\\Delta AMN \\backsim \\Delta ABC$ theo tỉ số đồng dạng $k = \\dfrac{2}{3}$ nên tỉ số chu vi của $\\Delta AMN$ và $\\Delta ABC$ bằng $\\dfrac{2}{3}$.\\\\ '
         'Vậy chu vi $\\Delta AMN$ là $\\dfrac{2}{3} \\cdot %s = %s\\text{ cm}$.'
         % (P_abc, P_amn)
     )

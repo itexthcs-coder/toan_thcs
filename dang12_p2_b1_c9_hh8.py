@@ -183,7 +183,7 @@ def bt_dang12_p2_b1_c9_hh8(self):
     nb_da_1_s = '$\\Delta ADM \\backsim \\Delta AEN$ theo tỉ số đồng dạng $k = \\dfrac{1}{3}$'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        'Vì $AD = DE$ nên $AE = AD + DE = 2AD \\Rightarrow \\dfrac{AD}{AE} = \\dfrac{1}{2}$.\\ '
+        'Vì $AD = DE$ nên $AE = AD + DE = 2AD \\Rightarrow \\dfrac{AD}{AE} = \\dfrac{1}{2}$.\\\\ '
         'Xét $\\Delta AEN$ có $DM // EN$ (cùng song song với $BC$) nên $\\Delta ADM \\backsim \\Delta AEN$ theo tỉ số đồng dạng $k = \\dfrac{AD}{AE} = \\dfrac{1}{2}$.'
     )
     list_nb_2 = [loigiai_nb_1]
@@ -192,7 +192,7 @@ def bt_dang12_p2_b1_c9_hh8(self):
     th_da_1_s = '$\\Delta AEN \\backsim \\Delta ABC$ theo tỉ số đồng dạng $k = \\dfrac{1}{3}$'
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1 = (
-        'Vì $AD = DE = EB$ nên $AE = 2AD$ và $AB = 3AD \\Rightarrow \\dfrac{AE}{AB} = \\dfrac{2}{3}$.\\ '
+        'Vì $AD = DE = EB$ nên $AE = 2AD$ và $AB = 3AD \\Rightarrow \\dfrac{AE}{AB} = \\dfrac{2}{3}$.\\\\ '
         'Xét $\\Delta ABC$ có $EN // BC$ nên $\\Delta AEN \\backsim \\Delta ABC$ theo tỉ số đồng dạng $k = \\dfrac{AE}{AB} = \\dfrac{2}{3}$.'
     )
     list_th_2 = [loigiai_th_1]
@@ -201,8 +201,8 @@ def bt_dang12_p2_b1_c9_hh8(self):
     vd_da_1_s = 'Nếu $BC = %s\\text{ cm}$ thì tổng $DM + EN = %s\\text{ cm}$' % (BC, DM)
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = (
-        'Ta có $\\Delta ADM \\backsim \\Delta ABC$ theo tỉ số $\\dfrac{1}{3} \\Rightarrow DM = \\dfrac{1}{3} BC = \\dfrac{%s}{3} = %s\\text{ cm}$.\\ '
-        'Và $\\Delta AEN \\backsim \\Delta ABC$ theo tỉ số $\\dfrac{2}{3} \\Rightarrow EN = \\dfrac{2}{3} BC = \\dfrac{2 \\cdot %s}{3} = %s\\text{ cm}$.\\ '
+        'Ta có $\\Delta ADM \\backsim \\Delta ABC$ theo tỉ số $\\dfrac{1}{3} \\Rightarrow DM = \\dfrac{1}{3} BC = \\dfrac{%s}{3} = %s\\text{ cm}$.\\\\ '
+        'Và $\\Delta AEN \\backsim \\Delta ABC$ theo tỉ số $\\dfrac{2}{3} \\Rightarrow EN = \\dfrac{2}{3} BC = \\dfrac{2 \\cdot %s}{3} = %s\\text{ cm}$.\\\\ '
         'Vậy $DM + EN = %s + %s = %s\\text{ cm}$.'
         % (BC, DM, BC, EN, DM, EN, tong_dmen)
     )
@@ -212,8 +212,8 @@ def bt_dang12_p2_b1_c9_hh8(self):
     vdc_da_1_s = '$AM = \\dfrac{1}{2} MN = \\dfrac{1}{3} NC$'
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        'Từ $\\Delta ADM \\backsim \\Delta ABC$ tỉ số $\\dfrac{1}{3} \\Rightarrow AM = \\dfrac{1}{3} AC$.\\ '
-        'Từ $\\Delta AEN \\backsim \\Delta ABC$ tỉ số $\\dfrac{2}{3} \\Rightarrow AN = \\dfrac{2}{3} AC \\Rightarrow MN = AN - AM = \\dfrac{1}{3} AC$.\\ '
+        'Từ $\\Delta ADM \\backsim \\Delta ABC$ tỉ số $\\dfrac{1}{3} \\Rightarrow AM = \\dfrac{1}{3} AC$.\\\\ '
+        'Từ $\\Delta AEN \\backsim \\Delta ABC$ tỉ số $\\dfrac{2}{3} \\Rightarrow AN = \\dfrac{2}{3} AC \\Rightarrow MN = AN - AM = \\dfrac{1}{3} AC$.\\\\ '
         'Suy ra $NC = AC - AN = \\dfrac{1}{3} AC$. Vậy $AM = MN = NC$.'
     )
     list_vdc_2 = [loigiai_vdc_1]

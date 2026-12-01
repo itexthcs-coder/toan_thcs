@@ -189,7 +189,7 @@ def bt_dang15_p2_b1_c9_hh8(self):
     nb_da_1_s = '$\\Delta CMK \\backsim \\Delta CBE$ theo tỉ số đồng dạng $k = %s$' % fmt_num(Fraction(1, n))
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        'Xét $\\Delta CBE$ có $MK // BE$ ($M \\in BC, K \\in EC$) nên $\\Delta CMK \\backsim \\Delta CBE$.\\ '
+        'Xét $\\Delta CBE$ có $MK // BE$ ($M \\in BC, K \\in EC$) nên $\\Delta CMK \\backsim \\Delta CBE$.\\\\ '
         'Vì $M$ là trung điểm của $BC$ nên tỉ số đồng dạng là $k = \\dfrac{CM}{CB} = \\dfrac{1}{2}$.'
     )
     list_nb_2 = [loigiai_nb_1]
@@ -198,8 +198,8 @@ def bt_dang15_p2_b1_c9_hh8(self):
     th_da_1_s = '$\\Delta AEI \\backsim \\Delta AKM$ theo tỉ số đồng dạng $k = \\dfrac{1}{2}$'
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1 = (
-        'Từ $\\Delta CMK \\backsim \\Delta CBE$ tỉ số $\\dfrac{1}{2}$, suy ra $K$ là trung điểm của $EC$, nên $EK = \\dfrac{1}{2} EC = %s AE$.\\ '
-        'Do đó $AK = AE + EK = %s AE \\Rightarrow \\dfrac{AE}{AK} = %s$.\\ '
+        'Từ $\\Delta CMK \\backsim \\Delta CBE$ tỉ số $\\dfrac{1}{2}$, suy ra $K$ là trung điểm của $EC$, nên $EK = \\dfrac{1}{2} EC = %s AE$.\\\\ '
+        'Do đó $AK = AE + EK = %s AE \\Rightarrow \\dfrac{AE}{AK} = %s$.\\\\ '
         'Xét $\\Delta AKM$ có $EI // KM$ nên $\\Delta AEI \\backsim \\Delta AKM$ theo tỉ số đồng dạng $k = \\dfrac{AE}{AK} = %s$.'
         % (fmt_num(Fraction(n, 2)), fmt_num(Fraction(n + 2, 2)), fmt_num(ratio_ae_ak), fmt_num(ratio_ae_ak))
     )
@@ -209,7 +209,7 @@ def bt_dang15_p2_b1_c9_hh8(self):
     vd_da_1_s = 'Tỉ số $\\dfrac{AI}{IM}$ bằng $%s$' % fmt_num(Fraction(1, n))
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = (
-        'Vì $\\Delta AEI \\backsim \\Delta AKM$ nên $\\dfrac{AI}{AM} = \\dfrac{AE}{AK} = %s$.\\ '
+        'Vì $\\Delta AEI \\backsim \\Delta AKM$ nên $\\dfrac{AI}{AM} = \\dfrac{AE}{AK} = %s$.\\\\ '
         'Suy ra $\\dfrac{AI}{IM} = \\dfrac{2}{%s} = %s$.'
         % (fmt_num(ratio_ae_ak), n, fmt_num(ratio_ai_im))
     )
@@ -219,7 +219,7 @@ def bt_dang15_p2_b1_c9_hh8(self):
     vdc_da_1_s = 'Nếu $AC = %s\\text{ cm}$ thì $AK = %s\\text{ cm}$' % (AC, EK)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        'Vì $AE = %s EC$ và $AE + EC = %s\\text{ cm}$ nên $AE = %s\\text{ cm}$, $EC = %s\\text{ cm}$.\\ '
+        'Vì $AE = %s EC$ và $AE + EC = %s\\text{ cm}$ nên $AE = %s\\text{ cm}$, $EC = %s\\text{ cm}$.\\\\ '
         'Vì $K$ là trung điểm của $EC$ nên $EK = \\dfrac{%s}{2} = %s\\text{ cm}$. Vậy $AK = AE + EK = %s + %s = %s\\text{ cm}$.'
         % (fmt_num(Fraction(1, n)), AC, AE, EC, EC, EK, AE, EK, AK)
     )

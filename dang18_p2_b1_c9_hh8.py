@@ -204,7 +204,7 @@ def bt_dang18_p2_b1_c9_hh8(self):
     vd_da_1_s = 'Chiều dài thanh giằng ngang $MN$ bằng $%s\\text{ m}$' % fmt_num(bc_val)
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = (
-        'Vì $\\Delta AMN \\backsim \\Delta ABC$ theo tỉ số đồng dạng $k = %s$ nên $\\dfrac{MN}{BC} = %s$.\\ '
+        'Vì $\\Delta AMN \\backsim \\Delta ABC$ theo tỉ số đồng dạng $k = %s$ nên $\\dfrac{MN}{BC} = %s$.\\\\ '
         'Suy ra $MN = %s \\cdot %s = %s\\text{ m}$.'
         % (fmt_num(k), fmt_num(k), fmt_num(bc_val), fmt_num(k), fmt_num(mn_val))
     )
@@ -214,7 +214,7 @@ def bt_dang18_p2_b1_c9_hh8(self):
     vdc_da_1_s = 'Khoảng cách từ điểm gắn thanh giằng $N$ đến chân thang $C$ bằng $%s\\text{ m}$' % fmt_num(am_val)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        'Vì $\\Delta AMN \\backsim \\Delta ABC$ và $AB = AC = %s\\text{ m}$ nên $AN = AM = %s\\text{ m}$.\\ '
+        'Vì $\\Delta AMN \\backsim \\Delta ABC$ và $AB = AC = %s\\text{ m}$ nên $AN = AM = %s\\text{ m}$.\\\\ '
         'Vậy $NC = AC - AN = %s - %s = %s\\text{ m}$.'
         % (fmt_num(ab_val), fmt_num(am_val), fmt_num(ab_val), fmt_num(am_val), fmt_num(nc_val))
     )

@@ -196,7 +196,7 @@ def bt_dang11_p2_b1_c9_hh8(self):
     th_da_1_s = '$\\Delta BNM \\backsim \\Delta BAC$ theo tỉ số đồng dạng $k = %s$' % fmt_num(Fraction(BC - BM, BC))
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1 = (
-        'Xét $\\Delta BAC$ có $MN // AC$ ($N \\in AB, M \\in BC$) nên $\\Delta BNM \\backsim \\Delta BAC$.\\ '
+        'Xét $\\Delta BAC$ có $MN // AC$ ($N \\in AB, M \\in BC$) nên $\\Delta BNM \\backsim \\Delta BAC$.\\\\ '
         'Tỉ số đồng dạng là $k = \\dfrac{BM}{BC} = \\dfrac{%s}{%s} = %s$.'
         % (BM, BC, fmt_num(k))
     )
@@ -206,7 +206,7 @@ def bt_dang11_p2_b1_c9_hh8(self):
     vd_da_1_s = 'Độ dài đoạn thẳng $MN$ bằng $%s\\text{ cm}$' % fmt_num(BN)
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = (
-        'Vì $\\Delta BNM \\backsim \\Delta BAC$ theo tỉ số đồng dạng $k = %s$ nên $\\dfrac{MN}{AC} = %s$.\\ '
+        'Vì $\\Delta BNM \\backsim \\Delta BAC$ theo tỉ số đồng dạng $k = %s$ nên $\\dfrac{MN}{AC} = %s$.\\\\ '
         'Suy ra $MN = AC \\cdot %s = %s \\cdot %s = %s\\text{ cm}$.'
         % (fmt_num(k), fmt_num(k), fmt_num(k), AC, fmt_num(k), fmt_num(MN))
     )

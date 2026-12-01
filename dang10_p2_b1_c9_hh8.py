@@ -185,7 +185,7 @@ def bt_dang10_p2_b1_c9_hh8(self):
     nb_da_1_s = '$\\Delta ABM \\backsim \\Delta NCM$ theo tỉ số đồng dạng $k = %s$' % fmt_num(k3)
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        'Vì $BM = %s BC$ nên $MC = BC - BM = %s BC$, suy ra $\\dfrac{BM}{MC} = %s$.\\ '
+        'Vì $BM = %s BC$ nên $MC = BC - BM = %s BC$, suy ra $\\dfrac{BM}{MC} = %s$.\\\\ '
         'Do $AB // CN$ (vì $ABCD$ là hình bình hành) nên $\\Delta ABM \\backsim \\Delta NCM$ theo tỉ số đồng dạng $k = \\dfrac{BM}{MC} = %s$.'
         % (fmt_num(k3), fmt_num(k2), fmt_num(k1), fmt_num(k1))
     )
@@ -215,7 +215,7 @@ def bt_dang10_p2_b1_c9_hh8(self):
     vdc_da_1_s = 'Nếu $CD = %s\\text{ cm}$ thì $CN = %s\\text{ cm}$' % (CD, CN_sai)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        'Vì $ABCD$ là hình bình hành nên $AB = CD = %s\\text{ cm}$.\\ '
+        'Vì $ABCD$ là hình bình hành nên $AB = CD = %s\\text{ cm}$.\\\\ '
         'Từ $\\Delta ABM \\backsim \\Delta NCM$ theo tỉ số đồng dạng $%s$, ta có $\\dfrac{AB}{CN} = %s \\Rightarrow CN = %s \\cdot %s = %s\\text{ cm}$.'
         % (CD, fmt_num(k1), fmt_num(k1), CD, n - 1, CN)
     )

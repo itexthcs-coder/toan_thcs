@@ -188,8 +188,8 @@ def bt_dang3_p2_b1_c9_hh8(self):
     nb_da_1_s = '$\\widehat{B} = %s^\\circ$ và $\\widehat{P} = %s^\\circ$' % (ang_A, ang_B)
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        'Trong $\\Delta ABC$ cân tại $A$, ta có $\\widehat{B} = \\widehat{C} = \\dfrac{180^\\circ - %s^\\circ}{2} = %s^\\circ$.\\ '
-        'Trong $\\Delta MNP$ cân tại $P$, ta có $\\widehat{N} = \\widehat{M} = %s^\\circ$, suy ra $\\widehat{P} = 180^\\circ - 2 \\cdot %s^\\circ = %s^\\circ$.\\ '
+        'Trong $\\Delta ABC$ cân tại $A$, ta có $\\widehat{B} = \\widehat{C} = \\dfrac{180^\\circ - %s^\\circ}{2} = %s^\\circ$.\\\\ '
+        'Trong $\\Delta MNP$ cân tại $P$, ta có $\\widehat{N} = \\widehat{M} = %s^\\circ$, suy ra $\\widehat{P} = 180^\\circ - 2 \\cdot %s^\\circ = %s^\\circ$.\\\\ '
         'Vậy $\\widehat{B} = \\widehat{M} = %s^\\circ$ và $\\widehat{A} = \\widehat{P} = %s^\\circ$.'
         % (ang_A, ang_B, ang_B, ang_B, ang_A, ang_B, ang_A)
     )
@@ -200,7 +200,7 @@ def bt_dang3_p2_b1_c9_hh8(self):
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1 = (
         'Vì $\\widehat{A} = \\widehat{P} = %s^\\circ$, $\\widehat{B} = \\widehat{M} = %s^\\circ$ và $\\widehat{C} = \\widehat{N} = %s^\\circ$ '
-        'nên các đỉnh tương ứng là $A$ với $P$, $B$ với $M$, $C$ với $N$.\\ '
+        'nên các đỉnh tương ứng là $A$ với $P$, $B$ với $M$, $C$ với $N$.\\\\ '
         'Do đó kí hiệu đúng phải là $\\Delta ABC \\backsim \\Delta PMN$.'
         % (ang_A, ang_B, ang_B)
     )
@@ -210,7 +210,7 @@ def bt_dang3_p2_b1_c9_hh8(self):
     vd_da_1_s = 'Độ dài cạnh $MN$ bằng $%s\\text{ cm}$' % MN_sai
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = (
-        'Vì $\\Delta PMN \\backsim \\Delta ABC$ nên $\\dfrac{PM}{AB} = \\dfrac{MN}{BC}$.\\ '
+        'Vì $\\Delta PMN \\backsim \\Delta ABC$ nên $\\dfrac{PM}{AB} = \\dfrac{MN}{BC}$.\\\\ '
         'Thay số: $\\dfrac{%s}{%s} = \\dfrac{MN}{%s} \\Rightarrow MN = \\dfrac{%s \\cdot %s}{%s} = %s\\text{ cm}$.'
         % (PM, AB, BC, PM, BC, AB, MN)
     )
@@ -220,7 +220,7 @@ def bt_dang3_p2_b1_c9_hh8(self):
     vdc_da_1_s = 'Tỉ số đồng dạng của $\\Delta PMN$ với $\\Delta ABC$ là $%s$' % fmt_num(k)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        'Ta có $\\dfrac{PM}{AB} = \\dfrac{PN}{AC} = \\dfrac{MN}{BC} = \\dfrac{%s}{%s} = %s$.\\ '
+        'Ta có $\\dfrac{PM}{AB} = \\dfrac{PN}{AC} = \\dfrac{MN}{BC} = \\dfrac{%s}{%s} = %s$.\\\\ '
         'Vậy tỉ số đồng dạng của $\\Delta PMN$ với $\\Delta ABC$ là $%s$.'
         % (PM, AB, fmt_num(k_inv), fmt_num(k_inv))
     )

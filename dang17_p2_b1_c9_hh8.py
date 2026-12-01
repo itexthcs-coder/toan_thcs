@@ -187,7 +187,7 @@ def bt_dang17_p2_b1_c9_hh8(self):
     nb_da_1_s = '$\\Delta CDE \\backsim \\Delta CAB$'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        'Xét $\\Delta CBA$ có đường thẳng $DE$ cắt phần kéo dài của hai cạnh $CB, CA$ và $DE // AB$.\\ '
+        'Xét $\\Delta CBA$ có đường thẳng $DE$ cắt phần kéo dài của hai cạnh $CB, CA$ và $DE // AB$.\\\\ '
         'Theo chú ý của định lí hai tam giác đồng dạng, ta có $\\Delta CDE \\backsim \\Delta CBA$.'
     )
     list_nb_2 = [loigiai_nb_1]
@@ -205,7 +205,7 @@ def bt_dang17_p2_b1_c9_hh8(self):
     vd_da_1_s = 'Bề rộng $AB$ của khúc sông bằng $%s\\text{ m}$' % (AB - DE)
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = (
-        'Vì $\\Delta CDE \\backsim \\Delta CBA$ nên $\\dfrac{DE}{AB} = %s \\Rightarrow \\dfrac{%s}{AB} = %s$.\\ '
+        'Vì $\\Delta CDE \\backsim \\Delta CBA$ nên $\\dfrac{DE}{AB} = %s \\Rightarrow \\dfrac{%s}{AB} = %s$.\\\\ '
         'Suy ra $AB = %s \\cdot %s = %s\\text{ m}$.'
         % (fmt_num(k), DE, fmt_num(k), DE, mult, AB)
     )
@@ -215,7 +215,7 @@ def bt_dang17_p2_b1_c9_hh8(self):
     vdc_da_1_s = 'Nếu khoảng cách $CE = %s\\text{ m}$ thì khoảng cách $AE$ bằng $%s\\text{ m}$' % (CE, CA)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        'Ta có $\\dfrac{CE}{CA} = %s \\Rightarrow CA = %s \\cdot %s = %s\\text{ m}$.\\ '
+        'Ta có $\\dfrac{CE}{CA} = %s \\Rightarrow CA = %s \\cdot %s = %s\\text{ m}$.\\\\ '
         'Vì $C$ nằm giữa $A$ và $E$ nên $AE = AC + CE = %s + %s = %s\\text{ m}$.'
         % (fmt_num(k), CE, mult, CA, CA, CE, AE)
     )

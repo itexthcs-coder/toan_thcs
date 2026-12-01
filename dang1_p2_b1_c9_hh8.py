@@ -193,8 +193,8 @@ def bt_dang1_p2_b1_c9_hh8(self):
     nb_da_1_s = 'Số đo góc $C$ bằng $%s^\\circ$' % ang_C_sai
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        'Vì $\\Delta ABC \\backsim \\Delta DEF$ nên các góc tương ứng bằng nhau, suy ra $\\widehat{B} = \\widehat{E} = %s^\\circ$.\\ '
-        'Xét $\\Delta ABC$ có $\\widehat{A} + \\widehat{B} + \\widehat{C} = 180^\\circ$ (tổng ba góc trong một tam giác).\\ '
+        'Vì $\\Delta ABC \\backsim \\Delta DEF$ nên các góc tương ứng bằng nhau, suy ra $\\widehat{B} = \\widehat{E} = %s^\\circ$.\\\\ '
+        'Xét $\\Delta ABC$ có $\\widehat{A} + \\widehat{B} + \\widehat{C} = 180^\\circ$ (tổng ba góc trong một tam giác).\\\\ '
         'Do đó $\\widehat{C} = 180^\\circ - %s^\\circ - %s^\\circ = %s^\\circ$.'
         % (ang_E, ang_A, ang_E, ang_C)
     )
@@ -214,7 +214,7 @@ def bt_dang1_p2_b1_c9_hh8(self):
     vd_da_1_s = 'Độ dài cạnh $DE$ bằng $%s\\text{ cm}$' % fmt_num(DE_sai)
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = (
-        'Vì $\\Delta ABC \\backsim \\Delta DEF$ theo tỉ số đồng dạng $k = %s$ nên $\\dfrac{AB}{DE} = %s$.\\ '
+        'Vì $\\Delta ABC \\backsim \\Delta DEF$ theo tỉ số đồng dạng $k = %s$ nên $\\dfrac{AB}{DE} = %s$.\\\\ '
         'Thay $AB = %s\\text{ cm}$, ta được $\\dfrac{%s}{DE} = %s \\Rightarrow DE = \\dfrac{%s \\cdot %s}{%s} = %s\\text{ cm}$.'
         % (fmt_num(k), fmt_num(k), AB, AB, fmt_num(k), AB, den_t, num_t, DE)
     )
@@ -224,8 +224,8 @@ def bt_dang1_p2_b1_c9_hh8(self):
     vdc_da_1_s = 'Tỉ số chu vi của $\\Delta DEF$ và $\\Delta ABC$ bằng $%s$' % fmt_num(k)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        'Ta có $\\dfrac{DE}{AB} = \\dfrac{EF}{BC} = \\dfrac{DF}{AC} = %s$.\\ '
-        'Áp dụng tính chất dãy tỉ số bằng nhau, ta có: $\\dfrac{DE + EF + DF}{AB + BC + AC} = %s$.\\ '
+        'Ta có $\\dfrac{DE}{AB} = \\dfrac{EF}{BC} = \\dfrac{DF}{AC} = %s$.\\\\ '
+        'Áp dụng tính chất dãy tỉ số bằng nhau, ta có: $\\dfrac{DE + EF + DF}{AB + BC + AC} = %s$.\\\\ '
         'Vậy tỉ số chu vi của $\\Delta DEF$ và $\\Delta ABC$ bằng $%s$.'
         % (fmt_num(k_inv), fmt_num(k_inv), fmt_num(k_inv))
     )

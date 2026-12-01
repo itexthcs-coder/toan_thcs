@@ -200,7 +200,7 @@ def bt_dang7_p2_b1_c9_hh8(self):
     th_da_1_s = '$\\Delta EDC \\backsim \\Delta ABC$ theo tỉ số đồng dạng $k = %s$' % fmt_num(Fraction(m, m + n))
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1 = (
-        'Vì $\\dfrac{DB}{DC} = \\dfrac{%s}{%s}$ nên $\\dfrac{DC}{DB + DC} = \\dfrac{%s}{%s + %s} \\Rightarrow \\dfrac{DC}{BC} = %s$.\\ '
+        'Vì $\\dfrac{DB}{DC} = \\dfrac{%s}{%s}$ nên $\\dfrac{DC}{DB + DC} = \\dfrac{%s}{%s + %s} \\Rightarrow \\dfrac{DC}{BC} = %s$.\\\\ '
         'Xét $\\Delta ABC$ có $DE // AB$ ($D \\in BC, E \\in AC$) nên $\\Delta EDC \\backsim \\Delta ABC$ theo tỉ số đồng dạng $k = \\dfrac{DC}{BC} = %s$.'
         % (m, n, n, m, n, fmt_num(k), fmt_num(k))
     )
@@ -210,7 +210,7 @@ def bt_dang7_p2_b1_c9_hh8(self):
     vd_da_1_s = 'Độ dài đoạn thẳng $DE$ bằng $%s\\text{ cm}$' % fmt_num(DE_val + 1)
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = (
-        'Vì $\\Delta EDC \\backsim \\Delta ABC$ theo tỉ số đồng dạng $k = %s$ nên $\\dfrac{DE}{AB} = %s$.\\ '
+        'Vì $\\Delta EDC \\backsim \\Delta ABC$ theo tỉ số đồng dạng $k = %s$ nên $\\dfrac{DE}{AB} = %s$.\\\\ '
         'Suy ra $DE = AB \\cdot %s = %s \\cdot %s = %s\\text{ cm}$.'
         % (fmt_num(k), fmt_num(k), fmt_num(k), AB, fmt_num(k), fmt_num(DE_val))
     )
@@ -220,8 +220,8 @@ def bt_dang7_p2_b1_c9_hh8(self):
     vdc_da_1_s = 'Độ dài đoạn thẳng $AE$ bằng $%s\\text{ cm}$' % fmt_num(AC - DE_val)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        'Vì $DE // AB$ nên $\\widehat{EDA} = \\widehat{DAB}$ (hai góc so le trong).\\ '
-        'Mà $\\widehat{DAB} = \\widehat{DAE}$ (do $AD$ là tia phân giác góc $A$), suy ra $\\widehat{EDA} = \\widehat{DAE}$.\\ '
+        'Vì $DE // AB$ nên $\\widehat{EDA} = \\widehat{DAB}$ (hai góc so le trong).\\\\ '
+        'Mà $\\widehat{DAB} = \\widehat{DAE}$ (do $AD$ là tia phân giác góc $A$), suy ra $\\widehat{EDA} = \\widehat{DAE}$.\\\\ '
         'Do đó $\\Delta ADE$ cân tại $E$, suy ra $AE = DE = %s\\text{ cm}$.'
         % fmt_num(DE_val)
     )

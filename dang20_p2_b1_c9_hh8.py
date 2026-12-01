@@ -188,7 +188,7 @@ def bt_dang20_p2_b1_c9_hh8(self):
     nb_da_1_s = '$\\Delta AMN \\backsim \\Delta ABC$ theo tỉ số đồng dạng $k = %s$' % fmt_num(k_sai)
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        'Vì $\\dfrac{AM}{MB} = \\dfrac{%s}{%s}$ nên $\\dfrac{AM}{AM + MB} = \\dfrac{%s}{%s + %s} \\Rightarrow \\dfrac{AM}{AB} = %s$.\\ '
+        'Vì $\\dfrac{AM}{MB} = \\dfrac{%s}{%s}$ nên $\\dfrac{AM}{AM + MB} = \\dfrac{%s}{%s + %s} \\Rightarrow \\dfrac{AM}{AB} = %s$.\\\\ '
         'Xét $\\Delta ABC$ có $MN // BC$ nên $\\Delta AMN \\backsim \\Delta ABC$ theo tỉ số đồng dạng $k = \\dfrac{AM}{AB} = %s$.'
         % (m, n, m, m, n, fmt_num(k), fmt_num(k))
     )
@@ -198,7 +198,7 @@ def bt_dang20_p2_b1_c9_hh8(self):
     th_da_1_s = 'Độ dài hàng rào $MN$ cần căng bằng $%s\\text{ m}$' % (BC - MN)
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1 = (
-        'Vì $\\Delta AMN \\backsim \\Delta ABC$ theo tỉ số đồng dạng $k = %s$ nên $\\dfrac{MN}{BC} = %s$.\\ '
+        'Vì $\\Delta AMN \\backsim \\Delta ABC$ theo tỉ số đồng dạng $k = %s$ nên $\\dfrac{MN}{BC} = %s$.\\\\ '
         'Suy ra $MN = %s \\cdot %s = %s\\text{ m}$.'
         % (fmt_num(k), fmt_num(k), BC, fmt_num(k), MN)
     )
@@ -208,7 +208,7 @@ def bt_dang20_p2_b1_c9_hh8(self):
     vd_da_1_s = 'Đoạn bờ rào $MB$ có độ dài bằng $%s\\text{ m}$' % AM
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = (
-        'Ta có $AM = AB \\cdot %s = %s \\cdot %s = %s\\text{ m}$.\\ '
+        'Ta có $AM = AB \\cdot %s = %s \\cdot %s = %s\\text{ m}$.\\\\ '
         'Suy ra đoạn bờ rào $MB = AB - AM = %s - %s = %s\\text{ m}$.'
         % (fmt_num(k), AB, fmt_num(k), AM, AB, AM, MB)
     )

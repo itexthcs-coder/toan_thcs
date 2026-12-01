@@ -189,7 +189,7 @@ def bt_dang8_p2_b1_c9_hh8(self):
     nb_da_1_s = '$\\Delta OAB \\backsim \\Delta ODC$'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        'Xét $\\Delta OCD$ có đường thẳng $AB$ cắt phần kéo dài của hai cạnh $OC, OD$ và $AB // CD$.\\ '
+        'Xét $\\Delta OCD$ có đường thẳng $AB$ cắt phần kéo dài của hai cạnh $OC, OD$ và $AB // CD$.\\\\ '
         'Theo chú ý của định lí hai tam giác đồng dạng, ta có $\\Delta OAB \\backsim \\Delta OCD$.'
     )
     list_nb_2 = [loigiai_nb_1]
@@ -207,7 +207,7 @@ def bt_dang8_p2_b1_c9_hh8(self):
     vd_da_1_s = 'Độ dài đoạn thẳng $OA$ bằng $%s\\text{ cm}$' % OC
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = (
-        'Vì $\\Delta OAB \\backsim \\Delta OCD$ nên $\\dfrac{OA}{OC} = %s \\Rightarrow \\dfrac{OA}{OA + OC} = \\dfrac{%s}{%s + %s} \\Rightarrow \\dfrac{OA}{AC} = \\dfrac{%s}{%s}$.\\ '
+        'Vì $\\Delta OAB \\backsim \\Delta OCD$ nên $\\dfrac{OA}{OC} = %s \\Rightarrow \\dfrac{OA}{OA + OC} = \\dfrac{%s}{%s + %s} \\Rightarrow \\dfrac{OA}{AC} = \\dfrac{%s}{%s}$.\\\\ '
         'Suy ra $OA = %s \\cdot \\dfrac{%s}{%s} = %s\\text{ cm}$.'
         % (fmt_num(k), m, m, n, m, tot, AC, m, tot, OA)
     )
@@ -217,7 +217,7 @@ def bt_dang8_p2_b1_c9_hh8(self):
     vdc_da_1_s = 'Nếu $OB = %s\\text{ cm}$ thì $BD = %s\\text{ cm}$' % (OB, BD_sai)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        'Ta có $\\dfrac{OB}{OD} = \\dfrac{AB}{CD} = %s \\Rightarrow OD = \\dfrac{OB \\cdot %s}{%s} = \\dfrac{%s \\cdot %s}{%s} = %s\\text{ cm}$.\\ '
+        'Ta có $\\dfrac{OB}{OD} = \\dfrac{AB}{CD} = %s \\Rightarrow OD = \\dfrac{OB \\cdot %s}{%s} = \\dfrac{%s \\cdot %s}{%s} = %s\\text{ cm}$.\\\\ '
         'Vậy $BD = OB + OD = %s + %s = %s\\text{ cm}$.'
         % (fmt_num(k), n, m, OB, n, m, BD - OB, OB, BD - OB, BD)
     )

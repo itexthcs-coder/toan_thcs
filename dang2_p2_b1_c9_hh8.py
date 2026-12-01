@@ -218,7 +218,7 @@ def bt_dang2_p2_b1_c9_hh8(self):
     vd_da_1_s = 'Nếu cạnh $IK = %s\\text{ cm}$ thì cạnh $AB = %s\\text{ cm}$' % (IK, AB_sai)
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = (
-        'Vì $\\Delta ABC \\backsim \\Delta IKH$ theo tỉ số đồng dạng $k = %s$ nên $\\dfrac{AB}{IK} = %s$.\\ '
+        'Vì $\\Delta ABC \\backsim \\Delta IKH$ theo tỉ số đồng dạng $k = %s$ nên $\\dfrac{AB}{IK} = %s$.\\\\ '
         'Với $IK = %s\\text{ cm}$, ta có $AB = IK \\cdot %s = %s \\cdot %s = %s\\text{ cm}$.'
         % (fmt_num(k), fmt_num(k), IK, fmt_num(k), IK, fmt_num(k), AB)
     )
@@ -228,7 +228,7 @@ def bt_dang2_p2_b1_c9_hh8(self):
     vdc_da_1_s = 'Nếu $\\Delta ABC$ là tam giác nhọn thì $\\Delta IKH$ có thể là tam giác tù'
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        'Vì $\\Delta ABC \\backsim \\Delta IKH$ nên ba góc của $\\Delta IKH$ lần lượt bằng ba góc tương ứng của $\\Delta ABC$.\\ '
+        'Vì $\\Delta ABC \\backsim \\Delta IKH$ nên ba góc của $\\Delta IKH$ lần lượt bằng ba góc tương ứng của $\\Delta ABC$.\\\\ '
         'Do đó nếu $\\Delta ABC$ có một góc vuông thì $\\Delta IKH$ cũng có một góc vuông nên là tam giác vuông.'
     )
     list_vdc_2 = [loigiai_vdc_1]
