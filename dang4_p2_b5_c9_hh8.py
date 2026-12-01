@@ -95,7 +95,7 @@ def bt_dang4_p2_b5_c9_hh8(self):
     vd_da_1_s = "Đường chéo $MP$ có độ dài bằng $%s\\text{ cm}$" % mp_sai
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1_d = (
-        "Áp dụng định lí Pythagore cho $\\triangle ABC$ vuông tại $B$, ta có $AC = \\sqrt{AB^2 + BC^2} = \\sqrt{%s^2 + %s^2} = %s\\text{ cm}$.\\"
+        "Áp dụng định lí Pythagore cho $\\triangle ABC$ vuông tại $B$, ta có $AC = \\sqrt{AB^2 + BC^2} = \\sqrt{%s^2 + %s^2} = %s\\text{ cm}$.\\\\"
         "Do tỉ số đường chéo bằng tỉ số đồng dạng nên $MP = %s \\cdot AC = %s \\cdot %s = %s\\text{ cm}$. Vậy phát biểu đúng." % (ab, bc, ac, k_str, k_str, ac, mp_val)
     )
     loigiai_vd_1_s = "Ta có $AC = \\sqrt{%s^2 + %s^2} = %s\\text{ cm}$, suy ra $MP = %s \\cdot %s = %s\\text{ cm} \\neq %s\\text{ cm}$. Vậy phát biểu sai." % (ab, bc, ac, k_str, ac, mp_val, mp_sai)
