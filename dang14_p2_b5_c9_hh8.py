@@ -73,7 +73,7 @@ def bt_dang14_p2_b5_c9_hh8(self):
     )
 
     noidungcauhoi = (
-        "Cho $\\triangle ABC$ có $AB = %s\\text{ cm}$, $AC = %s\\text{ cm}$. Trên cạnh $AC$ lấy điểm $M$ sao cho $\\widehat{ABM} = \\widehat{ACB}$ (như hình vẽ).\\"
+        "Cho $\\triangle ABC$ có $AB = %s\\text{ cm}$, $AC = %s\\text{ cm}$. Trên cạnh $AC$ lấy điểm $M$ sao cho $\\widehat{ABM} = \\widehat{ACB}$ (như hình vẽ)."
         "%s" % (ab, ac, tikz_code)
     )
 

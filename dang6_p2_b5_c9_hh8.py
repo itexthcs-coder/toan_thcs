@@ -77,7 +77,7 @@ def bt_dang6_p2_b5_c9_hh8(self):
     )
 
     noidungcauhoi = (
-        "Cho $\\triangle ABC$ có $AB = %s\\text{ cm}$, $AC = %s\\text{ cm}$, $BC = %s\\text{ cm}$. Trên cạnh $AB$ lấy điểm $D$ sao cho $AD = %s\\text{ cm}$, kẻ đường thẳng qua $D$ song song với $BC$ cắt $AC$ tại $E$ (như hình vẽ).\\"
+        "Cho $\\triangle ABC$ có $AB = %s\\text{ cm}$, $AC = %s\\text{ cm}$, $BC = %s\\text{ cm}$. Trên cạnh $AB$ lấy điểm $D$ sao cho $AD = %s\\text{ cm}$, kẻ đường thẳng qua $D$ song song với $BC$ cắt $AC$ tại $E$ (như hình vẽ)."
         "%s" % (ab, ac, bc, ad, tikz_code)
     )
 

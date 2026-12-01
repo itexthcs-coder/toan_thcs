@@ -76,7 +76,7 @@ def bt_dang10_p2_b5_c9_hh8(self):
     )
 
     noidungcauhoi = (
-        "Cho $\\triangle ABC$ có diện tích bằng $%s\\text{ cm}^2$ và cạnh $BC = %s\\text{ cm}$. Gọi $E, F$ lần lượt là trung điểm của $AB, AC$; hai đường trung tuyến $BF$ và $CE$ cắt nhau tại trọng tâm $G$ (như hình vẽ).\\"
+        "Cho $\\triangle ABC$ có diện tích bằng $%s\\text{ cm}^2$ và cạnh $BC = %s\\text{ cm}$. Gọi $E, F$ lần lượt là trung điểm của $AB, AC$; hai đường trung tuyến $BF$ và $CE$ cắt nhau tại trọng tâm $G$ (như hình vẽ)."
         "%s" % (s_abc, bc, tikz_code)
     )
 

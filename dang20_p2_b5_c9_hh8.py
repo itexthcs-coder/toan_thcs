@@ -82,7 +82,7 @@ def bt_dang20_p2_b5_c9_hh8(self):
     )
 
     noidungcauhoi = (
-        "Một chiếc máy ảnh hộp đơn giản (buồng tối) có khoảng cách từ lỗ kim $O$ đến màn hứng ảnh là $%s\\text{ cm}$. Người ta dùng máy ảnh này để chụp một bức tượng $AB$ cao $%s\\text{ m}$ đặt thẳng đứng cách lỗ kim $%s\\text{ m}$ (ảnh $A'B'$ thu được trên màn hứng ảnh lộn ngược và song song với bức tượng như hình vẽ).\\"
+        "Một chiếc máy ảnh hộp đơn giản (buồng tối) có khoảng cách từ lỗ kim $O$ đến màn hứng ảnh là $%s\\text{ cm}$. Người ta dùng máy ảnh này để chụp một bức tượng $AB$ cao $%s\\text{ m}$ đặt thẳng đứng cách lỗ kim $%s\\text{ m}$ (ảnh $A'B'$ thu được trên màn hứng ảnh lộn ngược và song song với bức tượng như hình vẽ)."
         "%s" % (f_cm, h_vat_str, d_m_str, tikz_code)
     )
 

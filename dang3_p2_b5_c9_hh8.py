@@ -79,7 +79,7 @@ def bt_dang3_p2_b5_c9_hh8(self):
     )
 
     noidungcauhoi = (
-        "Cho $\\triangle MNP$ có chu vi bằng $%s\\text{ cm}$ và điểm $O$ nằm bên ngoài tam giác. Trên các tia $OM, ON, OP$ lần lượt lấy các điểm $M', N', P'$ sao cho $OM' = %s \\cdot OM$, $ON' = %s \\cdot ON$ và $OP' = %s \\cdot OP$ (như hình vẽ).\\"
+        "Cho $\\triangle MNP$ có chu vi bằng $%s\\text{ cm}$ và điểm $O$ nằm bên ngoài tam giác. Trên các tia $OM, ON, OP$ lần lượt lấy các điểm $M', N', P'$ sao cho $OM' = %s \\cdot OM$, $ON' = %s \\cdot ON$ và $OP' = %s \\cdot OP$ (như hình vẽ)."
         "%s" % (p_nho, k, k, k, tikz_code)
     )
 

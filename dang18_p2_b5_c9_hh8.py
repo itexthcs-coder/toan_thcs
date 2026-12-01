@@ -80,7 +80,7 @@ def bt_dang18_p2_b5_c9_hh8(self):
     )
 
     noidungcauhoi = (
-        "Để đo chiều cao của một cây cổ thụ $AB$ mọc thẳng đứng trên sân trường, bạn Nam đặt một chiếc gương phẳng nằm ngửa trên mặt đất tại điểm $C$ cách gốc cây $B$ một khoảng $%s\\text{ m}$. Nam lùi ra xa gương theo đường thẳng $BC$ đến vị trí $D$ cách gương $1,5\\text{ m}$ thì nhìn thấy ngọn cây $A$ trong gương. Biết khoảng cách từ mắt $E$ của Nam đến mặt đất là $%s\\text{ m}$ và góc tới bằng góc phản xạ $\\widehat{ACB} = \\widehat{ECD}$ (như hình vẽ).\\"
+        "Để đo chiều cao của một cây cổ thụ $AB$ mọc thẳng đứng trên sân trường, bạn Nam đặt một chiếc gương phẳng nằm ngửa trên mặt đất tại điểm $C$ cách gốc cây $B$ một khoảng $%s\\text{ m}$. Nam lùi ra xa gương theo đường thẳng $BC$ đến vị trí $D$ cách gương $1,5\\text{ m}$ thì nhìn thấy ngọn cây $A$ trong gương. Biết khoảng cách từ mắt $E$ của Nam đến mặt đất là $%s\\text{ m}$ và góc tới bằng góc phản xạ $\\widehat{ACB} = \\widehat{ECD}$ (như hình vẽ)."
         "%s" % (bc_str, ed_str, tikz_code)
     )
 

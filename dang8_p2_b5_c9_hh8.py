@@ -77,7 +77,7 @@ def bt_dang8_p2_b5_c9_hh8(self):
     )
 
     noidungcauhoi = (
-        "Cho $\\triangle MNP$ vuông tại $M$, đường cao $MK$ ($K \\in NP$). Biết $MN = %s\\text{ cm}$ và $MP = %s\\text{ cm}$ (như hình vẽ).\\"
+        "Cho $\\triangle MNP$ vuông tại $M$, đường cao $MK$ ($K \\in NP$). Biết $MN = %s\\text{ cm}$ và $MP = %s\\text{ cm}$ (như hình vẽ)."
         "%s" % (mn, mp, tikz_code)
     )
 

@@ -77,7 +77,7 @@ def bt_dang11_p2_b5_c9_hh8(self):
     )
 
     noidungcauhoi = (
-        "Cho $\\triangle ABC$ vuông tại $A$ có $AB = %s\\text{ cm}$, $AC = %s\\text{ cm}$. Tia phân giác của góc $B$ cắt cạnh $AC$ tại $D$. Kẻ $DH \\perp BC$ tại $H$ (như hình vẽ).\\"
+        "Cho $\\triangle ABC$ vuông tại $A$ có $AB = %s\\text{ cm}$, $AC = %s\\text{ cm}$. Tia phân giác của góc $B$ cắt cạnh $AC$ tại $D$. Kẻ $DH \\perp BC$ tại $H$ (như hình vẽ)."
         "%s" % (ab, ac, tikz_code)
     )
 

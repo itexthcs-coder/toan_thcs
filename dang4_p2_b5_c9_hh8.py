@@ -75,7 +75,7 @@ def bt_dang4_p2_b5_c9_hh8(self):
     )
 
     noidungcauhoi = (
-        "Cho hai hình chữ nhật $ABCD$ và $MNPQ$ đồng dạng với nhau theo thứ tự đỉnh tương ứng, với các kích thước cho trong bảng sau:\\"
+        "Cho hai hình chữ nhật $ABCD$ và $MNPQ$ đồng dạng với nhau theo thứ tự đỉnh tương ứng, với các kích thước cho trong bảng sau:"
         "%s" % tabular_code
     )
 

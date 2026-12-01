@@ -78,7 +78,7 @@ def bt_dang17_p2_b5_c9_hh8(self):
     )
 
     noidungcauhoi = (
-        "Để đo chiều rộng $AB$ của một khúc sông mà không cần sang bờ bên kia, nhóm học sinh chọn điểm $C$ cùng bờ với $B$ sao cho $BC \\perp AB$. Trên tia đối của tia $BC$ lấy điểm $D$, rồi kẻ $DE \\perp BD$ sao cho ba điểm $A, C, E$ thẳng hàng (như hình vẽ). Đo được $BC = %s\\text{ m}$, $CD = %s\\text{ m}$ và $DE = %s\\text{ m}$.\\"
+        "Để đo chiều rộng $AB$ của một khúc sông mà không cần sang bờ bên kia, nhóm học sinh chọn điểm $C$ cùng bờ với $B$ sao cho $BC \\perp AB$. Trên tia đối của tia $BC$ lấy điểm $D$, rồi kẻ $DE \\perp BD$ sao cho ba điểm $A, C, E$ thẳng hàng (như hình vẽ). Đo được $BC = %s\\text{ m}$, $CD = %s\\text{ m}$ và $DE = %s\\text{ m}$."
         "%s" % (bc, cd, de, tikz_code)
     )
 

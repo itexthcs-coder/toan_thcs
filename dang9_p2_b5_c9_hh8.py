@@ -74,7 +74,7 @@ def bt_dang9_p2_b5_c9_hh8(self):
     )
 
     noidungcauhoi = (
-        "Cho $\\triangle ABC$ có đường cao $AH$ ($H$ nằm giữa $B$ và $C$). Biết $AH = %s\\text{ cm}$, $BH = %s\\text{ cm}$ và $CH = %s\\text{ cm}$ (như hình vẽ).\\"
+        "Cho $\\triangle ABC$ có đường cao $AH$ ($H$ nằm giữa $B$ và $C$). Biết $AH = %s\\text{ cm}$, $BH = %s\\text{ cm}$ và $CH = %s\\text{ cm}$ (như hình vẽ)."
         "%s" % (ah, bh, ch, tikz_code)
     )
 

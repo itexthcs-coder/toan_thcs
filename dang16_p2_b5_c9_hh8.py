@@ -61,20 +61,20 @@ def bt_dang16_p2_b5_c9_hh8(self):
         "\\begin{center}\n"
         "\\begin{tabular}{|c|c|c|}\n"
         "\\hline\n"
-        "Sản phẩm in ấn & Tỉ số so với bản gốc & Độ dài cạnh logo \\\\ \n"
+        "Sản phẩm in ấn & Tỉ số so với bản gốc & Độ dài cạnh logo \\\\ "
         "\\hline\n"
-        "Bản gốc máy tính & $1$ & $%s\\text{ cm}$ \\\\ \n"
+        "Bản gốc máy tính & $1$ & $%s\\text{ cm}$ \\\\ "
         "\\hline\n"
-        "Danh thiếp & $0,5$ & $a\\text{ (cm)}$ \\\\ \n"
+        "Danh thiếp & $0,5$ & $a\\text{ (cm)}$ \\\\ "
         "\\hline\n"
-        "Áp phích quảng cáo & $%s$ & $b\\text{ (cm)}$ \\\\ \n"
+        "Áp phích quảng cáo & $%s$ & $b\\text{ (cm)}$ \\\\ "
         "\\hline\n"
         "\\end{tabular}\n"
         "\\end{center}" % (canh_goc, k_poster)
     )
 
     noidungcauhoi = (
-        "Một nhà thiết kế đồ họa tạo một mẫu logo hình tam giác đều có cạnh $%s\\text{ cm}$ trên máy tính. Khi in lên danh thiếp, logo được thu nhỏ với tỉ số $0,5$; còn khi in lên áp phích quảng cáo, logo được phóng to với tỉ số $%s$ so với bản gốc trên máy tính (như bảng thông số).\\"
+        "Một nhà thiết kế đồ họa tạo một mẫu logo hình tam giác đều có cạnh $%s\\text{ cm}$ trên máy tính. Khi in lên danh thiếp, logo được thu nhỏ với tỉ số $0,5$; còn khi in lên áp phích quảng cáo, logo được phóng to với tỉ số $%s$ so với bản gốc trên máy tính (như bảng thông số)."
         "%s" % (canh_goc, k_poster, tabular_code)
     )
 

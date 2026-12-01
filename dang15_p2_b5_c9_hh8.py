@@ -80,7 +80,7 @@ def bt_dang15_p2_b5_c9_hh8(self):
     )
 
     noidungcauhoi = (
-        "Cho hình bình hành $ABCD$ có $AB = %s\\text{ cm}$, $BC = %s\\text{ cm}$. Trên tia đối của tia $BA$ lấy điểm $E$ sao cho $BE = %s\\text{ cm}$. Đường thẳng $ED$ cắt $BC$ tại $F$ và cắt đường chéo $AC$ tại $G$ (như hình vẽ).\\"
+        "Cho hình bình hành $ABCD$ có $AB = %s\\text{ cm}$, $BC = %s\\text{ cm}$. Trên tia đối của tia $BA$ lấy điểm $E$ sao cho $BE = %s\\text{ cm}$. Đường thẳng $ED$ cắt $BC$ tại $F$ và cắt đường chéo $AC$ tại $G$ (như hình vẽ)."
         "%s" % (ab, bc, be, tikz_code)
     )
 

@@ -77,7 +77,7 @@ def bt_dang13_p2_b5_c9_hh8(self):
     )
 
     noidungcauhoi = (
-        "Cho $\\triangle ABC$ vuông tại $A$ ($AB < AC$), đường cao $AH$. Gọi $I, K$ lần lượt là hình chiếu vuông góc của $H$ trên $AB$ và $AC$; $M$ là trung điểm của $BC$. Biết $AB = %s\\text{ cm}$, $AC = %s\\text{ cm}$ (như hình vẽ).\\"
+        "Cho $\\triangle ABC$ vuông tại $A$ ($AB < AC$), đường cao $AH$. Gọi $I, K$ lần lượt là hình chiếu vuông góc của $H$ trên $AB$ và $AC$; $M$ là trung điểm của $BC$. Biết $AB = %s\\text{ cm}$, $AC = %s\\text{ cm}$ (như hình vẽ)."
         "%s" % (ab, ac, tikz_code)
     )
 

@@ -79,7 +79,7 @@ def bt_dang19_p2_b5_c9_hh8(self):
     )
 
     noidungcauhoi = (
-        "Một cầu thang thẳng $AC$ nối từ chân cầu thang $A$ trên sàn tầng 1 lên đỉnh $C$ trên sàn tầng 2 có độ cao thẳng đứng $BC = %s\\text{ m}$ và hình chiếu ngang trên mặt sàn $AB = %s\\text{ m}$. Ở vị trí $D$ cách chân cầu thang $A$ một khoảng $AD = %s\\text{ m}$, người ta lắp một thanh trụ thẳng đứng $DE$ chống đỡ gầm cầu thang (như hình vẽ).\\"
+        "Một cầu thang thẳng $AC$ nối từ chân cầu thang $A$ trên sàn tầng 1 lên đỉnh $C$ trên sàn tầng 2 có độ cao thẳng đứng $BC = %s\\text{ m}$ và hình chiếu ngang trên mặt sàn $AB = %s\\text{ m}$. Ở vị trí $D$ cách chân cầu thang $A$ một khoảng $AD = %s\\text{ m}$, người ta lắp một thanh trụ thẳng đứng $DE$ chống đỡ gầm cầu thang (như hình vẽ)."
         "%s" % (h_cao, l_ngang, d1, tikz_code)
     )
 

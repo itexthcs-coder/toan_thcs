@@ -77,7 +77,7 @@ def bt_dang7_p2_b5_c9_hh8(self):
     )
 
     noidungcauhoi = (
-        "Cho hình thang $ABCD$ ($AB // CD$) có hai đường chéo $AC$ và $BD$ cắt nhau tại $O$. Biết $AB = %s\\text{ cm}$, $CD = %s\\text{ cm}$ và $OA = %s\\text{ cm}$ (như hình vẽ).\\"
+        "Cho hình thang $ABCD$ ($AB // CD$) có hai đường chéo $AC$ và $BD$ cắt nhau tại $O$. Biết $AB = %s\\text{ cm}$, $CD = %s\\text{ cm}$ và $OA = %s\\text{ cm}$ (như hình vẽ)."
         "%s" % (ab, cd, oa, tikz_code)
     )
 

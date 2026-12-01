@@ -74,7 +74,7 @@ def bt_dang12_p2_b5_c9_hh8(self):
     )
 
     noidungcauhoi = (
-        "Cho $\\triangle ABC$ nhọn ($AB < AC$) có hai đường cao $BD$ và $CE$ cắt nhau tại $H$ ($D \\in AC, E \\in AB$). Biết cạnh $BC = %s\\text{ cm}$ (như hình vẽ).\\"
+        "Cho $\\triangle ABC$ nhọn ($AB < AC$) có hai đường cao $BD$ và $CE$ cắt nhau tại $H$ ($D \\in AC, E \\in AB$). Biết cạnh $BC = %s\\text{ cm}$ (như hình vẽ)."
         "%s" % (bc, tikz_code)
     )
 
