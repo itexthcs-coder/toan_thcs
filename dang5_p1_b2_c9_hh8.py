@@ -136,7 +136,7 @@ def bt_dang5_p1_b2_c9_hh8(self):
         ab = ab1 * k
         ac = ac1 * k
         
-        du = ['$\Delta ABC \\backsim \\Delta A\'B\'C\'$ (c.g.c)']
+        du = ['$\\Delta ABC \\backsim \\Delta A\'B\'C\'$ (c.g.c)']
         da = random.choice(du)
         
         s = [
@@ -164,7 +164,6 @@ def bt_dang5_p1_b2_c9_hh8(self):
     \\node[below] at ($(A)!0.5!(B)$) {$%s$};
     \\node[left] at ($(A)!0.5!(C)$) {$%s$};
     \\node at (0.65,0.35) {$%s^\\circ$};
-
     \\coordinate (A1) at (4.8,0);
     \\coordinate (B1) at (6.8,0);
     \\coordinate (C1) at (5.7,1.5);

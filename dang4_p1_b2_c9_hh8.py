@@ -132,7 +132,7 @@ def bt_dang4_p1_b2_c9_hh8(self):
         k_inv = random.choice([2, 3, 4])
         x, y, z = a * k_inv, b * k_inv, c * k_inv
         
-        du = ['$\dfrac{1}{%s}$' % k_inv]
+        du = ['$\\dfrac{1}{%s}$' % k_inv]
         da = random.choice(du)
         
         s = [
