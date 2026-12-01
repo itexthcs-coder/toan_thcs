@@ -166,30 +166,30 @@ def bt_dang1_p4_b2_c10_hh8(self):
 \\end{center}'''
                          % (S_tp, S_day))
         
-        loigiai = ('''Ta tóm tắt các đại lượng của hình chóp tứ giác đều $S.ABCD$ như sau:\\
+        loigiai = ('''Ta tóm tắt các đại lượng của hình chóp tứ giác đều $S.ABCD$ như sau:\\\\
 \\begin{center}
 \\begin{tabular}{|c|c|c|}
 \\hline
-\\textbf{Đại lượng} & \\textbf{Kí hiệu} & \\textbf{Giá trị} \\
+\\textbf{Đại lượng} & \\textbf{Kí hiệu} & \\textbf{Giá trị} \\\\
 \\hline
-Diện tích mặt đáy & $S_{\\text{đáy}}$ & $%s\\text{ cm}^2$ \\
+Diện tích mặt đáy & $S_{\\text{đáy}}$ & $%s\\text{ cm}^2$ \\\\
 \\hline
-Diện tích toàn phần & $S_{tp}$ & $%s\\text{ cm}^2$ \\
+Diện tích toàn phần & $S_{tp}$ & $%s\\text{ cm}^2$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}
-- Diện tích xung quanh của hình chóp tứ giác đều $S.ABCD$ là:\\
-$S_{xq} = S_{tp} - S_{\\text{đáy}} = %s - %s = %s\\text{ (cm}^2\\text{)}$.\\
-- Vì đáy $ABCD$ là hình vuông có diện tích bằng $%s\\text{ cm}^2$ nên độ dài cạnh đáy của hình chóp là:\\
-$a = \\sqrt{%s} = %s\\text{ (cm)}$.\\
-- Nửa chu vi đáy của hình chóp là:\\
-$p = \\dfrac{4 \\cdot %s}{2} = %s\\text{ (cm)}$.\\
-- Từ công thức $S_{xq} = p \\cdot d$, ta suy ra độ dài trung đoạn $SH$ của hình chóp là:\\
-$d = \\dfrac{S_{xq}}{p} = \\dfrac{%s}{%s} = %s\\text{ (cm)}$.\\
-- Gọi $O$ là giao điểm hai đường chéo của hình vuông $ABCD$ và $H$ là trung điểm của cạnh $CD$. Ta có $SO$ là chiều cao của hình chóp, $SH = %s\\text{ cm}$ là trung đoạn và $OH = \\dfrac{a}{2} = \\dfrac{%s}{2} = %s\\text{ (cm)}$.\\
-- Áp dụng định lí Pythagore cho tam giác $SOH$ vuông tại $O$, ta có:\\
-$SO^2 + OH^2 = SH^2 \\Rightarrow SO^2 = SH^2 - OH^2 = %s^2 - %s^2 = %s - %s = %s$.\\
-Suy ra chiều cao của hình chóp là $SO = \\sqrt{%s} = %s\\text{ (cm)}$.\\
+- Diện tích xung quanh của hình chóp tứ giác đều $S.ABCD$ là:\\\\
+$S_{xq} = S_{tp} - S_{\\text{đáy}} = %s - %s = %s\\text{ (cm}^2\\text{)}$.\\\\
+- Vì đáy $ABCD$ là hình vuông có diện tích bằng $%s\\text{ cm}^2$ nên độ dài cạnh đáy của hình chóp là:\\\\
+$a = \\sqrt{%s} = %s\\text{ (cm)}$.\\\\
+- Nửa chu vi đáy của hình chóp là:\\\\
+$p = \\dfrac{4 \\cdot %s}{2} = %s\\text{ (cm)}$.\\\\
+- Từ công thức $S_{xq} = p \\cdot d$, ta suy ra độ dài trung đoạn $SH$ của hình chóp là:\\\\
+$d = \\dfrac{S_{xq}}{p} = \\dfrac{%s}{%s} = %s\\text{ (cm)}$.\\\\
+- Gọi $O$ là giao điểm hai đường chéo của hình vuông $ABCD$ và $H$ là trung điểm của cạnh $CD$. Ta có $SO$ là chiều cao của hình chóp, $SH = %s\\text{ cm}$ là trung đoạn và $OH = \\dfrac{a}{2} = \\dfrac{%s}{2} = %s\\text{ (cm)}$.\\\\
+- Áp dụng định lí Pythagore cho tam giác $SOH$ vuông tại $O$, ta có:\\\\
+$SO^2 + OH^2 = SH^2 \\Rightarrow SO^2 = SH^2 - OH^2 = %s^2 - %s^2 = %s - %s = %s$.\\\\
+Suy ra chiều cao của hình chóp là $SO = \\sqrt{%s} = %s\\text{ (cm)}$.\\\\
 Vậy độ dài trung đoạn của hình chóp là $%s\\text{ cm}$ và chiều cao của hình chóp là $%s\\text{ cm}$.'''
                    % (S_day, S_tp, S_tp, S_day, S_xq, S_day, S_day, a, a, p, S_xq, p, d, d, a, half_a, d, half_a, d**2, half_a**2, h**2, h**2, h, d, h))
 
