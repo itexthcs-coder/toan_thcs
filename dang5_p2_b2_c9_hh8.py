@@ -186,8 +186,8 @@ def bt_dang5_p2_b2_c9_hh8(self):
         list_th_1 = [th_da_1]
         loigiai_th_1 = (
             '''Xét $\\triangle ABD$ và $\\triangle ECD$ có:\\
-$\widehat{BAD} = \\widehat{CED}$ (so le trong do $AB // CE$);\\
-$\widehat{ADB} = \\widehat{EDC}$ (hai góc đối đỉnh).\\
+$\\widehat{BAD} = \\widehat{CED}$ (so le trong do $AB // CE$);\\
+$\\widehat{ADB} = \\widehat{EDC}$ (hai góc đối đỉnh).\\
 Suy ra $\\triangle ABD \\backsim \\triangle ECD$ (g.g).'''
         )
         list_th_2 = [loigiai_th_1]

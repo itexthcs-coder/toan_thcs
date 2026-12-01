@@ -191,7 +191,7 @@ Vậy $\\dfrac{ME}{MP} = \\dfrac{MF}{MN} = %s$.'''
         list_th_1 = [th_da_1]
         loigiai_th_1 = (
             '''Xét $\\triangle MEF$ và $\\triangle MPN$ có:\\
-$\widehat{M}$ chung;\\
+$\\widehat{M}$ chung;\\
 $\\dfrac{ME}{MP} = \\dfrac{MF}{MN} = %s$.\\
 Suy ra $\\triangle MEF \\backsim \\triangle MPN$ (c.g.c).''' % str_k_inv
         )

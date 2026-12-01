@@ -176,8 +176,8 @@ def bt_dang3_p2_b2_c9_hh8(self):
         list_th_1 = [th_da_1]
         loigiai_th_1 = (
             '''Xét $\\triangle ABK$ và $\\triangle ACB$ có:\\
-$\widehat{A}$ chung;\\
-$\widehat{ABK} = \\widehat{ACB}$ (theo giả thiết).\\
+$\\widehat{A}$ chung;\\
+$\\widehat{ABK} = \\widehat{ACB}$ (theo giả thiết).\\
 Suy ra $\\triangle ABK \\backsim \\triangle ACB$ (g.g).'''
         )
         list_th_2 = [loigiai_th_1]
