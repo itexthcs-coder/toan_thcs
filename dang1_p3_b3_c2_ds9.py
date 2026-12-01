@@ -144,12 +144,12 @@ def bt_dang1_p3_b3_c2_ds9(self):
     noidungcauhoi = ('''Tìm nghiệm nguyên lớn nhất của bất phương trình $%sx + %s > %sx %s$.'''
                      % (a, b, c, d_str))
     
-    loigiai = ('''Ta có: \\
-               $%sx + %s > %sx %s$ \\
-               $%sx - %sx > %s - %s$ \\
-               $%sx > %s$ \\
-               $x < %s$. \\
-               Vì $%s \approx %.2f$ nên nghiệm nguyên lớn nhất của bất phương trình là $x = %s$.'''
+    loigiai = ('''Ta có: \\\\
+               $%sx + %s > %sx %s$ \\\\
+               $%sx - %sx > %s - %s$ \\\\
+               $%sx > %s$ \\\\
+               $x < %s$. \\\\
+               Vì $%s \\approx %.2f$ nên nghiệm nguyên lớn nhất của bất phương trình là $x = %s$.'''
                % (a, b, c, d_str,
                   a, c, d, b,
                   vt_coeff, vp_num,
