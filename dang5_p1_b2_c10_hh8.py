@@ -157,17 +157,17 @@ def bt_dang5_p1_b2_c10_hh8(self):
     list_1 = [da_d, da_s1, da_s2, da_s3]
     random.shuffle(list_1)
     
-    loigiai = ('''Ta thống kê các yếu tố của hình chóp tứ giác đều như bảng sau:\\
+    loigiai = ('''Ta thống kê các yếu tố của hình chóp tứ giác đều như bảng sau:\\\\
 \\begin{center}
 \\begin{tabular}{|c|c|c|}
 \\hline
-Yếu tố & Số lượng & Chi tiết \\
+Yếu tố & Số lượng & Chi tiết \\\\
 \\hline
-Đỉnh & $5$ & $1$ đỉnh chóp và $4$ đỉnh đáy \\
+Đỉnh & $5$ & $1$ đỉnh chóp và $4$ đỉnh đáy \\\\
 \\hline
-Cạnh & $8$ & $4$ cạnh bên và $4$ cạnh đáy \\
+Cạnh & $8$ & $4$ cạnh bên và $4$ cạnh đáy \\\\
 \\hline
-Mặt & $5$ & $4$ mặt bên và $1$ mặt đáy \\
+Mặt & $5$ & $4$ mặt bên và $1$ mặt đáy \\\\
 \\hline
 \\end{tabular}
 \\end{center}

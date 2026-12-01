@@ -151,16 +151,16 @@ def bt_dang20_p1_b2_c10_hh8(self):
         s.remove(das2)
         das3 = random.choice(s)
         
-        loigiai = ('''Gọi cạnh đáy và chiều cao ban đầu của hình chóp tứ giác đều lần lượt là $a$ và $h$.\\
-Ta có bảng so sánh các đại lượng trước và sau khi thay đổi:\\
+        loigiai = ('''Gọi cạnh đáy và chiều cao ban đầu của hình chóp tứ giác đều lần lượt là $a$ và $h$.\\\\
+Ta có bảng so sánh các đại lượng trước và sau khi thay đổi:\\\\
 \\begin{center}
 \\begin{tabular}{|c|c|c|c|}
 \\hline
-Trường hợp & Cạnh đáy & Chiều cao & Thể tích \\
+Trường hợp & Cạnh đáy & Chiều cao & Thể tích \\\\
 \\hline
-Ban đầu & $a$ & $h$ & $V = \\dfrac{1}{3}a^2 h$ \\
+Ban đầu & $a$ & $h$ & $V = \\dfrac{1}{3}a^2 h$ \\\\
 \\hline
-Lúc sau & $%sa$ & $h$ & $V' = \\dfrac{1}{3}(%sa)^2 h = %s \\cdot \\left(\\dfrac{1}{3}a^2 h\\right) = %sV$ \\
+Lúc sau & $%sa$ & $h$ & $V' = \\dfrac{1}{3}(%sa)^2 h = %s \\cdot \\left(\\dfrac{1}{3}a^2 h\\right) = %sV$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}
@@ -183,16 +183,16 @@ Vậy thể tích của hình chóp mới tăng lên $%s$ lần so với thể t
         s.remove(das2)
         das3 = random.choice(s)
         
-        loigiai = ('''Gọi cạnh đáy và chiều cao ban đầu của hình chóp tứ giác đều lần lượt là $a$ và $h$.\\
-Ta có bảng so sánh các đại lượng trước và sau khi thay đổi:\\
+        loigiai = ('''Gọi cạnh đáy và chiều cao ban đầu của hình chóp tứ giác đều lần lượt là $a$ và $h$.\\\\
+Ta có bảng so sánh các đại lượng trước và sau khi thay đổi:\\\\
 \\begin{center}
 \\begin{tabular}{|c|c|c|c|}
 \\hline
-Trường hợp & Cạnh đáy & Chiều cao & Thể tích \\
+Trường hợp & Cạnh đáy & Chiều cao & Thể tích \\\\
 \\hline
-Ban đầu & $a$ & $h$ & $V = \\dfrac{1}{3}a^2 h$ \\
+Ban đầu & $a$ & $h$ & $V = \\dfrac{1}{3}a^2 h$ \\\\
 \\hline
-Lúc sau & $a$ & $%sh$ & $V' = \\dfrac{1}{3}a^2 (%sh) = %s \\cdot \\left(\\dfrac{1}{3}a^2 h\\right) = %sV$ \\
+Lúc sau & $a$ & $%sh$ & $V' = \\dfrac{1}{3}a^2 (%sh) = %s \\cdot \\left(\\dfrac{1}{3}a^2 h\\right) = %sV$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}
