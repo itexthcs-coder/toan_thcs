@@ -91,7 +91,7 @@ def bt_dang11_p2_b5_c9_hh8(self):
     th_da_1_s = "Độ dài đoạn thẳng $AD$ bằng $%s\\text{ cm}$" % ch
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1_d = (
-        "Theo định lí Pythagore, $BC = \\sqrt{AB^2 + AC^2} = \\sqrt{%s^2 + %s^2} = %s\\text{ cm}$.\\"
+        "Theo định lí Pythagore, $BC = \\sqrt{AB^2 + AC^2} = \\sqrt{%s^2 + %s^2} = %s\\text{ cm}$.\\\\"
         "Vì $BD$ là phân giác của $\\widehat{ABC}$ nên $\\dfrac{AD}{DC} = \\dfrac{AB}{BC} = \\dfrac{%s}{%s} = \\dfrac{3}{5} \\Rightarrow \\dfrac{AD}{AC} = \\dfrac{3}{8} \\Rightarrow AD = \\dfrac{3}{8} \\cdot %s = %s\\text{ cm}$. Vậy phát biểu đúng." % (ab, ac, bc, ab, bc, ac, ad)
     )
     loigiai_th_1_s = "Áp dụng tính chất đường phân giác ta tính được $BC = %s\\text{ cm}$ và $AD = \\dfrac{3}{8}AC = %s\\text{ cm} \\neq %s\\text{ cm}$. Vậy phát biểu sai." % (bc, ad, ch)

@@ -81,7 +81,7 @@ def bt_dang2_p2_b5_c9_hh8(self):
     )
 
     noidungcauhoi = (
-        "Cho điểm $O$ nằm ngoài đoạn thẳng $AB$ có độ dài $%s\\text{ cm}$. Trên các tia đối của tia $OA, OB$ lần lượt lấy các điểm $A', B'$ sao cho $OA' = %s \\cdot OA$ và $OB' = %s \\cdot OB$ (như hình vẽ).\\"
+        "Cho điểm $O$ nằm ngoài đoạn thẳng $AB$ có độ dài $%s\\text{ cm}$. Trên các tia đối của tia $OA, OB$ lần lượt lấy các điểm $A', B'$ sao cho $OA' = %s \\cdot OA$ và $OB' = %s \\cdot OB$ (như hình vẽ)."
         "%s" % (ab, k_str, k_str, tikz_code)
     )
 
