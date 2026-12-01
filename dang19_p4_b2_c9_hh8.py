@@ -82,15 +82,15 @@ def bt_dang19_p4_b2_c9_hh8(self):
 \\end{enumEX}""" % (fmt_num(ab), fmt_num(fc), tikz, fmt_num(h_child), fmt_num(de)))
 
         loigiai = ("""\\begin{enumEX}[a)]{1}
-\\item Xét $\\Delta AFC$ và $\\Delta ABD$, ta có:\\
-$\\widehat{AFC} = \\widehat{ABD} = 90^\\circ$;\\
-$\\widehat{A}$ là góc chung.\\
-Vậy $\\Delta AFC \\sim \\Delta ABD$ (g.g), suy ra $\\dfrac{AF}{AB} = \\dfrac{FC}{BD}$.\\
-Ta có $AF = AB - FB = %s - 1,5 = %s\\text{ (m)}$.\\
+\\item Xét $\\Delta AFC$ và $\\Delta ABD$, ta có:\\\\
+$\\widehat{AFC} = \\widehat{ABD} = 90^\\circ$;\\\\
+$\\widehat{A}$ là góc chung.\\\\
+Vậy $\\Delta AFC \\sim \\Delta ABD$ (g.g), suy ra $\\dfrac{AF}{AB} = \\dfrac{FC}{BD}$.\\\\
+Ta có $AF = AB - FB = %s - 1,5 = %s\\text{ (m)}$.\\\\
 Thay số: $\\dfrac{%s}{%s} = \\dfrac{%s}{BD} \\Rightarrow BD = \\dfrac{%s \\cdot %s}{%s} = %s\\text{ (m)}$.
-\\item Gọi $G$ là giao điểm của đường thẳng đứng đi qua $E$ với tia ngắm $AD$.\\
-Xét $\\Delta DEG$ và $\\Delta DBA$, ta có $\\widehat{DEG} = \\widehat{DBA} = 90^\\circ$ và $\\widehat{D}$ là góc chung, nên $\\Delta DEG \\sim \\Delta DBA$ (g.g).\\
-Suy ra $\\dfrac{EG}{BA} = \\dfrac{DE}{DB} \\Rightarrow EG = \\dfrac{DE \\cdot BA}{DB} = \\dfrac{%s \\cdot %s}{%s} = %s\\text{ (m)}$.\\
+\\item Gọi $G$ là giao điểm của đường thẳng đứng đi qua $E$ với tia ngắm $AD$.\\\\
+Xét $\\Delta DEG$ và $\\Delta DBA$, ta có $\\widehat{DEG} = \\widehat{DBA} = 90^\\circ$ và $\\widehat{D}$ là góc chung, nên $\\Delta DEG \\sim \\Delta DBA$ (g.g).\\\\
+Suy ra $\\dfrac{EG}{BA} = \\dfrac{DE}{DB} \\Rightarrow EG = \\dfrac{DE \\cdot BA}{DB} = \\dfrac{%s \\cdot %s}{%s} = %s\\text{ (m)}$.\\\\
 So sánh chiều cao của em nhỏ ($%s\\text{ m}$) với độ cao tia ngắm $EG = %s\\text{ m}$ tại vị trí $E$, vì $%s %s %s$ nên em nhỏ %s.
 \\end{enumEX}""" % (fmt_num(ab), fmt_num(af), fmt_num(af), fmt_num(ab), fmt_num(fc), fmt_num(ab), fmt_num(fc), fmt_num(af), fmt_num(db), fmt_num(de), fmt_num(ab), fmt_num(db), fmt_num(h_sight), fmt_num(h_child), fmt_num(h_sight), fmt_num(h_child), "<" if h_child < h_sight else ">", fmt_num(h_sight), status))
 

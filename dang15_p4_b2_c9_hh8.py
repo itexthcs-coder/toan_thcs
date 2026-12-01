@@ -80,26 +80,26 @@ def bt_dang15_p4_b2_c9_hh8(self):
 \\end{enumEX}""" % (ab, ac, bc, fmt_num(bm), tikz))
 
         loigiai = ("""\\begin{enumEX}[a)]{1}
-\\item Ta có $AB^2 + AC^2 = %s^2 + %s^2 = %s + %s = %s$ và $BC^2 = %s^2 = %s$.\\
-Suy ra $AB^2 + AC^2 = BC^2$, theo định lí Pythagore đảo thì $\\Delta ABC$ vuông tại $A$.\\
-Xét $\\Delta CMN$ và $\\Delta CAB$, ta có:\\
-$\\widehat{CMN} = \\widehat{CAB} = 90^\\circ$;\\
-$\\widehat{C}$ là góc chung.\\
+\\item Ta có $AB^2 + AC^2 = %s^2 + %s^2 = %s + %s = %s$ và $BC^2 = %s^2 = %s$.\\\\
+Suy ra $AB^2 + AC^2 = BC^2$, theo định lí Pythagore đảo thì $\\Delta ABC$ vuông tại $A$.\\\\
+Xét $\\Delta CMN$ và $\\Delta CAB$, ta có:\\\\
+$\\widehat{CMN} = \\widehat{CAB} = 90^\\circ$;\\\\
+$\\widehat{C}$ là góc chung.\\\\
 Vậy $\\Delta CMN \\sim \\Delta CAB$ (g.g).
-\\item Ta có $CM = BC - BM = %s - %s = %s\\text{ (cm)}$.\\
-Vì $\\Delta CMN \\sim \\Delta CAB$ (chứng minh trên) nên $\\dfrac{CM}{CA} = \\dfrac{MN}{AB} = \\dfrac{NC}{BC}$.\\
-Thay số: $\\dfrac{%s}{%s} = \\dfrac{MN}{%s} = \\dfrac{NC}{%s} = \\dfrac{4}{5}$.\\
-Suy ra $MN = \\dfrac{4}{5} \\cdot %s = %s\\text{ (cm)}$ và $NC = \\dfrac{4}{5} \\cdot %s = %s\\text{ (cm)}$.\\
-Xét $\\Delta BMP$ và $\\Delta BAC$, ta có $\\widehat{BMP} = \\widehat{BAC} = 90^\\circ$ và $\\widehat{B}$ là góc chung, nên $\\Delta BMP \\sim \\Delta BAC$ (g.g).\\
-Suy ra $\\dfrac{BM}{BA} = \\dfrac{MP}{AC} \\Rightarrow MP = \\dfrac{BM \\cdot AC}{BA} = \\dfrac{%s \\cdot %s}{%s} = %s\\text{ (cm)}$.\\
-Vì điểm $N$ nằm giữa $M$ và $P$ nên $NP = MP - MN = %s - %s = %s\\text{ (cm)}$.\\
-Bảng tổng hợp độ dài các đoạn thẳng:\\
+\\item Ta có $CM = BC - BM = %s - %s = %s\\text{ (cm)}$.\\\\
+Vì $\\Delta CMN \\sim \\Delta CAB$ (chứng minh trên) nên $\\dfrac{CM}{CA} = \\dfrac{MN}{AB} = \\dfrac{NC}{BC}$.\\\\
+Thay số: $\\dfrac{%s}{%s} = \\dfrac{MN}{%s} = \\dfrac{NC}{%s} = \\dfrac{4}{5}$.\\\\
+Suy ra $MN = \\dfrac{4}{5} \\cdot %s = %s\\text{ (cm)}$ và $NC = \\dfrac{4}{5} \\cdot %s = %s\\text{ (cm)}$.\\\\
+Xét $\\Delta BMP$ và $\\Delta BAC$, ta có $\\widehat{BMP} = \\widehat{BAC} = 90^\\circ$ và $\\widehat{B}$ là góc chung, nên $\\Delta BMP \\sim \\Delta BAC$ (g.g).\\\\
+Suy ra $\\dfrac{BM}{BA} = \\dfrac{MP}{AC} \\Rightarrow MP = \\dfrac{BM \\cdot AC}{BA} = \\dfrac{%s \\cdot %s}{%s} = %s\\text{ (cm)}$.\\\\
+Vì điểm $N$ nằm giữa $M$ và $P$ nên $NP = MP - MN = %s - %s = %s\\text{ (cm)}$.\\\\
+Bảng tổng hợp độ dài các đoạn thẳng:\\\\
 \\begin{center}
 \\begin{tabular}{|c|c|c|c|c|}
 \\hline
-Đoạn thẳng & $CM$ & $MN$ & $NC$ & $NP$ \\
+Đoạn thẳng & $CM$ & $MN$ & $NC$ & $NP$ \\\\
 \\hline
-Độ dài ($\\text{cm}$) & $%s$ & $%s$ & $%s$ & $%s$ \\
+Độ dài ($\\text{cm}$) & $%s$ & $%s$ & $%s$ & $%s$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}

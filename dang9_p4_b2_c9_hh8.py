@@ -75,17 +75,17 @@ def bt_dang9_p4_b2_c9_hh8(self):
 \\end{enumEX}""" % (tikz, ib, ic, id_val))
 
         loigiai = ("""\\begin{enumEX}[a)]{1}
-\\item Vì $\\Delta ABD$ và $\\Delta ACE$ là các tam giác đều nên $AB = AD$, $AE = AC$ và $\\widehat{DAB} = \\widehat{EAC} = 60^\\circ$.\\
-Ta có $\\widehat{BAE} = \\widehat{BAC} + \\widehat{CAE} = \\widehat{BAC} + 60^\\circ$ và $\\widehat{DAC} = \\widehat{BAC} + \\widehat{DAB} = \\widehat{BAC} + 60^\\circ$, suy ra $\\widehat{BAE} = \\widehat{DAC}$.\\
-Xét $\\Delta ABE$ và $\\Delta ADC$, ta có: $AB = AD$, $\\widehat{BAE} = \\widehat{DAC}$, $AE = AC$.\\
-Vậy $\\Delta ABE = \\Delta ADC$ (c.g.c), suy ra $\\widehat{ABE} = \\widehat{ADC}$.\\
-Xét $\\Delta IBC$ có $\\widehat{IBC} + \\widehat{ICB} = (\\widehat{ABC} - \\widehat{ABE}) + (\\widehat{ACB} + \\widehat{ACD}) = \\widehat{ABC} + \\widehat{ACB} - \\widehat{ADC} + \\widehat{ACD}$.\\
-Trong $\\Delta ADC$ có $\\widehat{ADC} + \\widehat{ACD} = 180^\\circ - \\widehat{DAC} = 120^\\circ - \\widehat{BAC}$, mà $\\widehat{ABC} + \\widehat{ACB} = 180^\\circ - \\widehat{BAC}$.\\
+\\item Vì $\\Delta ABD$ và $\\Delta ACE$ là các tam giác đều nên $AB = AD$, $AE = AC$ và $\\widehat{DAB} = \\widehat{EAC} = 60^\\circ$.\\\\
+Ta có $\\widehat{BAE} = \\widehat{BAC} + \\widehat{CAE} = \\widehat{BAC} + 60^\\circ$ và $\\widehat{DAC} = \\widehat{BAC} + \\widehat{DAB} = \\widehat{BAC} + 60^\\circ$, suy ra $\\widehat{BAE} = \\widehat{DAC}$.\\\\
+Xét $\\Delta ABE$ và $\\Delta ADC$, ta có: $AB = AD$, $\\widehat{BAE} = \\widehat{DAC}$, $AE = AC$.\\\\
+Vậy $\\Delta ABE = \\Delta ADC$ (c.g.c), suy ra $\\widehat{ABE} = \\widehat{ADC}$.\\\\
+Xét $\\Delta IBC$ có $\\widehat{IBC} + \\widehat{ICB} = (\\widehat{ABC} - \\widehat{ABE}) + (\\widehat{ACB} + \\widehat{ACD}) = \\widehat{ABC} + \\widehat{ACB} - \\widehat{ADC} + \\widehat{ACD}$.\\\\
+Trong $\\Delta ADC$ có $\\widehat{ADC} + \\widehat{ACD} = 180^\\circ - \\widehat{DAC} = 120^\\circ - \\widehat{BAC}$, mà $\\widehat{ABC} + \\widehat{ACB} = 180^\\circ - \\widehat{BAC}$.\\\\
 Suy ra $\\widehat{IBC} + \\widehat{ICB} = 60^\\circ$, do đó $\\widehat{BIC} = 180^\\circ - 60^\\circ = 120^\\circ$.
-\\item Xét $\\Delta IBD$ và $\\Delta ICA$, ta có:\\
-$\\widehat{IDB} = 60^\\circ - \\widehat{ADC} = 60^\\circ - \\widehat{ABE} = \\widehat{IAC}$ (vì $\\widehat{AIC} = 60^\\circ$ và $\\widehat{IAC} = 60^\\circ - \\widehat{ABE}$);\\
-$\\widehat{DIB} = 180^\\circ - \\widehat{BIC} = 60^\\circ = \\widehat{AIC}$.\\
-Vậy $\\Delta IBD \\sim \\Delta ICA$ (g.g), suy ra $\\dfrac{IB}{IC} = \\dfrac{ID}{IA}$.\\
+\\item Xét $\\Delta IBD$ và $\\Delta ICA$, ta có:\\\\
+$\\widehat{IDB} = 60^\\circ - \\widehat{ADC} = 60^\\circ - \\widehat{ABE} = \\widehat{IAC}$ (vì $\\widehat{AIC} = 60^\\circ$ và $\\widehat{IAC} = 60^\\circ - \\widehat{ABE}$);\\\\
+$\\widehat{DIB} = 180^\\circ - \\widehat{BIC} = 60^\\circ = \\widehat{AIC}$.\\\\
+Vậy $\\Delta IBD \\sim \\Delta ICA$ (g.g), suy ra $\\dfrac{IB}{IC} = \\dfrac{ID}{IA}$.\\\\
 Thay số: $IA = \\dfrac{IC \\cdot ID}{IB} = \\dfrac{%s \\cdot %s}{%s} = %s\\text{ (cm)}$.
 \\end{enumEX}""" % (ic, id_val, ib, fmt_num(ia)))
 

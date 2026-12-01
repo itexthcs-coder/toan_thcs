@@ -73,17 +73,17 @@ def bt_dang10_p4_b2_c9_hh8(self):
 \\end{enumEX}""" % (ad, dc, tikz))
 
         loigiai = ("""\\begin{enumEX}[a)]{1}
-\\item Xét $\\Delta ABD$ và $\\Delta ACB$, ta có:\\
-$\\widehat{A}$ là góc chung;\\
-$\\widehat{ABD} = \\widehat{ACB}$ (theo giả thiết).\\
-Vậy $\\Delta ABD \\sim \\Delta ACB$ (g.g), suy ra $\\dfrac{AB}{AC} = \\dfrac{AD}{AB}$, hay $AB^2 = AD \\cdot AC$.\\
-Ta có $AC = AD + DC = %s + %s = %s\\text{ (cm)}$.\\
+\\item Xét $\\Delta ABD$ và $\\Delta ACB$, ta có:\\\\
+$\\widehat{A}$ là góc chung;\\\\
+$\\widehat{ABD} = \\widehat{ACB}$ (theo giả thiết).\\\\
+Vậy $\\Delta ABD \\sim \\Delta ACB$ (g.g), suy ra $\\dfrac{AB}{AC} = \\dfrac{AD}{AB}$, hay $AB^2 = AD \\cdot AC$.\\\\
+Ta có $AC = AD + DC = %s + %s = %s\\text{ (cm)}$.\\\\
 Thay số: $AB^2 = %s \\cdot %s = %s$, suy ra $AB = \\sqrt{%s}\\text{ cm}$.
-\\item Trên tia đối của tia $MA$ lấy điểm $E$ sao cho $ME = MA$. Khi đó tứ giác $ABEC$ là hình bình hành (vì hai đường chéo $AE$ và $BC$ cắt nhau tại trung điểm $M$ của mỗi đường), suy ra $BE = AC$.\\
-Xét $\\Delta ABE$, theo bất đẳng thức tam giác ta có $AE < AB + BE = AB + AC$, hay $2AM < AB + AC$.\\
-Bình phương hai vế (do cả hai vế đều dương), ta được $4AM^2 < (AB + AC)^2$.\\
-Mặt khác, với hai số thực $AB, AC$ phân biệt ($AB < AC$) ta luôn có $(AB - AC)^2 > 0$, khai triển được $AB^2 + AC^2 > 2AB \\cdot AC$.\\
-Cộng $AB^2 + AC^2$ vào hai vế ta có $2(AB^2 + AC^2) > (AB + AC)^2 > 4AM^2$.\\
+\\item Trên tia đối của tia $MA$ lấy điểm $E$ sao cho $ME = MA$. Khi đó tứ giác $ABEC$ là hình bình hành (vì hai đường chéo $AE$ và $BC$ cắt nhau tại trung điểm $M$ của mỗi đường), suy ra $BE = AC$.\\\\
+Xét $\\Delta ABE$, theo bất đẳng thức tam giác ta có $AE < AB + BE = AB + AC$, hay $2AM < AB + AC$.\\\\
+Bình phương hai vế (do cả hai vế đều dương), ta được $4AM^2 < (AB + AC)^2$.\\\\
+Mặt khác, với hai số thực $AB, AC$ phân biệt ($AB < AC$) ta luôn có $(AB - AC)^2 > 0$, khai triển được $AB^2 + AC^2 > 2AB \\cdot AC$.\\\\
+Cộng $AB^2 + AC^2$ vào hai vế ta có $2(AB^2 + AC^2) > (AB + AC)^2 > 4AM^2$.\\\\
 Chia cả hai vế cho $2$, ta suy ra $AB^2 + AC^2 > 2AM^2$ (điều phải chứng minh).
 \\end{enumEX}""" % (ad, dc, ac, ad, ac, ab_sq, ab_sq))
 

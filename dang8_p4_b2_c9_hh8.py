@@ -69,20 +69,20 @@ def bt_dang8_p4_b2_c9_hh8(self):
 \\end{enumEX}""" % (ab, ac, tikz))
 
         loigiai = ("""\\begin{enumEX}[a)]{1}
-\\item Vì $BD = BA$ nên $\\Delta BCD$ cân tại $B$, suy ra $\\widehat{BDC} = \\widehat{BCD}$.\\
-Mặt khác, $\\widehat{ABC}$ là góc ngoài tại đỉnh $B$ của $\\Delta BCD$ nên $\\widehat{ABC} = \\widehat{BDC} + \\widehat{BCD} = 2\\widehat{BDC}$.\\
-Theo giả thiết, $\\widehat{ABC} = 2\\widehat{ACB}$, suy ra $2\\widehat{BDC} = 2\\widehat{ACB}$ hay $\\widehat{ADC} = \\widehat{ACB}$.\\
-Xét $\\Delta ABC$ và $\\Delta ACD$, ta có:\\
-$\\widehat{A}$ là góc chung;\\
-$\\widehat{ACB} = \\widehat{ADC}$ (chứng minh trên).\\
+\\item Vì $BD = BA$ nên $\\Delta BCD$ cân tại $B$, suy ra $\\widehat{BDC} = \\widehat{BCD}$.\\\\
+Mặt khác, $\\widehat{ABC}$ là góc ngoài tại đỉnh $B$ của $\\Delta BCD$ nên $\\widehat{ABC} = \\widehat{BDC} + \\widehat{BCD} = 2\\widehat{BDC}$.\\\\
+Theo giả thiết, $\\widehat{ABC} = 2\\widehat{ACB}$, suy ra $2\\widehat{BDC} = 2\\widehat{ACB}$ hay $\\widehat{ADC} = \\widehat{ACB}$.\\\\
+Xét $\\Delta ABC$ và $\\Delta ACD$, ta có:\\\\
+$\\widehat{A}$ là góc chung;\\\\
+$\\widehat{ACB} = \\widehat{ADC}$ (chứng minh trên).\\\\
 Vậy $\\Delta ABC \\sim \\Delta ACD$ (g.g).
-\\item Ta có $AD = AB + BD = 2AB = 2 \\cdot %s = %s\\text{ (cm)}$.\\
-Kẻ tia phân giác $BE$ của $\\widehat{ABC}$ ($E \\in AC$), khi đó $\\widehat{ABE} = \\widehat{EBC} = \\widehat{ACB}$.\\
-Suy ra $\\Delta EBC$ cân tại $E$ ($EB = EC$) và $\\Delta AEB \\sim \\Delta ABC$ (g.g).\\
-Từ $\\Delta AEB \\sim \\Delta ABC$ suy ra $\\dfrac{AE}{AB} = \\dfrac{AB}{AC} \\Rightarrow AE = \\dfrac{AB^2}{AC}$ và $\\dfrac{EB}{BC} = \\dfrac{AB}{AC}$.\\
-Mà $EB = EC = AC - AE = AC - \\dfrac{AB^2}{AC} = \\dfrac{AC^2 - AB^2}{AC}$.\\
-Thay vào tỉ số trên ta được $\\dfrac{AC^2 - AB^2}{AC \\cdot BC} = \\dfrac{AB}{AC} \\Rightarrow BC = \\dfrac{AC^2 - AB^2}{AB}$.\\
-Thay $AB = %s\\text{ cm}$ và $AC = %s\\text{ cm}$ vào biểu thức trên:\\
+\\item Ta có $AD = AB + BD = 2AB = 2 \\cdot %s = %s\\text{ (cm)}$.\\\\
+Kẻ tia phân giác $BE$ của $\\widehat{ABC}$ ($E \\in AC$), khi đó $\\widehat{ABE} = \\widehat{EBC} = \\widehat{ACB}$.\\\\
+Suy ra $\\Delta EBC$ cân tại $E$ ($EB = EC$) và $\\Delta AEB \\sim \\Delta ABC$ (g.g).\\\\
+Từ $\\Delta AEB \\sim \\Delta ABC$ suy ra $\\dfrac{AE}{AB} = \\dfrac{AB}{AC} \\Rightarrow AE = \\dfrac{AB^2}{AC}$ và $\\dfrac{EB}{BC} = \\dfrac{AB}{AC}$.\\\\
+Mà $EB = EC = AC - AE = AC - \\dfrac{AB^2}{AC} = \\dfrac{AC^2 - AB^2}{AC}$.\\\\
+Thay vào tỉ số trên ta được $\\dfrac{AC^2 - AB^2}{AC \\cdot BC} = \\dfrac{AB}{AC} \\Rightarrow BC = \\dfrac{AC^2 - AB^2}{AB}$.\\\\
+Thay $AB = %s\\text{ cm}$ và $AC = %s\\text{ cm}$ vào biểu thức trên:\\\\
 $BC = \\dfrac{%s^2 - %s^2}{%s} = \\dfrac{%s - %s}{%s} = %s\\text{ (cm)}$.
 \\end{enumEX}""" % (ab, ad, ab, ac, ac, ab, ab, ac*ac, ab*ab, ab, fmt_num(bc)))
 

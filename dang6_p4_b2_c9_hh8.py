@@ -76,19 +76,19 @@ def bt_dang6_p4_b2_c9_hh8(self):
 \\end{enumEX}""" % (tikz, ef, fg))
 
         loigiai = ("""\\begin{enumEX}[a)]{1}
-\\item Vì $ABCD$ là hình bình hành nên $AD // BC$ và $AB // DC$.\\
-Xét $\\Delta EAD$ và $\\Delta EFB$, ta có:\\
-$\\widehat{EAD} = \\widehat{EFB}$ (hai góc so le trong do $AD // BC$);\\
-$\\widehat{AED} = \\widehat{FEB}$ (hai góc đối đỉnh).\\
-Vậy $\\Delta EAD \\sim \\Delta EFB$ (g.g).\\
-Xét $\\Delta EAB$ và $\\Delta EGD$, ta có:\\
-$\\widehat{EAB} = \\widehat{EGD}$ (hai góc so le trong do $AB // DG$);\\
-$\\widehat{AEB} = \\widehat{GED}$ (hai góc đối đỉnh).\\
+\\item Vì $ABCD$ là hình bình hành nên $AD // BC$ và $AB // DC$.\\\\
+Xét $\\Delta EAD$ và $\\Delta EFB$, ta có:\\\\
+$\\widehat{EAD} = \\widehat{EFB}$ (hai góc so le trong do $AD // BC$);\\\\
+$\\widehat{AED} = \\widehat{FEB}$ (hai góc đối đỉnh).\\\\
+Vậy $\\Delta EAD \\sim \\Delta EFB$ (g.g).\\\\
+Xét $\\Delta EAB$ và $\\Delta EGD$, ta có:\\\\
+$\\widehat{EAB} = \\widehat{EGD}$ (hai góc so le trong do $AB // DG$);\\\\
+$\\widehat{AEB} = \\widehat{GED}$ (hai góc đối đỉnh).\\\\
 Vậy $\\Delta EAB \\sim \\Delta EGD$ (g.g).
-\\item Từ $\\Delta EAD \\sim \\Delta EFB$ suy ra $\\dfrac{AE}{EF} = \\dfrac{ED}{EB}$ (1).\\
-Từ $\\Delta EAB \\sim \\Delta EGD$ suy ra $\\dfrac{EG}{AE} = \\dfrac{ED}{EB}$ (2).\\
-Từ (1) và (2) suy ra $\\dfrac{AE}{EF} = \\dfrac{EG}{AE}$, hay $AE^2 = EF \\cdot EG$.\\
-Ta có $EG = EF + FG = %s + %s = %s\\text{ (cm)}$.\\
+\\item Từ $\\Delta EAD \\sim \\Delta EFB$ suy ra $\\dfrac{AE}{EF} = \\dfrac{ED}{EB}$ (1).\\\\
+Từ $\\Delta EAB \\sim \\Delta EGD$ suy ra $\\dfrac{EG}{AE} = \\dfrac{ED}{EB}$ (2).\\\\
+Từ (1) và (2) suy ra $\\dfrac{AE}{EF} = \\dfrac{EG}{AE}$, hay $AE^2 = EF \\cdot EG$.\\\\
+Ta có $EG = EF + FG = %s + %s = %s\\text{ (cm)}$.\\\\
 Thay số vào đẳng thức trên: $AE^2 = %s \\cdot %s = %s$, suy ra $AE = \\sqrt{%s}\\text{ cm}$.
 \\end{enumEX}""" % (ef, fg, eg, ef, eg, ae_sq, ae_sq))
 

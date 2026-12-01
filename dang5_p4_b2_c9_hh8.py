@@ -69,18 +69,18 @@ def bt_dang5_p4_b2_c9_hh8(self):
 \\end{enumEX}""" % (bc, tikz))
 
         loigiai = ("""\\begin{enumEX}[a)]{1}
-\\item Vì $\\Delta ABC$ cân tại $A$ và $\\widehat{A} = 36^\\circ$ nên $\\widehat{ABC} = \\widehat{ACB} = \\dfrac{180^\\circ - 36^\\circ}{2} = 72^\\circ$.\\
-Vì $BD$ là tia phân giác của $\\widehat{ABC}$ nên $\\widehat{ABD} = \\widehat{DBC} = \\dfrac{72^\\circ}{2} = 36^\\circ$.\\
-Xét $\\Delta BCD$ và $\\Delta ABC$, ta có:\\
-$\\widehat{C}$ là góc chung;\\
-$\\widehat{DBC} = \\widehat{BAC} = 36^\\circ$.\\
+\\item Vì $\\Delta ABC$ cân tại $A$ và $\\widehat{A} = 36^\\circ$ nên $\\widehat{ABC} = \\widehat{ACB} = \\dfrac{180^\\circ - 36^\\circ}{2} = 72^\\circ$.\\\\
+Vì $BD$ là tia phân giác của $\\widehat{ABC}$ nên $\\widehat{ABD} = \\widehat{DBC} = \\dfrac{72^\\circ}{2} = 36^\\circ$.\\\\
+Xét $\\Delta BCD$ và $\\Delta ABC$, ta có:\\\\
+$\\widehat{C}$ là góc chung;\\\\
+$\\widehat{DBC} = \\widehat{BAC} = 36^\\circ$.\\\\
 Vậy $\\Delta BCD \\sim \\Delta ABC$ (g.g).
-\\item Trong $\\Delta ABD$ có $\\widehat{ABD} = \\widehat{BAD} = 36^\\circ$ nên $\\Delta ABD$ cân tại $D$, suy ra $AD = BD$.\\
-Trong $\\Delta BCD$ có $\\widehat{BDC} = 180^\\circ - \\widehat{DBC} - \\widehat{BCD} = 180^\\circ - 36^\\circ - 72^\\circ = 72^\\circ = \\widehat{BCD}$, nên $\\Delta BCD$ cân tại $B$, suy ra $BD = BC = %s\\text{ cm}$. Do đó $AD = %s\\text{ cm}$.\\
-Đặt $AB = AC = x$ ($x > %s$). Khi đó $DC = AC - AD = x - %s$.\\
-Vì $\\Delta BCD \\sim \\Delta ABC$ nên $\\dfrac{BC}{AB} = \\dfrac{DC}{BC}$, hay $\\dfrac{%s}{x} = \\dfrac{x - %s}{%s}$.\\
-Suy ra $x^2 - %sx - %s = 0$. Giải phương trình với $x > 0$ ta được:\\
-$x = \\dfrac{%s + \\sqrt{%s^2 + 4 \\cdot %s}}{2} = \\dfrac{%s(1 + \\sqrt{5})}{2} \\approx %s\\text{ (cm)}$.\\
+\\item Trong $\\Delta ABD$ có $\\widehat{ABD} = \\widehat{BAD} = 36^\\circ$ nên $\\Delta ABD$ cân tại $D$, suy ra $AD = BD$.\\\\
+Trong $\\Delta BCD$ có $\\widehat{BDC} = 180^\\circ - \\widehat{DBC} - \\widehat{BCD} = 180^\\circ - 36^\\circ - 72^\\circ = 72^\\circ = \\widehat{BCD}$, nên $\\Delta BCD$ cân tại $B$, suy ra $BD = BC = %s\\text{ cm}$. Do đó $AD = %s\\text{ cm}$.\\\\
+Đặt $AB = AC = x$ ($x > %s$). Khi đó $DC = AC - AD = x - %s$.\\\\
+Vì $\\Delta BCD \\sim \\Delta ABC$ nên $\\dfrac{BC}{AB} = \\dfrac{DC}{BC}$, hay $\\dfrac{%s}{x} = \\dfrac{x - %s}{%s}$.\\\\
+Suy ra $x^2 - %sx - %s = 0$. Giải phương trình với $x > 0$ ta được:\\\\
+$x = \\dfrac{%s + \\sqrt{%s^2 + 4 \\cdot %s}}{2} = \\dfrac{%s(1 + \\sqrt{5})}{2} \\approx %s\\text{ (cm)}$.\\\\
 Vậy $AB \\approx %s\\text{ cm}$.
 \\end{enumEX}""" % (bc, bc, bc, bc, bc, bc, bc, bc, bc*bc, bc, bc, bc*bc, bc, ab_str, ab_str))
 

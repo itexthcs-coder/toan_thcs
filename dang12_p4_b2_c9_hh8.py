@@ -74,22 +74,22 @@ def bt_dang12_p4_b2_c9_hh8(self):
 \\end{enumEX}""" % (tikz, am, bn))
 
         loigiai = ("""\\begin{enumEX}[a)]{1}
-\\item Trong $\\Delta ABC$, tổng ba góc bằng $180^\\circ$ nên $\\dfrac{\\widehat{A}}{2} + \\dfrac{\\widehat{B}}{2} + \\dfrac{\\widehat{C}}{2} = 90^\\circ$.\\
-Xét $\\Delta AIB$ có $\\widehat{AIB} = 180^\\circ - \\left(\\dfrac{\\widehat{A}}{2} + \\dfrac{\\widehat{B}}{2}\\right) = 90^\\circ + \\dfrac{\\widehat{C}}{2}$.\\
-Xét $\\Delta CMI$ vuông tại $I$ có $\\widehat{CMI} = 90^\\circ - \\dfrac{\\widehat{C}}{2}$, suy ra góc kề bù $\\widehat{AMI} = 180^\\circ - \\widehat{CMI} = 90^\\circ + \\dfrac{\\widehat{C}}{2}$.\\
-Do đó $\\widehat{AMI} = \\widehat{AIB}$.\\
-Xét $\\Delta AMI$ và $\\Delta AIB$, ta có:\\
-$\\widehat{MAI} = \\widehat{IAB}$ (do $AI$ là tia phân giác của $\\widehat{BAC}$);\\
-$\\widehat{AMI} = \\widehat{AIB}$ (chứng minh trên).\\
-Vậy $\\Delta AMI \\sim \\Delta AIB$ (g.g).\\
+\\item Trong $\\Delta ABC$, tổng ba góc bằng $180^\\circ$ nên $\\dfrac{\\widehat{A}}{2} + \\dfrac{\\widehat{B}}{2} + \\dfrac{\\widehat{C}}{2} = 90^\\circ$.\\\\
+Xét $\\Delta AIB$ có $\\widehat{AIB} = 180^\\circ - \\left(\\dfrac{\\widehat{A}}{2} + \\dfrac{\\widehat{B}}{2}\\right) = 90^\\circ + \\dfrac{\\widehat{C}}{2}$.\\\\
+Xét $\\Delta CMI$ vuông tại $I$ có $\\widehat{CMI} = 90^\\circ - \\dfrac{\\widehat{C}}{2}$, suy ra góc kề bù $\\widehat{AMI} = 180^\\circ - \\widehat{CMI} = 90^\\circ + \\dfrac{\\widehat{C}}{2}$.\\\\
+Do đó $\\widehat{AMI} = \\widehat{AIB}$.\\\\
+Xét $\\Delta AMI$ và $\\Delta AIB$, ta có:\\\\
+$\\widehat{MAI} = \\widehat{IAB}$ (do $AI$ là tia phân giác của $\\widehat{BAC}$);\\\\
+$\\widehat{AMI} = \\widehat{AIB}$ (chứng minh trên).\\\\
+Vậy $\\Delta AMI \\sim \\Delta AIB$ (g.g).\\\\
 Chứng minh hoàn toàn tương tự, $\\widehat{BNI} = 90^\\circ + \\dfrac{\\widehat{C}}{2} = \\widehat{BIA}$ và $\\widehat{NBI} = \\widehat{IBA}$, nên $\\Delta BNI \\sim \\Delta BIA$ (g.g).
-\\item Từ câu a), ta suy ra $\\Delta AMI \\sim \\Delta INB$ (cùng đồng dạng với $\\Delta AIB$).\\
-Do đó $\\dfrac{AM}{IN} = \\dfrac{MI}{NB} \\Rightarrow AM \\cdot BN = MI \\cdot IN$.\\
-Mặt khác, hai tam giác vuông $CMI$ và $CNI$ bằng nhau (cạnh góc vuông $CI$ chung và $\\widehat{MCI} = \\widehat{NCI}$) nên $MI = NI$.\\
-Từ $\\Delta AMI \\sim \\Delta AIB$ suy ra $\\dfrac{AM}{AI} = \\dfrac{AI}{AB} \\Rightarrow AI^2 = AM \\cdot AB$, và $\\dfrac{MI}{IB} = \\dfrac{AI}{AB}$.\\
-Từ $\\Delta BNI \\sim \\Delta BIA$ suy ra $\\dfrac{BN}{BI} = \\dfrac{BI}{AB} \\Rightarrow BI^2 = BN \\cdot AB$.\\
-Kết hợp với $AI \\cdot BI = MI \\cdot AB$, ta có $(AI \\cdot BI)^2 = AM \\cdot BN \\cdot AB^2 \\Rightarrow MI^2 \\cdot AB^2 = AM \\cdot BN \\cdot AB^2 \\Rightarrow AM \\cdot BN = MI^2$.\\
-Mà từ $\\dfrac{AM}{AI} = \\dfrac{MI}{IB}$ và $\\dfrac{NI}{IA} = \\dfrac{BN}{BI}$ cùng $MI = NI$, ta có $\\dfrac{AM}{AB} = \\dfrac{MI^2}{AB^2} = \\dfrac{AB}{BN}$, hay $AB^2 = AM \\cdot BN$.\\
+\\item Từ câu a), ta suy ra $\\Delta AMI \\sim \\Delta INB$ (cùng đồng dạng với $\\Delta AIB$).\\\\
+Do đó $\\dfrac{AM}{IN} = \\dfrac{MI}{NB} \\Rightarrow AM \\cdot BN = MI \\cdot IN$.\\\\
+Mặt khác, hai tam giác vuông $CMI$ và $CNI$ bằng nhau (cạnh góc vuông $CI$ chung và $\\widehat{MCI} = \\widehat{NCI}$) nên $MI = NI$.\\\\
+Từ $\\Delta AMI \\sim \\Delta AIB$ suy ra $\\dfrac{AM}{AI} = \\dfrac{AI}{AB} \\Rightarrow AI^2 = AM \\cdot AB$, và $\\dfrac{MI}{IB} = \\dfrac{AI}{AB}$.\\\\
+Từ $\\Delta BNI \\sim \\Delta BIA$ suy ra $\\dfrac{BN}{BI} = \\dfrac{BI}{AB} \\Rightarrow BI^2 = BN \\cdot AB$.\\\\
+Kết hợp với $AI \\cdot BI = MI \\cdot AB$, ta có $(AI \\cdot BI)^2 = AM \\cdot BN \\cdot AB^2 \\Rightarrow MI^2 \\cdot AB^2 = AM \\cdot BN \\cdot AB^2 \\Rightarrow AM \\cdot BN = MI^2$.\\\\
+Mà từ $\\dfrac{AM}{AI} = \\dfrac{MI}{IB}$ và $\\dfrac{NI}{IA} = \\dfrac{BN}{BI}$ cùng $MI = NI$, ta có $\\dfrac{AM}{AB} = \\dfrac{MI^2}{AB^2} = \\dfrac{AB}{BN}$, hay $AB^2 = AM \\cdot BN$.\\\\
 Thay số: $AB^2 = %s \\cdot %s = %s$, suy ra $AB = \\sqrt{%s}\\text{ cm}$.
 \\end{enumEX}""" % (am, bn, ab_sq, ab_sq))
 

@@ -74,13 +74,13 @@ def bt_dang16_p4_b2_c9_hh8(self):
 \\end{enumEX}""" % (fmt_num(bc), fmt_num(ed), fmt_num(cd), tikz))
 
         loigiai = ("""\\begin{enumEX}[a)]{1}
-\\item Vì tháp truyền hình và người đứng thẳng vuông góc với mặt đất nên $\\widehat{ABC} = \\widehat{EDC} = 90^\\circ$.\\
-Xét $\\Delta ABC$ và $\\Delta EDC$, ta có:\\
-$\\widehat{ABC} = \\widehat{EDC} = 90^\\circ$;\\
-$\\widehat{ACB} = \\widehat{ECD}$ (theo định luật phản xạ ánh sáng).\\
+\\item Vì tháp truyền hình và người đứng thẳng vuông góc với mặt đất nên $\\widehat{ABC} = \\widehat{EDC} = 90^\\circ$.\\\\
+Xét $\\Delta ABC$ và $\\Delta EDC$, ta có:\\\\
+$\\widehat{ABC} = \\widehat{EDC} = 90^\\circ$;\\\\
+$\\widehat{ACB} = \\widehat{ECD}$ (theo định luật phản xạ ánh sáng).\\\\
 Vậy $\\Delta ABC \\sim \\Delta EDC$ (g.g).
-\\item Vì $\\Delta ABC \\sim \\Delta EDC$ (chứng minh trên) nên $\\dfrac{AB}{ED} = \\dfrac{BC}{CD}$.\\
-Thay số: $\\dfrac{AB}{%s} = \\dfrac{%s}{%s} \\Rightarrow AB = \\dfrac{%s \\cdot %s}{%s} = %s\\text{ (m)}$.\\
+\\item Vì $\\Delta ABC \\sim \\Delta EDC$ (chứng minh trên) nên $\\dfrac{AB}{ED} = \\dfrac{BC}{CD}$.\\\\
+Thay số: $\\dfrac{AB}{%s} = \\dfrac{%s}{%s} \\Rightarrow AB = \\dfrac{%s \\cdot %s}{%s} = %s\\text{ (m)}$.\\\\
 Vậy chiều cao của tháp truyền hình là $%s\\text{ m}$.
 \\end{enumEX}""" % (fmt_num(ed), fmt_num(bc), fmt_num(cd), fmt_num(ed), fmt_num(bc), fmt_num(cd), fmt_num(ab), fmt_num(ab)))
 

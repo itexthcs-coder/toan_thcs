@@ -72,13 +72,13 @@ def bt_dang1_p4_b2_c9_hh8(self):
 \\end{enumEX}""" % (ab, ac, bc, bd, cd, tikz))
 
         loigiai = ("""\\begin{enumEX}[a)]{1}
-\\item Xét $\\Delta ABC$ và $\\Delta CBD$, ta có tỉ số các cạnh tương ứng:\\
-$\\dfrac{AB}{CB} = \\dfrac{%s}{%s} = \\dfrac{3}{5}$; $\\dfrac{AC}{CD} = \\dfrac{%s}{%s} = \\dfrac{3}{5}$; $\\dfrac{BC}{BD} = \\dfrac{%s}{%s} = \\dfrac{3}{5}$.\\
-Suy ra $\\dfrac{AB}{CB} = \\dfrac{AC}{CD} = \\dfrac{BC}{BD} = \\dfrac{3}{5}$.\\
+\\item Xét $\\Delta ABC$ và $\\Delta CBD$, ta có tỉ số các cạnh tương ứng:\\\\
+$\\dfrac{AB}{CB} = \\dfrac{%s}{%s} = \\dfrac{3}{5}$; $\\dfrac{AC}{CD} = \\dfrac{%s}{%s} = \\dfrac{3}{5}$; $\\dfrac{BC}{BD} = \\dfrac{%s}{%s} = \\dfrac{3}{5}$.\\\\
+Suy ra $\\dfrac{AB}{CB} = \\dfrac{AC}{CD} = \\dfrac{BC}{BD} = \\dfrac{3}{5}$.\\\\
 Vậy $\\Delta ABC \\sim \\Delta CBD$ (c.c.c).
-\\item Vì $\\Delta ABC \\sim \\Delta CBD$ (chứng minh trên) nên các góc tương ứng bằng nhau, suy ra $\\widehat{ABC} = \\widehat{CBD}$ và $\\widehat{ACB} = \\widehat{CDB}$.\\
-Mặt khác, $\\widehat{ABC}$ là góc ngoài tại đỉnh $B$ của $\\Delta BCD$ nên $\\widehat{ABC} = \\widehat{BCD} + \\widehat{CDB}$.\\
-Suy ra $\\widehat{CBD} = \\widehat{BCD} + \\widehat{ACB}$. Kết hợp với tổng ba góc trong hai tam giác $\\Delta ABC$ và $\\Delta CBD$, ta có $\\widehat{BAC} = \\widehat{BCD}$, từ đó $\\widehat{ACB} = 180^\\circ - \\widehat{ABC} - \\widehat{BAC} = 180^\\circ - \\widehat{CBD} - \\widehat{BCD} = \\widehat{BCD}$.\\
+\\item Vì $\\Delta ABC \\sim \\Delta CBD$ (chứng minh trên) nên các góc tương ứng bằng nhau, suy ra $\\widehat{ABC} = \\widehat{CBD}$ và $\\widehat{ACB} = \\widehat{CDB}$.\\\\
+Mặt khác, $\\widehat{ABC}$ là góc ngoài tại đỉnh $B$ của $\\Delta BCD$ nên $\\widehat{ABC} = \\widehat{BCD} + \\widehat{CDB}$.\\\\
+Suy ra $\\widehat{CBD} = \\widehat{BCD} + \\widehat{ACB}$. Kết hợp với tổng ba góc trong hai tam giác $\\Delta ABC$ và $\\Delta CBD$, ta có $\\widehat{BAC} = \\widehat{BCD}$, từ đó $\\widehat{ACB} = 180^\\circ - \\widehat{ABC} - \\widehat{BAC} = 180^\\circ - \\widehat{CBD} - \\widehat{BCD} = \\widehat{BCD}$.\\\\
 Vậy tia $BC$ nằm giữa hai tia $CA, CD$ và $\\widehat{ACB} = \\widehat{BCD}$, nên tia $BC$ là tia phân giác của $\\widehat{ACD}$.
 \\end{enumEX}""" % (ab, bc, ac, cd, bc, bd))
 

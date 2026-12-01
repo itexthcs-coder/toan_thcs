@@ -78,26 +78,26 @@ def bt_dang20_p4_b2_c9_hh8(self):
 \\end{enumEX}""" % (ob, sb, sm, tikz))
 
         loigiai = ("""\\begin{enumEX}[a)]{1}
-\\item Xét $\\Delta SMN$ và $\\Delta SBO$, ta có:\\
-$\\widehat{S}$ là góc chung;\\
-$\\widehat{SMN} = \\widehat{SBO}$ (theo giả thiết).\\
+\\item Xét $\\Delta SMN$ và $\\Delta SBO$, ta có:\\\\
+$\\widehat{S}$ là góc chung;\\\\
+$\\widehat{SMN} = \\widehat{SBO}$ (theo giả thiết).\\\\
 Vậy $\\Delta SMN \\sim \\Delta SBO$ (g.g).
-\\item Áp dụng định lí Pythagore trong $\\Delta SOB$ vuông tại $O$, ta có:\\
-$SO = \\sqrt{SB^2 - OB^2} = \\sqrt{%s^2 - %s^2} = \\sqrt{%s - %s} = \\sqrt{%s} = %s\\text{ (m)}$.\\
-Vì $\\Delta SMN \\sim \\Delta SBO$ (chứng minh trên) nên $\\dfrac{SM}{SO} = \\dfrac{SN}{SB} = \\dfrac{MN}{OB}$.\\
-Thay số: $\\dfrac{%s}{%s} = \\dfrac{SN}{%s} = \\dfrac{MN}{%s} = \\dfrac{1}{3}$.\\
-Suy ra:\\
-$MN = \\dfrac{1}{3} \\cdot %s = %s\\text{ (m)}$;\\
-$SN = \\dfrac{1}{3} \\cdot %s = %s\\text{ (m)}$.\\
-Vì điểm $N$ nằm giữa $S$ và $O$ nên khoảng cách từ $N$ đến $O$ là:\\
-$ON = SO - SN = %s - %s = %s\\text{ (m)}$.\\
-Bảng tổng hợp kích thước thiết kế:\\
+\\item Áp dụng định lí Pythagore trong $\\Delta SOB$ vuông tại $O$, ta có:\\\\
+$SO = \\sqrt{SB^2 - OB^2} = \\sqrt{%s^2 - %s^2} = \\sqrt{%s - %s} = \\sqrt{%s} = %s\\text{ (m)}$.\\\\
+Vì $\\Delta SMN \\sim \\Delta SBO$ (chứng minh trên) nên $\\dfrac{SM}{SO} = \\dfrac{SN}{SB} = \\dfrac{MN}{OB}$.\\\\
+Thay số: $\\dfrac{%s}{%s} = \\dfrac{SN}{%s} = \\dfrac{MN}{%s} = \\dfrac{1}{3}$.\\\\
+Suy ra:\\\\
+$MN = \\dfrac{1}{3} \\cdot %s = %s\\text{ (m)}$;\\\\
+$SN = \\dfrac{1}{3} \\cdot %s = %s\\text{ (m)}$.\\\\
+Vì điểm $N$ nằm giữa $S$ và $O$ nên khoảng cách từ $N$ đến $O$ là:\\\\
+$ON = SO - SN = %s - %s = %s\\text{ (m)}$.\\\\
+Bảng tổng hợp kích thước thiết kế:\\\\
 \\begin{center}
 \\begin{tabular}{|c|c|c|c|c|}
 \\hline
-Bộ phận & Trụ $SO$ & Thanh giằng $MN$ & Đoạn $SN$ & Khoảng cách $ON$ \\
+Bộ phận & Trụ $SO$ & Thanh giằng $MN$ & Đoạn $SN$ & Khoảng cách $ON$ \\\\
 \\hline
-Chiều dài ($\\text{m}$) & $%s$ & $%s$ & $%s$ & $%s$ \\
+Chiều dài ($\\text{m}$) & $%s$ & $%s$ & $%s$ & $%s$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}

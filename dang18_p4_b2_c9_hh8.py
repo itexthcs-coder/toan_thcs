@@ -77,26 +77,26 @@ def bt_dang18_p4_b2_c9_hh8(self):
 \\end{enumEX}""" % (scale_val, fmt_num(ab_map), fmt_num(bc_map), fmt_num(ac_map), tikz))
 
         loigiai = ("""\\begin{enumEX}[a)]{1}
-\\item Vì bản đồ có tỉ lệ xích $1 : %s$ nên $1\\text{ cm}$ trên bản đồ ứng với $%s\\text{ cm} = 25\\text{ m}$ ngoài thực tế.\\
-Độ dài các cạnh của khu đất công viên $ABC$ ngoài thực tế là:\\
-$AB = %s \\cdot 25 = %s\\text{ (m)}$; $BC = %s \\cdot 25 = %s\\text{ (m)}$; $AC = %s \\cdot 25 = %s\\text{ (m)}$.\\
-Xét $\\Delta ABC$ và $\\Delta A'B'C'$ (cùng đơn vị đo mét, với $A'B' = %s\\text{ m}$, $B'C' = %s\\text{ m}$, $A'C' = %s\\text{ m}$), ta có:\\
-$\\dfrac{AB}{A'B'} = \\dfrac{BC}{B'C'} = \\dfrac{AC}{A'C'} = %s$.\\
+\\item Vì bản đồ có tỉ lệ xích $1 : %s$ nên $1\\text{ cm}$ trên bản đồ ứng với $%s\\text{ cm} = 25\\text{ m}$ ngoài thực tế.\\\\
+Độ dài các cạnh của khu đất công viên $ABC$ ngoài thực tế là:\\\\
+$AB = %s \\cdot 25 = %s\\text{ (m)}$; $BC = %s \\cdot 25 = %s\\text{ (m)}$; $AC = %s \\cdot 25 = %s\\text{ (m)}$.\\\\
+Xét $\\Delta ABC$ và $\\Delta A'B'C'$ (cùng đơn vị đo mét, với $A'B' = %s\\text{ m}$, $B'C' = %s\\text{ m}$, $A'C' = %s\\text{ m}$), ta có:\\\\
+$\\dfrac{AB}{A'B'} = \\dfrac{BC}{B'C'} = \\dfrac{AC}{A'C'} = %s$.\\\\
 Vậy $\\Delta ABC \\sim \\Delta A'B'C'$ (c.c.c) theo tỉ số đồng dạng $k = %s$.
-\\item Gọi $M'$ là trung điểm của $A'C'$ trên bản đồ. Xét $\\Delta A'B'C'$ có:\\
-$A'B'^2 + B'C'^2 = %s^2 + %s^2 = %s + %s = %s = %s^2 = A'C'^2$.\\
-Theo định lí Pythagore đảo, $\\Delta A'B'C'$ vuông tại $B'$, suy ra đường trung tuyến ứng với cạnh huyền là $B'M' = \\dfrac{A'C'}{2} = \\dfrac{%s}{2} = %s\\text{ (cm)}$.\\
-Vì $\\Delta ABC \\sim \\Delta A'B'C'$ theo tỉ số $k = %s$ và $BM, B'M'$ là hai đường trung tuyến tương ứng nên tỉ số hai đường trung tuyến bằng tỉ số đồng dạng:\\
-$BM = B'M' \\cdot 25 = %s \\cdot 25 = %s\\text{ (m)}$.\\
-Bảng quy đổi kích thước từ bản đồ ra thực tế:\\
+\\item Gọi $M'$ là trung điểm của $A'C'$ trên bản đồ. Xét $\\Delta A'B'C'$ có:\\\\
+$A'B'^2 + B'C'^2 = %s^2 + %s^2 = %s + %s = %s = %s^2 = A'C'^2$.\\\\
+Theo định lí Pythagore đảo, $\\Delta A'B'C'$ vuông tại $B'$, suy ra đường trung tuyến ứng với cạnh huyền là $B'M' = \\dfrac{A'C'}{2} = \\dfrac{%s}{2} = %s\\text{ (cm)}$.\\\\
+Vì $\\Delta ABC \\sim \\Delta A'B'C'$ theo tỉ số $k = %s$ và $BM, B'M'$ là hai đường trung tuyến tương ứng nên tỉ số hai đường trung tuyến bằng tỉ số đồng dạng:\\\\
+$BM = B'M' \\cdot 25 = %s \\cdot 25 = %s\\text{ (m)}$.\\\\
+Bảng quy đổi kích thước từ bản đồ ra thực tế:\\\\
 \\begin{center}
 \\begin{tabular}{|c|c|c|c|c|}
 \\hline
-Cạnh / Đường & $AB$ & $BC$ & $AC$ & Lối đi $BM$ \\
+Cạnh / Đường & $AB$ & $BC$ & $AC$ & Lối đi $BM$ \\\\
 \\hline
-Bản đồ ($\\text{cm}$) & $%s$ & $%s$ & $%s$ & $%s$ \\
+Bản đồ ($\\text{cm}$) & $%s$ & $%s$ & $%s$ & $%s$ \\\\
 \\hline
-Thực tế ($\\text{m}$) & $%s$ & $%s$ & $%s$ & $%s$ \\
+Thực tế ($\\text{m}$) & $%s$ & $%s$ & $%s$ & $%s$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}

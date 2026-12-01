@@ -76,16 +76,16 @@ def bt_dang7_p4_b2_c9_hh8(self):
 \\end{enumEX}""" % (ab, cd, tikz))
 
         loigiai = ("""\\begin{enumEX}[a)]{1}
-\\item Xét $\\Delta ADC$ có $OM // DC$, suy ra $\\Delta AOM \\sim \\Delta ACD$ (g.g), do đó $\\dfrac{OM}{DC} = \\dfrac{AO}{AC}$ (1).\\
-Xét $\\Delta BDC$ có $ON // DC$, suy ra $\\Delta BON \\sim \\Delta BDC$ (g.g), do đó $\\dfrac{ON}{DC} = \\dfrac{BO}{BD}$ (2).\\
-Mặt khác, vì $AB // CD$ nên $\\Delta OAB \\sim \\Delta OCD$ (g.g), suy ra $\\dfrac{OA}{OC} = \\dfrac{OB}{OD}$.\\
-Áp dụng tính chất của tỉ lệ thức, ta có $\\dfrac{OA}{OA + OC} = \\dfrac{OB}{OB + OD}$, hay $\\dfrac{AO}{AC} = \\dfrac{BO}{BD}$ (3).\\
+\\item Xét $\\Delta ADC$ có $OM // DC$, suy ra $\\Delta AOM \\sim \\Delta ACD$ (g.g), do đó $\\dfrac{OM}{DC} = \\dfrac{AO}{AC}$ (1).\\\\
+Xét $\\Delta BDC$ có $ON // DC$, suy ra $\\Delta BON \\sim \\Delta BDC$ (g.g), do đó $\\dfrac{ON}{DC} = \\dfrac{BO}{BD}$ (2).\\\\
+Mặt khác, vì $AB // CD$ nên $\\Delta OAB \\sim \\Delta OCD$ (g.g), suy ra $\\dfrac{OA}{OC} = \\dfrac{OB}{OD}$.\\\\
+Áp dụng tính chất của tỉ lệ thức, ta có $\\dfrac{OA}{OA + OC} = \\dfrac{OB}{OB + OD}$, hay $\\dfrac{AO}{AC} = \\dfrac{BO}{BD}$ (3).\\\\
 Từ (1), (2) và (3) suy ra $\\dfrac{OM}{DC} = \\dfrac{ON}{DC}$, vậy $OM = ON$.
-\\item Xét $\\Delta DAB$ có $OM // AB$, suy ra $\\Delta DOM \\sim \\Delta DBA$ (g.g), do đó $\\dfrac{OM}{AB} = \\dfrac{DO}{DB}$ (4).\\
-Cộng vế theo vế của (1) và (4) (kết hợp $\\dfrac{AO}{AC} = \\dfrac{BO}{BD}$), ta được:\\
-$\\dfrac{OM}{DC} + \\dfrac{OM}{AB} = \\dfrac{BO}{BD} + \\dfrac{DO}{BD} = \\dfrac{BO + DO}{BD} = 1$.\\
-Thay $AB = %s\\text{ cm}$ và $CD = %s\\text{ cm}$ vào hệ thức trên:\\
-$OM \\left(\\dfrac{1}{%s} + \\dfrac{1}{%s}\\right) = 1 \\Rightarrow OM = \\dfrac{%s \\cdot %s}{%s + %s} = %s\\text{ (cm)}$.\\
+\\item Xét $\\Delta DAB$ có $OM // AB$, suy ra $\\Delta DOM \\sim \\Delta DBA$ (g.g), do đó $\\dfrac{OM}{AB} = \\dfrac{DO}{DB}$ (4).\\\\
+Cộng vế theo vế của (1) và (4) (kết hợp $\\dfrac{AO}{AC} = \\dfrac{BO}{BD}$), ta được:\\\\
+$\\dfrac{OM}{DC} + \\dfrac{OM}{AB} = \\dfrac{BO}{BD} + \\dfrac{DO}{BD} = \\dfrac{BO + DO}{BD} = 1$.\\\\
+Thay $AB = %s\\text{ cm}$ và $CD = %s\\text{ cm}$ vào hệ thức trên:\\\\
+$OM \\left(\\dfrac{1}{%s} + \\dfrac{1}{%s}\\right) = 1 \\Rightarrow OM = \\dfrac{%s \\cdot %s}{%s + %s} = %s\\text{ (cm)}$.\\\\
 Vì $O$ nằm giữa $M$ và $N$ nên $MN = OM + ON = 2OM = %s\\text{ cm}$.
 \\end{enumEX}""" % (ab, cd, cd, ab, ab, cd, ab, cd, fmt_num(om), fmt_num(mn)))
 

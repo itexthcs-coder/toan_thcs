@@ -75,21 +75,21 @@ def bt_dang13_p4_b2_c9_hh8(self):
 \\end{enumEX}""" % (tikz, ef))
 
         loigiai = ("""\\begin{enumEX}[a)]{1}
-\\item Trên tia đối của tia $DC$ lấy điểm $K$ sao cho $DK = BE$.\\
-Vì $ABCD$ là hình vuông nên $AB = AD$, $\\widehat{ABE} = \\widehat{ADK} = 90^\\circ$, suy ra $\\Delta ABE = \\Delta ADK$ (c.g.c).\\
-Do đó $AE = AK$ và $\\widehat{BAE} = \\widehat{DAK}$.\\
-Ta có $\\widehat{KAF} = \\widehat{DAK} + \\widehat{DAF} = \\widehat{BAE} + \\widehat{DAF} = 90^\\circ - \\widehat{EAF} = 90^\\circ - 45^\\circ = 45^\\circ = \\widehat{EAF}$.\\
-Suy ra $\\Delta AEF = \\Delta AKF$ (c.g.c), do đó $\\widehat{AFE} = \\widehat{AFK}$.\\
-Trong $\\Delta ADF$ vuông tại $D$, ta có $\\widehat{AFK} = 90^\\circ + \\widehat{DAF} = 90^\\circ + (45^\\circ - \\widehat{BAE}) = 135^\\circ - \\widehat{BAE}$.\\
-Mặt khác, trong $\\Delta ABM$ có $\\widehat{ABM} = 45^\\circ$ (tính chất đường chéo hình vuông) nên $\\widehat{AMB} = 180^\\circ - 45^\\circ - \\widehat{BAE} = 135^\\circ - \\widehat{BAE}$.\\
-Suy ra $\\widehat{AMB} = \\widehat{AFE}$.\\
-Xét $\\Delta ABM$ và $\\Delta AFE$, ta có $\\widehat{ABM} = \\widehat{FAE} = 45^\\circ$ và $\\widehat{AMB} = \\widehat{AFE}$.\\
+\\item Trên tia đối của tia $DC$ lấy điểm $K$ sao cho $DK = BE$.\\\\
+Vì $ABCD$ là hình vuông nên $AB = AD$, $\\widehat{ABE} = \\widehat{ADK} = 90^\\circ$, suy ra $\\Delta ABE = \\Delta ADK$ (c.g.c).\\\\
+Do đó $AE = AK$ và $\\widehat{BAE} = \\widehat{DAK}$.\\\\
+Ta có $\\widehat{KAF} = \\widehat{DAK} + \\widehat{DAF} = \\widehat{BAE} + \\widehat{DAF} = 90^\\circ - \\widehat{EAF} = 90^\\circ - 45^\\circ = 45^\\circ = \\widehat{EAF}$.\\\\
+Suy ra $\\Delta AEF = \\Delta AKF$ (c.g.c), do đó $\\widehat{AFE} = \\widehat{AFK}$.\\\\
+Trong $\\Delta ADF$ vuông tại $D$, ta có $\\widehat{AFK} = 90^\\circ + \\widehat{DAF} = 90^\\circ + (45^\\circ - \\widehat{BAE}) = 135^\\circ - \\widehat{BAE}$.\\\\
+Mặt khác, trong $\\Delta ABM$ có $\\widehat{ABM} = 45^\\circ$ (tính chất đường chéo hình vuông) nên $\\widehat{AMB} = 180^\\circ - 45^\\circ - \\widehat{BAE} = 135^\\circ - \\widehat{BAE}$.\\\\
+Suy ra $\\widehat{AMB} = \\widehat{AFE}$.\\\\
+Xét $\\Delta ABM$ và $\\Delta AFE$, ta có $\\widehat{ABM} = \\widehat{FAE} = 45^\\circ$ và $\\widehat{AMB} = \\widehat{AFE}$.\\\\
 Vậy $\\Delta ABM \\sim \\Delta AFE$ (g.g).
-\\item Chứng minh hoàn toàn tương tự câu a), ta có $\\Delta ADN \\sim \\Delta AEF$ (g.g), suy ra $\\dfrac{AN}{AE} = \\dfrac{AD}{AF}$.\\
-Mặt khác, xét $\\Delta ABN$ và $\\Delta AFD$ có $\\widehat{ABN} = \\widehat{ADF} = 45^\\circ$ và $\\widehat{BAN} = 45^\\circ + \\widehat{BAE} = 90^\\circ - \\widehat{DAF} = \\widehat{AFD}$, nên $\\Delta ABN \\sim \\Delta AFD$ (g.g), suy ra $\\dfrac{AN}{AF} = \\dfrac{AB}{BD} = \\dfrac{1}{\\sqrt{2}}$.\\
-Tương tự $\\Delta ADM \\sim \\Delta AEB$ (g.g) suy ra $\\dfrac{AM}{AE} = \\dfrac{AD}{BD} = \\dfrac{1}{\\sqrt{2}}$.\\
-Xét $\\Delta AMN$ và $\\Delta AFE$, ta có $\\widehat{MAN} = \\widehat{FAE} = 45^\\circ$ và $\\dfrac{AM}{AF} = \\dfrac{AN}{AE} = \\dfrac{1}{\\sqrt{2}}$.\\
-Vậy $\\Delta AMN \\sim \\Delta AFE$ (c.g.c) theo tỉ số đồng dạng $k = \\dfrac{1}{\\sqrt{2}}$.\\
+\\item Chứng minh hoàn toàn tương tự câu a), ta có $\\Delta ADN \\sim \\Delta AEF$ (g.g), suy ra $\\dfrac{AN}{AE} = \\dfrac{AD}{AF}$.\\\\
+Mặt khác, xét $\\Delta ABN$ và $\\Delta AFD$ có $\\widehat{ABN} = \\widehat{ADF} = 45^\\circ$ và $\\widehat{BAN} = 45^\\circ + \\widehat{BAE} = 90^\\circ - \\widehat{DAF} = \\widehat{AFD}$, nên $\\Delta ABN \\sim \\Delta AFD$ (g.g), suy ra $\\dfrac{AN}{AF} = \\dfrac{AB}{BD} = \\dfrac{1}{\\sqrt{2}}$.\\\\
+Tương tự $\\Delta ADM \\sim \\Delta AEB$ (g.g) suy ra $\\dfrac{AM}{AE} = \\dfrac{AD}{BD} = \\dfrac{1}{\\sqrt{2}}$.\\\\
+Xét $\\Delta AMN$ và $\\Delta AFE$, ta có $\\widehat{MAN} = \\widehat{FAE} = 45^\\circ$ và $\\dfrac{AM}{AF} = \\dfrac{AN}{AE} = \\dfrac{1}{\\sqrt{2}}$.\\\\
+Vậy $\\Delta AMN \\sim \\Delta AFE$ (c.g.c) theo tỉ số đồng dạng $k = \\dfrac{1}{\\sqrt{2}}$.\\\\
 Do đó $MN = \\dfrac{EF}{\\sqrt{2}} = \\dfrac{%s}{\\sqrt{2}} = \\dfrac{%s\\sqrt{2}}{2}\\text{ cm}$.
 \\end{enumEX}""" % (ef, ef))
 

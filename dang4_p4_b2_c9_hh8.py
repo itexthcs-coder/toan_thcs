@@ -84,25 +84,25 @@ def bt_dang4_p4_b2_c9_hh8(self):
 \\end{enumEX}""" % (ab, ac, bc, bp, tikz))
 
         loigiai = ("""\\begin{enumEX}[a)]{1}
-\\item Gọi $D$ là trung điểm của $BC$. Vì $G$ là trọng tâm của $\\Delta ABC$ nên $\\dfrac{AG}{AD} = \\dfrac{2}{3}$.\\
-Xét $\\Delta ABC$ có $MN // BC$, suy ra $\\Delta AMN \\sim \\Delta ABC$ (g.g), do đó:\\
-$\\dfrac{AM}{AB} = \\dfrac{AN}{AC} = \\dfrac{MN}{BC} = \\dfrac{AG}{AD} = \\dfrac{2}{3}$.\\
-Từ đó tính được:\\
-$MN = \\dfrac{2}{3}BC = \\dfrac{2}{3} \\cdot %s = %s\\text{ (cm)}$;\\
-$AN = \\dfrac{2}{3}AC = \\dfrac{2}{3} \\cdot %s = %s\\text{ (cm)}$.\\
+\\item Gọi $D$ là trung điểm của $BC$. Vì $G$ là trọng tâm của $\\Delta ABC$ nên $\\dfrac{AG}{AD} = \\dfrac{2}{3}$.\\\\
+Xét $\\Delta ABC$ có $MN // BC$, suy ra $\\Delta AMN \\sim \\Delta ABC$ (g.g), do đó:\\\\
+$\\dfrac{AM}{AB} = \\dfrac{AN}{AC} = \\dfrac{MN}{BC} = \\dfrac{AG}{AD} = \\dfrac{2}{3}$.\\\\
+Từ đó tính được:\\\\
+$MN = \\dfrac{2}{3}BC = \\dfrac{2}{3} \\cdot %s = %s\\text{ (cm)}$;\\\\
+$AN = \\dfrac{2}{3}AC = \\dfrac{2}{3} \\cdot %s = %s\\text{ (cm)}$.\\\\
 Suy ra $NC = AC - AN = %s - %s = %s\\text{ (cm)}$.
-\\item Ta có $PC = BC - BP = %s - %s = %s\\text{ (cm)}$.\\
-Xét $\\Delta NPC$ và $\\Delta ABC$, ta có:\\
-$\\widehat{C}$ là góc chung;\\
-$\\dfrac{NC}{AC} = \\dfrac{%s}{%s} = \\dfrac{1}{3}$ và $\\dfrac{PC}{BC} = \\dfrac{%s}{%s} = \\dfrac{1}{3}$, suy ra $\\dfrac{NC}{AC} = \\dfrac{PC}{BC}$.\\
-Vậy $\\Delta NPC \\sim \\Delta ABC$ (c.g.c) theo tỉ số đồng dạng $k = \\dfrac{1}{3}$.\\
-Bảng tổng hợp độ dài các đoạn thẳng:\\
+\\item Ta có $PC = BC - BP = %s - %s = %s\\text{ (cm)}$.\\\\
+Xét $\\Delta NPC$ và $\\Delta ABC$, ta có:\\\\
+$\\widehat{C}$ là góc chung;\\\\
+$\\dfrac{NC}{AC} = \\dfrac{%s}{%s} = \\dfrac{1}{3}$ và $\\dfrac{PC}{BC} = \\dfrac{%s}{%s} = \\dfrac{1}{3}$, suy ra $\\dfrac{NC}{AC} = \\dfrac{PC}{BC}$.\\\\
+Vậy $\\Delta NPC \\sim \\Delta ABC$ (c.g.c) theo tỉ số đồng dạng $k = \\dfrac{1}{3}$.\\\\
+Bảng tổng hợp độ dài các đoạn thẳng:\\\\
 \\begin{center}
 \\begin{tabular}{|c|c|c|c|c|}
 \\hline
-Đoạn thẳng & $MN$ & $AN$ & $NC$ & $PC$ \\
+Đoạn thẳng & $MN$ & $AN$ & $NC$ & $PC$ \\\\
 \\hline
-Độ dài ($\\text{cm}$) & $%s$ & $%s$ & $%s$ & $%s$ \\
+Độ dài ($\\text{cm}$) & $%s$ & $%s$ & $%s$ & $%s$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}

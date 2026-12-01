@@ -77,14 +77,14 @@ def bt_dang2_p4_b2_c9_hh8(self):
 \\end{enumEX}""" % (oa, ob, oc, od, tikz))
 
         loigiai = ("""\\begin{enumEX}[a)]{1}
-\\item Xét $\\Delta OAD$ và $\\Delta OCB$, ta có:\\
-$\\widehat{O}$ là góc chung;\\
-$\\dfrac{OA}{OC} = \\dfrac{%s}{%s} = \\dfrac{4}{3}$ và $\\dfrac{OD}{OB} = \\dfrac{%s}{%s} = \\dfrac{4}{3}$, suy ra $\\dfrac{OA}{OC} = \\dfrac{OD}{OB}$.\\
+\\item Xét $\\Delta OAD$ và $\\Delta OCB$, ta có:\\\\
+$\\widehat{O}$ là góc chung;\\\\
+$\\dfrac{OA}{OC} = \\dfrac{%s}{%s} = \\dfrac{4}{3}$ và $\\dfrac{OD}{OB} = \\dfrac{%s}{%s} = \\dfrac{4}{3}$, suy ra $\\dfrac{OA}{OC} = \\dfrac{OD}{OB}$.\\\\
 Vậy $\\Delta OAD \\sim \\Delta OCB$ (c.g.c).
-\\item Vì $\\Delta OAD \\sim \\Delta OCB$ (chứng minh trên) nên $\\widehat{OAD} = \\widehat{OCB}$ và $\\dfrac{OA}{OC} = \\dfrac{AD}{CB}$.\\
-Do $M, N$ lần lượt là trung điểm của $AD$ và $BC$ nên $AM = \\dfrac{1}{2}AD$ và $CN = \\dfrac{1}{2}CB$, suy ra $\\dfrac{AM}{CN} = \\dfrac{AD}{CB} = \\dfrac{OA}{OC}$.\\
-Xét $\\Delta OAM$ và $\\Delta OCN$, ta có:\\
-$\\dfrac{OA}{OC} = \\dfrac{AM}{CN}$ (chứng minh trên) và $\\widehat{OAM} = \\widehat{OCN}$ (chứng minh trên).\\
+\\item Vì $\\Delta OAD \\sim \\Delta OCB$ (chứng minh trên) nên $\\widehat{OAD} = \\widehat{OCB}$ và $\\dfrac{OA}{OC} = \\dfrac{AD}{CB}$.\\\\
+Do $M, N$ lần lượt là trung điểm của $AD$ và $BC$ nên $AM = \\dfrac{1}{2}AD$ và $CN = \\dfrac{1}{2}CB$, suy ra $\\dfrac{AM}{CN} = \\dfrac{AD}{CB} = \\dfrac{OA}{OC}$.\\\\
+Xét $\\Delta OAM$ và $\\Delta OCN$, ta có:\\\\
+$\\dfrac{OA}{OC} = \\dfrac{AM}{CN}$ (chứng minh trên) và $\\widehat{OAM} = \\widehat{OCN}$ (chứng minh trên).\\\\
 Vậy $\\Delta OAM \\sim \\Delta OCN$ (c.g.c), suy ra $\\widehat{OMA} = \\widehat{ONC}$ (hai góc tương ứng).
 \\end{enumEX}""" % (oa, oc, od, ob))
 

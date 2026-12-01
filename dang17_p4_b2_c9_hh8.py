@@ -76,15 +76,15 @@ def bt_dang17_p4_b2_c9_hh8(self):
 \\end{enumEX}""" % (fmt_num(ab), fmt_num(ac), tikz, fmt_num(ad)))
 
         loigiai = ("""\\begin{enumEX}[a)]{1}
-\\item Vì $ADEF$ là hình chữ nhật nên $DE // AF$, hay $DE // AC$.\\
-Xét $\\Delta BDE$ và $\\Delta BAC$, ta có:\\
-$\\widehat{BDE} = \\widehat{BAC} = 90^\\circ$;\\
-$\\widehat{B}$ là góc chung.\\
+\\item Vì $ADEF$ là hình chữ nhật nên $DE // AF$, hay $DE // AC$.\\\\
+Xét $\\Delta BDE$ và $\\Delta BAC$, ta có:\\\\
+$\\widehat{BDE} = \\widehat{BAC} = 90^\\circ$;\\\\
+$\\widehat{B}$ là góc chung.\\\\
 Vậy $\\Delta BDE \\sim \\Delta BAC$ (g.g).
-\\item Ta có $BD = AB - AD = %s - %s = %s\\text{ (m)}$.\\
-Vì $\\Delta BDE \\sim \\Delta BAC$ (chứng minh trên) nên $\\dfrac{BD}{BA} = \\dfrac{DE}{AC}$.\\
-Thay số: $DE = \\dfrac{BD \\cdot AC}{BA} = \\dfrac{%s \\cdot %s}{%s} = %s\\text{ (m)}$.\\
-Vì $ADEF$ là hình chữ nhật nên $AF = DE = %s\\text{ m}$.\\
+\\item Ta có $BD = AB - AD = %s - %s = %s\\text{ (m)}$.\\\\
+Vì $\\Delta BDE \\sim \\Delta BAC$ (chứng minh trên) nên $\\dfrac{BD}{BA} = \\dfrac{DE}{AC}$.\\\\
+Thay số: $DE = \\dfrac{BD \\cdot AC}{BA} = \\dfrac{%s \\cdot %s}{%s} = %s\\text{ (m)}$.\\\\
+Vì $ADEF$ là hình chữ nhật nên $AF = DE = %s\\text{ m}$.\\\\
 Vậy chiều dài cạnh $AF$ của ngăn chứa đồ phải bằng $%s\\text{ m}$.
 \\end{enumEX}""" % (fmt_num(ab), fmt_num(ad), fmt_num(bd), fmt_num(bd), fmt_num(ac), fmt_num(ab), fmt_num(af), fmt_num(af), fmt_num(af)))
 

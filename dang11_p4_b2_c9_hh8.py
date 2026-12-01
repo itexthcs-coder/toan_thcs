@@ -75,16 +75,16 @@ def bt_dang11_p4_b2_c9_hh8(self):
 \\end{enumEX}""" % (k, tikz))
 
         loigiai = ("""\\begin{enumEX}[a)]{1}
-\\item Vì $MP // Oy$ và $MQ // Ox$ nên tứ giác $OPMQ$ là hình bình hành.\\
-Mặt khác, đường chéo $OM$ là tia phân giác của $\\widehat{POQ}$ nên hình bình hành $OPMQ$ là hình thoi.\\
+\\item Vì $MP // Oy$ và $MQ // Ox$ nên tứ giác $OPMQ$ là hình bình hành.\\\\
+Mặt khác, đường chéo $OM$ là tia phân giác của $\\widehat{POQ}$ nên hình bình hành $OPMQ$ là hình thoi.\\\\
 Do đó $OP = OQ = MP = MQ$.
-\\item Xét $\\Delta OAB$ có $MP // OB$, suy ra $\\Delta AMP \\sim \\Delta ABO$ (g.g), do đó $\\dfrac{MP}{OB} = \\dfrac{AP}{OA}$.\\
-Xét $\\Delta OAB$ có $MQ // OA$, suy ra $\\Delta BMQ \\sim \\Delta BAO$ (g.g), do đó $\\dfrac{MQ}{OA} = \\dfrac{BQ}{OB}$.\\
-Cộng vế theo vế hai đẳng thức trên và lưu ý $MP = MQ = OP = OQ$, ta được:\\
-$OP \\left(\\dfrac{1}{OA} + \\dfrac{1}{OB}\\right) = \\dfrac{AP}{OA} + \\dfrac{BQ}{OB} = \\dfrac{OA - OP}{OA} + \\dfrac{OB - OQ}{OB} = 1 - \\dfrac{OP}{OA} + 1 - \\dfrac{OP}{OB} = 2 - OP \\left(\\dfrac{1}{OA} + \\dfrac{1}{OB}\\right)$.\\
-Suy ra $2OP \\left(\\dfrac{1}{OA} + \\dfrac{1}{OB}\\right) = 2 \\Rightarrow OP \\left(\\dfrac{1}{OA} + \\dfrac{1}{OB}\\right) = 1$.\\
-Thay $\\dfrac{1}{OA} + \\dfrac{1}{OB} = \\dfrac{1}{%s}$, ta có $OP \\cdot \\dfrac{1}{%s} = 1 \\Rightarrow OP = %s$.\\
-Vì góc $xOy$ cố định nên tia phân giác $Oz$ cố định, điểm $P$ trên $Ox$ cách $O$ một khoảng không đổi bằng $%s$ cố định, do đó hình thoi $OPMQ$ cố định và điểm $M$ cố định.\\
+\\item Xét $\\Delta OAB$ có $MP // OB$, suy ra $\\Delta AMP \\sim \\Delta ABO$ (g.g), do đó $\\dfrac{MP}{OB} = \\dfrac{AP}{OA}$.\\\\
+Xét $\\Delta OAB$ có $MQ // OA$, suy ra $\\Delta BMQ \\sim \\Delta BAO$ (g.g), do đó $\\dfrac{MQ}{OA} = \\dfrac{BQ}{OB}$.\\\\
+Cộng vế theo vế hai đẳng thức trên và lưu ý $MP = MQ = OP = OQ$, ta được:\\\\
+$OP \\left(\\dfrac{1}{OA} + \\dfrac{1}{OB}\\right) = \\dfrac{AP}{OA} + \\dfrac{BQ}{OB} = \\dfrac{OA - OP}{OA} + \\dfrac{OB - OQ}{OB} = 1 - \\dfrac{OP}{OA} + 1 - \\dfrac{OP}{OB} = 2 - OP \\left(\\dfrac{1}{OA} + \\dfrac{1}{OB}\\right)$.\\\\
+Suy ra $2OP \\left(\\dfrac{1}{OA} + \\dfrac{1}{OB}\\right) = 2 \\Rightarrow OP \\left(\\dfrac{1}{OA} + \\dfrac{1}{OB}\\right) = 1$.\\\\
+Thay $\\dfrac{1}{OA} + \\dfrac{1}{OB} = \\dfrac{1}{%s}$, ta có $OP \\cdot \\dfrac{1}{%s} = 1 \\Rightarrow OP = %s$.\\\\
+Vì góc $xOy$ cố định nên tia phân giác $Oz$ cố định, điểm $P$ trên $Ox$ cách $O$ một khoảng không đổi bằng $%s$ cố định, do đó hình thoi $OPMQ$ cố định và điểm $M$ cố định.\\\\
 Vậy đường thẳng $AB$ luôn đi qua điểm $M$ cố định.
 \\end{enumEX}""" % (k, k, k, k))
 

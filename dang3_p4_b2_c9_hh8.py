@@ -74,19 +74,19 @@ def bt_dang3_p4_b2_c9_hh8(self):
 \\end{enumEX}""" % (ab, ac, tikz))
 
         loigiai = ("""\\begin{enumEX}[a)]{1}
-\\item Xét $\\Delta ABE$ và $\\Delta ACF$, ta có:\\
-$\\widehat{AEB} = \\widehat{AFC} = 90^\\circ$ (do $BE \\perp AC$, $CF \\perp AB$);\\
-$\\widehat{A}$ là góc chung.\\
-Vậy $\\Delta ABE \\sim \\Delta ACF$ (g.g), suy ra $\\dfrac{AE}{AF} = \\dfrac{AB}{AC}$, hay $AE \\cdot AC = AF \\cdot AB$.\\
-Xét $\\Delta AEF$ và $\\Delta ABC$, ta có:\\
-$\\dfrac{AE}{AB} = \\dfrac{AF}{AC}$ (từ $AE \\cdot AC = AF \\cdot AB$) và $\\widehat{A}$ là góc chung.\\
+\\item Xét $\\Delta ABE$ và $\\Delta ACF$, ta có:\\\\
+$\\widehat{AEB} = \\widehat{AFC} = 90^\\circ$ (do $BE \\perp AC$, $CF \\perp AB$);\\\\
+$\\widehat{A}$ là góc chung.\\\\
+Vậy $\\Delta ABE \\sim \\Delta ACF$ (g.g), suy ra $\\dfrac{AE}{AF} = \\dfrac{AB}{AC}$, hay $AE \\cdot AC = AF \\cdot AB$.\\\\
+Xét $\\Delta AEF$ và $\\Delta ABC$, ta có:\\\\
+$\\dfrac{AE}{AB} = \\dfrac{AF}{AC}$ (từ $AE \\cdot AC = AF \\cdot AB$) và $\\widehat{A}$ là góc chung.\\\\
 Vậy $\\Delta AEF \\sim \\Delta ABC$ (c.g.c).
-\\item Vì $\\Delta AEF \\sim \\Delta ABC$ (chứng minh trên) nên $\\widehat{AEF} = \\widehat{ABC}$.\\
-Mặt khác, $\\widehat{AEF} + \\widehat{CEF} = 180^\\circ$ (hai góc kề bù) và $\\widehat{ABC} + \\widehat{KBF} = 180^\\circ$ (hai góc kề bù).\\
-Suy ra $\\widehat{KBF} = \\widehat{KEC}$.\\
-Xét $\\Delta KBF$ và $\\Delta KEC$, ta có:\\
-$\\widehat{K}$ là góc chung;\\
-$\\widehat{KBF} = \\widehat{KEC}$ (chứng minh trên).\\
+\\item Vì $\\Delta AEF \\sim \\Delta ABC$ (chứng minh trên) nên $\\widehat{AEF} = \\widehat{ABC}$.\\\\
+Mặt khác, $\\widehat{AEF} + \\widehat{CEF} = 180^\\circ$ (hai góc kề bù) và $\\widehat{ABC} + \\widehat{KBF} = 180^\\circ$ (hai góc kề bù).\\\\
+Suy ra $\\widehat{KBF} = \\widehat{KEC}$.\\\\
+Xét $\\Delta KBF$ và $\\Delta KEC$, ta có:\\\\
+$\\widehat{K}$ là góc chung;\\\\
+$\\widehat{KBF} = \\widehat{KEC}$ (chứng minh trên).\\\\
 Vậy $\\Delta KBF \\sim \\Delta KEC$ (g.g), suy ra $\\dfrac{KB}{KE} = \\dfrac{KF}{KC}$, hay $KB \\cdot KC = KF \\cdot KE$.
 \\end{enumEX}""" % ())
 
