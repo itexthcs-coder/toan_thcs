@@ -141,7 +141,7 @@ def fmt_num(val):
     if isinstance(val, Fraction):
         if val.denominator == 1:
             return str(val.numerator)
-        return '\dfrac{%s}{%s}' % (val.numerator, val.denominator)
+        return '\\dfrac{%s}{%s}' % (val.numerator, val.denominator)
     return str(val)
 
 def bt_dang2_p2_b1_c9_hh8(self):
