@@ -208,15 +208,15 @@ def bt_dang1_p2_b4_c9_hh8(self):
             '''Xét hai tam giác vuông $\\triangle MNC$ (vuông tại $M$) và $\\triangle ABC$ (vuông tại $A$) có góc nhọn $\\widehat{C}$ chung.\\nDo đó $\\triangle MNC \\backsim \\triangle ABC$ (một cặp góc nhọn bằng nhau).'''
         )
         loigiai_th_1 = (
-            '''Áp dụng định lí Pythagore vào $\\triangle ABC$ vuông tại $A$, ta có: \\ $BC^2 = AB^2 + AC^2 = %s^2 + %s^2 = %s + %s = %s$. \\ Suy ra $BC = %s\\text{ cm}$.'''
+            '''Áp dụng định lí Pythagore vào $\\triangle ABC$ vuông tại $A$, ta có: \\\\ $BC^2 = AB^2 + AC^2 = %s^2 + %s^2 = %s + %s = %s$. \\\\ Suy ra $BC = %s\\text{ cm}$.'''
             % (AB, AC, AB**2, AC**2, BC**2, BC)
         )
         loigiai_vd_1 = (
-            '''Ta có $MC = BC - BM = %s - %s = %s\\text{ cm}$. \\ Vì $\\triangle MNC \\backsim \\triangle ABC$ nên tỉ số đồng dạng là $k = \\frac{MC}{AC} = \\frac{%s}{%s} = %s$.'''
+            '''Ta có $MC = BC - BM = %s - %s = %s\\text{ cm}$. \\\\ Vì $\\triangle MNC \\backsim \\triangle ABC$ nên tỉ số đồng dạng là $k = \\frac{MC}{AC} = \\frac{%s}{%s} = %s$.'''
             % (BC, BM, MC, MC, AC, k_str)
         )
         loigiai_vdc_1 = (
-            '''Vì $\\triangle MNC \\backsim \\triangle ABC$ theo tỉ số đồng dạng $k = %s$ nên $\\frac{MN}{AB} = %s$. \\ Suy ra $MN = AB \\cdot %s = %s \\cdot %s = %s\\text{ cm}$.'''
+            '''Vì $\\triangle MNC \\backsim \\triangle ABC$ theo tỉ số đồng dạng $k = %s$ nên $\\frac{MN}{AB} = %s$. \\\\ Suy ra $MN = AB \\cdot %s = %s \\cdot %s = %s\\text{ cm}$.'''
             % (k_str, k_str, k_str, AB, k_str, MN_str)
         )
 

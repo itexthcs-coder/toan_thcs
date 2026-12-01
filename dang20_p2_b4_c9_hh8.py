@@ -203,19 +203,19 @@ def bt_dang20_p2_b4_c9_hh8(self):
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
 
         loigiai_nb_1 = (
-            '''Vì $BHDE$ là hình chữ nhật nên $HD = BE = %s\\text{ m}$ và $BH = DE = %s\\text{ m}$. \\ Độ chênh lệch chiều cao giữa hai đỉnh trụ là $AH = AD - HD = %s - %s = %s\\text{ m}$.'''
+            '''Vì $BHDE$ là hình chữ nhật nên $HD = BE = %s\\text{ m}$ và $BH = DE = %s\\text{ m}$. \\\\ Độ chênh lệch chiều cao giữa hai đỉnh trụ là $AH = AD - HD = %s - %s = %s\\text{ m}$.'''
             % (h_thap, ngang, h_cao, h_thap, chenh_cao)
         )
         loigiai_th_1 = (
-            '''Áp dụng định lí Pythagore vào $\\triangle AHB$ vuông tại $H$, ta có: \\ $AB = \\sqrt{AH^2 + BH^2} = \\sqrt{%s^2 + %s^2} = %s\\text{ m}$.'''
+            '''Áp dụng định lí Pythagore vào $\\triangle AHB$ vuông tại $H$, ta có: \\\\ $AB = \\sqrt{AH^2 + BH^2} = \\sqrt{%s^2 + %s^2} = %s\\text{ m}$.'''
             % (chenh_cao, ngang, tong_cap)
         )
         loigiai_vd_1 = (
-            '''Hai tam giác vuông $\\triangle AKM$ (vuông tại $K$) và $\\triangle AHB$ (vuông tại $H$) có góc nhọn $\\widehat{A}$ chung nên $\\triangle AKM \\backsim \\triangle AHB$ theo tỉ số $k = \\frac{AM}{AB} = \\frac{%s}{%s} = \\frac{2}{5}$. \\ Suy ra khoảng cách ngang $MK = BH \\cdot \\frac{2}{5} = %s \\cdot \\frac{2}{5} = %s\\text{ m}$.'''
+            '''Hai tam giác vuông $\\triangle AKM$ (vuông tại $K$) và $\\triangle AHB$ (vuông tại $H$) có góc nhọn $\\widehat{A}$ chung nên $\\triangle AKM \\backsim \\triangle AHB$ theo tỉ số $k = \\frac{AM}{AB} = \\frac{%s}{%s} = \\frac{2}{5}$. \\\\ Suy ra khoảng cách ngang $MK = BH \\cdot \\frac{2}{5} = %s \\cdot \\frac{2}{5} = %s\\text{ m}$.'''
             % (da_truot, tong_cap, ngang, kc_ngang_cabin)
         )
         loigiai_vdc_1 = (
-            '''Vì $\\triangle AKM \\backsim \\triangle AHB$ theo tỉ số $k = \\frac{2}{5}$ nên $AK = AH \\cdot \\frac{2}{5} = %s \\cdot \\frac{2}{5} = %s\\text{ m}$. \\ Độ cao của cabin so với mặt đất tại vị trí $M$ là $KD = AD - AK = %s - %s = %s\\text{ m}$.'''
+            '''Vì $\\triangle AKM \\backsim \\triangle AHB$ theo tỉ số $k = \\frac{2}{5}$ nên $AK = AH \\cdot \\frac{2}{5} = %s \\cdot \\frac{2}{5} = %s\\text{ m}$. \\\\ Độ cao của cabin so với mặt đất tại vị trí $M$ là $KD = AD - AK = %s - %s = %s\\text{ m}$.'''
             % (chenh_cao, ha_thap, h_cao, ha_thap, do_cao_cabin)
         )
 

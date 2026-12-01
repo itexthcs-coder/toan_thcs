@@ -201,18 +201,18 @@ def bt_dang3_p2_b4_c9_hh8(self):
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
 
         loigiai_nb_1 = (
-            '''Áp dụng định lí Pythagore vào $\\triangle ABC$ vuông tại $A$, ta có: \\ $AC^2 = BC^2 - AB^2 = %s^2 - %s^2 = %s - %s = %s$. \\ Suy ra $AC = %s\\text{ cm}$.'''
+            '''Áp dụng định lí Pythagore vào $\\triangle ABC$ vuông tại $A$, ta có: \\\\ $AC^2 = BC^2 - AB^2 = %s^2 - %s^2 = %s - %s = %s$. \\\\ Suy ra $AC = %s\\text{ cm}$.'''
             % (BC, AB, BC**2, AB**2, AC**2, AC)
         )
         loigiai_th_1 = (
-            '''Xét hai tam giác vuông $\\triangle A^\\prime}B^\\prime}C^\\prime}$ (vuông tại $A^\\prime}$) và $\\triangle ABC$ (vuông tại $A$), ta có: \\ $\\frac{A^\\prime}C^\\prime}}{AC} = \\frac{%s}{%s} = %s$ và $\\frac{B^\\prime}C^\\prime}}{BC} = \\frac{%s}{%s} = %s$. \\ Suy ra $\\frac{A^\\prime}C^\\prime}}{AC} = \\frac{B^\\prime}C^\\prime}}{BC} = %s$, nên $\\triangle A^\\prime}B^\\prime}C^\\prime} \\backsim \\triangle ABC$ (cạnh huyền – cạnh góc vuông).'''
+            '''Xét hai tam giác vuông $\\triangle A^\\prime}B^\\prime}C^\\prime}$ (vuông tại $A^\\prime}$) và $\\triangle ABC$ (vuông tại $A$), ta có: \\\\ $\\frac{A^\\prime}C^\\prime}}{AC} = \\frac{%s}{%s} = %s$ và $\\frac{B^\\prime}C^\\prime}}{BC} = \\frac{%s}{%s} = %s$. \\\\ Suy ra $\\frac{A^\\prime}C^\\prime}}{AC} = \\frac{B^\\prime}C^\\prime}}{BC} = %s$, nên $\\triangle A^\\prime}B^\\prime}C^\\prime} \\backsim \\triangle ABC$ (cạnh huyền – cạnh góc vuông).'''
             % (AC1, AC, k, BC1, BC, k, k)
         )
         loigiai_vd_1 = (
             '''Vì $\\triangle A^\\prime}B^\\prime}C^\\prime} \\backsim \\triangle ABC$ nên hai góc nhọn tương ứng bằng nhau: $\\widehat{B^\\prime}} = \\widehat{B}$.'''
         )
         loigiai_vdc_1 = (
-            '''Vì $\\triangle A^\\prime}B^\\prime}C^\\prime} \\backsim \\triangle ABC$ theo tỉ số đồng dạng $k = %s$ nên tỉ số diện tích bằng $k^2 = %s^2 = %s$. \\ Vậy diện tích $\\triangle A^\\prime}B^\\prime}C^\\prime}$ gấp $%s$ lần diện tích $\\triangle ABC$.'''
+            '''Vì $\\triangle A^\\prime}B^\\prime}C^\\prime} \\backsim \\triangle ABC$ theo tỉ số đồng dạng $k = %s$ nên tỉ số diện tích bằng $k^2 = %s^2 = %s$. \\\\ Vậy diện tích $\\triangle A^\\prime}B^\\prime}C^\\prime}$ gấp $%s$ lần diện tích $\\triangle ABC$.'''
             % (k, k, k_sq, k_sq)
         )
 

@@ -200,18 +200,18 @@ def bt_dang18_p2_b4_c9_hh8(self):
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
 
         loigiai_nb_1 = (
-            '''Xét hai tam giác vuông $\\triangle OAC$ (vuông tại $A$) và $\\triangle OBD$ (vuông tại $B$) có góc nhọn $\\widehat{O}$ chung. \\ Suy ra $\\triangle OAC \\backsim \\triangle OBD$ (một cặp góc nhọn bằng nhau).'''
+            '''Xét hai tam giác vuông $\\triangle OAC$ (vuông tại $A$) và $\\triangle OBD$ (vuông tại $B$) có góc nhọn $\\widehat{O}$ chung. \\\\ Suy ra $\\triangle OAC \\backsim \\triangle OBD$ (một cặp góc nhọn bằng nhau).'''
         )
         loigiai_th_1 = (
             '''Khoảng cách từ diễn viên đến bức tường là $AB = OB - OA = %s - %s = %s\\text{ m}$.'''
             % (OB, OA, AB)
         )
         loigiai_vd_1 = (
-            '''Vì $\\triangle OAC \\backsim \\triangle OBD$ nên $\\frac{BD}{AC} = \\frac{OB}{OA} = \\frac{%s}{%s} = 3$. \\ Suy ra chiều cao bóng trên tường là $BD = 3 \\cdot AC = 3 \\cdot %s = %s\\text{ m}$.'''
+            '''Vì $\\triangle OAC \\backsim \\triangle OBD$ nên $\\frac{BD}{AC} = \\frac{OB}{OA} = \\frac{%s}{%s} = 3$. \\\\ Suy ra chiều cao bóng trên tường là $BD = 3 \\cdot AC = 3 \\cdot %s = %s\\text{ m}$.'''
             % (OB, OA, h_nguoi_str, h_bong_str)
         )
         loigiai_vdc_1 = (
-            '''Khi diễn viên tiến lại gần tường thêm $2\\text{ m}$, khoảng cách từ diễn viên đến đèn là $OA^\\prime} = 4 + 2 = 6\\text{ m}$. \\ Chiều cao bóng mới là $BD^\\prime} = %s \\cdot \\frac{12}{6} = %s\\text{ m}$. \\ Vậy chiều cao bóng giảm đi $%s - %s = %s\\text{ m}$.'''
+            '''Khi diễn viên tiến lại gần tường thêm $2\\text{ m}$, khoảng cách từ diễn viên đến đèn là $OA^\\prime} = 4 + 2 = 6\\text{ m}$. \\\\ Chiều cao bóng mới là $BD^\\prime} = %s \\cdot \\frac{12}{6} = %s\\text{ m}$. \\\\ Vậy chiều cao bóng giảm đi $%s - %s = %s\\text{ m}$.'''
             % (h_nguoi_str, fmt_num(h_bong_moi), h_bong_str, fmt_num(h_bong_moi), giam_str)
         )
 
