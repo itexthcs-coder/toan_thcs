@@ -168,8 +168,8 @@ def bt_dang4_p1_b3_c2_ds9(self):
         list_1 = [da_d,da_s1,da_s2,da_s3]
         random.shuffle(list_1)
         # Nội dung lời giải
-        loigiai=('Trong bất phương trình $%s %s %s$, biểu thức nằm bên trái dấu bất đẳng thức gọi là vế trái ($%s$), biểu thức nằm bên phải dấu bất đẳng thức gọi là vế phải ($%s$).\\n'
-                 'Vậy %s của bất phương trình đã cho là %s. \n'
+        loigiai=('Trong bất phương trình $%s %s %s$, biểu thức nằm bên trái dấu bất đẳng thức gọi là vế trái ($%s$), biểu thức nằm bên phải dấu bất đẳng thức gọi là vế phải ($%s$).\n'
+                 'Vậy %s của bất phương trình đã cho là %s.'
                 %(latex(vt), dau, latex(vp), latex(vt), latex(vp), chon_ve, da
                 ))
 

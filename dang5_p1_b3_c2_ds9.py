@@ -167,8 +167,8 @@ def bt_dang5_p1_b3_c2_ds9(self):
         # Nội dung lời giải
         loigiai=('Thay $x = %s$ vào bất phương trình $%s$, ta được: '
                  '$$%s \\cdot (%s) + (%s) = %s < %s$$ '
-                 'Đây là một khẳng định đúng.\\n'
-                 'Khi thay $x = %s$ vào các bất phương trình còn lại, ta đều nhận được khẳng định sai.\\n'
+                 'Đây là một khẳng định đúng.\n'
+                 'Khi thay $x = %s$ vào các bất phương trình còn lại, ta đều nhận được khẳng định sai.\n'
                  'Vậy $x = %s$ là nghiệm của bất phương trình $%s$. \n'
                 %(x0, bpt_d, a_d, x0, b_d, val_d, c_d, x0, x0, bpt_d
                 ))

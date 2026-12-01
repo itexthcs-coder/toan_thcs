@@ -168,8 +168,8 @@ def bt_dang1_p1_b3_c2_ds9(self):
         list_1 = [da_d,da_s1,da_s2,da_s3]
         random.shuffle(list_1)
         # Nội dung lời giải
-        loigiai=('Bất phương trình bậc nhất một ẩn $x$ có dạng $ax+b<0$ (hoặc $ax+b>0$; $ax+b\\le 0$; $ax+b\\ge 0$) với $a, b$ là hai số đã cho và $a \\ne 0$.\\n'
-                 'Do đó, bất phương trình bậc nhất một ẩn $x$ là $%s$ (với $a=%s \\ne 0$, $b=%s$).\\n'
+        loigiai=('Bất phương trình bậc nhất một ẩn $x$ có dạng $ax+b<0$ (hoặc $ax+b>0$; $ax+b\\le 0$; $ax+b\\ge 0$) với $a, b$ là hai số đã cho và $a \\ne 0$.\n'
+                 'Do đó, bất phương trình bậc nhất một ẩn $x$ là $%s$ (với $a=%s \\ne 0$, $b=%s$).\n'
                  'Các bất phương trình còn lại không phải bất phương trình bậc nhất một ẩn vì chứa $x^2$, có hệ số $a=0$ hoặc chứa ẩn ở mẫu. \n'
                 %(bpt_dung, latex(a), latex(b)
                 ))

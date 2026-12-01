@@ -166,7 +166,7 @@ def bt_dang6_p1_b3_c2_ds9(self):
         # Nội dung lời giải
         loigiai=('Thay $x = %s$ vào bất phương trình $%s \\le %s$, ta được: '
                  '$$%s \\cdot %s + (%s) = %s \\le %s$$ '
-                 'Đây là một khẳng định sai vì $%s > %s$.\\n'
+                 'Đây là một khẳng định sai vì $%s > %s$.\n'
                  'Do đó số $%s$ không phải là nghiệm của bất phương trình đã cho. \n'
                 %(x_sai, latex(a*x + b), c, a, x_sai, b, a*x_sai + b, c, a*x_sai + b, c, x_sai
                 ))

@@ -163,8 +163,8 @@ def bt_dang3_p1_b3_c2_ds9(self):
         list_1 = [da_d,da_s1,da_s2,da_s3]
         random.shuffle(list_1)
         # Nội dung lời giải
-        loigiai=('Ta viết lại bất phương trình $%s %sx %s 0$ dưới dạng $%sx + %s %s 0$.\\n'
-                 'Đối chiếu với dạng tổng quát $ax + b %s 0$, ta xác định được hệ số $a = %s$ và $b = %s$.\\n'
+        loigiai=('Ta viết lại bất phương trình $%s %sx %s 0$ dưới dạng $%sx + %s %s 0$.\n'
+                 'Đối chiếu với dạng tổng quát $ax + b %s 0$, ta xác định được hệ số $a = %s$ và $b = %s$.\n'
                  'Vậy cặp hệ số tương ứng là $(a; b) = (%s; %s)$. \n'
                 %(b, a, dau, a, b, dau, dau, a, b, a, b
                 ))
