@@ -176,13 +176,13 @@ def bt_dang17_p4_b1_c9_hh8(self):
         )
         
         loigiai = (
-            'Lấy điểm $A^{\prime}$ đối xứng với $A$ qua mặt đất $BD$ ($B$ là trung điểm của $AA^{\prime}$).\\\n'
-            'Khi đó $BA^{\prime} = AB = %s\\text{ m}$ và $\\widehat{A^{\prime}EB} = \\widehat{AEB}$.\\\n'
-            'Mà theo định luật phản xạ ánh sáng, $\\widehat{AEB} = \\widehat{CED}$, suy ra $\\widehat{A^{\prime}EB} = \\widehat{CED}$.\\\n'
-            'Do đó ba điểm $A^{\prime}, E, C$ thẳng hàng.\\\n'
-            'Xét $\\Delta EDC$ có đường thẳng $BA^{\prime}$ cắt phần kéo dài của hai cạnh $EC, ED$ tại $A^{\prime}, B$ và $BA^{\prime} // CD$ (cùng vuông góc với $BD$).\\\n'
-            'Theo hệ quả định lí về hai tam giác đồng dạng, ta có $\\Delta EBA^{\prime} \\backsim \\Delta EDC$.\\\n'
-            'Suy ra $\\dfrac{BA^{\prime}}{CD} = \\dfrac{EB}{ED} \\Rightarrow \\dfrac{%s}{CD} = \\dfrac{%s}{%s} \\Rightarrow CD = \\dfrac{%s \\cdot %s}{%s} = %s\\text{ (m)}$.\\\n'
+            'Lấy điểm $A^{\\prime}$ đối xứng với $A$ qua mặt đất $BD$ ($B$ là trung điểm của $AA^{\\prime}$).\\\n'
+            'Khi đó $BA^{\\prime} = AB = %s\\text{ m}$ và $\\widehat{A^{\\prime}EB} = \\widehat{AEB}$.\\\n'
+            'Mà theo định luật phản xạ ánh sáng, $\\widehat{AEB} = \\widehat{CED}$, suy ra $\\widehat{A^{\\prime}EB} = \\widehat{CED}$.\\\n'
+            'Do đó ba điểm $A^{\\prime}, E, C$ thẳng hàng.\\\n'
+            'Xét $\\Delta EDC$ có đường thẳng $BA^{\\prime}$ cắt phần kéo dài của hai cạnh $EC, ED$ tại $A^{\\prime}, B$ và $BA^{\\prime} // CD$ (cùng vuông góc với $BD$).\\\n'
+            'Theo hệ quả định lí về hai tam giác đồng dạng, ta có $\\Delta EBA^{\\prime} \\backsim \\Delta EDC$.\\\n'
+            'Suy ra $\\dfrac{BA^{\\prime}}{CD} = \\dfrac{EB}{ED} \\Rightarrow \\dfrac{%s}{CD} = \\dfrac{%s}{%s} \\Rightarrow CD = \\dfrac{%s \\cdot %s}{%s} = %s\\text{ (m)}$.\\\n'
             'Vậy chiều cao của tòa nhà là $%s\\text{ m}$.'
             % (str_h_nguoi, str_h_nguoi, str_d_nguoi, str_d_nha, str_h_nguoi, str_d_nha, str_d_nguoi, str_h_nha, str_h_nha)
         )
