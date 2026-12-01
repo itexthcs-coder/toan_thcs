@@ -97,5 +97,5 @@ So sánh chiều cao của em nhỏ ($%s\\text{ m}$) với độ cao tia ngắm 
     content = ('\\begin{minipage}{\\textwidth} \n'
                '\\begin{ex}\n' + str(noidungcauhoi) + '\n\\loigiai{ \n' + str(loigiai) + '}\n'
                '\\end{ex}\n \\end{minipage} \n\n')
-    print(content)
+     
     return content

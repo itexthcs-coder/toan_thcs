@@ -111,5 +111,5 @@ Bảng tổng hợp độ dài các đoạn thẳng:\\
     content = ('\\begin{minipage}{\\textwidth} \n'
                '\\begin{ex}\n' + str(noidungcauhoi) + '\n\\loigiai{ \n' + str(loigiai) + '}\n'
                '\\end{ex}\n \\end{minipage} \n\n')
-    print(content)
+     
     return content

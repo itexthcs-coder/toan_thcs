@@ -95,5 +95,5 @@ Thay số vào đẳng thức trên: $AE^2 = %s \\cdot %s = %s$, suy ra $AE = \\
     content = ('\\begin{minipage}{\\textwidth} \n'
                '\\begin{ex}\n' + str(noidungcauhoi) + '\n\\loigiai{ \n' + str(loigiai) + '}\n'
                '\\end{ex}\n \\end{minipage} \n\n')
-    print(content)
+     
     return content

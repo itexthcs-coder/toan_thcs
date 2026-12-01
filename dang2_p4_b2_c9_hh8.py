@@ -91,5 +91,5 @@ Vậy $\\Delta OAM \\sim \\Delta OCN$ (c.g.c), suy ra $\\widehat{OMA} = \\wideha
     content = ('\\begin{minipage}{\\textwidth} \n'
                '\\begin{ex}\n' + str(noidungcauhoi) + '\n\\loigiai{ \n' + str(loigiai) + '}\n'
                '\\end{ex}\n \\end{minipage} \n\n')
-    print(content)
+     
     return content

@@ -96,5 +96,5 @@ Thay số: $AB^2 = %s \\cdot %s = %s$, suy ra $AB = \\sqrt{%s}\\text{ cm}$.
     content = ('\\begin{minipage}{\\textwidth} \n'
                '\\begin{ex}\n' + str(noidungcauhoi) + '\n\\loigiai{ \n' + str(loigiai) + '}\n'
                '\\end{ex}\n \\end{minipage} \n\n')
-    print(content)
+     
     return content

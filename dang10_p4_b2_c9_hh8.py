@@ -90,5 +90,5 @@ Chia cả hai vế cho $2$, ta suy ra $AB^2 + AC^2 > 2AM^2$ (điều phải ch�
     content = ('\\begin{minipage}{\\textwidth} \n'
                '\\begin{ex}\n' + str(noidungcauhoi) + '\n\\loigiai{ \n' + str(loigiai) + '}\n'
                '\\end{ex}\n \\end{minipage} \n\n')
-    print(content)
+     
     return content

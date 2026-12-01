@@ -96,5 +96,5 @@ Do đó $MN = \\dfrac{EF}{\\sqrt{2}} = \\dfrac{%s}{\\sqrt{2}} = \\dfrac{%s\\sqrt
     content = ('\\begin{minipage}{\\textwidth} \n'
                '\\begin{ex}\n' + str(noidungcauhoi) + '\n\\loigiai{ \n' + str(loigiai) + '}\n'
                '\\end{ex}\n \\end{minipage} \n\n')
-    print(content)
+     
     return content
