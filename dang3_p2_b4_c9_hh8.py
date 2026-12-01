@@ -149,7 +149,7 @@ def fmt_num(val):
     return s.replace('.', ',')
 
 
-def bt_dang3_p2_b4_c9_hh8():
+def bt_dang3_p2_b4_c9_hh8(self):
     # Dạng 3: Trường hợp đồng dạng đặc biệt (cạnh huyền - cạnh góc vuông)
     lisdang = ['1']
     dang = random.choice(lisdang)

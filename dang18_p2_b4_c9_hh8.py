@@ -149,7 +149,7 @@ def fmt_num(val):
     return s.replace('.', ',')
 
 
-def bt_dang18_p2_b4_c9_hh8():
+def bt_dang18_p2_b4_c9_hh8(self):
     # Dạng 18: Ứng dụng chiếu sáng sân khấu và tính chiều cao bóng trên tường
     lisdang = ['1']
     dang = random.choice(lisdang)

@@ -148,7 +148,7 @@ def fmt_num(val):
     return s.replace('.', ',')
 
 
-def bt_dang1_p2_b4_c9_hh8():
+def bt_dang1_p2_b4_c9_hh8(self):
     # Dạng 1: Tam giác vuông và đường thẳng vuông góc cạnh huyền (Trường hợp góc nhọn)
     lisdang = ['1']
     dang = random.choice(lisdang)

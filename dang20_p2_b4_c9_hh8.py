@@ -149,7 +149,7 @@ def fmt_num(val):
     return s.replace('.', ',')
 
 
-def bt_dang20_p2_b4_c9_hh8():
+def bt_dang20_p2_b4_c9_hh8(self):
     # Dạng 20: Ứng dụng đường trượt Zipline / cáp treo giữa hai trụ đỡ
     lisdang = ['1']
     dang = random.choice(lisdang)
