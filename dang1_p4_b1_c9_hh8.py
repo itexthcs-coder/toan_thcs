@@ -180,7 +180,7 @@ def bt_dang1_p4_b1_c9_hh8(self):
             'Lấy điểm $M$ trên cạnh $AB$ sao cho $AM = %s\\text{ cm}$, qua $M$ kẻ đường thẳng song song với $BC$ cắt $AC$ tại $N$. '
             'Tiếp tục lấy điểm $P$ trên đoạn $AM$ sao cho $AP = %s\\text{ cm}$, qua $P$ kẻ đường thẳng song song với $MN$ cắt $AN$ tại $Q$.\\\n'
             'a) Tìm tỉ số đồng dạng của $\\Delta APQ$ với $\\Delta ABC$.\\\n'
-            'b) Tính độ dài đoạn thẳng $PQ$.\\\n%s'
+            'b) Tính độ dài đoạn thẳng $PQ$.%s'
             % (AB, AC, BC, AM, AP, tikz)
         )
         

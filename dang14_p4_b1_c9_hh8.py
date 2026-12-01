@@ -168,7 +168,7 @@ def bt_dang14_p4_b1_c9_hh8(self):
             'Cho góc nhọn $xOy$. Trên tia $Ox$ lấy ba điểm $A, B, C$ theo thứ tự đó sao cho $OA = %s\\text{ cm}$, $AB = %s\\text{ cm}$, $BC = %s\\text{ cm}$. '
             'Trên tia $Oy$ lấy điểm $D$ sao cho $OD = %s\\text{ cm}$. Qua $B$ và $C$ lần lượt kẻ các đường thẳng song song với $AD$ cắt tia $Oy$ tại $E$ và $F$.\\\n'
             'a) Chứng minh $\\Delta OAD \\backsim \\Delta OBE$ và $\\Delta OBE \\backsim \\Delta OCF$.\\\n'
-            'b) Tính độ dài các đoạn thẳng $DE$ và $EF$.\\\n%s'
+            'b) Tính độ dài các đoạn thẳng $DE$ và $EF$.%s'
             % (OA, AB, BC, OD, tikz)
         )
         

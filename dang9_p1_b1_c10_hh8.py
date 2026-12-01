@@ -156,7 +156,7 @@ def bt_dang9_p1_b1_c10_hh8(self):
         ) % (a, b)
         
         noidungcauhoi = (
-            'Quan sát hình khai triển phẳng dưới đây. Khi gấp theo các cạnh của tam giác ở giữa, ta thu được hình khối nào?\\\n%s'
+            'Quan sát hình khai triển phẳng dưới đây. Khi gấp theo các cạnh của tam giác ở giữa, ta thu được hình khối nào?%s'
             % tikz_code
         )
         

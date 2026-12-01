@@ -162,7 +162,7 @@ def bt_dang16_p4_b1_c9_hh8(self):
             'sao cho $BC = %s\\text{ m}$ và $AB \\perp BC$. Trên tia đối của tia $BC$ lấy điểm $D$ sao cho $CD = %s\\text{ m}$ ($C$ nằm giữa $B$ và $D$). '
             'Từ $D$ kẻ đường thẳng vuông góc với $CD$ cắt tia $AC$ tại $E$ và đo được $DE = %s\\text{ m}$.\\\n'
             'a) Chứng minh $\\Delta CDE \\backsim \\Delta CBA$.\\\n'
-            'b) Tính chiều rộng $AB$ của khúc sông.\\\n%s'
+            'b) Tính chiều rộng $AB$ của khúc sông.%s'
             % (BC, BD, DE, tikz)
         )
         

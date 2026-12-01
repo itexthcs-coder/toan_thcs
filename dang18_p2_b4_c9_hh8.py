@@ -179,7 +179,7 @@ def bt_dang18_p2_b4_c9_hh8(self):
         )
 
         noidungcauhoi = (
-            '''Một đèn pha sân khấu đặt trên mặt đất tại điểm $O$ chiếu sáng vuông góc về phía một bức tường thẳng đứng cách đèn $OB = %s\\text{ m}$. Một diễn viên cao $AC = %s\\text{ m}$ đứng giữa đèn và tường tại vị trí $A$ cách đèn $OA = %s\\text{ m}$ (coi diễn viên đứng thẳng đứng vuông góc với mặt đất, bóng của đỉnh đầu in tại điểm $D$ trên tường).\\n%s'''
+            '''Một đèn pha sân khấu đặt trên mặt đất tại điểm $O$ chiếu sáng vuông góc về phía một bức tường thẳng đứng cách đèn $OB = %s\\text{ m}$. Một diễn viên cao $AC = %s\\text{ m}$ đứng giữa đèn và tường tại vị trí $A$ cách đèn $OA = %s\\text{ m}$ (coi diễn viên đứng thẳng đứng vuông góc với mặt đất, bóng của đỉnh đầu in tại điểm $D$ trên tường).%s'''
             % (OB, h_nguoi_str, OA, hinh_ve)
         )
 
@@ -211,7 +211,7 @@ def bt_dang18_p2_b4_c9_hh8(self):
             % (OB, OA, h_nguoi_str, h_bong_str)
         )
         loigiai_vdc_1 = (
-            '''Khi diễn viên tiến lại gần tường thêm $2\\text{ m}$, khoảng cách từ diễn viên đến đèn là $OA^{\prime} = 4 + 2 = 6\\text{ m}$. \\ Chiều cao bóng mới là $BD^{\prime} = %s \\cdot \\frac{12}{6} = %s\\text{ m}$. \\ Vậy chiều cao bóng giảm đi $%s - %s = %s\\text{ m}$.'''
+            '''Khi diễn viên tiến lại gần tường thêm $2\\text{ m}$, khoảng cách từ diễn viên đến đèn là $OA^\\prime} = 4 + 2 = 6\\text{ m}$. \\ Chiều cao bóng mới là $BD^\\prime} = %s \\cdot \\frac{12}{6} = %s\\text{ m}$. \\ Vậy chiều cao bóng giảm đi $%s - %s = %s\\text{ m}$.'''
             % (h_nguoi_str, fmt_num(h_bong_moi), h_bong_str, fmt_num(h_bong_moi), giam_str)
         )
 

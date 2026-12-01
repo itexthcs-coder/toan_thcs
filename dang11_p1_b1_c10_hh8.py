@@ -160,7 +160,7 @@ def bt_dang11_p1_b1_c10_hh8(self):
         ) % (d, a)
         
         noidungcauhoi = (
-            'Tính diện tích xung quanh của hình chóp tam giác đều $S.ABC$ (như hình vẽ), biết độ dài cạnh đáy bằng $%s\\text{ cm}$ và độ dài trung đoạn $SH = %s\\text{ cm}$.\\\n%s'
+            'Tính diện tích xung quanh của hình chóp tam giác đều $S.ABC$ (như hình vẽ), biết độ dài cạnh đáy bằng $%s\\text{ cm}$ và độ dài trung đoạn $SH = %s\\text{ cm}$.%s'
             % (a, d, tikz_code)
         )
         

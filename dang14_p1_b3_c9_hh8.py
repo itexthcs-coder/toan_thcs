@@ -172,7 +172,7 @@ def bt_dang14_p1_b3_c9_hh8(self):
         das3 = random.choice(s)
         
         noidungcauhoi = (
-            'Cho $\\Delta ABC$ cân tại $A$ có cạnh bên $AB = %s\\text{ cm}$ và cạnh đáy $BC = %s\\text{ cm}$. Độ dài đường cao $AH$ ($H \\in BC$) của $\\Delta ABC$ bằng:\\\n%s'
+            'Cho $\\Delta ABC$ cân tại $A$ có cạnh bên $AB = %s\\text{ cm}$ và cạnh đáy $BC = %s\\text{ cm}$. Độ dài đường cao $AH$ ($H \\in BC$) của $\\Delta ABC$ bằng:%s'
             % (ben, day, tikz)
         )
         

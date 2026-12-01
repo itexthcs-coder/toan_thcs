@@ -178,7 +178,7 @@ def bt_dang18_p1_b1_c10_hh8(self):
         ) % (h, a)
         
         noidungcauhoi = (
-            'Tính thể tích hình chóp tam giác đều $S.ABC$ (như hình vẽ), biết cạnh đáy bằng $%s\\text{ cm}$, chiều cao của hình chóp $SO = %s\\text{ cm}$. Cho biết $\\sqrt{%s} \\approx %s$.\\\n%s'
+            'Tính thể tích hình chóp tam giác đều $S.ABC$ (như hình vẽ), biết cạnh đáy bằng $%s\\text{ cm}$, chiều cao của hình chóp $SO = %s\\text{ cm}$. Cho biết $\\sqrt{%s} \\approx %s$.%s'
             % (a, h, can_trong, str_can, tikz_code)
         )
         

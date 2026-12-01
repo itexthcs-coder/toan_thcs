@@ -183,7 +183,7 @@ def bt_dang17_p2_b4_c9_hh8(self):
         )
 
         noidungcauhoi = (
-            '''Một chiếc cầu thang thẳng tựa vào bức tường thẳng đứng tạo thành $\\triangle ABC$ vuông tại $A$ ($A$ là chân tường, $B$ là đỉnh cầu thang trên tường, $C$ là chân cầu thang trên mặt đất). Biết chân cầu thang cách tường $AC = %s\\text{ m}$ và đỉnh cầu thang cao $AB = %s\\text{ m}$. Để tăng độ chắc chắn, người thợ lắp thêm một thanh chống thẳng đứng $MN$ ($M \\in BC$, $N \\in AC$) và một thanh giằng $NH$ vuông góc với thân cầu thang $BC$ ($H \\in BC$).\\n%s'''
+            '''Một chiếc cầu thang thẳng tựa vào bức tường thẳng đứng tạo thành $\\triangle ABC$ vuông tại $A$ ($A$ là chân tường, $B$ là đỉnh cầu thang trên tường, $C$ là chân cầu thang trên mặt đất). Biết chân cầu thang cách tường $AC = %s\\text{ m}$ và đỉnh cầu thang cao $AB = %s\\text{ m}$. Để tăng độ chắc chắn, người thợ lắp thêm một thanh chống thẳng đứng $MN$ ($M \\in BC$, $N \\in AC$) và một thanh giằng $NH$ vuông góc với thân cầu thang $BC$ ($H \\in BC$).%s'''
             % (AC, AB, hinh_ve)
         )
 

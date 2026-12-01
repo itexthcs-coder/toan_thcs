@@ -176,7 +176,7 @@ def bt_dang10_p4_b1_c9_hh8(self):
             'Trên cạnh bên $AD$ lấy điểm $M$ sao cho $\\dfrac{AM}{MD} = \\dfrac{%s}{%s}$. '
             'Qua $M$ kẻ đường thẳng song song với hai đáy cắt $BD$ tại $I$ và cắt $BC$ tại $N$.\\\n'
             'a) Chứng minh $\\Delta DMI \\backsim \\Delta DAB$ và $\\Delta BNI \\backsim \\Delta BCD$.\\\n'
-            'b) Tính độ dài đoạn thẳng $MN$.\\\n%s'
+            'b) Tính độ dài đoạn thẳng $MN$.%s'
             % (AB, CD, a, b, tikz)
         )
         

@@ -171,7 +171,7 @@ def bt_dang8_p4_b1_c9_hh8(self):
             'Cho hình bình hành $ABCD$ có $AB = %s\\text{ cm}$, $BC = %s\\text{ cm}$. '
             'Trên cạnh $AB$ lấy điểm $E$ sao cho $AE = %s\\text{ cm}$. Tia $DE$ cắt tia $CB$ tại $F$.\\\n'
             'a) Hãy liệt kê ba cặp tam giác (phân biệt) đồng dạng có trong hình và giải thích.\\\n'
-            'b) Tính độ dài đoạn thẳng $BF$.\\\n%s'
+            'b) Tính độ dài đoạn thẳng $BF$.%s'
             % (AB, BC, AE, tikz)
         )
         

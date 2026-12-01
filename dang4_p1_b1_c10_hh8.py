@@ -158,7 +158,7 @@ def bt_dang4_p1_b1_c10_hh8(self):
         ) % (trong_tam, trung_diem)
         
         noidungcauhoi = (
-            'Cho hình chóp tam giác đều $S.ABC$ có $%s$ là trọng tâm của tam giác $ABC$ và $%s$ là trung điểm của $AB$ (như hình vẽ). Đoạn thẳng nào sau đây là đường cao của hình chóp?\\\n%s'
+            'Cho hình chóp tam giác đều $S.ABC$ có $%s$ là trọng tâm của tam giác $ABC$ và $%s$ là trung điểm của $AB$ (như hình vẽ). Đoạn thẳng nào sau đây là đường cao của hình chóp?%s'
             % (trong_tam, trung_diem, tikz_code)
         )
         

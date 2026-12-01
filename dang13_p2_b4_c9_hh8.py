@@ -173,7 +173,7 @@ def bt_dang13_p2_b4_c9_hh8(self):
         )
 
         noidungcauhoi = (
-            '''Cho hình vuông $ABCD$ cạnh $a = %s\\text{ cm}$. Lấy điểm $M$ bất kì trên cạnh $BC$ ($M$ khác $B, C$). Tia $AM$ cắt đường thẳng $DC$ tại $N$. Qua $A$ kẻ đường thẳng vuông góc với $AM$, cắt đường thẳng $CD$ tại $E$.\\n%s'''
+            '''Cho hình vuông $ABCD$ cạnh $a = %s\\text{ cm}$. Lấy điểm $M$ bất kì trên cạnh $BC$ ($M$ khác $B, C$). Tia $AM$ cắt đường thẳng $DC$ tại $N$. Qua $A$ kẻ đường thẳng vuông góc với $AM$, cắt đường thẳng $CD$ tại $E$.%s'''
             % (a_val, hinh_ve)
         )
 

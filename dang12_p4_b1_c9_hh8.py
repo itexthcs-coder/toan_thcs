@@ -177,7 +177,7 @@ def bt_dang12_p4_b1_c9_hh8(self):
             'Cho $\\Delta ABC$ có $AB = %s\\text{ cm}$, $BC = %s\\text{ cm}$, $CA = %s\\text{ cm}$. '
             'Biết $\\Delta MNP \\backsim \\Delta ABC$ và cạnh nhỏ nhất của $\\Delta MNP$ có độ dài bằng cạnh lớn nhất của $\\Delta ABC$.\\\n'
             'a) Tìm tỉ số đồng dạng của $\\Delta MNP$ với $\\Delta ABC$.\\\n'
-            'b) Tính độ dài các cạnh của $\\Delta MNP$.\\\n%s'
+            'b) Tính độ dài các cạnh của $\\Delta MNP$.%s'
             % (AB, BC, CA, tikz)
         )
         

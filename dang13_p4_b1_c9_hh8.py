@@ -165,7 +165,7 @@ def bt_dang13_p4_b1_c9_hh8(self):
             'Cho $\\Delta ABC$ có trọng tâm $G$, cạnh $BC = %s\\text{ cm}$ và diện tích bằng $%s\\text{ cm}^2$. '
             'Đường thẳng đi qua $G$ và song song với $BC$ cắt $AB, AC$ lần lượt tại $E$ và $F$.\\\n'
             'a) Chứng minh $\\Delta AEF \\backsim \\Delta ABC$ và tìm tỉ số đồng dạng.\\\n'
-            'b) Tính độ dài đoạn thẳng $EF$ và diện tích $\\Delta AEF$.\\\n%s'
+            'b) Tính độ dài đoạn thẳng $EF$ và diện tích $\\Delta AEF$.%s'
             % (BC, S_ABC, tikz)
         )
         

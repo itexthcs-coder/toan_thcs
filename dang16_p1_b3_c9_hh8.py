@@ -172,7 +172,7 @@ def bt_dang16_p1_b3_c9_hh8(self):
         das3 = random.choice(s)
         
         noidungcauhoi = (
-            'Trên giấy kẻ ô vuông (cạnh mỗi ô vuông bằng $1\\text{ cm}$), lấy hai điểm $A$ và $B$ như hình vẽ. Độ dài đoạn thẳng $AB$ bằng:\\\n%s'
+            'Trên giấy kẻ ô vuông (cạnh mỗi ô vuông bằng $1\\text{ cm}$), lấy hai điểm $A$ và $B$ như hình vẽ. Độ dài đoạn thẳng $AB$ bằng:%s'
             % tikz
         )
         

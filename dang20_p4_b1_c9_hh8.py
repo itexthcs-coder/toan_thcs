@@ -166,7 +166,7 @@ def bt_dang20_p4_b1_c9_hh8(self):
             'Để xây dựng một đường dốc thoải cho xe lăn từ mặt sân lên thềm nhà cao $BC = %s\\text{ m}$, '
             'người ta thiết kế mặt cắt đường dốc là tam giác $ABC$ vuông tại $B$ có chiều dài mặt dốc $AC = %s\\text{ m}$. '
             'Tại vị trí $M$ trên mặt dốc cách chân dốc $A$ một khoảng $AM = %s\\text{ m}$, người ta dựng một cột trụ $MN$ thẳng đứng '
-            '($N \\in AB$, $MN \\perp AB$) chống đỡ mặt dốc. Tính chiều cao $MN$ của cột trụ chống đỡ đó.\\\n%s'
+            '($N \\in AB$, $MN \\perp AB$) chống đỡ mặt dốc. Tính chiều cao $MN$ của cột trụ chống đỡ đó.%s'
             % (str_h_them, AC, AM, tikz)
         )
         

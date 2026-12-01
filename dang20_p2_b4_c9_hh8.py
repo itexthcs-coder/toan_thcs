@@ -182,7 +182,7 @@ def bt_dang20_p2_b4_c9_hh8(self):
         )
 
         noidungcauhoi = (
-            '''Trong một khu du lịch sinh thái, người ta căng một sợi cáp thẳng $AB$ nối từ đỉnh $A$ của một trụ tháp cao $AD = %s\\text{ m}$ xuống đỉnh $B$ của một trụ đỡ thấp hơn cao $BE = %s\\text{ m}$. Khoảng cách theo phương ngang giữa hai chân trụ là $DE = %s\\text{ m}$. Một cabin trượt từ đỉnh $A$ xuống đến điểm $M$ được quãng đường $AM = %s\\text{ m}$ dọc theo dây cáp thì dừng lại để du khách ngắm cảnh (kẻ $BH \\perp AD$ tại $H$ và $MK \\perp AD$ tại $K$).\\n%s'''
+            '''Trong một khu du lịch sinh thái, người ta căng một sợi cáp thẳng $AB$ nối từ đỉnh $A$ của một trụ tháp cao $AD = %s\\text{ m}$ xuống đỉnh $B$ của một trụ đỡ thấp hơn cao $BE = %s\\text{ m}$. Khoảng cách theo phương ngang giữa hai chân trụ là $DE = %s\\text{ m}$. Một cabin trượt từ đỉnh $A$ xuống đến điểm $M$ được quãng đường $AM = %s\\text{ m}$ dọc theo dây cáp thì dừng lại để du khách ngắm cảnh (kẻ $BH \\perp AD$ tại $H$ và $MK \\perp AD$ tại $K$).%s'''
             % (h_cao, h_thap, ngang, da_truot, hinh_ve)
         )
 

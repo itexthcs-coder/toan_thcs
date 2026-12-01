@@ -176,7 +176,7 @@ def bt_dang14_p2_b4_c9_hh8(self):
         )
 
         noidungcauhoi = (
-            '''Cho $\\triangle ABC$ vuông tại $A$ ($AB < AC$), đường cao $AH$. Gọi $I$ là trung điểm của $AH$. Đường thẳng qua $B$ vuông góc với $BI$ cắt tia $AH$ tại $K$.\\n%s'''
+            '''Cho $\\triangle ABC$ vuông tại $A$ ($AB < AC$), đường cao $AH$. Gọi $I$ là trung điểm của $AH$. Đường thẳng qua $B$ vuông góc với $BI$ cắt tia $AH$ tại $K$.%s'''
             % hinh_ve
         )
 

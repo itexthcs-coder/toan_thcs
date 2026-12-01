@@ -165,7 +165,7 @@ def bt_dang5_p4_b1_c9_hh8(self):
             'Cho $\\Delta ABC$ có $AB = %s\\text{ cm}$, $AC = %s\\text{ cm}$. Tia phân giác của góc $A$ cắt $BC$ tại $D$. '
             'Qua $D$ kẻ đường thẳng song song với $AB$ cắt $AC$ tại $E$.\\\n'
             'a) Chứng minh $\\Delta CDE \\backsim \\Delta CBA$.\\\n'
-            'b) Tính độ dài đoạn thẳng $AE$.\\\n%s'
+            'b) Tính độ dài đoạn thẳng $AE$.%s'
             % (AB, AC, tikz)
         )
         

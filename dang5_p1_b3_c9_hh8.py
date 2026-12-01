@@ -173,7 +173,7 @@ def bt_dang5_p1_b3_c9_hh8(self):
         das3 = random.choice(s)
         
         noidungcauhoi = (
-            'Một tam giác vuông $ABC$ vuông tại $A$ có độ dài hai cạnh góc vuông lần lượt là $AB = %s\\text{ cm}$ và $AC = %s\\text{ cm}$. Độ dài cạnh huyền $BC$ của tam giác vuông đó là:\\\n%s'
+            'Một tam giác vuông $ABC$ vuông tại $A$ có độ dài hai cạnh góc vuông lần lượt là $AB = %s\\text{ cm}$ và $AC = %s\\text{ cm}$. Độ dài cạnh huyền $BC$ của tam giác vuông đó là:%s'
             % (a, b, tikz)
         )
         

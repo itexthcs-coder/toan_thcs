@@ -171,7 +171,7 @@ def bt_dang8_p2_b4_c9_hh8(self):
         )
 
         noidungcauhoi = (
-            '''Cho $\\triangle ABC$ nhọn có hai đường cao $BD$ và $CE$ cắt nhau tại $H$ ($D \\in AC$, $E \\in AB$).\\n%s'''
+            '''Cho $\\triangle ABC$ nhọn có hai đường cao $BD$ và $CE$ cắt nhau tại $H$ ($D \\in AC$, $E \\in AB$).%s'''
             % hinh_ve
         )
 

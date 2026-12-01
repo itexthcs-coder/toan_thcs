@@ -178,7 +178,7 @@ def bt_dang7_p1_b3_c9_hh8(self):
         das3 = random.choice(s)
         
         noidungcauhoi = (
-            'Từ điểm $A$ nằm ngoài đường thẳng $d$, kẻ đường vuông góc $AH$ và hai đường xiên $AB, AC$ tới đường thẳng $d$ ($H, B, C \\in d$). Biết $%s$, khẳng định nào sau đây đúng?\\\n%s'
+            'Từ điểm $A$ nằm ngoài đường thẳng $d$, kẻ đường vuông góc $AH$ và hai đường xiên $AB, AC$ tới đường thẳng $d$ ($H, B, C \\in d$). Biết $%s$, khẳng định nào sau đây đúng?%s'
             % (gt_text, tikz)
         )
         

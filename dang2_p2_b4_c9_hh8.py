@@ -180,7 +180,7 @@ def bt_dang2_p2_b4_c9_hh8(self):
         )
 
         noidungcauhoi = (
-            '''Cho hai tam giác vuông $\\triangle MNP$ (vuông tại $M$) và $\\triangle DEF$ (vuông tại $D$) có kích thước các cạnh góc vuông được cho trong bảng sau:\\n%s'''
+            '''Cho hai tam giác vuông $\\triangle MNP$ (vuông tại $M$) và $\\triangle DEF$ (vuông tại $D$) có kích thước các cạnh góc vuông được cho trong bảng sau:%s'''
             % tabular_info
         )
 

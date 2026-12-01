@@ -171,7 +171,7 @@ def bt_dang13_p1_b3_c9_hh8(self):
         das3 = random.choice(s)
         
         noidungcauhoi = (
-            'Cho hình chữ nhật $ABCD$ có chiều rộng $AB = %s\\text{ cm}$ và chiều dài $BC = %s\\text{ cm}$. Độ dài đường chéo $AC$ của hình chữ nhật đó là:\\\n%s'
+            'Cho hình chữ nhật $ABCD$ có chiều rộng $AB = %s\\text{ cm}$ và chiều dài $BC = %s\\text{ cm}$. Độ dài đường chéo $AC$ của hình chữ nhật đó là:%s'
             % (rong, dai, tikz)
         )
         

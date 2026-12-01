@@ -169,7 +169,7 @@ def bt_dang12_p2_b4_c9_hh8(self):
         )
 
         noidungcauhoi = (
-            '''Cho $\\triangle ABC \\backsim \\triangle DEF$ theo tỉ số đồng dạng $k = %s$. Gọi $AH$ và $DK$ lần lượt là các đường cao tương ứng của $\\triangle ABC$ và $\\triangle DEF$ (như bảng tóm tắt dưới đây).\\n%s'''
+            '''Cho $\\triangle ABC \\backsim \\triangle DEF$ theo tỉ số đồng dạng $k = %s$. Gọi $AH$ và $DK$ lần lượt là các đường cao tương ứng của $\\triangle ABC$ và $\\triangle DEF$ (như bảng tóm tắt dưới đây).%s'''
             % (k_str, tabular_info)
         )
 

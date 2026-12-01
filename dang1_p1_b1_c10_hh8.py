@@ -162,7 +162,7 @@ def bt_dang1_p1_b1_c10_hh8(self):
         ) % (d1, d2, d3, dinh)
         
         noidungcauhoi = (
-            'Cho hình chóp tam giác đều $%s$ (như hình vẽ). Mặt đáy $%s$ của hình chóp đó là hình gì?\\\n%s'
+            'Cho hình chóp tam giác đều $%s$ (như hình vẽ). Mặt đáy $%s$ của hình chóp đó là hình gì?%s'
             % (ten_chop, ten_day, tikz_code)
         )
         

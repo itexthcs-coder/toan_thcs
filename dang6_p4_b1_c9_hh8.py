@@ -162,7 +162,7 @@ def bt_dang6_p4_b1_c9_hh8(self):
             'Cho $\\Delta ABC$ có diện tích bằng $%s\\text{ cm}^2$. Trên cạnh $AB$ lấy điểm $M$ sao cho $BM = \\dfrac{%s}{%s}AB$. '
             'Qua $M$ kẻ đường thẳng song song với $BC$ cắt $AC$ tại $N$.\\\n'
             'a) Chứng minh $\\Delta AMN \\backsim \\Delta ABC$ và tìm tỉ số đồng dạng.\\\n'
-            'b) Tính diện tích tứ giác $BMNC$.\\\n%s'
+            'b) Tính diện tích tứ giác $BMNC$.%s'
             % (S_ABC, bm_num, q, tikz)
         )
         

@@ -158,7 +158,7 @@ def bt_dang5_p1_b1_c10_hh8(self):
         ) % (trong_tam, trung_diem)
         
         noidungcauhoi = (
-            'Cho hình chóp tam giác đều $S.ABC$ có $%s$ là trọng tâm tam giác $ABC$ và $S%s \\perp AB$ tại $%s$ (như hình vẽ). Đoạn thẳng $S%s$ được gọi là gì của hình chóp?\\\n%s'
+            'Cho hình chóp tam giác đều $S.ABC$ có $%s$ là trọng tâm tam giác $ABC$ và $S%s \\perp AB$ tại $%s$ (như hình vẽ). Đoạn thẳng $S%s$ được gọi là gì của hình chóp?%s'
             % (trong_tam, trung_diem, trung_diem, trung_diem, tikz_code)
         )
         

@@ -173,7 +173,7 @@ def bt_dang6_p1_b3_c9_hh8(self):
         das3 = random.choice(s)
         
         noidungcauhoi = (
-            'Cho $\\Delta ABC$ vuông tại $B$ có cạnh huyền $AC = %s\\text{ cm}$ và cạnh góc vuông $BC = %s\\text{ cm}$. Độ dài cạnh $AB$ bằng:\\\n%s'
+            'Cho $\\Delta ABC$ vuông tại $B$ có cạnh huyền $AC = %s\\text{ cm}$ và cạnh góc vuông $BC = %s\\text{ cm}$. Độ dài cạnh $AB$ bằng:%s'
             % (c, b, tikz)
         )
         

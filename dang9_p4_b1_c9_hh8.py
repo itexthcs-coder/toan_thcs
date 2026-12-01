@@ -170,7 +170,7 @@ def bt_dang9_p4_b1_c9_hh8(self):
             'Cho $\\Delta ABC$ có $BC = %s\\text{ cm}$. Từ một điểm $O$ nằm trong tam giác kẻ các đường thẳng song song với $BC$, $AC$, $AB$ '
             'lần lượt cắt $AB, AC$ tại $M, N$; cắt $BA, BC$ tại $P, Q$; cắt $CA, CB$ tại $E, F$.\\\n'
             'a) Chứng minh rằng tổng tỉ số đồng dạng của ba tam giác $\\Delta AMN$, $\\Delta PBQ$, $\\Delta EFC$ với $\\Delta ABC$ luôn bằng $2$.\\\n'
-            'b) Biết $MN = %s\\text{ cm}$ và $BQ = %s\\text{ cm}$, hãy tính độ dài đoạn thẳng $FC$.\\\n%s'
+            'b) Biết $MN = %s\\text{ cm}$ và $BQ = %s\\text{ cm}$, hãy tính độ dài đoạn thẳng $FC$.%s'
             % (BC, d1, d2, tikz)
         )
         

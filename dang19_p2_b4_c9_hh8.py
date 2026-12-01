@@ -183,7 +183,7 @@ def bt_dang19_p2_b4_c9_hh8(self):
         )
 
         noidungcauhoi = (
-            '''Một máy chiếu đặt cách màn chiếu $%s\\text{ m}$ thì cho khung hình chữ nhật có chiều rộng $%s\\text{ m}$ và chiều cao $%s\\text{ m}$. Khi di chuyển máy chiếu lùi ra xa màn chiếu thêm $%s\\text{ m}$ (tia sáng biên tạo với trục máy chiếu các góc không đổi), khung hình mới vẫn giữ nguyên tỉ lệ chữ nhật ban đầu.\\n%s'''
+            '''Một máy chiếu đặt cách màn chiếu $%s\\text{ m}$ thì cho khung hình chữ nhật có chiều rộng $%s\\text{ m}$ và chiều cao $%s\\text{ m}$. Khi di chuyển máy chiếu lùi ra xa màn chiếu thêm $%s\\text{ m}$ (tia sáng biên tạo với trục máy chiếu các góc không đổi), khung hình mới vẫn giữ nguyên tỉ lệ chữ nhật ban đầu.%s'''
             % (d1_str, w1_str, h1_str, d_them_str, tabular_info)
         )
 

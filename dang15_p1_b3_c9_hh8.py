@@ -173,7 +173,7 @@ def bt_dang15_p1_b3_c9_hh8(self):
         das3 = random.choice(s)
         
         noidungcauhoi = (
-            'Chiều cao của một tam giác đều $ABC$ có cạnh bằng $%s\\text{ cm}$ là:\\\n%s'
+            'Chiều cao của một tam giác đều $ABC$ có cạnh bằng $%s\\text{ cm}$ là:%s'
             % (a, tikz)
         )
         

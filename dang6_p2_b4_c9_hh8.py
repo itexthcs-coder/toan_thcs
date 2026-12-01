@@ -175,7 +175,7 @@ def bt_dang6_p2_b4_c9_hh8(self):
         )
 
         noidungcauhoi = (
-            '''Cho $\\triangle ABC$ vuông tại $A$ có $AB = %s\\text{ cm}$, $AC = %s\\text{ cm}$. Tia phân giác của góc $B$ cắt cạnh $AC$ tại $D$. Từ $D$ kẻ $DE \\perp BC$ tại $E$.\\n%s'''
+            '''Cho $\\triangle ABC$ vuông tại $A$ có $AB = %s\\text{ cm}$, $AC = %s\\text{ cm}$. Tia phân giác của góc $B$ cắt cạnh $AC$ tại $D$. Từ $D$ kẻ $DE \\perp BC$ tại $E$.%s'''
             % (AB, AC, hinh_ve)
         )
 

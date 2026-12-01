@@ -184,7 +184,7 @@ def bt_dang1_p2_b4_c9_hh8(self):
         )
 
         noidungcauhoi = (
-            '''Cho $\\triangle ABC$ vuông tại $A$ có $AB = %s\\text{ cm}$, $AC = %s\\text{ cm}$. Trên cạnh $BC$ lấy điểm $M$ sao cho $BM = %s\\text{ cm}$. Qua $M$ kẻ đường thẳng vuông góc với $BC$, cắt cạnh $AC$ tại $N$.\\n%s'''
+            '''Cho $\\triangle ABC$ vuông tại $A$ có $AB = %s\\text{ cm}$, $AC = %s\\text{ cm}$. Trên cạnh $BC$ lấy điểm $M$ sao cho $BM = %s\\text{ cm}$. Qua $M$ kẻ đường thẳng vuông góc với $BC$, cắt cạnh $AC$ tại $N$.%s'''
             % (AB, AC, BM, hinh_ve)
         )
 

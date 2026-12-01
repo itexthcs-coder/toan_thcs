@@ -178,7 +178,7 @@ def bt_dang9_p2_b4_c9_hh8(self):
         )
 
         noidungcauhoi = (
-            '''Cho $\\triangle ABC$ vuông tại $A$ có $AB = %s\\text{ cm}$, $AC = %s\\text{ cm}$. Đường trung trực của cạnh huyền $BC$ cắt $BC$ tại $M$ và cắt $AC$ tại $N$.\\n%s'''
+            '''Cho $\\triangle ABC$ vuông tại $A$ có $AB = %s\\text{ cm}$, $AC = %s\\text{ cm}$. Đường trung trực của cạnh huyền $BC$ cắt $BC$ tại $M$ và cắt $AC$ tại $N$.%s'''
             % (AB, AC, hinh_ve)
         )
 

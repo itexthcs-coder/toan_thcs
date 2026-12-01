@@ -171,7 +171,7 @@ def bt_dang17_p4_b1_c9_hh8(self):
             'Bạn đặt một chiếc gương phẳng nhỏ nằm ngửa trên mặt đất tại điểm $E$ cách chân tòa nhà $ED = %s\\text{ m}$, '
             'sau đó lùi lại phía sau cách gương $EB = %s\\text{ m}$ ($B, E, D$ thẳng hàng) thì nhìn thấy đỉnh $C$ của tòa nhà nằm chính giữa tâm gương. '
             'Biết rằng góc tới bằng góc phản xạ nên $\\widehat{AEB} = \\widehat{CED}$ và $AB \\perp BD$, $CD \\perp BD$. '
-            'Hãy tính chiều cao $CD$ của tòa nhà.\\\n%s'
+            'Hãy tính chiều cao $CD$ của tòa nhà.%s'
             % (str_h_nguoi, str_d_nha, str_d_nguoi, tikz)
         )
         

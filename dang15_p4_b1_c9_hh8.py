@@ -156,7 +156,7 @@ def bt_dang15_p4_b1_c9_hh8(self):
             'Cho $\\Delta ABC$ cân tại $A$ có $\\widehat{A} = 36^\\circ$, $BC = %s\\text{ cm}$. '
             'Tia phân giác của $\\widehat{ABC}$ cắt cạnh $AC$ tại $D$.\\\n'
             'a) Chứng minh $\\Delta BCD \\backsim \\Delta ABC$.\\\n'
-            'b) Tính độ dài cạnh bên $AB$.\\\n%s'
+            'b) Tính độ dài cạnh bên $AB$.%s'
             % (BC, tikz)
         )
         

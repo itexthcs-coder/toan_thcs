@@ -175,7 +175,7 @@ def bt_dang8_p1_b3_c9_hh8(self):
         das3 = random.choice(s)
         
         noidungcauhoi = (
-            'Cho $\\Delta %s$ vuông tại $%s$, đường cao $%s$ ($%s \\in %s$). Đẳng thức nào sau đây đúng?\\\n%s'
+            'Cho $\\Delta %s$ vuông tại $%s$, đường cao $%s$ ($%s \\in %s$). Đẳng thức nào sau đây đúng?%s'
             % (tamgiac, v, dc, h_pt, huyen, tikz)
         )
         

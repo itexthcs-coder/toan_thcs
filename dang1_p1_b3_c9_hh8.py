@@ -180,7 +180,7 @@ def bt_dang1_p1_b3_c9_hh8(self):
         s.remove(das2)
         das3 = random.choice(s)
         
-        noidungcauhoi = ('Cho $\\Delta %s$ vuông tại $%s$. Hệ thức nào sau đây là đúng?\\\n%s' % (tamgiac, v, tikz))
+        noidungcauhoi = ('Cho $\\Delta %s$ vuông tại $%s$. Hệ thức nào sau đây là đúng?%s' % (tamgiac, v, tikz))
         
         da_d = ('\\True ' + str(da))
         da_s1 = str(das1)

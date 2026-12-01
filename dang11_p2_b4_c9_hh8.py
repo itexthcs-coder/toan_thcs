@@ -176,7 +176,7 @@ def bt_dang11_p2_b4_c9_hh8(self):
         )
 
         noidungcauhoi = (
-            '''Cho $\\triangle ABC$ vuông tại $A$ có $AB = %s\\text{ cm}$, $AC = %s\\text{ cm}$, đường trung tuyến $AM$. Kẻ $MD \\perp AB$ tại $D$ và $ME \\perp AC$ tại $E$.\\n%s'''
+            '''Cho $\\triangle ABC$ vuông tại $A$ có $AB = %s\\text{ cm}$, $AC = %s\\text{ cm}$, đường trung tuyến $AM$. Kẻ $MD \\perp AB$ tại $D$ và $ME \\perp AC$ tại $E$.%s'''
             % (AB, AC, hinh_ve)
         )
 

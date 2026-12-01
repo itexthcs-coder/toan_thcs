@@ -162,7 +162,7 @@ def bt_dang17_p1_b1_c10_hh8(self):
         ) % (b, nua_day)
         
         noidungcauhoi = (
-            'Tính diện tích xung quanh của hình chóp tam giác đều $S.MNP$ (như hình vẽ), biết $I$ là trung điểm của $MP$, $IP = %s\\text{ cm}$ và cạnh bên $SP = %s\\text{ cm}$.\\\n%s'
+            'Tính diện tích xung quanh của hình chóp tam giác đều $S.MNP$ (như hình vẽ), biết $I$ là trung điểm của $MP$, $IP = %s\\text{ cm}$ và cạnh bên $SP = %s\\text{ cm}$.%s'
             % (nua_day, b, tikz_code)
         )
         

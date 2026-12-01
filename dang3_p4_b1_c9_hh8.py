@@ -171,7 +171,7 @@ def bt_dang3_p4_b1_c9_hh8(self):
         noidungcauhoi = (
             'Cho $\\Delta MNP \\backsim \\Delta DEF$ theo tỉ số đồng dạng $k = \\dfrac{%s}{%s}$. '
             'Biết rằng $DF - MP = %s\\text{ cm}$ và $DE + MN = %s\\text{ cm}$. '
-            'Tính độ dài các cạnh $MP$, $DF$, $MN$, $DE$.\\\n%s'
+            'Tính độ dài các cạnh $MP$, $DF$, $MN$, $DE$.%s'
             % (p, q, hieu, tong, tikz)
         )
         

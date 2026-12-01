@@ -167,7 +167,7 @@ def bt_dang19_p4_b1_c9_hh8(self):
             'Một đèn chiếu sân khấu đặt tại vị trí $S$ trên trần nhà cao $SH = %s\\text{ m}$ chiếu một chùm sáng đối xứng xuống mặt sàn phẳng '
             'tạo thành một vùng sáng có đường kính $AB = %s\\text{ m}$ ($H$ là trung điểm của $AB$ và $SH \\perp AB$). '
             'Nếu đặt một tấm phông chắn sáng $MN$ nằm ngang song song với mặt sàn ($M \\in SA$, $N \\in SB$) ở độ cao $KH = %s\\text{ m}$ so với mặt sàn '
-            '($K$ là giao điểm của $SH$ và $MN$) thì đường kính $MN$ của vùng sáng in trên tấm phông đó bằng bao nhiêu mét?\\\n%s'
+            '($K$ là giao điểm của $SH$ và $MN$) thì đường kính $MN$ của vùng sáng in trên tấm phông đó bằng bao nhiêu mét?%s'
             % (H, d_san, h_phong, tikz)
         )
         

@@ -172,15 +172,15 @@ def bt_dang3_p2_b4_c9_hh8(self):
             '\\fill (A) circle (1pt) node[below left] {$A$};\n'
             '\\fill (B) circle (1pt) node[above left] {$B$};\n'
             '\\fill (C) circle (1pt) node[below right] {$C$};\n'
-            '\\fill (A1) circle (1pt) node[below left] {$A^{\prime}$};\n'
-            '\\fill (B1) circle (1pt) node[above left] {$B^{\prime}$};\n'
-            '\\fill (C1) circle (1pt) node[below right] {$C^{\prime}$};\n'
+            '\\fill (A1) circle (1pt) node[below left] {$A^\\prime}$};\n'
+            '\\fill (B1) circle (1pt) node[above left] {$B^\\prime}$};\n'
+            '\\fill (C1) circle (1pt) node[below right] {$C^\\prime}$};\n'
             '\\end{tikzpicture}\n'
             '\\end{center}'
         )
 
         noidungcauhoi = (
-            '''Cho $\\triangle ABC$ vuông tại $A$ có $AB = %s\\text{ cm}$, $BC = %s\\text{ cm}$ và $\\triangle A^{\prime}B^{\prime}C^{\prime}$ vuông tại $A^{\prime}$ có $A^{\prime}C^{\prime} = %s\\text{ cm}$, $B^{\prime}C^{\prime} = %s\\text{ cm}$.\\n%s'''
+            '''Cho $\\triangle ABC$ vuông tại $A$ có $AB = %s\\text{ cm}$, $BC = %s\\text{ cm}$ và $\\triangle A^\\prime}B^\\prime}C^\\prime}$ vuông tại $A^\\prime}$ có $A^\\prime}C^\\prime} = %s\\text{ cm}$, $B^\\prime}C^\\prime} = %s\\text{ cm}$.%s'''
             % (AB, BC, AC1, BC1, hinh_ve)
         )
 
@@ -188,16 +188,16 @@ def bt_dang3_p2_b4_c9_hh8(self):
         nb_da_1_s = 'Độ dài cạnh $AC$ bằng $%s\\text{ cm}$' % (AC + 1)
         list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
 
-        th_da_1_d = '\\True $\\triangle A^{\prime}B^{\prime}C^{\prime} \\backsim \\triangle ABC$ theo trường hợp cạnh huyền – cạnh góc vuông'
-        th_da_1_s = '$\\triangle A^{\prime}B^{\prime}C^{\prime}$ không đồng dạng với $\\triangle ABC$'
+        th_da_1_d = '\\True $\\triangle A^\\prime}B^\\prime}C^\\prime} \\backsim \\triangle ABC$ theo trường hợp cạnh huyền – cạnh góc vuông'
+        th_da_1_s = '$\\triangle A^\\prime}B^\\prime}C^\\prime}$ không đồng dạng với $\\triangle ABC$'
         list_th_da_1 = [th_da_1_d, th_da_1_s]
 
-        vd_da_1_d = '\\True $\\widehat{B} = \\widehat{B^{\prime}}$'
-        vd_da_1_s = '$\\widehat{B} + \\widehat{B^{\prime}} = 90^\\circ$'
+        vd_da_1_d = '\\True $\\widehat{B} = \\widehat{B^\\prime}}$'
+        vd_da_1_s = '$\\widehat{B} + \\widehat{B^\\prime}} = 90^\\circ$'
         list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
 
-        vdc_da_1_d = '\\True Diện tích $\\triangle A^{\prime}B^{\prime}C^{\prime}$ gấp $%s$ lần diện tích $\\triangle ABC$' % k_sq
-        vdc_da_1_s = 'Diện tích $\\triangle A^{\prime}B^{\prime}C^{\prime}$ gấp $%s$ lần diện tích $\\triangle ABC$' % k
+        vdc_da_1_d = '\\True Diện tích $\\triangle A^\\prime}B^\\prime}C^\\prime}$ gấp $%s$ lần diện tích $\\triangle ABC$' % k_sq
+        vdc_da_1_s = 'Diện tích $\\triangle A^\\prime}B^\\prime}C^\\prime}$ gấp $%s$ lần diện tích $\\triangle ABC$' % k
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
 
         loigiai_nb_1 = (
@@ -205,14 +205,14 @@ def bt_dang3_p2_b4_c9_hh8(self):
             % (BC, AB, BC**2, AB**2, AC**2, AC)
         )
         loigiai_th_1 = (
-            '''Xét hai tam giác vuông $\\triangle A^{\prime}B^{\prime}C^{\prime}$ (vuông tại $A^{\prime}$) và $\\triangle ABC$ (vuông tại $A$), ta có: \\ $\\frac{A^{\prime}C^{\prime}}{AC} = \\frac{%s}{%s} = %s$ và $\\frac{B^{\prime}C^{\prime}}{BC} = \\frac{%s}{%s} = %s$. \\ Suy ra $\\frac{A^{\prime}C^{\prime}}{AC} = \\frac{B^{\prime}C^{\prime}}{BC} = %s$, nên $\\triangle A^{\prime}B^{\prime}C^{\prime} \\backsim \\triangle ABC$ (cạnh huyền – cạnh góc vuông).'''
+            '''Xét hai tam giác vuông $\\triangle A^\\prime}B^\\prime}C^\\prime}$ (vuông tại $A^\\prime}$) và $\\triangle ABC$ (vuông tại $A$), ta có: \\ $\\frac{A^\\prime}C^\\prime}}{AC} = \\frac{%s}{%s} = %s$ và $\\frac{B^\\prime}C^\\prime}}{BC} = \\frac{%s}{%s} = %s$. \\ Suy ra $\\frac{A^\\prime}C^\\prime}}{AC} = \\frac{B^\\prime}C^\\prime}}{BC} = %s$, nên $\\triangle A^\\prime}B^\\prime}C^\\prime} \\backsim \\triangle ABC$ (cạnh huyền – cạnh góc vuông).'''
             % (AC1, AC, k, BC1, BC, k, k)
         )
         loigiai_vd_1 = (
-            '''Vì $\\triangle A^{\prime}B^{\prime}C^{\prime} \\backsim \\triangle ABC$ nên hai góc nhọn tương ứng bằng nhau: $\\widehat{B^{\prime}} = \\widehat{B}$.'''
+            '''Vì $\\triangle A^\\prime}B^\\prime}C^\\prime} \\backsim \\triangle ABC$ nên hai góc nhọn tương ứng bằng nhau: $\\widehat{B^\\prime}} = \\widehat{B}$.'''
         )
         loigiai_vdc_1 = (
-            '''Vì $\\triangle A^{\prime}B^{\prime}C^{\prime} \\backsim \\triangle ABC$ theo tỉ số đồng dạng $k = %s$ nên tỉ số diện tích bằng $k^2 = %s^2 = %s$. \\ Vậy diện tích $\\triangle A^{\prime}B^{\prime}C^{\prime}$ gấp $%s$ lần diện tích $\\triangle ABC$.'''
+            '''Vì $\\triangle A^\\prime}B^\\prime}C^\\prime} \\backsim \\triangle ABC$ theo tỉ số đồng dạng $k = %s$ nên tỉ số diện tích bằng $k^2 = %s^2 = %s$. \\ Vậy diện tích $\\triangle A^\\prime}B^\\prime}C^\\prime}$ gấp $%s$ lần diện tích $\\triangle ABC$.'''
             % (k, k, k_sq, k_sq)
         )
 

@@ -177,7 +177,7 @@ def bt_dang10_p2_b4_c9_hh8(self):
         )
 
         noidungcauhoi = (
-            '''Cho $\\triangle ABC$ cân tại $A$ có cạnh đáy $BC = %s\\text{ cm}$, đường cao $AH = %s\\text{ cm}$. Kẻ đường cao $BK$ vuông góc với cạnh bên $AC$ tại $K$.\\n%s'''
+            '''Cho $\\triangle ABC$ cân tại $A$ có cạnh đáy $BC = %s\\text{ cm}$, đường cao $AH = %s\\text{ cm}$. Kẻ đường cao $BK$ vuông góc với cạnh bên $AC$ tại $K$.%s'''
             % (BC, AH, hinh_ve)
         )
 

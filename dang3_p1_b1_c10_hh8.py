@@ -150,7 +150,7 @@ def bt_dang3_p1_b1_c10_hh8(self):
     )
     
     if dang == '1':
-        noidungcauhoi = 'Một hình chóp tam giác đều có tất cả bao nhiêu mặt (bao gồm cả mặt đáy và các mặt bên)?\\\n%s' % tikz_code
+        noidungcauhoi = 'Một hình chóp tam giác đều có tất cả bao nhiêu mặt (bao gồm cả mặt đáy và các mặt bên)?%s' % tikz_code
         da = '$4$ mặt'
         s = ['$3$ mặt', '$5$ mặt', '$6$ mặt']
         loigiai = (
@@ -158,7 +158,7 @@ def bt_dang3_p1_b1_c10_hh8(self):
             'Vậy hình chóp tam giác đều có tất cả $1 + 3 = 4$ mặt.'
         )
     elif dang == '2':
-        noidungcauhoi = 'Một hình chóp tam giác đều có tất cả bao nhiêu cạnh (bao gồm cả cạnh đáy và cạnh bên)?\\\n%s' % tikz_code
+        noidungcauhoi = 'Một hình chóp tam giác đều có tất cả bao nhiêu cạnh (bao gồm cả cạnh đáy và cạnh bên)?%s' % tikz_code
         da = '$6$ cạnh'
         s = ['$3$ cạnh', '$4$ cạnh', '$8$ cạnh']
         loigiai = (
@@ -166,7 +166,7 @@ def bt_dang3_p1_b1_c10_hh8(self):
             'Vậy hình chóp tam giác đều có tất cả $3 + 3 = 6$ cạnh.'
         )
     else:
-        noidungcauhoi = 'Một hình chóp tam giác đều có tất cả bao nhiêu đỉnh?\\\n%s' % tikz_code
+        noidungcauhoi = 'Một hình chóp tam giác đều có tất cả bao nhiêu đỉnh?%s' % tikz_code
         da = '$4$ đỉnh'
         s = ['$3$ đỉnh', '$5$ đỉnh', '$6$ đỉnh']
         loigiai = (

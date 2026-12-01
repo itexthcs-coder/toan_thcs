@@ -173,7 +173,7 @@ def bt_dang4_p2_b4_c9_hh8(self):
         )
 
         noidungcauhoi = (
-            '''Cho $\\triangle ABC$ vuông tại $A$, đường cao $AH$ ($H \\in BC$). Biết $BH = %s\\text{ cm}$ và $CH = %s\\text{ cm}$.\\n%s'''
+            '''Cho $\\triangle ABC$ vuông tại $A$, đường cao $AH$ ($H \\in BC$). Biết $BH = %s\\text{ cm}$ và $CH = %s\\text{ cm}$.%s'''
             % (BH, CH, hinh_ve)
         )
 

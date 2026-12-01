@@ -183,7 +183,7 @@ def bt_dang16_p2_b4_c9_hh8(self):
         )
 
         noidungcauhoi = (
-            '''Để đo chiều cao $AB$ của một tòa chung cư, bạn Minh đặt một chiếc gương phẳng nằm ngửa trên mặt đất tại điểm $M$ cách chân tòa nhà $BM = %s\\text{ m}$. Minh lùi ra xa gương theo phương thẳng hàng với chân tòa nhà đến điểm $C$ cách gương $CM = %s\\text{ m}$ thì nhìn thấy đỉnh $A$ của tòa nhà qua gương. Biết khoảng cách từ mặt đất đến mắt bạn Minh là $CD = %s\\text{ m}$ và theo định luật phản xạ ánh sáng thì góc tới bằng góc phản xạ ($\\widehat{AMB} = \\widehat{DMC}$).\\n%s'''
+            '''Để đo chiều cao $AB$ của một tòa chung cư, bạn Minh đặt một chiếc gương phẳng nằm ngửa trên mặt đất tại điểm $M$ cách chân tòa nhà $BM = %s\\text{ m}$. Minh lùi ra xa gương theo phương thẳng hàng với chân tòa nhà đến điểm $C$ cách gương $CM = %s\\text{ m}$ thì nhìn thấy đỉnh $A$ của tòa nhà qua gương. Biết khoảng cách từ mặt đất đến mắt bạn Minh là $CD = %s\\text{ m}$ và theo định luật phản xạ ánh sáng thì góc tới bằng góc phản xạ ($\\widehat{AMB} = \\widehat{DMC}$).%s'''
             % (BM_str, CM_str, CD_str, hinh_ve)
         )
 

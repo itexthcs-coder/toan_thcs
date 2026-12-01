@@ -169,7 +169,7 @@ def bt_dang4_p4_b1_c9_hh8(self):
             'Cho hình thang $ABCD$ ($AB // CD$) có $AB = %s\\text{ cm}$, $CD = %s\\text{ cm}$. '
             'Hai đường chéo $AC$ và $BD$ cắt nhau tại $O$. Biết $OA + OC = %s\\text{ cm}$.\\\n'
             'a) Chứng minh $\\Delta OAB \\backsim \\Delta OCD$.\\\n'
-            'b) Tính độ dài các đoạn thẳng $OA$ và $OC$.\\\n%s'
+            'b) Tính độ dài các đoạn thẳng $OA$ và $OC$.%s'
             % (AB, CD, tong_AC, tikz)
         )
         

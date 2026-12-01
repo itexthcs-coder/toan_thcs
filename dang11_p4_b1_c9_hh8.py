@@ -172,7 +172,7 @@ def bt_dang11_p4_b1_c9_hh8(self):
             'Cho $\\Delta ABC \\backsim \\Delta A^{\\prime}B^{\\prime}C^{\\prime}$ theo tỉ số đồng dạng $k = \\dfrac{%s}{%s}$. '
             'Biết $\\Delta A^{\\prime}B^{\\prime}C^{\\prime}$ vuông tại $A^{\\prime}$, có $A^{\\prime}B^{\\prime} = %s\\text{ cm}$ và diện tích bằng $%s\\text{ cm}^2$.\\\n'
             'a) Chứng minh $\\Delta ABC$ là tam giác vuông cân.\\\n'
-            'b) Tính độ dài cạnh $AB$ và cạnh huyền $BC$.\\\n%s'
+            'b) Tính độ dài cạnh $AB$ và cạnh huyền $BC$.%s'
             % (p, q, A1B1, str_S1, tikz)
         )
         

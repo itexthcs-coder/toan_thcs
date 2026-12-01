@@ -176,7 +176,7 @@ def bt_dang5_p2_b4_c9_hh8(self):
         )
 
         noidungcauhoi = (
-            '''Cho hình thang vuông $ABCD$ ($\\widehat{A} = \\widehat{D} = 90^\\circ$) có đáy nhỏ $AB = %s\\text{ cm}$, đáy lớn $CD = %s\\text{ cm}$ và hai đường chéo $AC$, $BD$ vuông góc với nhau tại $O$.\\n%s'''
+            '''Cho hình thang vuông $ABCD$ ($\\widehat{A} = \\widehat{D} = 90^\\circ$) có đáy nhỏ $AB = %s\\text{ cm}$, đáy lớn $CD = %s\\text{ cm}$ và hai đường chéo $AC$, $BD$ vuông góc với nhau tại $O$.%s'''
             % (AB, CD, hinh_ve)
         )
 

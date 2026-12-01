@@ -159,7 +159,7 @@ def bt_dang2_p1_b1_c10_hh8(self):
         ) % (d1, d2, d3, dinh)
         
         noidungcauhoi = (
-            'Các mặt bên của hình chóp tam giác đều $%s$ (như hình vẽ) là các hình gì?\\\n%s'
+            'Các mặt bên của hình chóp tam giác đều $%s$ (như hình vẽ) là các hình gì?%s'
             % (ten_chop, tikz_code)
         )
         

@@ -182,7 +182,7 @@ def bt_dang17_p1_b3_c9_hh8(self):
         das3 = random.choice(s)
         
         noidungcauhoi = (
-            'Cho tứ giác $ABCD$ có $\\widehat{B} = \\widehat{D} = 90^\\circ$. Biết $AB = %s\\text{ cm}$, $BC = %s\\text{ cm}$ và $AD = %s\\text{ cm}$. Độ dài cạnh $CD$ bằng:\\\n%s'
+            'Cho tứ giác $ABCD$ có $\\widehat{B} = \\widehat{D} = 90^\\circ$. Biết $AB = %s\\text{ cm}$, $BC = %s\\text{ cm}$ và $AD = %s\\text{ cm}$. Độ dài cạnh $CD$ bằng:%s'
             % (ab, bc, str_ad, tikz)
         )
         

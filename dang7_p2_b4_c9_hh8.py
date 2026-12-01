@@ -180,7 +180,7 @@ def bt_dang7_p2_b4_c9_hh8(self):
         )
 
         noidungcauhoi = (
-            '''Cho hình chữ nhật $ABCD$ có $AB = %s\\text{ cm}$, $BC = %s\\text{ cm}$. Lấy điểm $E$ trên cạnh $AB$ sao cho $AE = %s\\text{ cm}$. Đường thẳng qua $E$ vuông góc với $DE$ cắt cạnh $BC$ tại $F$.\\n%s'''
+            '''Cho hình chữ nhật $ABCD$ có $AB = %s\\text{ cm}$, $BC = %s\\text{ cm}$. Lấy điểm $E$ trên cạnh $AB$ sao cho $AE = %s\\text{ cm}$. Đường thẳng qua $E$ vuông góc với $DE$ cắt cạnh $BC$ tại $F$.%s'''
             % (AB, BC, AE, hinh_ve)
         )
 

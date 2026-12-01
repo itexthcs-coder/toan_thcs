@@ -171,7 +171,7 @@ def bt_dang7_p4_b1_c9_hh8(self):
         noidungcauhoi = (
             'Cho $\\Delta ABC$ có $AB = %s\\text{ cm}$, $AC = %s\\text{ cm}$, $BC = %s\\text{ cm}$. '
             'Cần lấy điểm $I$ trên cạnh $AB$ cách $A$ một khoảng bằng bao nhiêu để đường thẳng qua $I$ song song với $BC$ cắt $AC$ tại $K$ '
-            'tạo thành $\\Delta AIK \\backsim \\Delta ABC$ có chu vi bằng $%s\\text{ cm}$?\\\n%s'
+            'tạo thành $\\Delta AIK \\backsim \\Delta ABC$ có chu vi bằng $%s\\text{ cm}$?%s'
             % (AB, AC, BC, chu_vi_AIK, tikz)
         )
         

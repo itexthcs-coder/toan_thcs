@@ -163,7 +163,7 @@ def bt_dang2_p4_b1_c9_hh8(self):
             'Cho $\\Delta ABC$ có chu vi bằng $%s\\text{ cm}$. Trên cạnh $AB$ lấy điểm $D$ sao cho $\\dfrac{AD}{DB} = \\dfrac{%s}{%s}$. '
             'Qua $D$ kẻ đường thẳng song song với $BC$ cắt $AC$ tại $E$.\\\n'
             'a) Chứng minh $\\Delta ADE \\backsim \\Delta ABC$ và tìm tỉ số đồng dạng.\\\n'
-            'b) Tính chu vi của $\\Delta ADE$.\\\n%s'
+            'b) Tính chu vi của $\\Delta ADE$.%s'
             % (chu_vi_ABC, a, b, tikz)
         )
         

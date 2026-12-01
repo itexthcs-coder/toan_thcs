@@ -171,7 +171,7 @@ def bt_dang18_p4_b1_c9_hh8(self):
             'Một bác thợ mộc đóng một chiếc kệ sách đứng có mặt bên dạng tam giác cân $ABC$ ($AB = AC = %s\\text{ cm}$), '
             'độ rộng chân đế trên mặt đất là $BC = %s\\text{ cm}$. Bác muốn lắp thêm hai tấm ván ngang $MN$ và $PQ$ ($M, P \\in AB$; $N, Q \\in AC$) '
             'song song với mặt đất $BC$ để làm các tầng để sách, sao cho khoảng cách dọc theo thanh bên từ đỉnh $A$ đến $M$ là $%s\\text{ cm}$ '
-            'và từ $M$ đến $P$ là $%s\\text{ cm}$. Tính chiều dài của hai tấm ván $MN$ và $PQ$ cần cắt.\\\n%s'
+            'và từ $M$ đến $P$ là $%s\\text{ cm}$. Tính chiều dài của hai tấm ván $MN$ và $PQ$ cần cắt.%s'
             % (AB, BC, AM, MP, tikz)
         )
         
