@@ -121,10 +121,15 @@ from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D
 
+import random
+from decimal import Decimal, ROUND_HALF_UP
+
+
 def fmt_frac(fr):
     if fr.denominator == 1:
         return str(fr.numerator)
     return '\\frac{%s}{%s}' % (fr.numerator, fr.denominator)
+
 
 def fmt_num(val):
     if isinstance(val, int):
@@ -142,7 +147,9 @@ def fmt_num(val):
     if '.' in s:
         s = s.rstrip('0').rstrip('.')
     return s.replace('.', ',')
-def bt_dang20_p2_b4_c9_hh8(self):
+
+
+def bt_dang20_p2_b4_c9_hh8():
     # Dạng 20: Ứng dụng đường trượt Zipline / cáp treo giữa hai trụ đỡ
     lisdang = ['1']
     dang = random.choice(lisdang)
@@ -159,7 +166,7 @@ def bt_dang20_p2_b4_c9_hh8(self):
         do_cao_cabin = h_cao - ha_thap
 
         hinh_ve = (
-            '\\begin{center}\n'
+            '\n\\begin{center}\n'
             '\\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]\n'
             '\\coordinate (D) at (0,0);\n'
             '\\coordinate (A) at (0,3.6);\n'
@@ -186,81 +193,77 @@ def bt_dang20_p2_b4_c9_hh8(self):
             % (h_cao, h_thap, ngang, da_truot, hinh_ve)
         )
 
-        nb_da_1_d = '\\True Độ chênh lệch chiều cao $AH$ giữa hai đỉnh trụ là $%s\\text{ m}$' % chenh_cao
-        nb_da_1_s = 'Độ chênh lệch chiều cao $AH$ giữa hai đỉnh trụ là $%s\\text{ m}$' % (chenh_cao + 3)
-        list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-
-        th_da_1_d = '\\True Tổng chiều dài sợi cáp $AB$ nối hai đỉnh trụ là $%s\\text{ m}$' % tong_cap
-        th_da_1_s = 'Tổng chiều dài sợi cáp $AB$ nối hai đỉnh trụ là $%s\\text{ m}$' % (tong_cap + 5)
-        list_th_da_1 = [th_da_1_d, th_da_1_s]
-
-        vd_da_1_d = '\\True Khi cabin dừng lại, khoảng cách theo phương ngang $MK$ từ cabin đến trụ cao là $%s\\text{ m}$' % kc_ngang_cabin
-        vd_da_1_s = 'Khi cabin dừng lại, khoảng cách theo phương ngang $MK$ từ cabin đến trụ cao là $%s\\text{ m}$' % (kc_ngang_cabin + 2)
-        list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-
-        vdc_da_1_d = '\\True Độ cao của cabin so với mặt đất tại vị trí dừng lại là $%s\\text{ m}$' % do_cao_cabin
-        vdc_da_1_s = 'Độ cao của cabin so với mặt đất tại vị trí dừng lại là $%s\\text{ m}$' % (do_cao_cabin - 3)
-        list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-
-        loigiai_nb_1 = (
+        # Ghép cặp (Mệnh đề, Lời giải tương ứng)
+        nb_pair_d = (
+            '\\True Độ chênh lệch chiều cao $AH$ giữa hai đỉnh trụ là $%s\\text{ m}$' % chenh_cao,
             '''Vì $BHDE$ là hình chữ nhật nên $HD = BE = %s\\text{ m}$ và $BH = DE = %s\\text{ m}$. \\\\ Độ chênh lệch chiều cao giữa hai đỉnh trụ là $AH = AD - HD = %s - %s = %s\\text{ m}$.'''
             % (h_thap, ngang, h_cao, h_thap, chenh_cao)
         )
-        loigiai_th_1 = (
+        nb_pair_s = (
+            'Độ chênh lệch chiều cao $AH$ giữa hai đỉnh trụ là $%s\\text{ m}$' % (chenh_cao + 3),
+            '''Sai. Vì $BHDE$ là hình chữ nhật nên $HD = BE = %s\\text{ m}$ và $BH = DE = %s\\text{ m}$. \\\\ Độ chênh lệch chiều cao giữa hai đỉnh trụ là $AH = AD - HD = %s - %s = %s\\text{ m}$.'''
+            % (h_thap, ngang, h_cao, h_thap, chenh_cao)
+        )
+
+        th_pair_d = (
+            '\\True Tổng chiều dài sợi cáp $AB$ nối hai đỉnh trụ là $%s\\text{ m}$' % tong_cap,
             '''Áp dụng định lí Pythagore vào $\\triangle AHB$ vuông tại $H$, ta có: \\\\ $AB = \\sqrt{AH^2 + BH^2} = \\sqrt{%s^2 + %s^2} = %s\\text{ m}$.'''
             % (chenh_cao, ngang, tong_cap)
         )
-        loigiai_vd_1 = (
+        th_pair_s = (
+            'Tổng chiều dài sợi cáp $AB$ nối hai đỉnh trụ là $%s\\text{ m}$' % (tong_cap + 5),
+            '''Sai. Áp dụng định lí Pythagore vào $\\triangle AHB$ vuông tại $H$, ta có: \\\\ $AB = \\sqrt{AH^2 + BH^2} = \\sqrt{%s^2 + %s^2} = %s\\text{ m}$.'''
+            % (chenh_cao, ngang, tong_cap)
+        )
+
+        vd_pair_d = (
+            '\\True Khi cabin dừng lại, khoảng cách theo phương ngang $MK$ từ cabin đến trụ cao là $%s\\text{ m}$' % kc_ngang_cabin,
             '''Hai tam giác vuông $\\triangle AKM$ (vuông tại $K$) và $\\triangle AHB$ (vuông tại $H$) có góc nhọn $\\widehat{A}$ chung nên $\\triangle AKM \\backsim \\triangle AHB$ theo tỉ số $k = \\frac{AM}{AB} = \\frac{%s}{%s} = \\frac{2}{5}$. \\\\ Suy ra khoảng cách ngang $MK = BH \\cdot \\frac{2}{5} = %s \\cdot \\frac{2}{5} = %s\\text{ m}$.'''
             % (da_truot, tong_cap, ngang, kc_ngang_cabin)
         )
-        loigiai_vdc_1 = (
+        vd_pair_s = (
+            'Khi cabin dừng lại, khoảng cách theo phương ngang $MK$ từ cabin đến trụ cao là $%s\\text{ m}$' % (kc_ngang_cabin + 2),
+            '''Sai. Hai tam giác vuông $\\triangle AKM$ (vuông tại $K$) và $\\triangle AHB$ (vuông tại $H$) có góc nhọn $\\widehat{A}$ chung nên $\\triangle AKM \\backsim \\triangle AHB$ theo tỉ số $k = \\frac{AM}{AB} = \\frac{%s}{%s} = \\frac{2}{5}$. \\\\ Suy ra khoảng cách ngang $MK = BH \\cdot \\frac{2}{5} = %s \\cdot \\frac{2}{5} = %s\\text{ m}$.'''
+            % (da_truot, tong_cap, ngang, kc_ngang_cabin)
+        )
+
+        vdc_pair_d = (
+            '\\True Độ cao của cabin so với mặt đất tại vị trí dừng lại là $%s\\text{ m}$' % do_cao_cabin,
             '''Vì $\\triangle AKM \\backsim \\triangle AHB$ theo tỉ số $k = \\frac{2}{5}$ nên $AK = AH \\cdot \\frac{2}{5} = %s \\cdot \\frac{2}{5} = %s\\text{ m}$. \\\\ Độ cao của cabin so với mặt đất tại vị trí $M$ là $KD = AD - AK = %s - %s = %s\\text{ m}$.'''
             % (chenh_cao, ha_thap, h_cao, ha_thap, do_cao_cabin)
         )
-
-        def count_true_answers(answers):
-            return sum('\\True' in ans for ans in answers)
+        vdc_pair_s = (
+            'Độ cao của cabin so với mặt đất tại vị trí dừng lại là $%s\\text{ m}$' % (do_cao_cabin - 3),
+            '''Sai. Vì $\\triangle AKM \\backsim \\triangle AHB$ theo tỉ số $k = \\frac{2}{5}$ nên $AK = AH \\cdot \\frac{2}{5} = %s \\cdot \\frac{2}{5} = %s\\text{ m}$. \\\\ Độ cao của cabin so với mặt đất tại vị trí $M$ là $KD = AD - AK = %s - %s = %s\\text{ m}$.'''
+            % (chenh_cao, ha_thap, h_cao, ha_thap, do_cao_cabin)
+        )
 
         while True:
-            nb_da_1 = random.choice(list_nb_da_1)
-            th_da_1 = random.choice(list_th_da_1)
-            vd_da_1 = random.choice(list_vd_da_1)
-            vdc_da_1 = random.choice(list_vdc_da_1)
-            answers = [nb_da_1, th_da_1, vd_da_1, vdc_da_1]
-            if 1 <= count_true_answers(answers) <= 3:
+            c_nb = random.choice([nb_pair_d, nb_pair_s])
+            c_th = random.choice([th_pair_d, th_pair_s])
+            c_vd = random.choice([vd_pair_d, vd_pair_s])
+            c_vdc = random.choice([vdc_pair_d, vdc_pair_s])
+            chosen = [c_nb, c_th, c_vd, c_vdc]
+            true_count = sum('\\True' in item[0] for item in chosen)
+            if 1 <= true_count <= 3:
                 break
 
-        combined_nb = list(zip([nb_da_1], [loigiai_nb_1]))
-        combined_th = list(zip([th_da_1], [loigiai_th_1]))
-        combined_vd = list(zip([vd_da_1], [loigiai_vd_1]))
-        combined_vdc = list(zip([vdc_da_1], [loigiai_vdc_1]))
-
-        random.shuffle(combined_nb)
-        random.shuffle(combined_th)
-        random.shuffle(combined_vd)
-        random.shuffle(combined_vdc)
-
-        shuffled_answers_nb, shuffled_solutions_nb = zip(*combined_nb)
-        shuffled_answers_th, shuffled_solutions_th = zip(*combined_th)
-        shuffled_answers_vd, shuffled_solutions_vd = zip(*combined_vd)
-        shuffled_answers_vdc, shuffled_solutions_vdc = zip(*combined_vdc)
-
         content = (
-            '\\begin{minipage}{\\textwidth} \n'
+            '\\begin{minipage}{\\textwidth}\n'
             '\\begin{ex}\n' + str(noidungcauhoi) + '\n'
-            '\\choiceTFn \n'
-            '{' + str(shuffled_answers_nb[0]) + '}\n'
-            '{' + str(shuffled_answers_th[0]) + '}\n'
-            '{' + str(shuffled_answers_vd[0]) + '}\n'
-            '{' + str(shuffled_answers_vdc[0]) + '}\n'
-            '\\loigiai{ \n'
-            '\\begin{enumEX}[a)]{1} \n'
-            '\\item ' + str(shuffled_solutions_nb[0]) + '\n'
-            '\\item ' + str(shuffled_solutions_th[0]) + '\n'
-            '\\item ' + str(shuffled_solutions_vd[0]) + '\n'
-            '\\item ' + str(shuffled_solutions_vdc[0]) + '\n'
-            '\\end{enumEX}} \n'
-            '\\end{ex}\n \\end{minipage}\n\n'
+            '\\choiceTFn\n'
+            '{' + chosen[0][0] + '}\n'
+            '{' + chosen[1][0] + '}\n'
+            '{' + chosen[2][0] + '}\n'
+            '{' + chosen[3][0] + '}\n'
+            '\\loigiai{\n'
+            '\\begin{enumEX}[a)]{1}\n'
+            '\\item ' + chosen[0][1] + '\n'
+            '\\item ' + chosen[1][1] + '\n'
+            '\\item ' + chosen[2][1] + '\n'
+            '\\item ' + chosen[3][1] + '\n'
+            '\\end{enumEX}}\n'
+            '\\end{ex}\n'
+            '\\end{minipage}\n\n'
         )
         return content

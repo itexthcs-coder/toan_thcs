@@ -121,10 +121,15 @@ from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D
 
+import random
+from decimal import Decimal, ROUND_HALF_UP
+
+
 def fmt_frac(fr):
     if fr.denominator == 1:
         return str(fr.numerator)
     return '\\frac{%s}{%s}' % (fr.numerator, fr.denominator)
+
 
 def fmt_num(val):
     if isinstance(val, int):
@@ -142,7 +147,9 @@ def fmt_num(val):
     if '.' in s:
         s = s.rstrip('0').rstrip('.')
     return s.replace('.', ',')
-def bt_dang3_p2_b4_c9_hh8(self):
+
+
+def bt_dang3_p2_b4_c9_hh8():
     # Dạng 3: Trường hợp đồng dạng đặc biệt (cạnh huyền - cạnh góc vuông)
     lisdang = ['1']
     dang = random.choice(lisdang)
@@ -158,7 +165,7 @@ def bt_dang3_p2_b4_c9_hh8(self):
         k_sq = k**2
 
         hinh_ve = (
-            '\\begin{center}\n'
+            '\n\\begin{center}\n'
             '\\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]\n'
             '\\coordinate (A) at (0,0);\n'
             '\\coordinate (B) at (0,1.8);\n'
@@ -172,92 +179,87 @@ def bt_dang3_p2_b4_c9_hh8(self):
             '\\fill (A) circle (1pt) node[below left] {$A$};\n'
             '\\fill (B) circle (1pt) node[above left] {$B$};\n'
             '\\fill (C) circle (1pt) node[below right] {$C$};\n'
-            '\\fill (A1) circle (1pt) node[below left] {$A^\\prime}$};\n'
-            '\\fill (B1) circle (1pt) node[above left] {$B^\\prime}$};\n'
-            '\\fill (C1) circle (1pt) node[below right] {$C^\\prime}$};\n'
+            '\\fill (A1) circle (1pt) node[below left] {$A\'$};\n'
+            '\\fill (B1) circle (1pt) node[above left] {$B\'$};\n'
+            '\\fill (C1) circle (1pt) node[below right] {$C\'$};\n'
             '\\end{tikzpicture}\n'
             '\\end{center}'
         )
 
         noidungcauhoi = (
-            '''Cho $\\triangle ABC$ vuông tại $A$ có $AB = %s\\text{ cm}$, $BC = %s\\text{ cm}$ và $\\triangle A^\\prime}B^\\prime}C^\\prime}$ vuông tại $A^\\prime}$ có $A^\\prime}C^\\prime} = %s\\text{ cm}$, $B^\\prime}C^\\prime} = %s\\text{ cm}$.%s'''
+            '''Cho $\\triangle ABC$ vuông tại $A$ có $AB = %s\\text{ cm}$, $BC = %s\\text{ cm}$ và $\\triangle A'B'C'$ vuông tại $A'$ có $A'C' = %s\\text{ cm}$, $B'C' = %s\\text{ cm}$.%s'''
             % (AB, BC, AC1, BC1, hinh_ve)
         )
 
-        nb_da_1_d = '\\True Độ dài cạnh $AC$ bằng $%s\\text{ cm}$' % AC
-        nb_da_1_s = 'Độ dài cạnh $AC$ bằng $%s\\text{ cm}$' % (AC + 1)
-        list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-
-        th_da_1_d = '\\True $\\triangle A^\\prime}B^\\prime}C^\\prime} \\backsim \\triangle ABC$ theo trường hợp cạnh huyền – cạnh góc vuông'
-        th_da_1_s = '$\\triangle A^\\prime}B^\\prime}C^\\prime}$ không đồng dạng với $\\triangle ABC$'
-        list_th_da_1 = [th_da_1_d, th_da_1_s]
-
-        vd_da_1_d = '\\True $\\widehat{B} = \\widehat{B^\\prime}}$'
-        vd_da_1_s = '$\\widehat{B} + \\widehat{B^\\prime}} = 90^\\circ$'
-        list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-
-        vdc_da_1_d = '\\True Diện tích $\\triangle A^\\prime}B^\\prime}C^\\prime}$ gấp $%s$ lần diện tích $\\triangle ABC$' % k_sq
-        vdc_da_1_s = 'Diện tích $\\triangle A^\\prime}B^\\prime}C^\\prime}$ gấp $%s$ lần diện tích $\\triangle ABC$' % k
-        list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-
-        loigiai_nb_1 = (
+        # Ghép cặp (Mệnh đề, Lời giải tương ứng)
+        nb_pair_d = (
+            '\\True Độ dài cạnh $AC$ bằng $%s\\text{ cm}$' % AC,
             '''Áp dụng định lí Pythagore vào $\\triangle ABC$ vuông tại $A$, ta có: \\\\ $AC^2 = BC^2 - AB^2 = %s^2 - %s^2 = %s - %s = %s$. \\\\ Suy ra $AC = %s\\text{ cm}$.'''
             % (BC, AB, BC**2, AB**2, AC**2, AC)
         )
-        loigiai_th_1 = (
-            '''Xét hai tam giác vuông $\\triangle A^\\prime}B^\\prime}C^\\prime}$ (vuông tại $A^\\prime}$) và $\\triangle ABC$ (vuông tại $A$), ta có: \\\\ $\\frac{A^\\prime}C^\\prime}}{AC} = \\frac{%s}{%s} = %s$ và $\\frac{B^\\prime}C^\\prime}}{BC} = \\frac{%s}{%s} = %s$. \\\\ Suy ra $\\frac{A^\\prime}C^\\prime}}{AC} = \\frac{B^\\prime}C^\\prime}}{BC} = %s$, nên $\\triangle A^\\prime}B^\\prime}C^\\prime} \\backsim \\triangle ABC$ (cạnh huyền – cạnh góc vuông).'''
+        nb_pair_s = (
+            'Độ dài cạnh $AC$ bằng $%s\\text{ cm}$' % (AC + 1),
+            '''Sai. Áp dụng định lí Pythagore vào $\\triangle ABC$ vuông tại $A$, ta có: \\\\ $AC^2 = BC^2 - AB^2 = %s^2 - %s^2 = %s - %s = %s$. \\\\ Suy ra $AC = %s\\text{ cm}$.'''
+            % (BC, AB, BC**2, AB**2, AC**2, AC)
+        )
+
+        th_pair_d = (
+            '\\True $\\triangle A\'B\'C\' \\backsim \\triangle ABC$ theo trường hợp cạnh huyền – cạnh góc vuông',
+            '''Xét hai tam giác vuông $\\triangle A'B'C'$ (vuông tại $A'$) và $\\triangle ABC$ (vuông tại $A$), ta có: \\\\ $\\frac{A'C'}{AC} = \\frac{%s}{%s} = %s$ và $\\frac{B'C'}{BC} = \\frac{%s}{%s} = %s$. \\\\ Suy ra $\\frac{A'C'}{AC} = \\frac{B'C'}{BC} = %s$, nên $\\triangle A'B'C' \\backsim \\triangle ABC$ (cạnh huyền – cạnh góc vuông).'''
             % (AC1, AC, k, BC1, BC, k, k)
         )
-        loigiai_vd_1 = (
-            '''Vì $\\triangle A^\\prime}B^\\prime}C^\\prime} \\backsim \\triangle ABC$ nên hai góc nhọn tương ứng bằng nhau: $\\widehat{B^\\prime}} = \\widehat{B}$.'''
+        th_pair_s = (
+            '$\\triangle A\'B\'C\'$ không đồng dạng với $\\triangle ABC$',
+            '''Sai. Xét hai tam giác vuông $\\triangle A'B'C'$ (vuông tại $A'$) và $\\triangle ABC$ (vuông tại $A$), ta có: \\\\ $\\frac{A'C'}{AC} = \\frac{%s}{%s} = %s$ và $\\frac{B'C'}{BC} = \\frac{%s}{%s} = %s$. \\\\ Suy ra $\\frac{A'C'}{AC} = \\frac{B'C'}{BC} = %s$, nên $\\triangle A'B'C' \\backsim \\triangle ABC$ (cạnh huyền – cạnh góc vuông).'''
+            % (AC1, AC, k, BC1, BC, k, k)
         )
-        loigiai_vdc_1 = (
-            '''Vì $\\triangle A^\\prime}B^\\prime}C^\\prime} \\backsim \\triangle ABC$ theo tỉ số đồng dạng $k = %s$ nên tỉ số diện tích bằng $k^2 = %s^2 = %s$. \\\\ Vậy diện tích $\\triangle A^\\prime}B^\\prime}C^\\prime}$ gấp $%s$ lần diện tích $\\triangle ABC$.'''
+
+        vd_pair_d = (
+            '\\True $\\widehat{B} = \\widehat{B\'}$',
+            '''Vì $\\triangle A'B'C' \\backsim \\triangle ABC$ nên hai góc nhọn tương ứng bằng nhau: $\\widehat{B'} = \\widehat{B}$.'''
+        )
+        vd_pair_s = (
+            '$\\widehat{B} + \\widehat{B\'} = 90^\\circ$',
+            '''Sai. Vì $\\triangle A'B'C' \\backsim \\triangle ABC$ nên hai góc nhọn tương ứng bằng nhau: $\\widehat{B'} = \\widehat{B}$ (không thể khẳng định tổng của chúng bằng $90^\\circ$).'''
+        )
+
+        vdc_pair_d = (
+            '\\True Diện tích $\\triangle A\'B\'C\'$ gấp $%s$ lần diện tích $\\triangle ABC$' % k_sq,
+            '''Vì $\\triangle A'B'C' \\backsim \\triangle ABC$ theo tỉ số đồng dạng $k = %s$ nên tỉ số diện tích bằng $k^2 = %s^2 = %s$. \\\\ Vậy diện tích $\\triangle A'B'C'$ gấp $%s$ lần diện tích $\\triangle ABC$.'''
+            % (k, k, k_sq, k_sq)
+        )
+        vdc_pair_s = (
+            'Diện tích $\\triangle A\'B\'C\'$ gấp $%s$ lần diện tích $\\triangle ABC$' % k,
+            '''Sai. Vì $\\triangle A'B'C' \\backsim \\triangle ABC$ theo tỉ số đồng dạng $k = %s$ nên tỉ số diện tích bằng $k^2 = %s^2 = %s$. \\\\ Vậy diện tích $\\triangle A'B'C'$ gấp $%s$ lần diện tích $\\triangle ABC$.'''
             % (k, k, k_sq, k_sq)
         )
 
-        def count_true_answers(answers):
-            return sum('\\True' in ans for ans in answers)
-
         while True:
-            nb_da_1 = random.choice(list_nb_da_1)
-            th_da_1 = random.choice(list_th_da_1)
-            vd_da_1 = random.choice(list_vd_da_1)
-            vdc_da_1 = random.choice(list_vdc_da_1)
-            answers = [nb_da_1, th_da_1, vd_da_1, vdc_da_1]
-            if 1 <= count_true_answers(answers) <= 3:
+            c_nb = random.choice([nb_pair_d, nb_pair_s])
+            c_th = random.choice([th_pair_d, th_pair_s])
+            c_vd = random.choice([vd_pair_d, vd_pair_s])
+            c_vdc = random.choice([vdc_pair_d, vdc_pair_s])
+            chosen = [c_nb, c_th, c_vd, c_vdc]
+            true_count = sum('\\True' in item[0] for item in chosen)
+            if 1 <= true_count <= 3:
                 break
 
-        combined_nb = list(zip([nb_da_1], [loigiai_nb_1]))
-        combined_th = list(zip([th_da_1], [loigiai_th_1]))
-        combined_vd = list(zip([vd_da_1], [loigiai_vd_1]))
-        combined_vdc = list(zip([vdc_da_1], [loigiai_vdc_1]))
-
-        random.shuffle(combined_nb)
-        random.shuffle(combined_th)
-        random.shuffle(combined_vd)
-        random.shuffle(combined_vdc)
-
-        shuffled_answers_nb, shuffled_solutions_nb = zip(*combined_nb)
-        shuffled_answers_th, shuffled_solutions_th = zip(*combined_th)
-        shuffled_answers_vd, shuffled_solutions_vd = zip(*combined_vd)
-        shuffled_answers_vdc, shuffled_solutions_vdc = zip(*combined_vdc)
-
         content = (
-            '\\begin{minipage}{\\textwidth} \n'
+            '\\begin{minipage}{\\textwidth}\n'
             '\\begin{ex}\n' + str(noidungcauhoi) + '\n'
-            '\\choiceTFn \n'
-            '{' + str(shuffled_answers_nb[0]) + '}\n'
-            '{' + str(shuffled_answers_th[0]) + '}\n'
-            '{' + str(shuffled_answers_vd[0]) + '}\n'
-            '{' + str(shuffled_answers_vdc[0]) + '}\n'
-            '\\loigiai{ \n'
-            '\\begin{enumEX}[a)]{1} \n'
-            '\\item ' + str(shuffled_solutions_nb[0]) + '\n'
-            '\\item ' + str(shuffled_solutions_th[0]) + '\n'
-            '\\item ' + str(shuffled_solutions_vd[0]) + '\n'
-            '\\item ' + str(shuffled_solutions_vdc[0]) + '\n'
-            '\\end{enumEX}} \n'
-            '\\end{ex}\n \\end{minipage}\n\n'
+            '\\choiceTFn\n'
+            '{' + chosen[0][0] + '}\n'
+            '{' + chosen[1][0] + '}\n'
+            '{' + chosen[2][0] + '}\n'
+            '{' + chosen[3][0] + '}\n'
+            '\\loigiai{\n'
+            '\\begin{enumEX}[a)]{1}\n'
+            '\\item ' + chosen[0][1] + '\n'
+            '\\item ' + chosen[1][1] + '\n'
+            '\\item ' + chosen[2][1] + '\n'
+            '\\item ' + chosen[3][1] + '\n'
+            '\\end{enumEX}}\n'
+            '\\end{ex}\n'
+            '\\end{minipage}\n\n'
         )
         return content

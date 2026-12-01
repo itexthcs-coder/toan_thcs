@@ -121,10 +121,15 @@ from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D
 
+import random
+from decimal import Decimal, ROUND_HALF_UP
+
+
 def fmt_frac(fr):
     if fr.denominator == 1:
         return str(fr.numerator)
     return '\\frac{%s}{%s}' % (fr.numerator, fr.denominator)
+
 
 def fmt_num(val):
     if isinstance(val, int):
@@ -142,7 +147,9 @@ def fmt_num(val):
     if '.' in s:
         s = s.rstrip('0').rstrip('.')
     return s.replace('.', ',')
-def bt_dang18_p2_b4_c9_hh8(self):
+
+
+def bt_dang18_p2_b4_c9_hh8():
     # Dạng 18: Ứng dụng chiếu sáng sân khấu và tính chiều cao bóng trên tường
     lisdang = ['1']
     dang = random.choice(lisdang)
@@ -154,12 +161,14 @@ def bt_dang18_p2_b4_c9_hh8(self):
         h_bong = h_nguoi * 3
         h_bong_moi = h_nguoi * 2
         giam = h_bong - h_bong_moi
+
         h_nguoi_str = fmt_num(h_nguoi)
         h_bong_str = fmt_num(h_bong)
+        h_bong_moi_str = fmt_num(h_bong_moi)
         giam_str = fmt_num(giam)
 
         hinh_ve = (
-            '\\begin{center}\n'
+            '\n\\begin{center}\n'
             '\\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]\n'
             '\\coordinate (O) at (0,0);\n'
             '\\coordinate (A) at (2,0);\n'
@@ -183,80 +192,75 @@ def bt_dang18_p2_b4_c9_hh8(self):
             % (OB, h_nguoi_str, OA, hinh_ve)
         )
 
-        nb_da_1_d = '\\True Mô hình bài toán tạo ra hai tam giác vuông $\\triangle OAC \\backsim \\triangle OBD$ theo trường hợp góc nhọn'
-        nb_da_1_s = 'Mô hình bài toán tạo ra hai tam giác vuông $\\triangle OAC \\backsim \\triangle ODB$ theo trường hợp góc nhọn'
-        list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-
-        th_da_1_d = '\\True Khoảng cách từ diễn viên đến bức tường là $%s\\text{ m}$' % AB
-        th_da_1_s = 'Khoảng cách từ diễn viên đến bức tường là $%s\\text{ m}$' % (AB + 2)
-        list_th_da_1 = [th_da_1_d, th_da_1_s]
-
-        vd_da_1_d = '\\True Chiều cao bóng $BD$ của diễn viên in trên bức tường là $%s\\text{ m}$' % h_bong_str
-        vd_da_1_s = 'Chiều cao bóng $BD$ của diễn viên in trên bức tường là $%s\\text{ m}$' % fmt_num(h_bong - h_nguoi)
-        list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-
-        vdc_da_1_d = '\\True Nếu diễn viên tiến lại gần bức tường thêm $2\\text{ m}$ thì chiều cao bóng trên tường sẽ giảm đi $%s\\text{ m}$' % giam_str
-        vdc_da_1_s = 'Nếu diễn viên tiến lại gần bức tường thêm $2\\text{ m}$ thì chiều cao bóng trên tường sẽ giảm đi $%s\\text{ m}$' % fmt_num(giam + 0.5)
-        list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-
-        loigiai_nb_1 = (
+        # Ghép cặp (Mệnh đề, Lời giải tương ứng)
+        nb_pair_d = (
+            '\\True Mô hình bài toán tạo ra hai tam giác vuông $\\triangle OAC \\backsim \\triangle OBD$ theo trường hợp góc nhọn',
             '''Xét hai tam giác vuông $\\triangle OAC$ (vuông tại $A$) và $\\triangle OBD$ (vuông tại $B$) có góc nhọn $\\widehat{O}$ chung. \\\\ Suy ra $\\triangle OAC \\backsim \\triangle OBD$ (một cặp góc nhọn bằng nhau).'''
         )
-        loigiai_th_1 = (
+        nb_pair_s = (
+            'Mô hình bài toán tạo ra hai tam giác vuông $\\triangle OAC \\backsim \\triangle ODB$ theo trường hợp góc nhọn',
+            '''Sai. Xét hai tam giác vuông $\\triangle OAC$ (vuông tại $A$) và $\\triangle OBD$ (vuông tại $B$) có góc nhọn $\\widehat{O}$ chung nên $\\triangle OAC \\backsim \\triangle OBD$ (đỉnh $A$ tương ứng với đỉnh $B$).'''
+        )
+
+        th_pair_d = (
+            '\\True Khoảng cách từ diễn viên đến bức tường là $%s\\text{ m}$' % AB,
             '''Khoảng cách từ diễn viên đến bức tường là $AB = OB - OA = %s - %s = %s\\text{ m}$.'''
             % (OB, OA, AB)
         )
-        loigiai_vd_1 = (
+        th_pair_s = (
+            'Khoảng cách từ diễn viên đến bức tường là $%s\\text{ m}$' % (AB + 2),
+            '''Sai. Khoảng cách từ diễn viên đến bức tường là $AB = OB - OA = %s - %s = %s\\text{ m}$.'''
+            % (OB, OA, AB)
+        )
+
+        vd_pair_d = (
+            '\\True Chiều cao bóng $BD$ của diễn viên in trên bức tường là $%s\\text{ m}$' % h_bong_str,
             '''Vì $\\triangle OAC \\backsim \\triangle OBD$ nên $\\frac{BD}{AC} = \\frac{OB}{OA} = \\frac{%s}{%s} = 3$. \\\\ Suy ra chiều cao bóng trên tường là $BD = 3 \\cdot AC = 3 \\cdot %s = %s\\text{ m}$.'''
             % (OB, OA, h_nguoi_str, h_bong_str)
         )
-        loigiai_vdc_1 = (
-            '''Khi diễn viên tiến lại gần tường thêm $2\\text{ m}$, khoảng cách từ diễn viên đến đèn là $OA^\\prime} = 4 + 2 = 6\\text{ m}$. \\\\ Chiều cao bóng mới là $BD^\\prime} = %s \\cdot \\frac{12}{6} = %s\\text{ m}$. \\\\ Vậy chiều cao bóng giảm đi $%s - %s = %s\\text{ m}$.'''
-            % (h_nguoi_str, fmt_num(h_bong_moi), h_bong_str, fmt_num(h_bong_moi), giam_str)
+        vd_pair_s = (
+            'Chiều cao bóng $BD$ của diễn viên in trên bức tường là $%s\\text{ m}$' % fmt_num(h_bong - h_nguoi),
+            '''Sai. Vì $\\triangle OAC \\backsim \\triangle OBD$ nên $\\frac{BD}{AC} = \\frac{OB}{OA} = \\frac{%s}{%s} = 3$. \\\\ Suy ra chiều cao bóng trên tường là $BD = 3 \\cdot AC = 3 \\cdot %s = %s\\text{ m}$.'''
+            % (OB, OA, h_nguoi_str, h_bong_str)
         )
 
-        def count_true_answers(answers):
-            return sum('\\True' in ans for ans in answers)
+        vdc_pair_d = (
+            '\\True Nếu diễn viên tiến lại gần bức tường thêm $2\\text{ m}$ thì chiều cao bóng trên tường sẽ giảm đi $%s\\text{ m}$' % giam_str,
+            '''Khi diễn viên tiến lại gần tường thêm $2\\text{ m}$, khoảng cách từ diễn viên đến đèn là $OA' = 4 + 2 = 6\\text{ m}$. \\\\ Chiều cao bóng mới là $BD' = %s \\cdot \\frac{12}{6} = %s\\text{ m}$. \\\\ Vậy chiều cao bóng giảm đi $%s - %s = %s\\text{ m}$.'''
+            % (h_nguoi_str, h_bong_moi_str, h_bong_str, h_bong_moi_str, giam_str)
+        )
+        vdc_pair_s = (
+            'Nếu diễn viên tiến lại gần bức tường thêm $2\\text{ m}$ thì chiều cao bóng trên tường sẽ giảm đi $%s\\text{ m}$' % fmt_num(giam + 0.5),
+            '''Sai. Khi diễn viên tiến lại gần tường thêm $2\\text{ m}$, khoảng cách từ diễn viên đến đèn là $OA' = 4 + 2 = 6\\text{ m}$. \\\\ Chiều cao bóng mới là $BD' = %s \\cdot \\frac{12}{6} = %s\\text{ m}$. \\\\ Vậy chiều cao bóng giảm đi $%s - %s = %s\\text{ m}$.'''
+            % (h_nguoi_str, h_bong_moi_str, h_bong_str, h_bong_moi_str, giam_str)
+        )
 
         while True:
-            nb_da_1 = random.choice(list_nb_da_1)
-            th_da_1 = random.choice(list_th_da_1)
-            vd_da_1 = random.choice(list_vd_da_1)
-            vdc_da_1 = random.choice(list_vdc_da_1)
-            answers = [nb_da_1, th_da_1, vd_da_1, vdc_da_1]
-            if 1 <= count_true_answers(answers) <= 3:
+            c_nb = random.choice([nb_pair_d, nb_pair_s])
+            c_th = random.choice([th_pair_d, th_pair_s])
+            c_vd = random.choice([vd_pair_d, vd_pair_s])
+            c_vdc = random.choice([vdc_pair_d, vdc_pair_s])
+            chosen = [c_nb, c_th, c_vd, c_vdc]
+            true_count = sum('\\True' in item[0] for item in chosen)
+            if 1 <= true_count <= 3:
                 break
 
-        combined_nb = list(zip([nb_da_1], [loigiai_nb_1]))
-        combined_th = list(zip([th_da_1], [loigiai_th_1]))
-        combined_vd = list(zip([vd_da_1], [loigiai_vd_1]))
-        combined_vdc = list(zip([vdc_da_1], [loigiai_vdc_1]))
-
-        random.shuffle(combined_nb)
-        random.shuffle(combined_th)
-        random.shuffle(combined_vd)
-        random.shuffle(combined_vdc)
-
-        shuffled_answers_nb, shuffled_solutions_nb = zip(*combined_nb)
-        shuffled_answers_th, shuffled_solutions_th = zip(*combined_th)
-        shuffled_answers_vd, shuffled_solutions_vd = zip(*combined_vd)
-        shuffled_answers_vdc, shuffled_solutions_vdc = zip(*combined_vdc)
-
         content = (
-            '\\begin{minipage}{\\textwidth} \n'
+            '\\begin{minipage}{\\textwidth}\n'
             '\\begin{ex}\n' + str(noidungcauhoi) + '\n'
-            '\\choiceTFn \n'
-            '{' + str(shuffled_answers_nb[0]) + '}\n'
-            '{' + str(shuffled_answers_th[0]) + '}\n'
-            '{' + str(shuffled_answers_vd[0]) + '}\n'
-            '{' + str(shuffled_answers_vdc[0]) + '}\n'
-            '\\loigiai{ \n'
-            '\\begin{enumEX}[a)]{1} \n'
-            '\\item ' + str(shuffled_solutions_nb[0]) + '\n'
-            '\\item ' + str(shuffled_solutions_th[0]) + '\n'
-            '\\item ' + str(shuffled_solutions_vd[0]) + '\n'
-            '\\item ' + str(shuffled_solutions_vdc[0]) + '\n'
-            '\\end{enumEX}} \n'
-            '\\end{ex}\n \\end{minipage}\n\n'
+            '\\choiceTFn\n'
+            '{' + chosen[0][0] + '}\n'
+            '{' + chosen[1][0] + '}\n'
+            '{' + chosen[2][0] + '}\n'
+            '{' + chosen[3][0] + '}\n'
+            '\\loigiai{\n'
+            '\\begin{enumEX}[a)]{1}\n'
+            '\\item ' + chosen[0][1] + '\n'
+            '\\item ' + chosen[1][1] + '\n'
+            '\\item ' + chosen[2][1] + '\n'
+            '\\item ' + chosen[3][1] + '\n'
+            '\\end{enumEX}}\n'
+            '\\end{ex}\n'
+            '\\end{minipage}\n\n'
         )
         return content

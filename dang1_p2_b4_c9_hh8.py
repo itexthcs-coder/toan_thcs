@@ -120,11 +120,15 @@ from PyQt5.QtCore import Qt
 from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D
+import random
+from fractions import Fraction
+from decimal import Decimal, ROUND_HALF_UP
 
 def fmt_frac(fr):
     if fr.denominator == 1:
         return str(fr.numerator)
     return '\\frac{%s}{%s}' % (fr.numerator, fr.denominator)
+
 
 def fmt_num(val):
     if isinstance(val, int):
@@ -142,7 +146,9 @@ def fmt_num(val):
     if '.' in s:
         s = s.rstrip('0').rstrip('.')
     return s.replace('.', ',')
-def bt_dang1_p2_b4_c9_hh8(self):
+
+
+def bt_dang1_p2_b4_c9_hh8():
     # Dạng 1: Tam giác vuông và đường thẳng vuông góc cạnh huyền (Trường hợp góc nhọn)
     lisdang = ['1']
     dang = random.choice(lisdang)
@@ -155,16 +161,18 @@ def bt_dang1_p2_b4_c9_hh8(self):
         if MC >= BC:
             MC = 3 * k_scale
         BM = BC - MC
+
         k_rutgon = Fraction(MC, AC)
         MN_val = Fraction(AB * MC, AC)
         MN_str = fmt_num(float(MN_val))
         k_str = fmt_frac(k_rutgon)
+
         k_sai_val = Fraction(BM, BC)
         k_sai_str = fmt_frac(k_sai_val)
         MN_sai_str = fmt_num(float(MN_val) + 1.5)
 
         hinh_ve = (
-            '\\begin{center}\n'
+            '\n\\begin{center}\n'
             '\\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]\n'
             '\\coordinate (A) at (0,0);\n'
             '\\coordinate (B) at (0,3);\n'
@@ -188,80 +196,78 @@ def bt_dang1_p2_b4_c9_hh8(self):
             % (AB, AC, BM, hinh_ve)
         )
 
-        nb_da_1_d = '\\True $\\triangle MNC \\backsim \\triangle ABC$'
-        nb_da_1_s = '$\\triangle NMC \\backsim \\triangle ABC$'
-        list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-
-        th_da_1_d = '\\True Độ dài cạnh huyền $BC$ bằng $%s\\text{ cm}$' % BC
-        th_da_1_s = 'Độ dài cạnh huyền $BC$ bằng $%s\\text{ cm}$' % (BC + 2)
-        list_th_da_1 = [th_da_1_d, th_da_1_s]
-
-        vd_da_1_d = '\\True Tỉ số đồng dạng của $\\triangle MNC$ và $\\triangle ABC$ là $%s$' % k_str
-        vd_da_1_s = 'Tỉ số đồng dạng của $\\triangle MNC$ và $\\triangle ABC$ là $%s$' % k_sai_str
-        list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-
-        vdc_da_1_d = '\\True Độ dài đoạn thẳng $MN$ bằng $%s\\text{ cm}$' % MN_str
-        vdc_da_1_s = 'Độ dài đoạn thẳng $MN$ bằng $%s\\text{ cm}$' % MN_sai_str
-        list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-
-        loigiai_nb_1 = (
-            '''Xét hai tam giác vuông $\\triangle MNC$ (vuông tại $M$) và $\\triangle ABC$ (vuông tại $A$) có góc nhọn $\\widehat{C}$ chung.\\nDo đó $\\triangle MNC \\backsim \\triangle ABC$ (một cặp góc nhọn bằng nhau).'''
+        # Ghép cặp (Mệnh đề, Lời giải tương ứng) để đảm bảo đúng/sai khớp với lời giải
+        nb_pair_d = (
+            '\\True $\\triangle MNC \\backsim \\triangle ABC$',
+            '''Xét hai tam giác vuông $\\triangle MNC$ (vuông tại $M$) và $\\triangle ABC$ (vuông tại $A$) có góc nhọn $\\widehat{C}$ chung. \\\\ Do đó $\\triangle MNC \\backsim \\triangle ABC$ (một cặp góc nhọn bằng nhau).'''
         )
-        loigiai_th_1 = (
+        nb_pair_s = (
+            '$\\triangle NMC \\backsim \\triangle ABC$',
+            '''Sai. Xét hai tam giác vuông $\\triangle MNC$ (vuông tại $M$) và $\\triangle ABC$ (vuông tại $A$) có góc nhọn $\\widehat{C}$ chung nên $\\triangle MNC \\backsim \\triangle ABC$ (đỉnh $M$ tương ứng với đỉnh $A$).'''
+        )
+
+        th_pair_d = (
+            '\\True Độ dài cạnh huyền $BC$ bằng $%s\\text{ cm}$' % BC,
             '''Áp dụng định lí Pythagore vào $\\triangle ABC$ vuông tại $A$, ta có: \\\\ $BC^2 = AB^2 + AC^2 = %s^2 + %s^2 = %s + %s = %s$. \\\\ Suy ra $BC = %s\\text{ cm}$.'''
             % (AB, AC, AB**2, AC**2, BC**2, BC)
         )
-        loigiai_vd_1 = (
+        th_pair_s = (
+            'Độ dài cạnh huyền $BC$ bằng $%s\\text{ cm}$' % (BC + 2),
+            '''Sai. Áp dụng định lí Pythagore vào $\\triangle ABC$ vuông tại $A$, ta có: \\\\ $BC^2 = AB^2 + AC^2 = %s^2 + %s^2 = %s + %s = %s$. \\\\ Suy ra $BC = %s\\text{ cm}$.'''
+            % (AB, AC, AB**2, AC**2, BC**2, BC)
+        )
+
+        vd_pair_d = (
+            '\\True Tỉ số đồng dạng của $\\triangle MNC$ và $\\triangle ABC$ là $%s$' % k_str,
             '''Ta có $MC = BC - BM = %s - %s = %s\\text{ cm}$. \\\\ Vì $\\triangle MNC \\backsim \\triangle ABC$ nên tỉ số đồng dạng là $k = \\frac{MC}{AC} = \\frac{%s}{%s} = %s$.'''
             % (BC, BM, MC, MC, AC, k_str)
         )
-        loigiai_vdc_1 = (
+        vd_pair_s = (
+            'Tỉ số đồng dạng của $\\triangle MNC$ và $\\triangle ABC$ là $%s$' % k_sai_str,
+            '''Sai. Ta có $MC = BC - BM = %s - %s = %s\\text{ cm}$. \\\\ Vì $\\triangle MNC \\backsim \\triangle ABC$ nên tỉ số đồng dạng là $k = \\frac{MC}{AC} = \\frac{%s}{%s} = %s$.'''
+            % (BC, BM, MC, MC, AC, k_str)
+        )
+
+        vdc_pair_d = (
+            '\\True Độ dài đoạn thẳng $MN$ bằng $%s\\text{ cm}$' % MN_str,
             '''Vì $\\triangle MNC \\backsim \\triangle ABC$ theo tỉ số đồng dạng $k = %s$ nên $\\frac{MN}{AB} = %s$. \\\\ Suy ra $MN = AB \\cdot %s = %s \\cdot %s = %s\\text{ cm}$.'''
             % (k_str, k_str, k_str, AB, k_str, MN_str)
         )
-
-        def count_true_answers(answers):
-            return sum('\\True' in ans for ans in answers)
+        vdc_pair_s = (
+            'Độ dài đoạn thẳng $MN$ bằng $%s\\text{ cm}$' % MN_sai_str,
+            '''Sai. Vì $\\triangle MNC \\backsim \\triangle ABC$ theo tỉ số đồng dạng $k = %s$ nên $\\frac{MN}{AB} = %s$. \\\\ Suy ra $MN = AB \\cdot %s = %s \\cdot %s = %s\\text{ cm}$.'''
+            % (k_str, k_str, k_str, AB, k_str, MN_str)
+        )
 
         while True:
-            nb_da_1 = random.choice(list_nb_da_1)
-            th_da_1 = random.choice(list_th_da_1)
-            vd_da_1 = random.choice(list_vd_da_1)
-            vdc_da_1 = random.choice(list_vdc_da_1)
-            answers = [nb_da_1, th_da_1, vd_da_1, vdc_da_1]
-            if 1 <= count_true_answers(answers) <= 3:
+            c_nb = random.choice([nb_pair_d, nb_pair_s])
+            c_th = random.choice([th_pair_d, th_pair_s])
+            c_vd = random.choice([vd_pair_d, vd_pair_s])
+            c_vdc = random.choice([vdc_pair_d, vdc_pair_s])
+            chosen = [c_nb, c_th, c_vd, c_vdc]
+            true_count = sum('\\True' in item[0] for item in chosen)
+            if 1 <= true_count <= 3:
                 break
 
-        combined_nb = list(zip([nb_da_1], [loigiai_nb_1]))
-        combined_th = list(zip([th_da_1], [loigiai_th_1]))
-        combined_vd = list(zip([vd_da_1], [loigiai_vd_1]))
-        combined_vdc = list(zip([vdc_da_1], [loigiai_vdc_1]))
-
-        random.shuffle(combined_nb)
-        random.shuffle(combined_th)
-        random.shuffle(combined_vd)
-        random.shuffle(combined_vdc)
-
-        shuffled_answers_nb, shuffled_solutions_nb = zip(*combined_nb)
-        shuffled_answers_th, shuffled_solutions_th = zip(*combined_th)
-        shuffled_answers_vd, shuffled_solutions_vd = zip(*combined_vd)
-        shuffled_answers_vdc, shuffled_solutions_vdc = zip(*combined_vdc)
+        # Nếu muốn xáo trộn thứ tự 4 ý a, b, c, d thì mở comment dòng dưới:
+        # random.shuffle(chosen)
 
         content = (
-            '\\begin{minipage}{\\textwidth} \n'
+            '\\begin{minipage}{\\textwidth}\n'
             '\\begin{ex}\n' + str(noidungcauhoi) + '\n'
-            '\\choiceTFn \n'
-            '{' + str(shuffled_answers_nb[0]) + '}\n'
-            '{' + str(shuffled_answers_th[0]) + '}\n'
-            '{' + str(shuffled_answers_vd[0]) + '}\n'
-            '{' + str(shuffled_answers_vdc[0]) + '}\n'
-            '\\loigiai{ \n'
-            '\\begin{enumEX}[a)]{1} \n'
-            '\\item ' + str(shuffled_solutions_nb[0]) + '\n'
-            '\\item ' + str(shuffled_solutions_th[0]) + '\n'
-            '\\item ' + str(shuffled_solutions_vd[0]) + '\n'
-            '\\item ' + str(shuffled_solutions_vdc[0]) + '\n'
-            '\\end{enumEX}} \n'
-            '\\end{ex}\n \\end{minipage}\n\n'
+            '\\choiceTFn\n'
+            '{' + chosen[0][0] + '}\n'
+            '{' + chosen[1][0] + '}\n'
+            '{' + chosen[2][0] + '}\n'
+            '{' + chosen[3][0] + '}\n'
+            '\\loigiai{\n'
+            '\\begin{enumEX}[a)]{1}\n'
+            '\\item ' + chosen[0][1] + '\n'
+            '\\item ' + chosen[1][1] + '\n'
+            '\\item ' + chosen[2][1] + '\n'
+            '\\item ' + chosen[3][1] + '\n'
+            '\\end{enumEX}}\n'
+            '\\end{ex}\n'
+            '\\end{minipage}\n\n'
         )
         return content
