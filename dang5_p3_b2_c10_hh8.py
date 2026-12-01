@@ -120,20 +120,20 @@ def bt_dang5_p3_b2_c10_hh8(self):
         loigiai = ('''\\begin{center}
 \\begin{tabular}{|l|c|}
 \\hline
-\\textbf{Đại lượng} & \\textbf{Giá trị} \\
+\\textbf{Đại lượng} & \\textbf{Giá trị} \\\\
 \\hline
-Cạnh hình vuông ban đầu & $%s\\text{ cm}$ \\
+Cạnh hình vuông ban đầu & $%s\\text{ cm}$ \\\\
 \\hline
-Cạnh đáy hình chóp tạo thành & $%s\\text{ cm}$ \\
+Cạnh đáy hình chóp tạo thành & $%s\\text{ cm}$ \\\\
 \\hline
-Trung đoạn hình chóp & $%s\\text{ cm}$ \\
+Trung đoạn hình chóp & $%s\\text{ cm}$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}
-Khi gấp miếng bìa thành hình chóp tứ giác đều, mặt đáy là hình vuông cạnh $a = %s\\text{ cm}$.\\
-Chiều cao của mỗi tam giác mặt bên (trung đoạn $d$) chính là khoảng cách từ cạnh hình vuông nhỏ ở giữa đến cạnh hình vuông ban đầu:\\
-$d = \\dfrac{%s - %s}{2} = %s\\text{ (cm)}$.\\
-Diện tích xung quanh của hình chóp tứ giác đều tạo thành là:\\
+Khi gấp miếng bìa thành hình chóp tứ giác đều, mặt đáy là hình vuông cạnh $a = %s\\text{ cm}$.\\\\
+Chiều cao của mỗi tam giác mặt bên (trung đoạn $d$) chính là khoảng cách từ cạnh hình vuông nhỏ ở giữa đến cạnh hình vuông ban đầu:\\\\
+$d = \\dfrac{%s - %s}{2} = %s\\text{ (cm)}$.\\\\
+Diện tích xung quanh của hình chóp tứ giác đều tạo thành là:\\\\
 $S_{xq} = p \\cdot d = \\dfrac{4 \\cdot %s}{2} \\cdot %s = %s\\text{ (cm}^2\\text{)}$.'''
                    % (a_lon, a, d, a, a_lon, a, d, a, d, sxq))
 

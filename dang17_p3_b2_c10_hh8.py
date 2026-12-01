@@ -144,20 +144,20 @@ def bt_dang17_p3_b2_c10_hh8(self):
 \\begin{center}
 \\begin{tabular}{|l|c|}
 \\hline
-\\textbf{Bộ phận tháp} & \\textbf{Công thức diện tích xung quanh} \\
+\\textbf{Bộ phận tháp} & \\textbf{Công thức diện tích xung quanh} \\\\
 \\hline
-Thân tháp (hình hộp chữ nhật) & $S_1 = 4 \\cdot a \\cdot h_{\\text{thân}}$ \\
+Thân tháp (hình hộp chữ nhật) & $S_1 = 4 \\cdot a \\cdot h_{\\text{thân}}$ \\\\
 \\hline
-Mái chóp (hình chóp tứ giác đều) & $S_2 = 2 \\cdot a \\cdot d$ \\
+Mái chóp (hình chóp tứ giác đều) & $S_2 = 2 \\cdot a \\cdot d$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}
-Diện tích bốn mặt xung quanh của phần thân tháp là:\\
-$S_1 = 4 \\cdot %s \\cdot %s = %s\\text{ (m}^2\\text{)}$.\\
-Độ dài trung đoạn của phần mái chóp là:\\
-$d = \\sqrt{%s^2 + \\left(\\dfrac{%s}{2}\\right)^2} = \\sqrt{%s + %s} = %s\\text{ (m)}$.\\
-Diện tích xung quanh của phần mái chóp là:\\
-$S_2 = (2 \\cdot %s) \\cdot %s = %s\\text{ (m}^2\\text{)}$.\\
+Diện tích bốn mặt xung quanh của phần thân tháp là:\\\\
+$S_1 = 4 \\cdot %s \\cdot %s = %s\\text{ (m}^2\\text{)}$.\\\\
+Độ dài trung đoạn của phần mái chóp là:\\\\
+$d = \\sqrt{%s^2 + \\left(\\dfrac{%s}{2}\\right)^2} = \\sqrt{%s + %s} = %s\\text{ (m)}$.\\\\
+Diện tích xung quanh của phần mái chóp là:\\\\
+$S_2 = (2 \\cdot %s) \\cdot %s = %s\\text{ (m}^2\\text{)}$.\\\\
 Tổng diện tích bề mặt cần sơn là: $S = S_1 + S_2 = %s + %s = %s\\text{ (m}^2\\text{)}$.'''
                    % (a, h_than, s_than, h_chop, a, h_chop**2, (a//2)**2, d, a, d, s_mai, s_than, s_mai, s_tong))
 
