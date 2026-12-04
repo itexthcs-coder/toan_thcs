@@ -96,7 +96,3 @@ Vậy cần vẽ liên tiếp $%s$ tam giác vuông theo quy luật trên.
                '}\n'
                '\\end{ex}\n \\end{minipage} \n\n')
     return content
-
-
-if __name__ == '__main__':
-    print(bt_dang15_p4_b3_c9_hh8(None))

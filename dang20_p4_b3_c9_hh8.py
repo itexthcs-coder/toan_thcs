@@ -122,7 +122,3 @@ $S_{ABCD} = S_{ABD} + S_{BCD} = %s + %s = %s\\text{ (m}^2\\text{)}$.
                '}\n'
                '\\end{ex}\n \\end{minipage} \n\n')
     return content
-
-
-if __name__ == '__main__':
-    print(bt_dang20_p4_b3_c9_hh8(None))

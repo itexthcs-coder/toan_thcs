@@ -96,7 +96,3 @@ $S_{ABC} = \\dfrac{1}{2}AB \\cdot AC = \\dfrac{1}{2} \\cdot %s \\cdot %s = %s\\t
                '}\n'
                '\\end{ex}\n \\end{minipage} \n\n')
     return content
-
-
-if __name__ == '__main__':
-    print(bt_dang11_p4_b3_c9_hh8(None))

@@ -117,7 +117,3 @@ $AC = OA - OC = %s - %s = %s\\text{ (m)}$.
                '}\n'
                '\\end{ex}\n \\end{minipage} \n\n')
     return content
-
-
-if __name__ == '__main__':
-    print(bt_dang16_p4_b3_c9_hh8(None))

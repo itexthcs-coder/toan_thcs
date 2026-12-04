@@ -110,7 +110,3 @@ $HB = \\dfrac{%s + %s}{2} = %s\\text{ (cm)}$ và $HC = \\dfrac{%s - %s}{2} = %s\
                '}\n'
                '\\end{ex}\n \\end{minipage} \n\n')
     return content
-
-
-if __name__ == '__main__':
-    print(bt_dang12_p4_b3_c9_hh8(None))

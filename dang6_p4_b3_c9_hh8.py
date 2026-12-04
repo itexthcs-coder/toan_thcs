@@ -115,7 +115,3 @@ $S_{ABCD} = \\dfrac{(AB + CD) \\cdot AD}{2} = \\dfrac{(%s + %s) \\cdot %s}{2} = 
                '}\n'
                '\\end{ex}\n \\end{minipage} \n\n')
     return content
-
-
-if __name__ == '__main__':
-    print(bt_dang6_p4_b3_c9_hh8(None))

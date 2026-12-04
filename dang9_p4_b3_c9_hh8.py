@@ -88,7 +88,3 @@ $BM^2 + CN^2 = \\dfrac{5}{4} \\cdot %s^2 = \\dfrac{5}{4} \\cdot %s = %s\\text{ (
                '}\n'
                '\\end{ex}\n \\end{minipage} \n\n')
     return content
-
-
-if __name__ == '__main__':
-    print(bt_dang9_p4_b3_c9_hh8(None))

@@ -115,7 +115,3 @@ Vậy khi $M$ là trung điểm của đoạn thẳng $AB$ ($AM = %s\\text{ cm}$
                '}\n'
                '\\end{ex}\n \\end{minipage} \n\n')
     return content
-
-
-if __name__ == '__main__':
-    print(bt_dang14_p4_b3_c9_hh8(None))

@@ -109,7 +109,3 @@ Vậy khoảng cách theo đường chim bay giữa hai tàu lúc %s là $%s\\te
                '}\n'
                '\\end{ex}\n \\end{minipage} \n\n')
     return content
-
-
-if __name__ == '__main__':
-    print(bt_dang17_p4_b3_c9_hh8(None))

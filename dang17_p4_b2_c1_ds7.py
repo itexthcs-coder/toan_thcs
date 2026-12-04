@@ -111,6 +111,3 @@ def bt_dang17_p4_b2_c1_ds7(self):
                str(loigiai) + '\n}\n' +
                '\\end{ex}\n\\end{minipage}\n\n')
     return content
-
-if __name__ == "__main__":
-    print(bt_dang17_p4_b2_c1_ds7(None))
