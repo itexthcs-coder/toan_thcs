@@ -1,9 +1,9 @@
 import sys
-from PyQt5.QtWidgets import QApplication, QColorDialog, QMainWindow, QSplitter, QTreeWidget, QSpacerItem, QSizePolicy, QTreeWidgetItem, QCheckBox, QFileDialog, QVBoxLayout, QTextEdit, QPushButton, QWidget, QLabel, QLineEdit, QDialog, QAction, QMessageBox, QScrollBar, QHeaderView, QMenu, QGridLayout
+from PyQt5.QtWidgets import QApplication, QMainWindow, QTreeWidget, QTreeWidgetItem, QCheckBox, QFileDialog, QVBoxLayout, QTextEdit, QPushButton, QWidget, QLabel, QLineEdit, QDialog, QAction, QMessageBox
 from sympy import *
 from sympy.abc import x
 import sympy as sp
-from sympy import symbols,sqrt,evaluate,Subs,latex, Rational, expand, simplify, integrate
+from sympy import symbols,sqrt,evaluate,Subs,latex, Rational
 import random
 import math
 from sympy import Rational
@@ -14,155 +14,51 @@ from PyQt5.QtGui import QFont
 import hashlib
 import uuid
 import os
-from sympy import symbols, Eq, solve
-import numpy as np
-from PyQt5.QtGui import QIcon
-from math import factorial
-from PyQt5.QtCore import Qt
-from PyQt5.QtGui import QTextDocument
-from subprocess import run, CalledProcessError
-import shutil
-from PyQt5.QtWidgets import QProgressBar
-from docx import Document
-from PyQt5 import QtGui
-import re
-import pandas as pd
-from PyQt5.QtGui import QPixmap
-import subprocess
-import platform
-import json
+from PyQt5.QtWidgets import QDialog, QVBoxLayout, QLabel, QLineEdit, QPushButton, QMessageBox
 from decimal import Decimal, ROUND_HALF_UP
-from PyQt5.QtWidgets import QComboBox, QPushButton, QVBoxLayout, QWidget
-from PyQt5.QtWidgets import QApplication, QWidget, QVBoxLayout, QSpinBox, QTreeWidget, QTreeWidgetItem, QCheckBox, QTextEdit, QPushButton, QHBoxLayout
-from random import randint, choice, shuffle
-from sympy import latex
-from fractions import Fraction
-from collections import Counter
-from random import sample
-import shutil
-import sys
-from PyQt5.QtWidgets import QApplication, QMainWindow, QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget
-from PyQt5.QtCore import Qt
-import qrcode
-import json
-import glob
-import os
-import platform
-import subprocess
-import hashlib
-import base64
-from datetime import datetime, timedelta
-from PyQt5.QtWidgets import (QApplication, QDialog, QVBoxLayout, QLabel, QLineEdit, QPushButton, QMessageBox)
-from sympy import symbols, solve, Lt
-#from PyQt5.QtWebEngineWidgets import QWebEngineView
-#from PyQt5.QtCore import QUrl
-#from sympy import latex
-import re
-import pyperclip
-import warnings
-warnings.filterwarnings("ignore", category=FutureWarning)
-
-import google.generativeai as genai
-from sympy.abc import x, y, z, t
-import sys
-import os
-from PyQt5.QtWidgets import (
-    QApplication, QWidget, QVBoxLayout, QPushButton, QLabel, QFileDialog, QMessageBox
-)
-from pdf2image import convert_from_path
-from math import degrees
-import openpyxl
-from openpyxl import Workbook
-from openpyxl.styles import Alignment, Font
-from openpyxl.utils import get_column_letter
-from sympy import simplify, collect
-from itertools import combinations
-import itertools
-from PyQt5.QtCore import QSettings
-import sys
-import os
-import platform
-import subprocess
-import hashlib
-import time
-from datetime import datetime, timedelta
-# Bổ sung các widget và core cho Splash Screen
-from PyQt5.QtWidgets import (
-    QApplication, QMainWindow, QWidget, QDialog, QLabel, QLineEdit, 
-    QPushButton, QComboBox, QCheckBox, QTextEdit, QVBoxLayout, 
-    QHBoxLayout, QGridLayout, QMessageBox, QColorDialog,
-    QSplashScreen, QProgressBar  # <-- BỔ SUNG 2 CÁI NÀY
-)
-from PyQt5.QtCore import Qt, QSettings, QThread, pyqtSignal  # <-- BỔ SUNG QThread, pyqtSignal
-from PyQt5.QtGui import QIcon, QPixmap, QFont
-from PyQt5.QtGui import QFont, QBrush, QColor
-from PyQt5.QtWidgets import (
-    QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
-    QSplitter, QTreeWidget, QTreeWidgetItem, QTextEdit, QLabel, 
-    QSpacerItem, QSizePolicy, QStackedWidget, QPushButton, QCheckBox, QSpinBox,
-    QScrollArea  # <-- Thêm mục này vào đây
-)
-from PyQt5.QtWidgets import QCheckBox
-from PyQt5.QtGui import QPainter, QColor, QPen
-from PyQt5.QtCore import Qt, QPropertyAnimation, pyqtProperty
-from functools import wraps
-import re
-import uuid
-import json, base64
-from datetime import datetime
-from nacl.signing import VerifyKey
-from nacl.encoding import HexEncoder
-from nacl.exceptions import BadSignatureError
-### CÔNG CỤ
-import sys
-import numpy as np
-from PyQt5.QtWidgets import (
-    QApplication, QMainWindow, QPushButton, QDialog, 
-    QVBoxLayout, QHBoxLayout, QTabWidget, QWidget, 
-    QLabel, QSlider, QDoubleSpinBox, QGroupBox
-)
-from PyQt5.QtCore import Qt
-from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
-from matplotlib.figure import Figure
-from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
 
 def bt_dang6_p3_b3_c1_ds7(self):
-    # Dạng 6: Tính giá trị biểu thức kết hợp quy ước x^0 = 1, nhân lũy thừa cùng số mũ và chia lũy thừa
+    # Khai báo biến
     lisdang = ['1']
     dang = random.choice(lisdang)
-    
+
     if dang == '1':
         co_so, dec_str = random.choice([(4, '0,25'), (5, '0,2'), (2, '0,5'), (10, '0,1')])
-        n = random.randint(6, 12)
+        n = randint(6, 12)
         p, q = random.choice([(3, 2), (2, 3), (4, 3), (5, 2)])
         p2 = p ** 2
         q2 = q ** 2
-        kq = co_so
         
-        noidungcauhoi = ('''Tính giá trị của biểu thức $B = (-%s)^{%s} \\cdot %s^{%s} + \\left(-\\dfrac{1}{2}\\right)^0 - \\left(\\dfrac{%s}{%s}\\right)^2 : \\dfrac{%s}{%s}$.'''
-                         % (dec_str, n, co_so, n + 1, p, q, p2, q2))
-        
-        dapan = '\n\\shortans[0]{$%s$}\n' % (str(kq))
-        
-        loigiai = ('''Áp dụng các quy tắc tính lũy thừa của số hữu tỉ, ta có:\\*
-$B = (-%s)^{%s} \\cdot %s^{%s} \\cdot %s + 1 - \\dfrac{%s}{%s} : \\dfrac{%s}{%s}$\\*
-$B = (-%s \\cdot %s)^{%s} \\cdot %s + 1 - 1$\\*
-$B = (-1)^{%s} \\cdot %s + 0$'''
-                   % (dec_str, n, co_so, n, co_so, p2, q2, p2, q2,
-                      dec_str, co_so, n, co_so,
-                      n, co_so))
+        # Xét tính chẵn lẻ của n để tính kết quả và câu kết luận
         if n % 2 == 0:
-            loigiai += ('\\*
-Vì $%s$ là số chẵn nên $(-1)^{%s} = 1$. Do đó $B = 1 \\cdot %s = %s$.' % (n, n, co_so, co_so))
+            kq = co_so
+            ket_luan = '''Vì $%s$ là số chẵn nên $(-1)^{%s} = 1$. Do đó $B = 1 \\cdot %s = %s$.''' % (n, n, co_so, kq)
         else:
             kq = -co_so
-            dapan = '\n\\shortans[0]{$%s$}\n' % (str(kq))
-            loigiai += ('\\*
-Vì $%s$ là số lẻ nên $(-1)^{%s} = -1$. Do đó $B = (-1) \\cdot %s = %s$.' % (n, n, co_so, kq))
-                   
+            ket_luan = '''Vì $%s$ là số lẻ nên $(-1)^{%s} = -1$. Do đó $B = (-1) \\cdot %s = %s$.''' % (n, n, co_so, kq)
+        
+        # Nội dung câu hỏi
+        noidungcauhoi = ('''Tính giá trị của biểu thức $B = (-%s)^{%s} \\cdot %s^{%s} + \\left(-\\dfrac{1}{2}\\right)^0 - \\left(\\dfrac{%s}{%s}\\right)^2 : \\dfrac{%s}{%s}$.'''
+                        % (dec_str, n, co_so, n + 1, p, q, p2, q2))
+        
+        # Nội dung lời giải
+        loigiai = ('''Áp dụng các quy tắc tính lũy thừa của số hữu tỉ, ta có: \\\\
+    $B = (-%s)^{%s} \\cdot %s^{%s} \\cdot %s + 1 - \\dfrac{%s}{%s} : \\dfrac{%s}{%s}$ \\\\
+    $B = (-%s \\cdot %s)^{%s} \\cdot %s + 1 - 1$ \\\\
+    $B = (-1)^{%s} \\cdot %s + 0$ \\\\
+    %s'''
+                % (dec_str, n, co_so, n, co_so, p2, q2, p2, q2,
+                    dec_str, co_so, n, co_so,
+                    n, co_so,
+                    ket_luan))
+                
+        # Đáp án
+        dapan = '\n\\shortans[0]{$%s$}\n' % (str(kq))
+
+    # Xuất câu hỏi với đáp án và lời giải đã được xáo trộn
     content = ('\\begin{minipage}{\\textwidth} \n'
-               '\\begin{ex}\n' +
-               str(noidungcauhoi) + str(dapan) +
-               '\\loigiai{ \n' + str(loigiai) + '}\n'
-               '\\end{ex}\n \\end{minipage} \n\n')
+            '\\begin{ex}\n' +
+            str(noidungcauhoi) + str(dapan) +
+            '\\loigiai{ \n' + str(loigiai) + '}\n'
+            '\\end{ex}\n \\end{minipage} \n\n')
     return content
