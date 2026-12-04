@@ -166,7 +166,7 @@ def bt_dang9_p1_b1_c1_ds7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
 
-        loigiai = ('Theo quy tắc thứ tự trong tập hợp các số hữu tỉ:\\\\Trên trục số nằm ngang (chiều từ trái sang phải), nếu $%s < %s$ thì điểm $%s$ nằm trước (bên trái) điểm $%s$.%s\\\\Vậy phát biểu đúng là: Điểm $%s$ nằm trước điểm $%s$.' % (v1, v2, v1, v2, tikz_hinh, v1, v2))
+        loigiai = ('Theo quy tắc thứ tự trong tập hợp các số hữu tỉ:\\\\Trên trục số nằm ngang (chiều từ trái sang phải), nếu $%s < %s$ thì điểm $%s$ nằm trước (bên trái) điểm $%s$.%s Vậy phát biểu đúng là: Điểm $%s$ nằm trước điểm $%s$.' % (v1, v2, v1, v2, tikz_hinh, v1, v2))
 
     content = ('\\begin{minipage}{\\textwidth} \n' +
                '\\begin{ex}\n' +

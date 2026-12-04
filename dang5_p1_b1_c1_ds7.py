@@ -166,7 +166,8 @@ def bt_dang5_p1_b1_c1_ds7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
 
-        loigiai = ('Theo nhận xét về vị trí hai số đối nhau trên trục số:\\\\Trên trục số, hai điểm biểu diễn của hai số hữu tỉ đối nhau $-a$ và $a$ nằm về hai phía khác nhau so với điểm $O$ và có cùng khoảng cách đến $O$.%s\\\\Vậy phát biểu đúng là: $%s$ và $%s$ nằm về hai phía khác nhau so với gốc $O$ và có cùng khoảng cách đến $O$.' % (tikz_hinh, pt1, pt2))
+        loigiai = ('Theo nhận xét về vị trí hai số đối nhau trên trục số:\\\\Trên trục số, hai điểm biểu diễn của hai số hữu tỉ đối nhau $-a$ và $a$ nằm về hai phía khác nhau so với điểm $O$ và có cùng khoảng cách đến $O$.%s'
+                   'Vậy phát biểu đúng là: $%s$ và $%s$ nằm về hai phía khác nhau so với gốc $O$ và có cùng khoảng cách đến $O$.' % (tikz_hinh, pt1, pt2))
 
     content = ('\\begin{minipage}{\\textwidth} \n' +
                '\\begin{ex}\n' +
