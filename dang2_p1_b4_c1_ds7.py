@@ -207,13 +207,13 @@ def bt_dang2_p1_b4_c1_ds7(self):
         s.remove(das2)
         das3 = random.choice(s)
         
-        noidungcauhoi = ('''Khi tính giá trị của biểu thức $A = %s$, ta thực hiện các phép tính theo thứ tự nào sau đây?\\\\
-\\\\begin{center}
-\\\\begin{tikzpicture}[scale=1, font=\\\\footnotesize, line join=round, line cap=round, >=stealth]
-\draw[line width=1pt] (0,0) rectangle (6.2,1.1);
-\node at (3.1,0.55) {$A = %s$};
-\draw[->, line width=1pt] (0.8,-0.25) -- (5.4,-0.25);
-\end{tikzpicture}
+        noidungcauhoi = ('''Khi tính giá trị của biểu thức $A = %s$, ta thực hiện các phép tính theo thứ tự nào sau đây?
+\\begin{center}
+\\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
+\\draw[line width=1pt] (0,0) rectangle (6.2,1.1);
+\\node at (3.1,0.55) {$A = %s$};
+\\draw[->, line width=1pt] (0.8,-0.25) -- (5.4,-0.25);
+\\end{tikzpicture}
 \\end{center}''' % (expr, expr))
         
         da_d = ('\\True ' + str(da))

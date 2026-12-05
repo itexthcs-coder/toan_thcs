@@ -197,15 +197,15 @@ def bt_dang14_p1_b4_c1_ds7(self):
         s.remove(das2)
         das3 = random.choice(s)
         
-        noidungcauhoi = ('''Giá trị của $x$ thỏa mãn đẳng thức $x + %s = %s$ là\\\\
-\\\\begin{center}
-\\\\begin{tikzpicture}[scale=1, font=\\\\footnotesize, line join=round, line cap=round, >=stealth]
-\draw[line width=1pt] (0,0) -- (5,0);
-\draw[line width=1pt] (2.5,0) -- (2.5,-0.5);
-\draw[line width=1pt] (1.8,-0.5) -- (3.2,-0.5);
-\node[above] at (1.2,0.1) {$x + %s$};
-\node[above] at (3.8,0.1) {$%s$};
-\end{tikzpicture}
+        noidungcauhoi = ('''Giá trị của $x$ thỏa mãn đẳng thức $x + %s = %s$ là
+\\begin{center}
+\\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
+\\draw[line width=1pt] (0,0) -- (5,0);
+\\draw[line width=1pt] (2.5,0) -- (2.5,-0.5);
+\\draw[line width=1pt] (1.8,-0.5) -- (3.2,-0.5);
+\\node[above] at (1.2,0.1) {$x + %s$};
+\\node[above] at (3.8,0.1) {$%s$};
+\\end{tikzpicture}
 \\end{center}''' % (fmt_dec(dec_a), fmt_frac(frac_b), fmt_dec(dec_a), fmt_frac(frac_b)))
         
         da_d = ('\\True ' + str(da))
@@ -217,11 +217,11 @@ def bt_dang14_p1_b4_c1_ds7(self):
         random.shuffle(list_1)
         
         loigiai = ('''Đổi $%s = %s$. Áp dụng quy tắc chuyển vế, ta có:
-\\\\begin{align*}
+\\begin{align*}
 x + %s &= %s \\\\
 x &= %s - %s \\\\
 x &= %s.
-\\\\end{align*}
+\\end{align*}
 Vậy $x = %s$.''' % (fmt_dec(dec_a), fmt_frac(frac_a),
                       fmt_frac(frac_a), fmt_frac(frac_b),
                       fmt_frac(frac_b), fmt_frac(frac_a),

@@ -200,17 +200,17 @@ def bt_dang4_p1_b4_c1_ds7(self):
         s.remove(das2)
         das3 = random.choice(s)
         
-        noidungcauhoi = ('''Cho đẳng thức $%s = %s$. Xác định %s của đẳng thức đã cho.\\\\
-\\\\begin{center}
-\\\\begin{tikzpicture}[scale=1, font=\\\\footnotesize, line join=round, line cap=round, >=stealth]
-\draw[line width=1pt] (0,0) rectangle (2.6,0.9);
-\node at (1.3,0.45) {$%s$};
-\node at (3.1,0.45) {$=$};
-\draw[line width=1pt] (3.6,0) rectangle (6.2,0.9);
-\node at (4.9,0.45) {$%s$};
-\node[below] at (1.3,-0.1) {Vế trái};
-\node[below] at (4.9,-0.1) {Vế phải};
-\end{tikzpicture}
+        noidungcauhoi = ('''Cho đẳng thức $%s = %s$. Xác định %s của đẳng thức đã cho.
+\\begin{center}
+\\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
+\\draw[line width=1pt] (0,0) rectangle (2.6,0.9);
+\\node at (1.3,0.45) {$%s$};
+\\node at (3.1,0.45) {$=$};
+\\draw[line width=1pt] (3.6,0) rectangle (6.2,0.9);
+\\node at (4.9,0.45) {$%s$};
+\\node[below] at (1.3,-0.1) {Vế trái};
+\\node[below] at (4.9,-0.1) {Vế phải};
+\\end{tikzpicture}
 \\end{center}''' % (vt, vp, ten_ve, vt, vp))
         
         da_d = ('\\True ' + str(da))

@@ -194,14 +194,14 @@ def bt_dang17_p1_b4_c1_ds7(self):
         s.remove(das2)
         das3 = random.choice(s)
         
-        noidungcauhoi = ('''Giá trị của $x$ trong đẳng thức $\\left(x + %s\\right) - %s = %s$ là\\\\
-\\\\begin{center}
-\\\\begin{tikzpicture}[scale=1, font=\\\\footnotesize, line join=round, line cap=round, >=stealth]
-\draw[line width=1pt] (0,0) rectangle (2.6,0.9);
-\node at (1.3,0.45) {$x + %s$};
-\node at (3.2,0.45) {$- %s$};
-\node at (4.2,0.45) {$= %s$};
-\end{tikzpicture}
+        noidungcauhoi = ('''Giá trị của $x$ trong đẳng thức $\\left(x + %s\\right) - %s = %s$ là
+\\begin{center}
+\\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
+\\draw[line width=1pt] (0,0) rectangle (2.6,0.9);
+\\node at (1.3,0.45) {$x + %s$};
+\\node at (3.2,0.45) {$- %s$};
+\\node at (4.2,0.45) {$= %s$};
+\\end{tikzpicture}
 \\end{center}''' % (fmt_frac(f1), fmt_frac(f2), fmt_frac(f3), fmt_frac(f1), fmt_frac(f2), fmt_frac(f3)))
         
         da_d = ('\\True ' + str(da))
@@ -213,13 +213,13 @@ def bt_dang17_p1_b4_c1_ds7(self):
         random.shuffle(list_1)
         
         loigiai = ('''Coi $\\left(x + %s\\right)$ là một số hạng, áp dụng quy tắc chuyển vế hai lần, ta có:
-\\\\begin{align*}
-\\\\left(x + %s\\\\right) - %s &= %s \\\\
+\\begin{align*}
+\\left(x + %s\\right) - %s &= %s \\\\
 x + %s &= %s + %s \\\\
 x + %s &= %s \\\\
 x &= %s - %s \\\\
 x &= %s.
-\\\\end{align*}
+\\end{align*}
 Vậy $x = %s$.''' % (fmt_frac(f1),
                       fmt_frac(f1), fmt_frac(f2), fmt_frac(f3),
                       fmt_frac(f1), fmt_frac(f3), fmt_frac(f2),

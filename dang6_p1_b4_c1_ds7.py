@@ -209,12 +209,12 @@ def bt_dang6_p1_b4_c1_ds7(self):
         s.remove(das2)
         das3 = random.choice(s)
         
-        noidungcauhoi = ('''Khi chuyển số hạng $%s$ từ vế trái sang vế phải của đẳng thức $%s$, ta thu được đẳng thức nào sau đây?\\\\
-\\\\begin{center}
-\\\\begin{tikzpicture}[scale=1, font=\\\\footnotesize, line join=round, line cap=round, >=stealth]
-\node (L) at (0,0) {$%s$};
-\draw[->, line width=1pt] (0.2,0.3) to[bend left=35] node[above] {Chuyển vế và đổi dấu} (2.5,0.3);
-\end{tikzpicture}
+        noidungcauhoi = ('''Khi chuyển số hạng $%s$ từ vế trái sang vế phải của đẳng thức $%s$, ta thu được đẳng thức nào sau đây?
+\\begin{center}
+\\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
+\\node (L) at (0,0) {$%s$};
+\\draw[->, line width=1pt] (0.2,0.3) to[bend left=35] node[above] {Chuyển vế và đổi dấu} (2.5,0.3);
+\\end{tikzpicture}
 \\end{center}''' % (sh_chuyen, pt, pt))
         
         da_d = ('\\True ' + str(da))

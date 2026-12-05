@@ -197,18 +197,18 @@ def bt_dang12_p1_b4_c1_ds7(self):
         s.remove(das2)
         das3 = random.choice(s)
         
-        noidungcauhoi = ('''Giá trị của biểu thức $\\left(%s - %s\\right) : %s + %s$ là\\\\
-\\\\begin{center}
-\\\\begin{tikzpicture}[scale=1, font=\\\\footnotesize, line join=round, line cap=round, >=stealth]
-\draw[line width=1pt] (0,0) rectangle (2.6,0.9);
-\node at (1.3,0.45) {Trong ngoặc};
-\draw[->, line width=1pt] (2.6,0.45) -- (3.4,0.45);
-\draw[line width=1pt] (3.4,0) rectangle (5.6,0.9);
-\node at (4.5,0.45) {Phép chia};
-\draw[->, line width=1pt] (5.6,0.45) -- (6.4,0.45);
-\draw[line width=1pt] (6.4,0) rectangle (8.6,0.9);
-\node at (7.5,0.45) {Phép cộng};
-\end{tikzpicture}
+        noidungcauhoi = ('''Giá trị của biểu thức $\\left(%s - %s\\right) : %s + %s$ là
+\\begin{center}
+\\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
+\\draw[line width=1pt] (0,0) rectangle (2.6,0.9);
+\\node at (1.3,0.45) {Trong ngoặc};
+\\draw[->, line width=1pt] (2.6,0.45) -- (3.4,0.45);
+\\draw[line width=1pt] (3.4,0) rectangle (5.6,0.9);
+\\node at (4.5,0.45) {Phép chia};
+\\draw[->, line width=1pt] (5.6,0.45) -- (6.4,0.45);
+\\draw[line width=1pt] (6.4,0) rectangle (8.6,0.9);
+\\node at (7.5,0.45) {Phép cộng};
+\\end{tikzpicture}
 \\end{center}''' % (fmt_frac(f1), fmt_frac(f2), fmt_frac(f3), fmt_frac(f4)))
         
         da_d = ('\\True ' + str(da))
@@ -220,8 +220,8 @@ def bt_dang12_p1_b4_c1_ds7(self):
         random.shuffle(list_1)
         
         loigiai = ('''Thực hiện phép tính trong dấu ngoặc trước, sau đó đến phép chia và cuối cùng là phép cộng:
-\\\\begin{align*}
-\\\\left(%s - %s\\\\right) : %s + %s &= %s : %s + %s \\\\
+\\begin{align*}
+\\left(%s - %s\\right) : %s + %s &= %s : %s + %s \\\\
 &= %s + %s \\\\
 &= %s.
 \\end{align*}''' % (fmt_frac(f1), fmt_frac(f2), fmt_frac(f3), fmt_frac(f4),

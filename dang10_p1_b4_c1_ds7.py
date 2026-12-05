@@ -205,18 +205,18 @@ def bt_dang10_p1_b4_c1_ds7(self):
         s.remove(das2)
         das3 = random.choice(s)
         
-        noidungcauhoi = ('''Giá trị của biểu thức $A = %s + %s - %s$ bằng\\\\
-\\\\begin{center}
-\\\\begin{tikzpicture}[scale=1, font=\\\\footnotesize, line join=round, line cap=round, >=stealth]
-\draw[line width=1pt] (0,0) rectangle (2.2,0.8);
-\node at (1.1,0.4) {$%s$};
-\draw[->, line width=1pt] (2.2,0.4) -- (3.0,0.4);
-\draw[line width=1pt] (3.0,0) rectangle (5.2,0.8);
-\node at (4.1,0.4) {$+ %s$};
-\draw[->, line width=1pt] (5.2,0.4) -- (6.0,0.4);
-\draw[line width=1pt] (6.0,0) rectangle (8.2,0.8);
-\node at (7.1,0.4) {$- %s$};
-\end{tikzpicture}
+        noidungcauhoi = ('''Giá trị của biểu thức $A = %s + %s - %s$ bằng
+\\begin{center}
+\\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
+\\draw[line width=1pt] (0,0) rectangle (2.2,0.8);
+\\node at (1.1,0.4) {$%s$};
+\\draw[->, line width=1pt] (2.2,0.4) -- (3.0,0.4);
+\\draw[line width=1pt] (3.0,0) rectangle (5.2,0.8);
+\\node at (4.1,0.4) {$+ %s$};
+\\draw[->, line width=1pt] (5.2,0.4) -- (6.0,0.4);
+\\draw[line width=1pt] (6.0,0) rectangle (8.2,0.8);
+\\node at (7.1,0.4) {$- %s$};
+\\end{tikzpicture}
 \\end{center}''' % (s_dec, s_f2, s_f3, s_dec, s_f2, s_f3))
         
         da_d = ('\\True ' + str(da))

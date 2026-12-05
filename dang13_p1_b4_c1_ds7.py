@@ -199,15 +199,15 @@ def bt_dang13_p1_b4_c1_ds7(self):
         s.remove(das2)
         das3 = random.choice(s)
         
-        noidungcauhoi = ('''Tính giá trị của biểu thức $B = \\left[%s + %s \\cdot \\left(%s - %s^2\\right)\\right] : 2$\\\\
-\\\\begin{center}
-\\\\begin{tabular}{|c|c|c|}
-\\\\hline
-\\\\textbf{Bước 1: Ngoặc tròn} & \\\\textbf{Bước 2: Ngoặc vuông} & \\\\textbf{Bước 3: Ngoài ngoặc} \\\\
-\\\\hline
-$\left(%s - %s^2\\\\right)$ & $\\\\left[%s + %s \\\\cdot (\\\\dots)\\\\right]$ & $[\\\\dots] : 2$ \\\\
-\\\\hline
-\\\\end{tabular}
+        noidungcauhoi = ('''Tính giá trị của biểu thức $B = \\left[%s + %s \\cdot \\left(%s - %s^2\\right)\\right] : 2$
+\\begin{center}
+\\begin{tabular}{|c|c|c|}
+\\hline
+\\textbf{Bước 1: Ngoặc tròn} & \\textbf{Bước 2: Ngoặc vuông} & \\textbf{Bước 3: Ngoài ngoặc} \\\\
+\\hline
+$\\left(%s - %s^2\\right)$ & $\\left[%s + %s \\cdot (\\dots)\\right]$ & $[\\dots] : 2$ \\\\
+\\hline
+\\end{tabular}
 \\end{center}''' % (fmt_dec(a), b, fmt_dec(c), fmt_dec(d_sub), fmt_dec(c), fmt_dec(d_sub), fmt_dec(a), b))
         
         da_d = ('\\True ' + str(da))
@@ -219,10 +219,10 @@ $\left(%s - %s^2\\\\right)$ & $\\\\left[%s + %s \\\\cdot (\\\\dots)\\\\right]$ &
         random.shuffle(list_1)
         
         loigiai = ('''Thực hiện theo thứ tự ngoặc tròn $()$ trước, sau đó đến ngoặc vuông $[]$, cuối cùng là phép chia ngoài ngoặc:
-\\\\begin{align*}
-B &= \\\\left[%s + %s \\\\cdot \\\\left(%s - %s\\\\right)\\\\right] : 2 \\\\
-&= \\\\left(%s + %s \\\\cdot %s\\\\right) : 2 \\\\
-&= \\\\left(%s + %s\\\\right) : 2 \\\\
+\\begin{align*}
+B &= \\left[%s + %s \\cdot \\left(%s - %s\\right)\\right] : 2 \\\\
+&= \\left(%s + %s \\cdot %s\\right) : 2 \\\\
+&= \\left(%s + %s\\right) : 2 \\\\
 &= %s : 2 = %s.
 \\end{align*}''' % (fmt_dec(a), b, fmt_dec(c), fmt_dec(lt),
                       fmt_dec(a), b, fmt_dec(ngoac_tron),
