@@ -141,29 +141,29 @@ def bt_dang5_p2_b1_c3_ds9(self):
     noidungcauhoi = (f'''Cho biểu thức $B = \\sqrt{{{latex(bt)}}}$. Xét tính đúng, sai của các khẳng định sau:''')
 
     ######################################################################## Nhận biết ############################################
-    nb_da_1_d = f'\\True Biểu thức $B$ có nghĩa khi ${latex(bt)} \\ge 0$.'
-    nb_da_1_s = f'Biểu thức $B$ có nghĩa khi ${latex(bt)} \\le 0$.'
+    nb_da_1_d = f'\\True Biểu thức $B$ có nghĩa khi ${latex(bt)} \\ge 0$'
+    nb_da_1_s = f'Biểu thức $B$ có nghĩa khi ${latex(bt)} \\le 0$'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1_d = f'Căn thức bậc hai $\\sqrt{{M}}$ có nghĩa khi $M \\ge 0$, tức là ${latex(bt)} \\ge 0$.'
     loigiai_nb_1_s = f'Sai. Biểu thức $B$ có nghĩa khi biểu thức dưới dấu căn không âm: ${latex(bt)} \\ge 0$.'
 
     ######################################################################## Thông hiểu ############################################
-    th_da_1_d = f'\\True Điều kiện xác định của $B$ là $x \\le {nghiem}$.'
-    th_da_1_s = f'Điều kiện xác định của $B$ là $x \\ge {nghiem}$.'
+    th_da_1_d = f'\\True Điều kiện xác định của $B$ là $x \\le {nghiem}$'
+    th_da_1_s = f'Điều kiện xác định của $B$ là $x \\ge {nghiem}$'
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1_d = f'Ta có ${latex(bt)} \\ge 0 \\Leftrightarrow {b} \\ge {a}x \\Leftrightarrow x \\le {nghiem}$.'
     loigiai_th_1_s = f'Sai. Khi chia hai vế bất phương trình $-{a}x \\ge -{b}$ cho số âm $-{a}$ ta phải đổi chiều: $x \\le {nghiem}$.'
 
     ######################################################################## Vận dụng ############################################
-    vd_da_1_d = f'\\True Tại $x = {x_ngoai}$, biểu thức $B$ không xác định.'
-    vd_da_1_s = f'Tại $x = {x_ngoai}$, giá trị của biểu thức $B$ bằng $\\sqrt{{{gt_ngoai}}}$.'
+    vd_da_1_d = f'\\True Tại $x = {x_ngoai}$, biểu thức $B$ không xác định'
+    vd_da_1_s = f'Tại $x = {x_ngoai}$, giá trị của biểu thức $B$ bằng $\\sqrt{{{gt_ngoai}}}$'
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1_d = f'Tại $x = {x_ngoai} > {nghiem}$, ta có ${b} - {a}\\cdot {x_ngoai} = {gt_ngoai} < 0$ nên $B$ không xác định.'
     loigiai_vd_1_s = f'Sai. Vì tại $x = {x_ngoai}$ thì ${b} - {a}\\cdot {x_ngoai} = {gt_ngoai} < 0$, số âm không có căn bậc hai.'
 
     ######################################################################## Vận dụng cao ############################################
-    vdc_da_1_d = f'\\True Có đúng ${so_nguyen_khong_am}$ giá trị nguyên không âm của $x$ để biểu thức $B$ có nghĩa.'
-    vdc_da_1_s = f'Có đúng ${nghiem}$ giá trị nguyên không âm của $x$ để biểu thức $B$ có nghĩa.'
+    vdc_da_1_d = f'\\True Có đúng ${so_nguyen_khong_am}$ giá trị nguyên không âm của $x$ để biểu thức $B$ có nghĩa'
+    vdc_da_1_s = f'Có đúng ${nghiem}$ giá trị nguyên không âm của $x$ để biểu thức $B$ có nghĩa'
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1_d = f'Các giá trị nguyên không âm của $x$ thoả mãn $0 \\le x \\le {nghiem}$ là $x \\in \\{{0; 1; 2; \\dots; {nghiem}\\}}$, gồm ${so_nguyen_khong_am}$ giá trị.'
     loigiai_vdc_1_s = f'Sai. Các số nguyên không âm thoả mãn $0 \\le x \\le {nghiem}$ là $0; 1; \\dots; {nghiem}$, gồm ${so_nguyen_khong_am}$ giá trị (tính cả số $0$).'

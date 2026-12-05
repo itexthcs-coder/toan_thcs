@@ -144,29 +144,29 @@ def bt_dang16_p2_b1_c3_ds9(self):
     noidungcauhoi = (f'''Trong Vật lí, quãng đường $S$ (tính bằng mét) của một vật rơi tự do được cho bởi công thức $S = 4,9t^2$, trong đó $t$ là thời gian rơi (tính bằng giây). Một viên bi được thả rơi tự do từ độ cao ${str_S_cao}\\text{{ m}}$ xuống mặt đất (bỏ qua sức cản không khí). Xét tính đúng, sai của các khẳng định sau:''')
 
     ######################################################################## Nhận biết ############################################
-    nb_da_1_d = '\\True Thời gian $t$ (giây) để vật rơi được quãng đường $S$ (mét) tính theo công thức $t = \\sqrt{\\dfrac{S}{4,9}}$ (với $S \\ge 0$).'
-    nb_da_1_s = 'Thời gian $t$ (giây) để vật rơi được quãng đường $S$ (mét) tính theo công thức $t = \\dfrac{\\sqrt{S}}{4,9}$ (với $S \\ge 0$).'
+    nb_da_1_d = '\\True Thời gian $t$ (giây) để vật rơi được quãng đường $S$ (mét) tính theo công thức $t = \\sqrt{\\dfrac{S}{4,9}}$ (với $S \\ge 0$)'
+    nb_da_1_s = 'Thời gian $t$ (giây) để vật rơi được quãng đường $S$ (mét) tính theo công thức $t = \\dfrac{\\sqrt{S}}{4,9}$ (với $S \\ge 0$)'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1_d = 'Từ $S = 4,9t^2$ suy ra $t^2 = \\dfrac{S}{4,9}$. Vì $t \\ge 0$ nên $t = \\sqrt{\\dfrac{S}{4,9}}$.'
     loigiai_nb_1_s = 'Sai. Từ $t^2 = \\dfrac{S}{4,9}$ ($t \\ge 0$) ta lấy căn bậc hai số học cả hai vế được $t = \\sqrt{\\dfrac{S}{4,9}}$.'
 
     ######################################################################## Thông hiểu ############################################
-    th_da_1_d = f'\\True Sau ${t_thu}\\text{{ giây}}$, viên bi rơi được quãng đường là ${str_S_thu}\\text{{ m}}$.'
-    th_da_1_s = f'Sau ${t_thu}\\text{{ giây}}$, viên bi rơi được quãng đường là ${str(round(4.9 * t_thu, 1)).replace(".", ",")}\\text{{ m}}$.'
+    th_da_1_d = f'\\True Sau ${t_thu}\\text{{ giây}}$, viên bi rơi được quãng đường là ${str_S_thu}\\text{{ m}}$'
+    th_da_1_s = f'Sau ${t_thu}\\text{{ giây}}$, viên bi rơi được quãng đường là ${str(round(4.9 * t_thu, 1)).replace(".", ",")}\\text{{ m}}$'
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1_d = f'Thay $t = {t_thu}$ vào công thức ta được $S = 4,9 \\cdot {t_thu}^2 = {str_S_thu}\\text{{ m}}$.'
     loigiai_th_1_s = f'Sai. Quãng đường rơi sau ${t_thu}\\text{{ giây}}$ là $S = 4,9 \\cdot {t_thu}^2 = {str_S_thu}\\text{{ m}}$.'
 
     ######################################################################## Vận dụng ############################################
-    vd_da_1_d = f'\\True Thời gian để viên bi chạm đất từ độ cao ${str_S_cao}\\text{{ m}}$ là $\\sqrt{{{ty_so}}}\\text{{ giây}}$.'
-    vd_da_1_s = f'Thời gian để viên bi chạm đất từ độ cao ${str_S_cao}\\text{{ m}}$ là ${ty_so}\\text{{ giây}}$.'
+    vd_da_1_d = f'\\True Thời gian để viên bi chạm đất từ độ cao ${str_S_cao}\\text{{ m}}$ là $\\sqrt{{{ty_so}}}\\text{{ giây}}$'
+    vd_da_1_s = f'Thời gian để viên bi chạm đất từ độ cao ${str_S_cao}\\text{{ m}}$ là ${ty_so}\\text{{ giây}}$'
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1_d = f'Thay $S = {str_S_cao}$ vào công thức $t = \\sqrt{{\\dfrac{{S}}{{4,9}}}}$ ta được $t = \\sqrt{{\\dfrac{{{str_S_cao}}}{{4,9}}}} = \\sqrt{{{ty_so}}}\\text{{ giây}}$.'
     loigiai_vd_1_s = f'Sai. Thời gian chạm đất là $t = \\sqrt{{\\dfrac{{{str_S_cao}}}{{4,9}}}} = \\sqrt{{{ty_so}}}\\text{{ giây}}$.'
 
     ######################################################################## Vận dụng cao ############################################
-    vdc_da_1_d = f'\\True Nếu làm tròn đến chữ số thập phân thứ nhất thì sau khoảng ${str_t_tron1}\\text{{ giây}}$ viên bi sẽ chạm đất.'
-    vdc_da_1_s = f'Nếu làm tròn đến chữ số thập phân thứ nhất thì sau khoảng ${str_t_sai}\\text{{ giây}}$ viên bi sẽ chạm đất.'
+    vdc_da_1_d = f'\\True Nếu làm tròn đến chữ số thập phân thứ nhất thì sau khoảng ${str_t_tron1}\\text{{ giây}}$ viên bi sẽ chạm đất'
+    vdc_da_1_s = f'Nếu làm tròn đến chữ số thập phân thứ nhất thì sau khoảng ${str_t_sai}\\text{{ giây}}$ viên bi sẽ chạm đất'
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1_d = f'Sử dụng máy tính cầm tay ta có $\\sqrt{{{ty_so}}} \\approx {t_cham:.4f}\\dots \\approx {str_t_tron1}\\text{{ giây}}$.'
     loigiai_vdc_1_s = f'Sai. Ta có $\\sqrt{{{ty_so}}} \\approx {t_cham:.4f}\\dots$, làm tròn đến chữ số thập phân thứ nhất được ${str_t_tron1}\\text{{ giây}}$.'

@@ -140,29 +140,29 @@ def bt_dang4_p2_b1_c3_ds9(self):
     noidungcauhoi = (f'''Cho căn thức bậc hai $A = \\sqrt{{{latex(bt)}}}$. Xét tính đúng, sai của các khẳng định sau:''')
 
     ######################################################################## Nhận biết ############################################
-    nb_da_1_d = f'\\True Biểu thức dưới dấu căn của $A$ là ${latex(bt)}$.'
-    nb_da_1_s = f'Biểu thức dưới dấu căn của $A$ là $\\sqrt{{{latex(bt)}}}$.'
+    nb_da_1_d = f'\\True Biểu thức dưới dấu căn của $A$ là ${latex(bt)}$'
+    nb_da_1_s = f'Biểu thức dưới dấu căn của $A$ là $\\sqrt{{{latex(bt)}}}$'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1_d = f'Trong căn thức bậc hai $\\sqrt{{M}}$, $M$ được gọi là biểu thức dưới dấu căn (biểu thức lấy căn), do đó biểu thức dưới dấu căn của $A$ là ${latex(bt)}$.'
     loigiai_nb_1_s = f'Sai. Biểu thức dưới dấu căn là ${latex(bt)}$ (không bao gồm dấu căn).'
 
     ######################################################################## Thông hiểu ############################################
-    th_da_1_d = f'\\True Căn thức $A$ xác định khi ${latex(bt)} \\ge 0$.'
-    th_da_1_s = f'Căn thức $A$ xác định khi ${latex(bt)} > 0$.'
+    th_da_1_d = f'\\True Căn thức $A$ xác định khi ${latex(bt)} \\ge 0$'
+    th_da_1_s = f'Căn thức $A$ xác định khi ${latex(bt)} > 0$'
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1_d = f'Căn thức $\\sqrt{{M}}$ xác định khi $M \\ge 0$, tức là ${latex(bt)} \\ge 0$.'
     loigiai_th_1_s = f'Sai. Căn thức $A$ xác định khi ${latex(bt)} \\ge 0$ (tại $x = {nghiem}$ thì $A = 0$ vẫn xác định).'
 
     ######################################################################## Vận dụng ############################################
-    vd_da_1_d = f'\\True Điều kiện xác định của căn thức $A$ là $x \\ge {nghiem}$.'
-    vd_da_1_s = f'Điều kiện xác định của căn thức $A$ là $x \\le {nghiem}$.'
+    vd_da_1_d = f'\\True Điều kiện xác định của căn thức $A$ là $x \\ge {nghiem}$'
+    vd_da_1_s = f'Điều kiện xác định của căn thức $A$ là $x \\le {nghiem}$'
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1_d = f'Ta có ${latex(bt)} \\ge 0 \\Leftrightarrow {a}x \\ge {b} \\Leftrightarrow x \\ge {nghiem}$.'
     loigiai_vd_1_s = f'Sai. Ta có ${latex(bt)} \\ge 0 \\Leftrightarrow {a}x \\ge {b} \\Leftrightarrow x \\ge {nghiem}$.'
 
     ######################################################################## Vận dụng cao ############################################
-    vdc_da_1_d = f'\\True Có đúng ${so_gt_nguyen}$ giá trị nguyên của $x$ nhỏ hơn ${gioi_han_tren}$ để căn thức $A$ xác định.'
-    vdc_da_1_s = f'Có vô số giá trị nguyên của $x$ nhỏ hơn ${gioi_han_tren}$ để căn thức $A$ xác định.'
+    vdc_da_1_d = f'\\True Có đúng ${so_gt_nguyen}$ giá trị nguyên của $x$ nhỏ hơn ${gioi_han_tren}$ để căn thức $A$ xác định'
+    vdc_da_1_s = f'Có vô số giá trị nguyên của $x$ nhỏ hơn ${gioi_han_tren}$ để căn thức $A$ xác định'
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     ds_nguyen = ', '.join(str(i) for i in range(nghiem, gioi_han_tren))
     loigiai_vdc_1_d = f'Các giá trị nguyên của $x$ thoả mãn ${nghiem} \\le x < {gioi_han_tren}$ là $x \\in \\{{{ds_nguyen}\\}}$, gồm ${so_gt_nguyen}$ giá trị.'

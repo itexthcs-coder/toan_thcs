@@ -140,29 +140,29 @@ def bt_dang10_p2_b1_c3_ds9(self):
     noidungcauhoi = (f'''Cho biểu thức $Q = (\\sqrt{{{latex(bt1)}}})^2 + \\sqrt{{({latex(bt2)})^2}}$ với điều kiện $x < {c}$. Xét tính đúng, sai của các khẳng định sau:''')
 
     ######################################################################## Nhận biết ############################################
-    nb_da_1_d = f'\\True Với $x < {c}$ thì ${latex(bt1)} > 0$ nên $(\\sqrt{{{latex(bt1)}}})^2 = {latex(bt1)}$.'
-    nb_da_1_s = f'Với $x < {c}$ thì $(\\sqrt{{{latex(bt1)}}})^2 = {latex(bt2)}$.'
+    nb_da_1_d = f'\\True Với $x < {c}$ thì ${latex(bt1)} > 0$ nên $(\\sqrt{{{latex(bt1)}}})^2 = {latex(bt1)}$'
+    nb_da_1_s = f'Với $x < {c}$ thì $(\\sqrt{{{latex(bt1)}}})^2 = {latex(bt2)}$'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1_d = f'Từ $x < {c}$ suy ra ${latex(bt1)} > 0$. Áp dụng $(\\sqrt{{A}})^2 = A$ với $A \\ge 0$, ta được $(\\sqrt{{{latex(bt1)}}})^2 = {latex(bt1)}$.'
     loigiai_nb_1_s = f'Sai. Vì $x < {c}$ nên ${latex(bt1)} > 0$, do đó $(\\sqrt{{{latex(bt1)}}})^2 = {latex(bt1)}$.'
 
     ######################################################################## Thông hiểu ############################################
-    th_da_1_d = f'\\True Với $x < {c}$ thì $\\sqrt{{({latex(bt2)})^2}} = {latex(bt1)}$.'
-    th_da_1_s = f'Với $x < {c}$ thì $\\sqrt{{({latex(bt2)})^2}} = {latex(bt2)}$.'
+    th_da_1_d = f'\\True Với $x < {c}$ thì $\\sqrt{{({latex(bt2)})^2}} = {latex(bt1)}$'
+    th_da_1_s = f'Với $x < {c}$ thì $\\sqrt{{({latex(bt2)})^2}} = {latex(bt2)}$'
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1_d = f'Ta có $\\sqrt{{({latex(bt2)})^2}} = |{latex(bt2)}|$. Vì $x < {c}$ nên ${latex(bt2)} < 0$, suy ra $|{latex(bt2)}| = -({latex(bt2)}) = {latex(bt1)}$.'
     loigiai_th_1_s = f'Sai. Vì $x < {c}$ nên ${latex(bt2)} < 0$, do đó $\\sqrt{{({latex(bt2)})^2}} = |{latex(bt2)}| = {latex(bt1)}$.'
 
     ######################################################################## Vận dụng ############################################
-    vd_da_1_d = f'\\True Kết quả rút gọn của $Q$ là ${latex(kq)}$.'
-    vd_da_1_s = 'Kết quả rút gọn của $Q$ là $0$.'
+    vd_da_1_d = f'\\True Kết quả rút gọn của $Q$ là ${latex(kq)}$'
+    vd_da_1_s = 'Kết quả rút gọn của $Q$ là $0$'
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1_d = f'Ta có $Q = ({latex(bt1)}) + ({latex(bt1)}) = {latex(kq)}$.'
     loigiai_vd_1_s = f'Sai. Ta có $Q = ({latex(bt1)}) + ({latex(bt1)}) = {latex(kq)}$.'
 
     ######################################################################## Vận dụng cao ############################################
-    vdc_da_1_d = f'\\True Tại $x = {x0}$, giá trị của $Q$ bằng ${gt_x0}$.'
-    vdc_da_1_s = f'Tại $x = {x0}$, giá trị của $Q$ bằng $0$.'
+    vdc_da_1_d = f'\\True Tại $x = {x0}$, giá trị của $Q$ bằng ${gt_x0}$'
+    vdc_da_1_s = f'Tại $x = {x0}$, giá trị của $Q$ bằng $0$'
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1_d = f'Vì $x = {x0} < {c}$ thoả mãn điều kiện nên thay vào biểu thức rút gọn ta được $Q = 2\\cdot {c} - 2\\cdot ({x0}) = {gt_x0}$.'
     loigiai_vdc_1_s = f'Sai. Thay $x = {x0}$ vào $Q = {latex(kq)}$ ta được $Q = {gt_x0}$.'

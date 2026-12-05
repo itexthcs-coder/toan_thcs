@@ -143,29 +143,29 @@ def bt_dang19_p2_b1_c3_ds9(self):
     noidungcauhoi = (f'''Khoảng cách $d$ (tính bằng kilômét) từ một người đứng ở độ cao $h$ (tính bằng mét) so với mực nước biển nhìn thấy đường chân trời được ước tính bởi công thức $d = \\sqrt{{12,74h}}$. Một người quan sát đứng trên ngọn hải đăng ở độ cao $h = {h}\\text{{ m}}$ so với mực nước biển. Xét tính đúng, sai của các khẳng định sau:''')
 
     ######################################################################## Nhận biết ############################################
-    nb_da_1_d = '\\True Công thức trên có nghĩa khi $h \\ge 0$.'
-    nb_da_1_s = 'Công thức trên có nghĩa với mọi số thực $h$.'
+    nb_da_1_d = '\\True Công thức trên có nghĩa khi $h \\ge 0$'
+    nb_da_1_s = 'Công thức trên có nghĩa với mọi số thực $h$'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1_d = 'Căn thức $\\sqrt{12,74h}$ xác định khi $12,74h \\ge 0 \\Leftrightarrow h \\ge 0$.'
     loigiai_nb_1_s = 'Sai. Căn thức $\\sqrt{12,74h}$ chỉ xác định khi $12,74h \\ge 0 \\Leftrightarrow h \\ge 0$.'
 
     ######################################################################## Thông hiểu ############################################
-    th_da_1_d = f'\\True Tầm nhìn xa của người quan sát trên ngọn hải đăng là $d = \\sqrt{{{str_tich}}}\\text{{ km}}$.'
-    th_da_1_s = f'Tầm nhìn xa của người quan sát trên ngọn hải đăng là $d = {str_tich}\\text{{ km}}$.'
+    th_da_1_d = f'\\True Tầm nhìn xa của người quan sát trên ngọn hải đăng là $d = \\sqrt{{{str_tich}}}\\text{{ km}}$'
+    th_da_1_s = f'Tầm nhìn xa của người quan sát trên ngọn hải đăng là $d = {str_tich}\\text{{ km}}$'
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1_d = f'Thay $h = {h}$ vào công thức ta được $d = \\sqrt{{12,74 \\cdot {h}}} = \\sqrt{{{str_tich}}}\\text{{ km}}$.'
     loigiai_th_1_s = f'Sai. Thay $h = {h}$ vào công thức ta được $d = \\sqrt{{12,74 \\cdot {h}}} = \\sqrt{{{str_tich}}}\\text{{ km}}$.'
 
     ######################################################################## Vận dụng ############################################
-    vd_da_1_d = f'\\True Làm tròn đến chữ số thập phân thứ hai, tầm nhìn xa của người đó là ${str_d}\\text{{ km}}$.'
-    vd_da_1_s = f'Làm tròn đến chữ số thập phân thứ hai, tầm nhìn xa của người đó là ${str_d_sai}\\text{{ km}}$.'
+    vd_da_1_d = f'\\True Làm tròn đến chữ số thập phân thứ hai, tầm nhìn xa của người đó là ${str_d}\\text{{ km}}$'
+    vd_da_1_s = f'Làm tròn đến chữ số thập phân thứ hai, tầm nhìn xa của người đó là ${str_d_sai}\\text{{ km}}$'
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1_d = f'Sử dụng máy tính cầm tay ta có $d = \\sqrt{{{str_tich}}} \\approx {d_val:.4f}\\dots \\approx {str_d}\\text{{ km}}$.'
     loigiai_vd_1_s = f'Sai. Ta có $d = \\sqrt{{{str_tich}}} \\approx {d_val:.4f}\\dots \\approx {str_d}\\text{{ km}}$.'
 
     ######################################################################## Vận dụng cao ############################################
-    vdc_da_1_d = f'\\True Nếu người đó đứng ở vị trí cao gấp ${k_tang}$ lần ($h = {k_tang * h}\\text{{ m}}$) thì tầm nhìn xa tăng lên gấp ${he_so_tang}$ lần.'
-    vdc_da_1_s = f'Nếu người đó đứng ở vị trí cao gấp ${k_tang}$ lần ($h = {k_tang * h}\\text{{ m}}$) thì tầm nhìn xa tăng lên gấp ${k_tang}$ lần.'
+    vdc_da_1_d = f'\\True Nếu người đó đứng ở vị trí cao gấp ${k_tang}$ lần ($h = {k_tang * h}\\text{{ m}}$) thì tầm nhìn xa tăng lên gấp ${he_so_tang}$ lần'
+    vdc_da_1_s = f'Nếu người đó đứng ở vị trí cao gấp ${k_tang}$ lần ($h = {k_tang * h}\\text{{ m}}$) thì tầm nhìn xa tăng lên gấp ${k_tang}$ lần'
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1_d = f"Khi độ cao là $h' = {k_tang}h$, tầm nhìn xa là $d' = \\sqrt{{12,74 \\cdot {k_tang}h}} = \\sqrt{{{k_tang}}} \\cdot \\sqrt{{12,74h}} = {he_so_tang}d$, tức tăng lên gấp ${he_so_tang}$ lần."
     loigiai_vdc_1_s = f"Sai. Khi $h' = {k_tang}h$ thì $d' = \\sqrt{{{k_tang}}}d = {he_so_tang}d$, chỉ tăng lên gấp ${he_so_tang}$ lần."

@@ -144,29 +144,29 @@ def bt_dang6_p2_b1_c3_ds9(self):
     noidungcauhoi = (f'''Cho căn thức $P = \\sqrt{{{a}x + {b}}}$. Xét tính đúng, sai của các khẳng định sau:''')
 
     ######################################################################## Nhận biết ############################################
-    nb_da_1_d = f'\\True Điều kiện xác định của $P$ là $x \\ge {latex(dk_bien)}$.'
-    nb_da_1_s = f'Điều kiện xác định của $P$ là $x \\ge {latex(-dk_bien)}$.'
+    nb_da_1_d = f'\\True Điều kiện xác định của $P$ là $x \\ge {latex(dk_bien)}$'
+    nb_da_1_s = f'Điều kiện xác định của $P$ là $x \\ge {latex(-dk_bien)}$'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1_d = f'Căn thức $P$ xác định khi ${a}x + {b} \\ge 0 \\Leftrightarrow x \\ge {latex(dk_bien)}$.'
     loigiai_nb_1_s = f'Sai. Ta có ${a}x + {b} \\ge 0 \\Leftrightarrow {a}x \\ge -{b} \\Leftrightarrow x \\ge {latex(dk_bien)}$.'
 
     ######################################################################## Thông hiểu ############################################
-    th_da_1_d = f'\\True Tại $x = 0$, giá trị của $P$ là ${k0}$.'
-    th_da_1_s = f'Tại $x = 0$, giá trị của $P$ là ${k0}$ và $-{k0}$.'
+    th_da_1_d = f'\\True Tại $x = 0$, giá trị của $P$ là ${k0}$'
+    th_da_1_s = f'Tại $x = 0$, giá trị của $P$ là ${k0}$ và $-{k0}$'
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1_d = f'Tại $x = 0$ (thoả mãn ĐKXĐ), $P = \\sqrt{{{a}\\cdot 0 + {b}}} = \\sqrt{{{b}}} = {k0}$.'
     loigiai_th_1_s = f'Sai. Giá trị của căn thức bậc hai số học tại $x = 0$ là một số duy nhất: $P = \\sqrt{{{b}}} = {k0}$.'
 
     ######################################################################## Vận dụng ############################################
-    vd_da_1_d = f'\\True Tại $x = {x1}$, giá trị của $P$ bằng ${kq1}$.'
-    vd_da_1_s = f'Tại $x = {x1}$, giá trị của $P$ bằng ${kq1**2}$.'
+    vd_da_1_d = f'\\True Tại $x = {x1}$, giá trị của $P$ bằng ${kq1}$'
+    vd_da_1_s = f'Tại $x = {x1}$, giá trị của $P$ bằng ${kq1**2}$'
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1_d = f'Tại $x = {x1}$ (thoả mãn ĐKXĐ), $P = \\sqrt{{{a}\\cdot {x1} + {b}}} = \\sqrt{{{kq1**2}}} = {kq1}$.'
     loigiai_vd_1_s = f'Sai. Tại $x = {x1}$, $P = \\sqrt{{{a}\\cdot {x1} + {b}}} = \\sqrt{{{kq1**2}}} = {kq1}$.'
 
     ######################################################################## Vận dụng cao ############################################
-    vdc_da_1_d = f'\\True Tại $x = {x_am}$, không tính được giá trị của biểu thức $P$.'
-    vdc_da_1_s = f'Tại $x = {x_am}$, biểu thức $P$ có giá trị bằng $\\sqrt{{{gt_am}}}$.'
+    vdc_da_1_d = f'\\True Tại $x = {x_am}$, không tính được giá trị của biểu thức $P$'
+    vdc_da_1_s = f'Tại $x = {x_am}$, biểu thức $P$ có giá trị bằng $\\sqrt{{{gt_am}}}$'
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1_d = f'Tại $x = {x_am} < {latex(dk_bien)}$, biểu thức lấy căn là ${a}\\cdot({x_am}) + {b} = {gt_am} < 0$ nên không tính được giá trị của $P$.'
     loigiai_vdc_1_s = f'Sai. Vì $x = {x_am}$ không thoả mãn điều kiện xác định (${gt_am} < 0$) nên không có giá trị $\\sqrt{{{gt_am}}}$.'

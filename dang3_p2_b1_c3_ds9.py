@@ -138,29 +138,29 @@ def bt_dang3_p2_b1_c3_ds9(self):
     noidungcauhoi = (f'''Cho các số thực $x = {a}$, $y = \\sqrt{{{b}}}$ và $z = \\sqrt{{{c}}}$. Xét tính đúng, sai của các khẳng định sau:''')
 
     ######################################################################## Nhận biết ############################################
-    nb_da_1_d = f'\\True Ta có thể viết $x = \\sqrt{{{a2}}}$.'
-    nb_da_1_s = f'Ta có thể viết $x = \\sqrt{{{2*a}}}$.'
+    nb_da_1_d = f'\\True Ta có thể viết $x = \\sqrt{{{a2}}}$'
+    nb_da_1_s = f'Ta có thể viết $x = \\sqrt{{{2*a}}}$'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1_d = f'Vì ${a} > 0$ và ${a}^2 = {a2}$ nên $x = {a} = \\sqrt{{{a2}}}$.'
     loigiai_nb_1_s = f'Sai. Ta có $x = {a} = \\sqrt{{{a}^2}} = \\sqrt{{{a2}}}$.'
 
     ######################################################################## Thông hiểu ############################################
-    th_da_1_d = '\\True $x > y$.'
-    th_da_1_s = '$x < y$.'
+    th_da_1_d = '\\True $x > y$'
+    th_da_1_s = '$x < y$'
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1_d = f'Vì ${a2} > {b}$ nên $\\sqrt{{{a2}}} > \\sqrt{{{b}}}$, suy ra $x > y$.'
     loigiai_th_1_s = f'Sai. Vì ${a2} > {b}$ nên $\\sqrt{{{a2}}} > \\sqrt{{{b}}}$, do đó $x > y$.'
 
     ######################################################################## Vận dụng ############################################
-    vd_da_1_d = '\\True $y < x < z$.'
-    vd_da_1_s = '$z < x < y$.'
+    vd_da_1_d = '\\True $y < x < z$'
+    vd_da_1_s = '$z < x < y$'
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1_d = f'Vì $0 < {b} < {a2} < {c}$ nên $\\sqrt{{{b}}} < \\sqrt{{{a2}}} < \\sqrt{{{c}}}$, suy ra $y < x < z$.'
     loigiai_vd_1_s = f'Sai. Vì $0 < {b} < {a2} < {c}$ nên $\\sqrt{{{b}}} < \\sqrt{{{a2}}} < \\sqrt{{{c}}}$, hay $y < x < z$.'
 
     ######################################################################## Vận dụng cao ############################################
-    vdc_da_1_d = '\\True $\\sqrt{z^2} - \\sqrt{y^2} = 2$.'
-    vdc_da_1_s = '$\\sqrt{z^2} - \\sqrt{y^2} = 1$.'
+    vdc_da_1_d = '\\True $\\sqrt{z^2} - \\sqrt{y^2} = 2$'
+    vdc_da_1_s = '$\\sqrt{z^2} - \\sqrt{y^2} = 1$'
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1_d = f'Ta có $\\sqrt{{z^2}} - \\sqrt{{y^2}} = |z| - |y| = {c} - {b} = 2$.'
     loigiai_vdc_1_s = f'Sai. Ta có $\\sqrt{{z^2}} - \\sqrt{{y^2}} = |\\sqrt{{{c}}}|^2 - |\\sqrt{{{b}}}|^2 = {c} - {b} = 2$.'

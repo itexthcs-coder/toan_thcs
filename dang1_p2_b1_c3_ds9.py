@@ -139,29 +139,29 @@ def bt_dang1_p2_b1_c3_ds9(self):
     noidungcauhoi = (f'''Cho hai số thực $a = {a}$ và $b = {b}$. Xét tính đúng, sai của các khẳng định sau:''')
 
     ######################################################################## Nhận biết ############################################
-    nb_da_1_d = f'\\True Căn bậc hai số học của $a$ là ${k1}$.'
-    nb_da_1_s = f'Căn bậc hai số học của $a$ là ${k1}$ và $-{k1}$.'
+    nb_da_1_d = f'\\True Căn bậc hai số học của $a$ là ${k1}$'
+    nb_da_1_s = f'Căn bậc hai số học của $a$ là ${k1}$ và $-{k1}$'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1_d = f'Vì $a = {a} > 0$ nên căn bậc hai số học của $a$ là $\\sqrt{{{a}}} = {k1}$.'
     loigiai_nb_1_s = f'Sai. Căn bậc hai số học của số dương $a = {a}$ là số dương $\\sqrt{{{a}}} = {k1}$ (còn ${k1}$ và $-{k1}$ là hai căn bậc hai của $a$).'
 
     ######################################################################## Thông hiểu ############################################
-    th_da_1_d = '\\True Số $a$ có đúng hai căn bậc hai đối nhau.'
-    th_da_1_s = 'Số $a$ chỉ có một căn bậc hai duy nhất.'
+    th_da_1_d = '\\True Số $a$ có đúng hai căn bậc hai đối nhau'
+    th_da_1_s = 'Số $a$ chỉ có một căn bậc hai duy nhất'
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1_d = f'Vì $a = {a} > 0$ nên $a$ có đúng hai căn bậc hai đối nhau là ${k1}$ và $-{k1}$.'
     loigiai_th_1_s = f'Sai. Số dương $a = {a}$ có đúng hai căn bậc hai đối nhau là $\\sqrt{{{a}}} = {k1}$ và $-\\sqrt{{{a}}} = -{k1}$.'
 
     ######################################################################## Vận dụng ############################################
-    vd_da_1_d = '\\True Số $b$ không có căn bậc hai.'
-    vd_da_1_s = f'Số $b$ có hai căn bậc hai là ${k2}$ và $-{k2}$.'
+    vd_da_1_d = '\\True Số $b$ không có căn bậc hai'
+    vd_da_1_s = f'Số $b$ có hai căn bậc hai là ${k2}$ và $-{k2}$'
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1_d = f'Vì $b = {b} < 0$ và số âm không có căn bậc hai nên $b$ không có căn bậc hai.'
     loigiai_vd_1_s = f'Sai. Vì $b = {b} < 0$ mà số âm không có căn bậc hai.'
 
     ######################################################################## Vận dụng cao ############################################
-    vdc_da_1_d = f'\\True Giá trị của biểu thức $\\sqrt{{a}} + \\sqrt{{b^2}}$ bằng ${tong}$.'
-    vdc_da_1_s = f'Giá trị của biểu thức $\\sqrt{{a}} + \\sqrt{{b^2}}$ bằng ${k1 - k2}$.'
+    vdc_da_1_d = f'\\True Giá trị của biểu thức $\\sqrt{{a}} + \\sqrt{{b^2}}$ bằng ${tong}$'
+    vdc_da_1_s = f'Giá trị của biểu thức $\\sqrt{{a}} + \\sqrt{{b^2}}$ bằng ${k1 - k2}$'
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1_d = f'Ta có $\\sqrt{{a}} + \\sqrt{{b^2}} = \\sqrt{{{a}}} + \\sqrt{{({b})^2}} = {k1} + |{b}| = {k1} + {k2} = {tong}$.'
     loigiai_vdc_1_s = f'Sai. Ta có $\\sqrt{{a}} + \\sqrt{{b^2}} = {k1} + |{b}| = {k1} + {k2} = {tong}$.'

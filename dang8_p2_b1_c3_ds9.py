@@ -137,29 +137,29 @@ def bt_dang8_p2_b1_c3_ds9(self):
     noidungcauhoi = (f'''Cho biểu thức $H = \\sqrt{{({a} - \\sqrt{{{b}}})^2}} - \\sqrt{{{b}}}$. Xét tính đúng, sai của các khẳng định sau:''')
 
     ######################################################################## Nhận biết ############################################
-    nb_da_1_d = f'\\True $\\sqrt{{({a} - \\sqrt{{{b}}})^2}} = |{a} - \\sqrt{{{b}}}|$.'
-    nb_da_1_s = f'$\\sqrt{{({a} - \\sqrt{{{b}}})^2}} = ({a} - \\sqrt{{{b}}})^2$.'
+    nb_da_1_d = f'\\True $\\sqrt{{({a} - \\sqrt{{{b}}})^2}} = |{a} - \\sqrt{{{b}}}|$'
+    nb_da_1_s = f'$\\sqrt{{({a} - \\sqrt{{{b}}})^2}} = ({a} - \\sqrt{{{b}}})^2$'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1_d = f'Áp dụng hằng đẳng thức $\\sqrt{{A^2}} = |A|$, ta có $\\sqrt{{({a} - \\sqrt{{{b}}})^2}} = |{a} - \\sqrt{{{b}}}|$.'
     loigiai_nb_1_s = f'Sai. Theo hằng đẳng thức căn bậc hai của một bình phương: $\\sqrt{{A^2}} = |A| = |{a} - \\sqrt{{{b}}}|$.'
 
     ######################################################################## Thông hiểu ############################################
-    th_da_1_d = f'\\True Vì ${a} < \\sqrt{{{b}}}$ nên $|{a} - \\sqrt{{{b}}}| = \\sqrt{{{b}}} - {a}$.'
-    th_da_1_s = f'Vì ${a} < \\sqrt{{{b}}}$ nên $|{a} - \\sqrt{{{b}}}| = {a} - \\sqrt{{{b}}}$.'
+    th_da_1_d = f'\\True Vì ${a} < \\sqrt{{{b}}}$ nên $|{a} - \\sqrt{{{b}}}| = \\sqrt{{{b}}} - {a}$'
+    th_da_1_s = f'Vì ${a} < \\sqrt{{{b}}}$ nên $|{a} - \\sqrt{{{b}}}| = {a} - \\sqrt{{{b}}}$'
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1_d = f'Vì ${a}^2 = {a2} < {b}$ nên ${a} < \\sqrt{{{b}}}$, suy ra ${a} - \\sqrt{{{b}}} < 0$. Do đó $|{a} - \\sqrt{{{b}}}| = -({a} - \\sqrt{{{b}}}) = \\sqrt{{{b}}} - {a}$.'
     loigiai_th_1_s = f'Sai. Khi biểu thức trong dấu giá trị tuyệt đối âm (${a} - \\sqrt{{{b}}} < 0$) thì $|{a} - \\sqrt{{{b}}}| = \\sqrt{{{b}}} - {a}$.'
 
     ######################################################################## Vận dụng ############################################
-    vd_da_1_d = f'\\True Giá trị của biểu thức $H$ bằng $-{a}$.'
-    vd_da_1_s = f'Giá trị của biểu thức $H$ bằng ${a} - 2\\sqrt{{{b}}}$.'
+    vd_da_1_d = f'\\True Giá trị của biểu thức $H$ bằng $-{a}$'
+    vd_da_1_s = f'Giá trị của biểu thức $H$ bằng ${a} - 2\\sqrt{{{b}}}$'
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1_d = f'Ta có $H = \\sqrt{{{b}}} - {a} - \\sqrt{{{b}}} = -{a}$.'
     loigiai_vd_1_s = f'Sai. Ta có $H = (\\sqrt{{{b}}} - {a}) - \\sqrt{{{b}}} = -{a}$.'
 
     ######################################################################## Vận dụng cao ############################################
-    vdc_da_1_d = '\\True $H$ là một số nguyên âm.'
-    vdc_da_1_s = '$H$ là một số vô tỉ âm.'
+    vdc_da_1_d = '\\True $H$ là một số nguyên âm'
+    vdc_da_1_s = '$H$ là một số vô tỉ âm'
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1_d = f'Vì $H = -{a}$ nên $H$ là một số nguyên âm.'
     loigiai_vdc_1_s = f'Sai. Sau khi rút gọn, $H = -{a}$ là một số nguyên âm (không còn chứa căn thức).'

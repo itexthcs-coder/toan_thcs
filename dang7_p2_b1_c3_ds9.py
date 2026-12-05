@@ -137,29 +137,29 @@ def bt_dang7_p2_b1_c3_ds9(self):
     noidungcauhoi = (f'''Cho biểu thức $K = \\sqrt{{(\\sqrt{{{a}}} - {b})^2}} + {b}$. Xét tính đúng, sai của các khẳng định sau:''')
 
     ######################################################################## Nhận biết ############################################
-    nb_da_1_d = f'\\True Vì ${a} > {b2}$ nên $\\sqrt{{{a}}} - {b} > 0$.'
-    nb_da_1_s = f'Vì ${a} > {b2}$ nên $\\sqrt{{{a}}} - {b} < 0$.'
+    nb_da_1_d = f'\\True Vì ${a} > {b2}$ nên $\\sqrt{{{a}}} - {b} > 0$'
+    nb_da_1_s = f'Vì ${a} > {b2}$ nên $\\sqrt{{{a}}} - {b} < 0$'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1_d = f'Ta có ${b} = \\sqrt{{{b2}}}$. Vì ${a} > {b2}$ nên $\\sqrt{{{a}}} > {b}$, suy ra $\\sqrt{{{a}}} - {b} > 0$.'
     loigiai_nb_1_s = f'Sai. Vì ${a} > {b2}$ nên $\\sqrt{{{a}}} > \\sqrt{{{b2}}} = {b}$, do đó $\\sqrt{{{a}}} - {b} > 0$.'
 
     ######################################################################## Thông hiểu ############################################
-    th_da_1_d = f'\\True $\\sqrt{{(\\sqrt{{{a}}} - {b})^2}} = \\sqrt{{{a}}} - {b}$.'
-    th_da_1_s = f'$\\sqrt{{(\\sqrt{{{a}}} - {b})^2}} = {b} - \\sqrt{{{a}}}$.'
+    th_da_1_d = f'\\True $\\sqrt{{(\\sqrt{{{a}}} - {b})^2}} = \\sqrt{{{a}}} - {b}$'
+    th_da_1_s = f'$\\sqrt{{(\\sqrt{{{a}}} - {b})^2}} = {b} - \\sqrt{{{a}}}$'
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1_d = f'Áp dụng hằng đẳng thức $\\sqrt{{A^2}} = |A|$ và $\\sqrt{{{a}}} - {b} > 0$, ta có $\\sqrt{{(\\sqrt{{{a}}} - {b})^2}} = |\\sqrt{{{a}}} - {b}| = \\sqrt{{{a}}} - {b}$.'
     loigiai_th_1_s = f'Sai. Vì $\\sqrt{{{a}}} - {b} > 0$ nên $|\\sqrt{{{a}}} - {b}| = \\sqrt{{{a}}} - {b}$.'
 
     ######################################################################## Vận dụng ############################################
-    vd_da_1_d = f'\\True Kết quả rút gọn của biểu thức $K$ là $\\sqrt{{{a}}}$.'
-    vd_da_1_s = f'Kết quả rút gọn của biểu thức $K$ là $\\sqrt{{{a}}} + {2*b}$.'
+    vd_da_1_d = f'\\True Kết quả rút gọn của biểu thức $K$ là $\\sqrt{{{a}}}$'
+    vd_da_1_s = f'Kết quả rút gọn của biểu thức $K$ là $\\sqrt{{{a}}} + {2*b}$'
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1_d = f'Ta có $K = \\sqrt{{{a}}} - {b} + {b} = \\sqrt{{{a}}}$.'
     loigiai_vd_1_s = f'Sai. Ta có $K = (\\sqrt{{{a}}} - {b}) + {b} = \\sqrt{{{a}}}$.'
 
     ######################################################################## Vận dụng cao ############################################
-    vdc_da_1_d = f'\\True Giá trị của $K$ lớn hơn ${b}$.'
-    vdc_da_1_s = f'Giá trị của $K$ nhỏ hơn ${b}$.'
+    vdc_da_1_d = f'\\True Giá trị của $K$ lớn hơn ${b}$'
+    vdc_da_1_s = f'Giá trị của $K$ nhỏ hơn ${b}$'
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1_d = f'Sau khi rút gọn, $K = \\sqrt{{{a}}} > \\sqrt{{{b2}}} = {b}$.'
     loigiai_vdc_1_s = f'Sai. Vì $K = \\sqrt{{{a}}}$ mà ${a} > {b2}$ nên $K > {b}$.'

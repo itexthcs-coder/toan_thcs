@@ -140,29 +140,29 @@ def bt_dang11_p2_b1_c3_ds9(self):
     noidungcauhoi = (f'''Cho biểu thức $E = {a}x\\sqrt{{x^4}} - {b}\\sqrt{{x^2}} + {c}x$ với điều kiện $x < 0$. Xét tính đúng, sai của các khẳng định sau:''')
 
     ######################################################################## Nhận biết ############################################
-    nb_da_1_d = '\\True Với mọi số thực $x$, ta có $\\sqrt{x^4} = x^2$.'
-    nb_da_1_s = 'Với $x < 0$, ta có $\\sqrt{x^4} = -x^2$.'
+    nb_da_1_d = '\\True Với mọi số thực $x$, ta có $\\sqrt{x^4} = x^2$'
+    nb_da_1_s = 'Với $x < 0$, ta có $\\sqrt{x^4} = -x^2$'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1_d = 'Ta có $\\sqrt{x^4} = \\sqrt{(x^2)^2} = |x^2| = x^2$ với mọi số thực $x$ (vì $x^2 \\ge 0$).'
     loigiai_nb_1_s = 'Sai. Vì $x^2 \\ge 0$ với mọi $x$ nên $\\sqrt{x^4} = |x^2| = x^2$.'
 
     ######################################################################## Thông hiểu ############################################
-    th_da_1_d = '\\True Với $x < 0$, ta có $\\sqrt{x^2} = -x$.'
-    th_da_1_s = 'Với $x < 0$, ta có $\\sqrt{x^2} = x$.'
+    th_da_1_d = '\\True Với $x < 0$, ta có $\\sqrt{x^2} = -x$'
+    th_da_1_s = 'Với $x < 0$, ta có $\\sqrt{x^2} = x$'
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1_d = 'Ta có $\\sqrt{x^2} = |x|$. Vì $x < 0$ nên $|x| = -x$.'
     loigiai_th_1_s = 'Sai. Vì $x < 0$ nên $\\sqrt{x^2} = |x| = -x$.'
 
     ######################################################################## Vận dụng ############################################
-    vd_da_1_d = f'\\True Sau khi rút gọn, biểu thức $E$ có dạng ${latex(bt_rut_gon)}$.'
-    vd_da_1_s = f'Sau khi rút gọn, biểu thức $E$ có dạng ${latex(bt_sai)}$.'
+    vd_da_1_d = f'\\True Sau khi rút gọn, biểu thức $E$ có dạng ${latex(bt_rut_gon)}$'
+    vd_da_1_s = f'Sau khi rút gọn, biểu thức $E$ có dạng ${latex(bt_sai)}$'
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1_d = f'Ta có $E = {a}x \\cdot x^2 - {b}(-x) + {c}x = {a}x^3 + {b}x + {c}x = {latex(bt_rut_gon)}$.'
     loigiai_vd_1_s = f'Sai. Ta có $E = {a}x^3 - {b}(-x) + {c}x = {latex(bt_rut_gon)}$.'
 
     ######################################################################## Vận dụng cao ############################################
-    vdc_da_1_d = f'\\True Tại $x = -1$, giá trị của $E$ bằng ${gt_tai_am1}$.'
-    vdc_da_1_s = f'Tại $x = -1$, giá trị của $E$ bằng ${-gt_tai_am1}$.'
+    vdc_da_1_d = f'\\True Tại $x = -1$, giá trị của $E$ bằng ${gt_tai_am1}$'
+    vdc_da_1_s = f'Tại $x = -1$, giá trị của $E$ bằng ${-gt_tai_am1}$'
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1_d = f'Thay $x = -1$ (thoả mãn $x < 0$) vào $E = {latex(bt_rut_gon)}$, ta được $E = {a}(-1)^3 + {b + c}(-1) = {gt_tai_am1}$.'
     loigiai_vdc_1_s = f'Sai. Tại $x = -1$, $E = {a}(-1)^3 + {b + c}(-1) = {gt_tai_am1}$.'

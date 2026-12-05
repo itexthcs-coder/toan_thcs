@@ -141,29 +141,29 @@ def bt_dang9_p2_b1_c3_ds9(self):
     noidungcauhoi = (f'''Cho biểu thức $T = \\sqrt{{({a} + {b}\\sqrt{{{c}}})^2}} - \\sqrt{{({a} - {b}\\sqrt{{{c}}})^2}}$. Xét tính đúng, sai của các khẳng định sau:''')
 
     ######################################################################## Nhận biết ############################################
-    nb_da_1_d = f'\\True $\\sqrt{{({a} + {b}\\sqrt{{{c}}})^2}} = {a} + {b}\\sqrt{{{c}}}$.'
-    nb_da_1_s = f'$\\sqrt{{({a} + {b}\\sqrt{{{c}}})^2}} = {a} - {b}\\sqrt{{{c}}}$.'
+    nb_da_1_d = f'\\True $\\sqrt{{({a} + {b}\\sqrt{{{c}}})^2}} = {a} + {b}\\sqrt{{{c}}}$'
+    nb_da_1_s = f'$\\sqrt{{({a} + {b}\\sqrt{{{c}}})^2}} = {a} - {b}\\sqrt{{{c}}}$'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1_d = f'Vì ${a} + {b}\\sqrt{{{c}}} > 0$ nên $\\sqrt{{({a} + {b}\\sqrt{{{c}}})^2}} = |{a} + {b}\\sqrt{{{c}}}| = {a} + {b}\\sqrt{{{c}}}$.'
     loigiai_nb_1_s = f'Sai. Vì ${a} + {b}\\sqrt{{{c}}} > 0$ nên $\\sqrt{{({a} + {b}\\sqrt{{{c}}})^2}} = {a} + {b}\\sqrt{{{c}}}$.'
 
     ######################################################################## Thông hiểu ############################################
-    th_da_1_d = f'\\True $\\sqrt{{({a} - {b}\\sqrt{{{c}}})^2}} = {b}\\sqrt{{{c}}} - {a}$.'
-    th_da_1_s = f'$\\sqrt{{({a} - {b}\\sqrt{{{c}}})^2}} = {a} - {b}\\sqrt{{{c}}}$.'
+    th_da_1_d = f'\\True $\\sqrt{{({a} - {b}\\sqrt{{{c}}})^2}} = {b}\\sqrt{{{c}}} - {a}$'
+    th_da_1_s = f'$\\sqrt{{({a} - {b}\\sqrt{{{c}}})^2}} = {a} - {b}\\sqrt{{{c}}}$'
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1_d = f'Vì ${a}^2 = {a**2} < ({b}\\sqrt{{{c}}})^2 = {(b**2)*c}$ nên ${a} - {b}\\sqrt{{{c}}} < 0$, suy ra $\\sqrt{{({a} - {b}\\sqrt{{{c}}})^2}} = |{a} - {b}\\sqrt{{{c}}}| = {b}\\sqrt{{{c}}} - {a}$.'
     loigiai_th_1_s = f'Sai. Vì ${a} < {b}\\sqrt{{{c}}}$ nên $|{a} - {b}\\sqrt{{{c}}}| = {b}\\sqrt{{{c}}} - {a}$.'
 
     ######################################################################## Vận dụng ############################################
-    vd_da_1_d = f'\\True Giá trị của biểu thức $T$ bằng ${kq}$.'
-    vd_da_1_s = f'Giá trị của biểu thức $T$ bằng ${latex(sai_can)}$.'
+    vd_da_1_d = f'\\True Giá trị của biểu thức $T$ bằng ${kq}$'
+    vd_da_1_s = f'Giá trị của biểu thức $T$ bằng ${latex(sai_can)}$'
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1_d = f'Ta có $T = ({a} + {b}\\sqrt{{{c}}}) - ({b}\\sqrt{{{c}}} - {a}) = {a} + {b}\\sqrt{{{c}}} - {b}\\sqrt{{{c}}} + {a} = {kq}$.'
     loigiai_vd_1_s = f'Sai. Ta có $T = ({a} + {b}\\sqrt{{{c}}}) - ({b}\\sqrt{{{c}}} - {a}) = {kq}$.'
 
     ######################################################################## Vận dụng cao ############################################
-    vdc_da_1_d = '\\True Giá trị của $T$ là một số nguyên.'
-    vdc_da_1_s = 'Giá trị của $T$ là một số vô tỉ.'
+    vdc_da_1_d = '\\True Giá trị của $T$ là một số nguyên'
+    vdc_da_1_s = 'Giá trị của $T$ là một số vô tỉ'
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1_d = f'Vì $T = {kq} \\in \\mathbb{{Z}}$ nên giá trị của $T$ là một số nguyên.'
     loigiai_vdc_1_s = f'Sai. Sau khi rút gọn, các hạng tử chứa $\\sqrt{{{c}}}$ triệt tiêu lẫn nhau nên $T = {kq}$ là số nguyên.'

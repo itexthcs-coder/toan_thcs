@@ -143,29 +143,29 @@ def bt_dang13_p2_b1_c3_ds9(self):
     noidungcauhoi = (f'''Cho biểu thức $G = \\sqrt{{{latex(bt_duoi_can)}}} - {a}x$ với điều kiện $x < {latex(moc)}$. Xét tính đúng, sai của các khẳng định sau:''')
 
     ######################################################################## Nhận biết ############################################
-    nb_da_1_d = f'\\True ${latex(bt_duoi_can)} = ({a}x + {b})^2$.'
-    nb_da_1_s = f'${latex(bt_duoi_can)} = ({a}x - {b})^2$.'
+    nb_da_1_d = f'\\True ${latex(bt_duoi_can)} = ({a}x + {b})^2$'
+    nb_da_1_s = f'${latex(bt_duoi_can)} = ({a}x - {b})^2$'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1_d = f'Áp dụng hằng đẳng thức bình phương của một tổng, ta có ${latex(bt_duoi_can)} = ({a}x + {b})^2$.'
     loigiai_nb_1_s = f'Sai. Ta có ${latex(bt_duoi_can)} = ({a}x + {b})^2$.'
 
     ######################################################################## Thông hiểu ############################################
-    th_da_1_d = f'\\True Với $x < {latex(moc)}$ thì ${a}x + {b} < 0$.'
-    th_da_1_s = f'Với $x < {latex(moc)}$ thì ${a}x + {b} > 0$.'
+    th_da_1_d = f'\\True Với $x < {latex(moc)}$ thì ${a}x + {b} < 0$'
+    th_da_1_s = f'Với $x < {latex(moc)}$ thì ${a}x + {b} > 0$'
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1_d = f'Từ $x < {latex(moc)}$ nhân hai vế với ${a} > 0$ ta được ${a}x < -{b} \\Leftrightarrow {a}x + {b} < 0$.'
     loigiai_th_1_s = f'Sai. Vì $x < {latex(moc)}$ nên ${a}x < -{b}$, suy ra ${a}x + {b} < 0$.'
 
     ######################################################################## Vận dụng ############################################
-    vd_da_1_d = f'\\True Kết quả rút gọn của biểu thức $G$ là ${latex(kq)}$.'
-    vd_da_1_s = f'Kết quả rút gọn của biểu thức $G$ là ${b}$.'
+    vd_da_1_d = f'\\True Kết quả rút gọn của biểu thức $G$ là ${latex(kq)}$'
+    vd_da_1_s = f'Kết quả rút gọn của biểu thức $G$ là ${b}$'
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1_d = f'Ta có $G = |{a}x + {b}| - {a}x = -({a}x + {b}) - {a}x = {latex(kq)}$.'
     loigiai_vd_1_s = f'Sai. Vì ${a}x + {b} < 0$ nên $G = -({a}x + {b}) - {a}x = {latex(kq)}$.'
 
     ######################################################################## Vận dụng cao ############################################
-    vdc_da_1_d = f'\\True Tại $x = {x0}$, giá trị của biểu thức $G$ bằng ${gt_x0}$.'
-    vdc_da_1_s = f'Tại $x = {x0}$, giá trị của biểu thức $G$ bằng ${-gt_x0}$.'
+    vdc_da_1_d = f'\\True Tại $x = {x0}$, giá trị của biểu thức $G$ bằng ${gt_x0}$'
+    vdc_da_1_s = f'Tại $x = {x0}$, giá trị của biểu thức $G$ bằng ${-gt_x0}$'
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1_d = f'Vì $x = {x0} < {latex(moc)}$ thoả mãn điều kiện nên thay vào biểu thức rút gọn ta được $G = -2\\cdot {a}\\cdot({x0}) - {b} = {gt_x0}$.'
     loigiai_vdc_1_s = f'Sai. Thay $x = {x0}$ vào $G = {latex(kq)}$ ta được $G = {gt_x0}$.'

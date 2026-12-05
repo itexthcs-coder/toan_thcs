@@ -143,29 +143,29 @@ def bt_dang17_p2_b1_c3_ds9(self):
     noidungcauhoi = (f'''Một chiếc thang dài ${L}\\text{{ m}}$ được đặt dựa vào một bức tường thẳng đứng, chân thang cách chân tường một khoảng $x\\text{{ (m)}}$ ($0 < x < {L}$). Gọi $h\\text{{ (m)}}$ là chiều cao từ mặt đất lên tới đầu thang chạm tường. Xét tính đúng, sai của các khẳng định sau:''')
 
     ######################################################################## Nhận biết ############################################
-    nb_da_1_d = f'\\True Biểu thức tính chiều cao $h$ theo $x$ là $h = \\sqrt{{{L2} - x^2}}$.'
-    nb_da_1_s = f'Biểu thức tính chiều cao $h$ theo $x$ là $h = \\sqrt{{{L2} + x^2}}$.'
+    nb_da_1_d = f'\\True Biểu thức tính chiều cao $h$ theo $x$ là $h = \\sqrt{{{L2} - x^2}}$'
+    nb_da_1_s = f'Biểu thức tính chiều cao $h$ theo $x$ là $h = \\sqrt{{{L2} + x^2}}$'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1_d = f'Áp dụng định lí Pythagore cho tam giác vuông tạo bởi thang, tường và mặt đất, ta có $h^2 + x^2 = {L}^2 \\Rightarrow h = \\sqrt{{{L2} - x^2}}$.'
     loigiai_nb_1_s = f'Sai. Theo định lí Pythagore, $h^2 = {L}^2 - x^2$ nên $h = \\sqrt{{{L2} - x^2}}$.'
 
     ######################################################################## Thông hiểu ############################################
-    th_da_1_d = f'\\True Biểu thức $\\sqrt{{{L2} - x^2}}$ xác định khi $-{L} \\le x \\le {L}$.'
-    th_da_1_s = f'Biểu thức $\\sqrt{{{L2} - x^2}}$ xác định với mọi số thực $x$.'
+    th_da_1_d = f'\\True Biểu thức $\\sqrt{{{L2} - x^2}}$ xác định khi $-{L} \\le x \\le {L}$'
+    th_da_1_s = f'Biểu thức $\\sqrt{{{L2} - x^2}}$ xác định với mọi số thực $x$'
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1_d = f'Biểu thức $\\sqrt{{{L2} - x^2}}$ xác định khi ${L2} - x^2 \\ge 0 \\Leftrightarrow x^2 \\le {L2} \\Leftrightarrow -{L} \\le x \\le {L}$.'
     loigiai_th_1_s = f'Sai. Nếu $|x| > {L}$ thì ${L2} - x^2 < 0$ nên căn thức không xác định.'
 
     ######################################################################## Vận dụng ############################################
-    vd_da_1_d = f'\\True Khi chân thang cách chân tường ${x_dep}\\text{{ m}}$ thì đầu thang ở độ cao ${h_dep}\\text{{ m}}$ so với mặt đất.'
-    vd_da_1_s = f'Khi chân thang cách chân tường ${x_dep}\\text{{ m}}$ thì đầu thang ở độ cao ${h_dep + 1}\\text{{ m}}$ so với mặt đất.'
+    vd_da_1_d = f'\\True Khi chân thang cách chân tường ${x_dep}\\text{{ m}}$ thì đầu thang ở độ cao ${h_dep}\\text{{ m}}$ so với mặt đất'
+    vd_da_1_s = f'Khi chân thang cách chân tường ${x_dep}\\text{{ m}}$ thì đầu thang ở độ cao ${h_dep + 1}\\text{{ m}}$ so với mặt đất'
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1_d = f'Thay $x = {x_dep}$ vào công thức ta được $h = \\sqrt{{{L2} - {x_dep}^2}} = \\sqrt{{{h_dep**2}}} = {h_dep}\\text{{ m}}$.'
     loigiai_vd_1_s = f'Sai. Tại $x = {x_dep}$, chiều cao đầu thang là $h = \\sqrt{{{L2} - {x_dep}^2}} = {h_dep}\\text{{ m}}$.'
 
     ######################################################################## Vận dụng cao ############################################
-    vdc_da_1_d = f'\\True Khi chân thang cách chân tường ${x_le}\\text{{ m}}$ thì đầu thang ở độ cao nhỏ hơn ${str_moc_ss}\\text{{ m}}$.'
-    vdc_da_1_s = f'Khi chân thang cách chân tường ${x_le}\\text{{ m}}$ thì đầu thang ở độ cao lớn hơn ${str_moc_ss}\\text{{ m}}$.'
+    vdc_da_1_d = f'\\True Khi chân thang cách chân tường ${x_le}\\text{{ m}}$ thì đầu thang ở độ cao nhỏ hơn ${str_moc_ss}\\text{{ m}}$'
+    vdc_da_1_s = f'Khi chân thang cách chân tường ${x_le}\\text{{ m}}$ thì đầu thang ở độ cao lớn hơn ${str_moc_ss}\\text{{ m}}$'
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1_d = f'Tại $x = {x_le}$, ta có $h = \\sqrt{{{L2} - {x_le}^2}} = \\sqrt{{{h_le_sq}}} \\approx {str_h_le}\\text{{ m}} < {str_moc_ss}\\text{{ m}}$.'
     loigiai_vdc_1_s = f'Sai. Tại $x = {x_le}$, $h = \\sqrt{{{h_le_sq}}} \\approx {str_h_le}\\text{{ m}} < {str_moc_ss}\\text{{ m}}$.'

@@ -146,29 +146,29 @@ def bt_dang20_p2_b1_c3_ds9(self):
     noidungcauhoi = (f'''Khi một ô tô phanh gấp trên mặt đường khô, tốc độ $v$ (tính bằng $\\text{{m/s}}$) của xe ngay trước khi phanh liên hệ với chiều dài vết trượt lốp xe $s$ (tính bằng mét) theo công thức $v = \\sqrt{{15,6s}}$. Tại hiện trường một vụ kiểm tra an toàn giao thông, cảnh sát đo được vết trượt dài $s = {s}\\text{{ m}}$. Xét tính đúng, sai của các khẳng định sau:''')
 
     ######################################################################## Nhận biết ############################################
-    nb_da_1_d = f'\\True Tốc độ của xe ngay trước khi phanh được tính bởi $v = \\sqrt{{{str_tich}}}\\text{{ m/s}}$.'
-    nb_da_1_s = f'Tốc độ của xe ngay trước khi phanh được tính bởi $v = {str_tich}\\text{{ m/s}}$.'
+    nb_da_1_d = f'\\True Tốc độ của xe ngay trước khi phanh được tính bởi $v = \\sqrt{{{str_tich}}}\\text{{ m/s}}$'
+    nb_da_1_s = f'Tốc độ của xe ngay trước khi phanh được tính bởi $v = {str_tich}\\text{{ m/s}}$'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1_d = f'Thay $s = {s}$ vào công thức ta được $v = \\sqrt{{15,6 \\cdot {s}}} = \\sqrt{{{str_tich}}}\\text{{ m/s}}$.'
     loigiai_nb_1_s = f'Sai. Tốc độ của xe là $v = \\sqrt{{15,6 \\cdot {s}}} = \\sqrt{{{str_tich}}}\\text{{ m/s}}$.'
 
     ######################################################################## Thông hiểu ############################################
-    th_da_1_d = f'\\True Làm tròn đến chữ số thập phân thứ hai, tốc độ của xe là ${str_v_ms}\\text{{ m/s}}$.'
-    th_da_1_s = f'Làm tròn đến chữ số thập phân thứ hai, tốc độ của xe là ${str_v_ms_sai}\\text{{ m/s}}$.'
+    th_da_1_d = f'\\True Làm tròn đến chữ số thập phân thứ hai, tốc độ của xe là ${str_v_ms}\\text{{ m/s}}$'
+    th_da_1_s = f'Làm tròn đến chữ số thập phân thứ hai, tốc độ của xe là ${str_v_ms_sai}\\text{{ m/s}}$'
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1_d = f'Sử dụng máy tính cầm tay ta có $v = \\sqrt{{{str_tich}}} \\approx {v_ms:.4f}\\dots \\approx {str_v_ms}\\text{{ m/s}}$.'
     loigiai_th_1_s = f'Sai. Ta có $v = \\sqrt{{{str_tich}}} \\approx {v_ms:.4f}\\dots \\approx {str_v_ms}\\text{{ m/s}}$.'
 
     ######################################################################## Vận dụng ############################################
-    vd_da_1_d = f'\\True Đổi sang đơn vị $\\text{{km/h}}$ (với $v \\approx {str_v_ms}\\text{{ m/s}}$ và $1\\text{{ m/s}} = 3,6\\text{{ km/h}}$), tốc độ của xe là ${str_v_kmh}\\text{{ km/h}}$.'
-    vd_da_1_s = f'Đổi sang đơn vị $\\text{{km/h}}$ (với $v \\approx {str_v_ms}\\text{{ m/s}}$ và $1\\text{{ m/s}} = 3,6\\text{{ km/h}}$), tốc độ của xe là ${str(round(v_ms_tron / 3.6, 2)).replace(".", ",")}\\text{{ km/h}}$.'
+    vd_da_1_d = f'\\True Đổi sang đơn vị $\\text{{km/h}}$ (với $v \\approx {str_v_ms}\\text{{ m/s}}$ và $1\\text{{ m/s}} = 3,6\\text{{ km/h}}$), tốc độ của xe là ${str_v_kmh}\\text{{ km/h}}$'
+    vd_da_1_s = f'Đổi sang đơn vị $\\text{{km/h}}$ (với $v \\approx {str_v_ms}\\text{{ m/s}}$ và $1\\text{{ m/s}} = 3,6\\text{{ km/h}}$), tốc độ của xe là ${str(round(v_ms_tron / 3.6, 2)).replace(".", ",")}\\text{{ km/h}}$'
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1_d = f'Ta có $v \\approx {str_v_ms} \\cdot 3,6 = {str_v_kmh}\\text{{ km/h}}$.'
     loigiai_vd_1_s = f'Sai. Đổi từ $\\text{{m/s}}$ sang $\\text{{km/h}}$ ta nhân với $3,6$: ${str_v_ms} \\cdot 3,6 = {str_v_kmh}\\text{{ km/h}}$.'
 
     ######################################################################## Vận dụng cao ############################################
-    vdc_da_1_d = f'\\True Nếu đoạn đường đó quy định tốc độ tối đa là ${gioi_han}\\text{{ km/h}}$ thì người lái xe đã vượt quá tốc độ cho phép.'
-    vdc_da_1_s = f'Nếu đoạn đường đó quy định tốc độ tối đa là ${gioi_han}\\text{{ km/h}}$ thì người lái xe đã chạy đúng tốc độ cho phép.'
+    vdc_da_1_d = f'\\True Nếu đoạn đường đó quy định tốc độ tối đa là ${gioi_han}\\text{{ km/h}}$ thì người lái xe đã vượt quá tốc độ cho phép'
+    vdc_da_1_s = f'Nếu đoạn đường đó quy định tốc độ tối đa là ${gioi_han}\\text{{ km/h}}$ thì người lái xe đã chạy đúng tốc độ cho phép'
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1_d = f'Vì tốc độ của xe là ${str_v_kmh}\\text{{ km/h}} > {gioi_han}\\text{{ km/h}}$ nên người lái xe đã vượt quá tốc độ cho phép.'
     loigiai_vdc_1_s = f'Sai. Vì ${str_v_kmh}\\text{{ km/h}} > {gioi_han}\\text{{ km/h}}$ nên xe đã chạy quá tốc độ quy định.'

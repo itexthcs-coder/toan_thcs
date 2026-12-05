@@ -139,29 +139,29 @@ def bt_dang12_p2_b1_c3_ds9(self):
     noidungcauhoi = (f'''Cho biểu thức $F = \\sqrt{{{latex(bt_duoi_can)}}} + x - {d}$. Xét tính đúng, sai của các khẳng định sau:''')
 
     ######################################################################## Nhận biết ############################################
-    nb_da_1_d = f'\\True Biểu thức dưới dấu căn có thể viết thành $(x - {c})^2$.'
-    nb_da_1_s = f'Biểu thức dưới dấu căn có thể viết thành $(x + {c})^2$.'
+    nb_da_1_d = f'\\True Biểu thức dưới dấu căn có thể viết thành $(x - {c})^2$'
+    nb_da_1_s = f'Biểu thức dưới dấu căn có thể viết thành $(x + {c})^2$'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1_d = f'Áp dụng hằng đẳng thức bình phương của một hiệu, ta có ${latex(bt_duoi_can)} = (x - {c})^2$.'
     loigiai_nb_1_s = f'Sai. Ta có ${latex(bt_duoi_can)} = (x - {c})^2$.'
 
     ######################################################################## Thông hiểu ############################################
-    th_da_1_d = f'\\True Ta luôn có $F = |x - {c}| + x - {d}$ với mọi $x \\in \\mathbb{{R}}$.'
-    th_da_1_s = f'Với mọi $x \\in \\mathbb{{R}}$, ta luôn có $F = {latex(kq_lon)}$.'
+    th_da_1_d = f'\\True Ta luôn có $F = |x - {c}| + x - {d}$ với mọi $x \\in \\mathbb{{R}}$'
+    th_da_1_s = f'Với mọi $x \\in \\mathbb{{R}}$, ta luôn có $F = {latex(kq_lon)}$'
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1_d = f'Áp dụng hằng đẳng thức $\\sqrt{{A^2}} = |A|$, ta có $F = \\sqrt{{(x - {c})^2}} + x - {d} = |x - {c}| + x - {d}$ với mọi $x \\in \\mathbb{{R}}$.'
     loigiai_th_1_s = f'Sai. Vì $\\sqrt{{(x - {c})^2}} = |x - {c}|$ nên $F$ còn phụ thuộc vào dấu của $x - {c}$.'
 
     ######################################################################## Vận dụng ############################################
-    vd_da_1_d = f'\\True Khi $x \\ge {c}$, kết quả rút gọn của $F$ là ${latex(kq_lon)}$.'
-    vd_da_1_s = f'Khi $x \\ge {c}$, kết quả rút gọn của $F$ là ${c - d}$.'
+    vd_da_1_d = f'\\True Khi $x \\ge {c}$, kết quả rút gọn của $F$ là ${latex(kq_lon)}$'
+    vd_da_1_s = f'Khi $x \\ge {c}$, kết quả rút gọn của $F$ là ${c - d}$'
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1_d = f'Khi $x \\ge {c}$ thì $x - {c} \\ge 0$ nên $|x - {c}| = x - {c}$, suy ra $F = x - {c} + x - {d} = {latex(kq_lon)}$.'
     loigiai_vd_1_s = f'Sai. Khi $x \\ge {c}$ thì $|x - {c}| = x - {c}$, do đó $F = {latex(kq_lon)}$.'
 
     ######################################################################## Vận dụng cao ############################################
-    vdc_da_1_d = f'\\True Khi $x < {c}$, giá trị của biểu thức $F$ không phụ thuộc vào biến $x$ và luôn bằng ${kq_nho}$.'
-    vdc_da_1_s = f'Khi $x < {c}$, kết quả rút gọn của $F$ là ${latex(kq_lon)}$.'
+    vdc_da_1_d = f'\\True Khi $x < {c}$, giá trị của biểu thức $F$ không phụ thuộc vào biến $x$ và luôn bằng ${kq_nho}$'
+    vdc_da_1_s = f'Khi $x < {c}$, kết quả rút gọn của $F$ là ${latex(kq_lon)}$'
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1_d = f'Khi $x < {c}$ thì $x - {c} < 0$ nên $|x - {c}| = {c} - x$, suy ra $F = {c} - x + x - {d} = {kq_nho}$.'
     loigiai_vdc_1_s = f'Sai. Khi $x < {c}$ thì $|x - {c}| = {c} - x$, do đó $F = {c} - x + x - {d} = {kq_nho}$.'

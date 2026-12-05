@@ -142,29 +142,29 @@ def bt_dang14_p2_b1_c3_ds9(self):
     noidungcauhoi = (f'''Xét phương trình $\\sqrt{{{latex(bt_duoi_can)}}} = {vp}$. Xét tính đúng, sai của các khẳng định sau:''')
 
     ######################################################################## Nhận biết ############################################
-    nb_da_1_d = f'\\True Phương trình đã cho tương đương với phương trình $|{a}x - {b}| = {vp}$.'
-    nb_da_1_s = f'Phương trình đã cho tương đương với phương trình ${a}x - {b} = {vp}$.'
+    nb_da_1_d = f'\\True Phương trình đã cho tương đương với phương trình $|{a}x - {b}| = {vp}$'
+    nb_da_1_s = f'Phương trình đã cho tương đương với phương trình ${a}x - {b} = {vp}$'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1_d = f'Vì $\\sqrt{{{latex(bt_duoi_can)}}} = \\sqrt{{({a}x - {b})^2}} = |{a}x - {b}|$ nên phương trình tương đương với $|{a}x - {b}| = {vp}$.'
     loigiai_nb_1_s = f'Sai. Ta có $\\sqrt{{({a}x - {b})^2}} = |{a}x - {b}|$, không thể bỏ dấu giá trị tuyệt đối.'
 
     ######################################################################## Thông hiểu ############################################
-    th_da_1_d = f'\\True Phương trình có hai nghiệm phân biệt là $x = {latex(x1)}$ và $x = {latex(x2)}$.'
-    th_da_1_s = f'Phương trình chỉ có một nghiệm duy nhất là $x = {latex(x1)}$.'
+    th_da_1_d = f'\\True Phương trình có hai nghiệm phân biệt là $x = {latex(x1)}$ và $x = {latex(x2)}$'
+    th_da_1_s = f'Phương trình chỉ có một nghiệm duy nhất là $x = {latex(x1)}$'
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1_d = f'Giải $|{a}x - {b}| = {vp}$ ta được ${a}x - {b} = {vp} \\Leftrightarrow x = {latex(x1)}$ hoặc ${a}x - {b} = -{vp} \\Leftrightarrow x = {latex(x2)}$.'
     loigiai_th_1_s = f'Sai. Phương trình có hai nghiệm là $x = {latex(x1)}$ và $x = {latex(x2)}$.'
 
     ######################################################################## Vận dụng ############################################
-    vd_da_1_d = f'\\True Tổng các nghiệm của phương trình bằng ${latex(tong_nghiem)}$.'
-    vd_da_1_s = f'Tổng các nghiệm của phương trình bằng ${latex(x1 - x2)}$.'
+    vd_da_1_d = f'\\True Tổng các nghiệm của phương trình bằng ${latex(tong_nghiem)}$'
+    vd_da_1_s = f'Tổng các nghiệm của phương trình bằng ${latex(x1 - x2)}$'
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1_d = f'Tổng hai nghiệm của phương trình là ${latex(x1)} + ({latex(x2)}) = {latex(tong_nghiem)}$.'
     loigiai_vd_1_s = f'Sai. Tổng hai nghiệm là ${latex(x1)} + ({latex(x2)}) = {latex(tong_nghiem)}$.'
 
     ######################################################################## Vận dụng cao ############################################
-    vdc_da_1_d = '\\True Tích các nghiệm của phương trình là một số âm.'
-    vdc_da_1_s = 'Tích các nghiệm của phương trình là một số dương.'
+    vdc_da_1_d = '\\True Tích các nghiệm của phương trình là một số âm'
+    vdc_da_1_s = 'Tích các nghiệm của phương trình là một số dương'
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1_d = f'Tích hai nghiệm của phương trình là ${latex(x1)} \\cdot ({latex(x2)}) = {latex(tich_nghiem)} < 0$, là một số âm.'
     loigiai_vdc_1_s = f'Sai. Tích hai nghiệm bằng ${latex(tich_nghiem)} < 0$, là một số âm.'

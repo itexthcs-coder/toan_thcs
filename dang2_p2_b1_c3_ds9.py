@@ -153,29 +153,29 @@ def bt_dang2_p2_b1_c3_ds9(self):
     noidungcauhoi = (f'''Cho biểu thức $M = \\sqrt{{{str_a}}} - \\sqrt{{\\dfrac{{{tu}}}{{{mau}}}}}$. Sử dụng máy tính cầm tay để tính toán và xét tính đúng, sai của các khẳng định sau:''')
 
     ######################################################################## Nhận biết ############################################
-    nb_da_1_d = f'\\True Giá trị của $\\sqrt{{{str_a}}}$ làm tròn đến chữ số thập phân thứ hai là ${str_tron_a}$.'
-    nb_da_1_s = f'Giá trị của $\\sqrt{{{str_a}}}$ làm tròn đến chữ số thập phân thứ hai là ${str_tron_a_sai}$.'
+    nb_da_1_d = f'\\True Giá trị của $\\sqrt{{{str_a}}}$ làm tròn đến chữ số thập phân thứ hai là ${str_tron_a}$'
+    nb_da_1_s = f'Giá trị của $\\sqrt{{{str_a}}}$ làm tròn đến chữ số thập phân thứ hai là ${str_tron_a_sai}$'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1_d = f'Bấm máy tính cầm tay ta được $\\sqrt{{{str_a}}} \\approx {val_a:.5f}\\dots$, làm tròn đến chữ số thập phân thứ hai là ${str_tron_a}$.'
     loigiai_nb_1_s = f'Sai. Bấm máy tính cầm tay ta được $\\sqrt{{{str_a}}} \\approx {val_a:.5f}\\dots$, làm tròn đến chữ số thập phân thứ hai phải là ${str_tron_a}$.'
 
     ######################################################################## Thông hiểu ############################################
-    th_da_1_d = f'\\True Giá trị của $\\sqrt{{\\dfrac{{{tu}}}{{{mau}}}}}$ làm tròn đến chữ số thập phân thứ hai là ${str_tron_b}$.'
-    th_da_1_s = f'Giá trị của $\\sqrt{{\\dfrac{{{tu}}}{{{mau}}}}}$ làm tròn đến chữ số thập phân thứ hai là ${str_tron_b_sai}$.'
+    th_da_1_d = f'\\True Giá trị của $\\sqrt{{\\dfrac{{{tu}}}{{{mau}}}}}$ làm tròn đến chữ số thập phân thứ hai là ${str_tron_b}$'
+    th_da_1_s = f'Giá trị của $\\sqrt{{\\dfrac{{{tu}}}{{{mau}}}}}$ làm tròn đến chữ số thập phân thứ hai là ${str_tron_b_sai}$'
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1_d = f'Bấm máy tính cầm tay ta được $\\sqrt{{\\dfrac{{{tu}}}{{{mau}}}}} \\approx {val_b:.5f}\\dots$, làm tròn đến chữ số thập phân thứ hai là ${str_tron_b}$.'
     loigiai_th_1_s = f'Sai. Bấm máy tính cầm tay ta được $\\sqrt{{\\dfrac{{{tu}}}{{{mau}}}}} \\approx {val_b:.5f}\\dots$, làm tròn đến chữ số thập phân thứ hai phải là ${str_tron_b}$.'
 
     ######################################################################## Vận dụng ############################################
-    vd_da_1_d = f'\\True Số ${str_a}$ có hai căn bậc hai gần đúng (làm tròn đến hàng phần trăm) là ${str_tron_a}$ và $-{str_tron_a}$.'
-    vd_da_1_s = f'Số ${str_a}$ chỉ có một căn bậc hai gần đúng là ${str_tron_a}$.'
+    vd_da_1_d = f'\\True Số ${str_a}$ có hai căn bậc hai gần đúng (làm tròn đến hàng phần trăm) là ${str_tron_a}$ và $-{str_tron_a}$'
+    vd_da_1_s = f'Số ${str_a}$ chỉ có một căn bậc hai gần đúng là ${str_tron_a}$'
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1_d = f'Vì ${str_a} > 0$ nên số ${str_a}$ có hai căn bậc hai đối nhau là $\\sqrt{{{str_a}}} \\approx {str_tron_a}$ và $-\\sqrt{{{str_a}}} \\approx -{str_tron_a}$.'
     loigiai_vd_1_s = f'Sai. Số dương ${str_a}$ có hai căn bậc hai đối nhau là ${str_tron_a}$ và $-{str_tron_a}$.'
 
     ######################################################################## Vận dụng cao ############################################
-    vdc_da_1_d = f'\\True Giá trị của $M$ làm tròn đến hàng phần trăm bằng ${str_tron_m}$.'
-    vdc_da_1_s = f'Giá trị của $M$ làm tròn đến hàng phần trăm bằng ${str_tron_m_sai}$.'
+    vdc_da_1_d = f'\\True Giá trị của $M$ làm tròn đến hàng phần trăm bằng ${str_tron_m}$'
+    vdc_da_1_s = f'Giá trị của $M$ làm tròn đến hàng phần trăm bằng ${str_tron_m_sai}$'
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1_d = f'Ta có $M = \\sqrt{{{str_a}}} - \\sqrt{{\\dfrac{{{tu}}}{{{mau}}}}} \\approx {val_a:.5f} - {val_b:.5f} = {val_a - val_b:.5f}\\dots$, làm tròn đến hàng phần trăm được ${str_tron_m}$.'
     loigiai_vdc_1_s = f'Sai. Tính trực tiếp trên máy tính cầm tay ta được $M \approx {val_a - val_b:.5f}\\dots \approx {str_tron_m}$.'

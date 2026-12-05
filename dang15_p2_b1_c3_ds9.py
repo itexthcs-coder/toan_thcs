@@ -139,29 +139,29 @@ def bt_dang15_p2_b1_c3_ds9(self):
     noidungcauhoi = (f'''Cho biểu thức $S = \\sqrt{{{latex(bt1)}}} + \\sqrt{{{latex(bt2)}}}$ với $-{b} \\le x \\le {a}$. Xét tính đúng, sai của các khẳng định sau:''')
 
     ######################################################################## Nhận biết ############################################
-    nb_da_1_d = f'\\True $S = |x - {a}| + |x + {b}|$.'
-    nb_da_1_s = f'$S = (x - {a}) + (x + {b})$ với mọi $x \\in \\mathbb{{R}}$.'
+    nb_da_1_d = f'\\True $S = |x - {a}| + |x + {b}|$'
+    nb_da_1_s = f'$S = (x - {a}) + (x + {b})$ với mọi $x \\in \\mathbb{{R}}$'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1_d = f'Áp dụng hằng đẳng thức $\\sqrt{{A^2}} = |A|$, ta có $S = \\sqrt{{(x - {a})^2}} + \\sqrt{{(x + {b})^2}} = |x - {a}| + |x + {b}|$.'
     loigiai_nb_1_s = f'Sai. Ta phải đưa về dấu giá trị tuyệt đối: $S = |x - {a}| + |x + {b}|$.'
 
     ######################################################################## Thông hiểu ############################################
-    th_da_1_d = f'\\True Với $-{b} \\le x \\le {a}$, ta có $x - {a} \\le 0$ và $x + {b} \\ge 0$.'
-    th_da_1_s = f'Với $-{b} \\le x \\le {a}$, ta có $x - {a} \\ge 0$ và $x + {b} \\ge 0$.'
+    th_da_1_d = f'\\True Với $-{b} \\le x \\le {a}$, ta có $x - {a} \\le 0$ và $x + {b} \\ge 0$'
+    th_da_1_s = f'Với $-{b} \\le x \\le {a}$, ta có $x - {a} \\ge 0$ và $x + {b} \\ge 0$'
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1_d = f'Từ $-{b} \\le x \\le {a}$ suy ra $x - {a} \\le 0$ và $x + {b} \\ge 0$.'
     loigiai_th_1_s = f'Sai. Vì $x \\le {a}$ nên $x - {a} \\le 0$.'
 
     ######################################################################## Vận dụng ############################################
-    vd_da_1_d = f'\\True Với $-{b} \\le x \\le {a}$, giá trị của $S$ luôn bằng ${tong_ab}$.'
-    vd_da_1_s = f'Với $-{b} \\le x \\le {a}$, kết quả rút gọn của $S$ là $2x + {b - a}$.'
+    vd_da_1_d = f'\\True Với $-{b} \\le x \\le {a}$, giá trị của $S$ luôn bằng ${tong_ab}$'
+    vd_da_1_s = f'Với $-{b} \\le x \\le {a}$, kết quả rút gọn của $S$ là $2x + {b - a}$'
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1_d = f'Ta có $S = |x - {a}| + |x + {b}| = ({a} - x) + (x + {b}) = {tong_ab}$.'
     loigiai_vd_1_s = f'Sai. Ta có $S = ({a} - x) + (x + {b}) = {tong_ab}$.'
 
     ######################################################################## Vận dụng cao ############################################
-    vdc_da_1_d = f'\\True Có vô số giá trị của $x$ thuộc đoạn $[-{b}; {a}]$ để $S = {tong_ab}$.'
-    vdc_da_1_s = f'Có duy nhất một giá trị của $x$ thuộc đoạn $[-{b}; {a}]$ để $S = {tong_ab}$.'
+    vdc_da_1_d = f'\\True Có vô số giá trị của $x$ thuộc đoạn $[-{b}; {a}]$ để $S = {tong_ab}$'
+    vdc_da_1_s = f'Có duy nhất một giá trị của $x$ thuộc đoạn $[-{b}; {a}]$ để $S = {tong_ab}$'
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1_d = f'Vì $S = {tong_ab}$ đúng với mọi $x \\in [-{b}; {a}]$ nên có vô số giá trị của $x$ thoả mãn.'
     loigiai_vdc_1_s = f'Sai. Mọi giá trị $x \\in [-{b}; {a}]$ đều làm cho $S = {tong_ab}$.'
