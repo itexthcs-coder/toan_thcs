@@ -155,12 +155,12 @@ def bt_dang19_p1_b1_c2_ds7(self):
         ps_dung = frac(ck, 99)
         tu_d, mau_d = ps_dung.numerator, ps_dung.denominator
 
-        du = ['$\dfrac{%s}{%s}$' % (tu_d, mau_d)]
+        du = ['$\\dfrac{%s}{%s}$' % (tu_d, mau_d)]
         da = random.choice(du)
         s = [
-            '$\dfrac{%s}{100}$' % ck,
-            '$\dfrac{%s}{90}$' % ck,
-            '$\dfrac{%s}{%s}$' % (tu_d, mau_d + 1)
+            '$\\dfrac{%s}{100}$' % ck,
+            '$\\dfrac{%s}{90}$' % ck,
+            '$\\dfrac{%s}{%s}$' % (tu_d, mau_d + 1)
         ]
 
         das1 = random.choice(s)

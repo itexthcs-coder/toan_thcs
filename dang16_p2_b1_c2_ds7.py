@@ -68,27 +68,27 @@ def bt_dang16_p2_b1_c2_ds7(self):
             (310, 6, 155, 3, '51,(6)', 52, 312, 2)
         ])
 
-        noidungcauhoi = ('''Một nhóm $%d$ bạn học sinh cùng mua chung một thùng sữa tươi có giá $%d\, 000$ đồng và chia đều số tiền phải trả.''' % (so_ban, gia_nghin))
+        noidungcauhoi = ('''Một nhóm $%d$ bạn học sinh cùng mua chung một thùng sữa tươi có giá $%d\\, 000$ đồng và chia đều số tiền phải trả.''' % (so_ban, gia_nghin))
 
-        nb_da_1_d = '\\True Số tiền chính xác mỗi bạn phải đóng là $\\dfrac{%d\, 000}{%d}$ đồng' % (tu_rg, mau_rg)
-        nb_da_1_s = 'Số tiền chính xác mỗi bạn phải đóng là $\\dfrac{%d\, 000}{2}$ đồng' % tu_rg
+        nb_da_1_d = '\\True Số tiền chính xác mỗi bạn phải đóng là $\\dfrac{%d\\, 000}{%d}$ đồng' % (tu_rg, mau_rg)
+        nb_da_1_s = 'Số tiền chính xác mỗi bạn phải đóng là $\\dfrac{%d\\, 000}{2}$ đồng' % tu_rg
         list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-        loigiai_nb_1 = ('''Chia đều $%d\, 000$ đồng cho $%d$ bạn, mỗi bạn phải đóng $\\dfrac{%d\, 000}{%d} = \\dfrac{%d\, 000}{%d}$ đồng.''' % (gia_nghin, so_ban, gia_nghin, so_ban, tu_rg, mau_rg))
+        loigiai_nb_1 = ('''Chia đều $%d\\, 000$ đồng cho $%d$ bạn, mỗi bạn phải đóng $\\dfrac{%d\\, 000}{%d} = \\dfrac{%d\\, 000}{%d}$ đồng.''' % (gia_nghin, so_ban, gia_nghin, so_ban, tu_rg, mau_rg))
 
         th_da_1_d = '\\True Khi viết số tiền mỗi bạn phải đóng (đơn vị: nghìn đồng) dưới dạng số thập phân, ta được số thập phân vô hạn tuần hoàn $%s$' % stp_gon
         th_da_1_s = 'Khi viết số tiền mỗi bạn phải đóng (đơn vị: nghìn đồng) dưới dạng số thập phân, ta được một số thập phân hữu hạn'
         list_th_da_1 = [th_da_1_d, th_da_1_s]
         loigiai_th_1 = ('''Thực hiện phép chia $%d$ cho $%d$ ta được số thập phân vô hạn tuần hoàn $%s$ (nghìn đồng).''' % (tu_rg, mau_rg, stp_gon))
 
-        vd_da_1_d = '\\True Nếu làm tròn số tiền mỗi bạn phải đóng với độ chính xác $500$ đồng (tức $0,5$ nghìn đồng), mỗi bạn cần đóng $%d\, 000$ đồng' % lt_nghin
-        vd_da_1_s = 'Nếu làm tròn số tiền mỗi bạn phải đóng với độ chính xác $500$ đồng (tức $0,5$ nghìn đồng), mỗi bạn cần đóng $%d\, 000$ đồng' % (lt_nghin - 1)
+        vd_da_1_d = '\\True Nếu làm tròn số tiền mỗi bạn phải đóng với độ chính xác $500$ đồng (tức $0,5$ nghìn đồng), mỗi bạn cần đóng $%d\\, 000$ đồng' % lt_nghin
+        vd_da_1_s = 'Nếu làm tròn số tiền mỗi bạn phải đóng với độ chính xác $500$ đồng (tức $0,5$ nghìn đồng), mỗi bạn cần đóng $%d\\, 000$ đồng' % (lt_nghin - 1)
         list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-        loigiai_vd_1 = ('''Độ chính xác $0,5$ nghìn đồng tương ứng với việc làm tròn đến hàng đơn vị (nghìn đồng). Ta có $%s \\approx %d$ nên mỗi bạn cần đóng $%d\, 000$ đồng.''' % (stp_gon, lt_nghin, lt_nghin))
+        loigiai_vd_1 = ('''Độ chính xác $0,5$ nghìn đồng tương ứng với việc làm tròn đến hàng đơn vị (nghìn đồng). Ta có $%s \\approx %d$ nên mỗi bạn cần đóng $%d\\, 000$ đồng.''' % (stp_gon, lt_nghin, lt_nghin))
 
-        vdc_da_1_d = '\\True Với mức đóng $%d\, 000$ đồng/người như trên, tổng số tiền cả nhóm góp lại dư $%d\, 000$ đồng so với giá thùng sữa' % (lt_nghin, du_tien)
-        vdc_da_1_s = 'Với mức đóng $%d\, 000$ đồng/người như trên, tổng số tiền cả nhóm góp lại bị thiếu so với giá thùng sữa' % lt_nghin
+        vdc_da_1_d = '\\True Với mức đóng $%d\\, 000$ đồng/người như trên, tổng số tiền cả nhóm góp lại dư $%d\\, 000$ đồng so với giá thùng sữa' % (lt_nghin, du_tien)
+        vdc_da_1_s = 'Với mức đóng $%d\\, 000$ đồng/người như trên, tổng số tiền cả nhóm góp lại bị thiếu so với giá thùng sữa' % lt_nghin
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-        loigiai_vdc_1 = ('''Tổng số tiền cả nhóm góp lại là $%d\, 000 \\cdot %d = %d\, 000$ đồng, dư $%d\, 000 - %d\, 000 = %d\, 000$ đồng so với giá thùng sữa.''' % (lt_nghin, so_ban, tong_gop, tong_gop, gia_nghin, du_tien))
+        loigiai_vdc_1 = ('''Tổng số tiền cả nhóm góp lại là $%d\\, 000 \\cdot %d = %d\\, 000$ đồng, dư $%d\\, 000 - %d\\, 000 = %d\\, 000$ đồng so với giá thùng sữa.''' % (lt_nghin, so_ban, tong_gop, tong_gop, gia_nghin, du_tien))
 
         def count_true_answers(answers):
             return sum('\\True' in ans for ans in answers)

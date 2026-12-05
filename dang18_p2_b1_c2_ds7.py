@@ -74,10 +74,10 @@ def bt_dang18_p2_b1_c2_ds7(self):
         list_th_da_1 = [th_da_1_d, th_da_1_s]
         loigiai_th_1 = ('''Ta có $%s = 2,1%d%d%d...$ có chữ số hàng phần mười là $1 < 5$ nên làm tròn đến hàng đơn vị ta được $2$ nghìn đồng/kWh.''' % (gia_str, gia_ck, gia_ck, gia_ck))
 
-        vd_da_1_d = '\\True Số tiền điện ước lượng của gia đình bác Hùng theo cách tính trên là $%d\, 000$ đồng' % tien_ul
-        vd_da_1_s = 'Số tiền điện ước lượng của gia đình bác Hùng theo cách tính trên là $%d\, 000$ đồng' % (kwh_lt * 3)
+        vd_da_1_d = '\\True Số tiền điện ước lượng của gia đình bác Hùng theo cách tính trên là $%d\\, 000$ đồng' % tien_ul
+        vd_da_1_s = 'Số tiền điện ước lượng của gia đình bác Hùng theo cách tính trên là $%d\\, 000$ đồng' % (kwh_lt * 3)
         list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-        loigiai_vd_1 = ('''Số tiền điện ước lượng của gia đình bác Hùng là $%d \\cdot 2 = %d$ nghìn đồng, tức là $%d\, 000$ đồng.''' % (kwh_lt, tien_ul, tien_ul))
+        loigiai_vd_1 = ('''Số tiền điện ước lượng của gia đình bác Hùng là $%d \\cdot 2 = %d$ nghìn đồng, tức là $%d\\, 000$ đồng.''' % (kwh_lt, tien_ul, tien_ul))
 
         vdc_da_1_d = '\\True Nếu làm tròn đơn giá điện với độ chính xác $0,05$ nghìn đồng, đơn giá dùng để tính là $2,1$ nghìn đồng/kWh'
         vdc_da_1_s = 'Nếu làm tròn đơn giá điện với độ chính xác $0,05$ nghìn đồng, đơn giá dùng để tính là $2,2$ nghìn đồng/kWh'

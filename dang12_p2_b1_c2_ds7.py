@@ -62,9 +62,9 @@ def bt_dang12_p2_b1_c2_ds7(self):
         d1 = random.randint(5, 9)
         c1 = random.randint(1, 4)
         c2 = random.randint(6, 9)
-        so_n = '%d\, %d%d%d,%d(%d%d)' % (nghin, tram, chuc, dv, d1, c1, c2)
-        kt_n = '%d\, %d%d%d,%d%d%d%d%d...' % (nghin, tram, chuc, dv, d1, c1, c2, c1, c2)
-        kq_tram = '%d\, %d00' % (nghin, tram)
+        so_n = '%d\\, %d%d%d,%d(%d%d)' % (nghin, tram, chuc, dv, d1, c1, c2)
+        kt_n = '%d\\, %d%d%d,%d%d%d%d%d...' % (nghin, tram, chuc, dv, d1, c1, c2, c1, c2)
+        kq_tram = '%d\\, %d00' % (nghin, tram)
         kq_chuc_dung = '%d\, %d%d0' % (nghin, tram, chuc)
         kq_chuc_sai = '%d\, %d%d0' % (nghin, tram, chuc + 1)
 
@@ -83,12 +83,12 @@ def bt_dang12_p2_b1_c2_ds7(self):
         vd_da_1_d = '\\True Nếu làm tròn số $N$ với độ chính xác $5$, kết quả thu được là $%s$' % kq_chuc_dung
         vd_da_1_s = 'Nếu làm tròn số $N$ với độ chính xác $5$, kết quả thu được là $%s$' % kq_chuc_sai
         list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-        loigiai_vd_1 = ('''Độ chính xác $5$ tương ứng với việc làm tròn đến hàng chục. Chữ số hàng chục của $N$ là $%d$ và chữ số hàng đơn vị là $%d$, áp dụng quy tắc làm tròn ta được kết quả là $%s$.''' % (chuc, dv, kq_chuc_dung if dv < 5 else '%d\, %d%d0' % (nghin, tram, chuc + 1)))
+        loigiai_vd_1 = ('''Độ chính xác $5$ tương ứng với việc làm tròn đến hàng chục. Chữ số hàng chục của $N$ là $%d$ và chữ số hàng đơn vị là $%d$, áp dụng quy tắc làm tròn ta được kết quả là $%s$.''' % (chuc, dv, kq_chuc_dung if dv < 5 else '%d\\, %d%d0' % (nghin, tram, chuc + 1)))
 
         # Đảm bảo dv < 5 để kq_chuc_dung luôn chính xác tuyệt đối!
         dv = random.randint(1, 4)
-        so_n = '%d\, %d%d%d,%d(%d%d)' % (nghin, tram, chuc, dv, d1, c1, c2)
-        kt_n = '%d\, %d%d%d,%d%d%d%d%d...' % (nghin, tram, chuc, dv, d1, c1, c2, c1, c2)
+        so_n = '%d\\, %d%d%d,%d(%d%d)' % (nghin, tram, chuc, dv, d1, c1, c2)
+        kt_n = '%d\\, %d%d%d,%d%d%d%d%d...' % (nghin, tram, chuc, dv, d1, c1, c2, c1, c2)
         noidungcauhoi = ('''Biết số $N = %s$ sau khi làm tròn cho kết quả là $%s$.''' % (so_n, kq_tram))
         loigiai_vd_1 = ('''Độ chính xác $5$ tương ứng với việc làm tròn đến hàng chục. Chữ số hàng chục của $N$ là $%d$ và chữ số hàng đơn vị là $%d < 5$ nên làm tròn đến hàng chục ta được $%s$.''' % (chuc, dv, kq_chuc_dung))
 

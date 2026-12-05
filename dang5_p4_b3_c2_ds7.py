@@ -167,16 +167,16 @@ def bt_dang5_p4_b3_c2_ds7(self):
         pos_str = '; '.join(str(v) for v in pos_vals)
         all_str = '; '.join(str(v) for v in all_vals)
         
-        noidungcauhoi = ('''Liệt kê tất cả các phần tử của tập hợp $M = \{x \\in \\mathbb{Z} \mid \\sqrt{%s} < |x| \\le \\sqrt{%s}\}$.'''
+        noidungcauhoi = ('''Liệt kê tất cả các phần tử của tập hợp $M = \\{x \\in \\mathbb{Z} \mid \\sqrt{%s} < |x| \\le \\sqrt{%s}\\}$.'''
                          % (p, q))
                          
         loigiai = ('''Ta ước lượng giá trị của các căn bậc hai số học:\\\\
 - Vì $1 < %s < 4$ nên $1 < \\sqrt{%s} < 2$ (cụ thể $\\sqrt{%s} \\approx %s$).\\\\
 - Vì $16 < %s < 25$ nên $4 < \\sqrt{%s} < 5$ (cụ thể $\\sqrt{%s} \\approx %s$).\\\\
 Mà $x \\in \\mathbb{Z}$ nên $|x|$ là số tự nhiên thỏa mãn $\\sqrt{%s} < |x| \\le \\sqrt{%s}$.\\\\
-Suy ra $|x| \\in \{%s\}$.\\\\
-Do đó $x \\in \{%s\}$.\\\\
-Vậy tập hợp $M = \{%s\}$.'''
+Suy ra $|x| \\in \\{%s\\}$.\\\\
+Do đó $x \\in \\{%s\\}$.\\\\
+Vậy tập hợp $M = \\{%s\\}$.'''
                    % (p, p, p, p_approx, q, q, q, q_approx, p, q, pos_str, all_str, all_str))
                    
     content = ('\\begin{minipage}{\\textwidth} \n'
