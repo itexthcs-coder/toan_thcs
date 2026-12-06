@@ -185,7 +185,7 @@ def bt_dang20_p1_b2_c3_hh7(self):
         das3 = random.choice(s)
         
         noidungcauhoi = (
-            '''Cho đoạn thẳng $%s%s$. Vẽ hai tia $%s%s$ và $%s%s$ nằm về hai phía khác nhau của đường thẳng $%s%s$ sao cho $\\widehat{%s%s%s} = \\widehat{%s%s%s} = %s^\\circ$ như hình vẽ dưới đây. Khẳng định nào sau đây là \\textbf{sai}?\\\\
+            '''Cho đoạn thẳng $%s%s$. Vẽ hai tia $%s%s$ và $%s%s$ nằm về hai phía khác nhau của đường thẳng $%s%s$ sao cho $\\widehat{%s%s%s} = \\widehat{%s%s%s} = %s^\\circ$ như hình vẽ dưới đây. Khẳng định nào sau đây là \\textbf{sai}?
 %s'''
         ) % (A_pt, B_pt, A_pt, x_lbl, B_pt, y_lbl, A_pt, B_pt, x_lbl, A_pt, B_pt, y_lbl, B_pt, A_pt, alpha, hinh_ve)
         

@@ -189,7 +189,7 @@ def bt_dang17_p1_b2_c3_hh7(self):
         das3 = random.choice(s)
         
         noidungcauhoi = (
-            '''Quan sát hình vẽ dưới đây, biết $\\widehat{%s%s%s} = %s^\\circ$, $\\widehat{%s%s%s} = %s^\\circ$ và $\\widehat{%s%s%s} = %s^\\circ$. Khẳng định nào sau đây là đúng?\\
+            '''Quan sát hình vẽ dưới đây, biết $\\widehat{%s%s%s} = %s^\\circ$, $\\widehat{%s%s%s} = %s^\\circ$ và $\\widehat{%s%s%s} = %s^\\circ$. Khẳng định nào sau đây là đúng?
 %s'''
         ) % (A_pt, N_pt, M_pt, alpha, A_pt, C_pt, D_pt, alpha, B_pt, A_pt, C_pt, alpha, hinh_ve)
         
@@ -202,9 +202,9 @@ def bt_dang17_p1_b2_c3_hh7(self):
         random.shuffle(list_1)
         
         loigiai = (
-            '''Ta có:\\
-1) $\\widehat{%s%s%s} = \\widehat{%s%s%s} = %s^\\circ$. Hai góc này ở vị trí so le trong đối với hai đường thẳng $%s%s, %s%s$ và cát tuyến $%s%s$. Do đó $%s%s // %s%s$ (dấu hiệu nhận biết hai đường thẳng song song).\\
-2) $\\widehat{%s%s%s} = \\widehat{%s%s%s} = %s^\\circ$. Hai góc này ở vị trí đồng vị đối với hai đường thẳng $%s%s, %s%s$ và cát tuyến $%s%s$. Do đó $%s%s // %s%s$ (dấu hiệu nhận biết hai đường thẳng song song).\\
+            '''Ta có:\\\\
+1) $\\widehat{%s%s%s} = \\widehat{%s%s%s} = %s^\\circ$. Hai góc này ở vị trí so le trong đối với hai đường thẳng $%s%s, %s%s$ và cát tuyến $%s%s$. Do đó $%s%s // %s%s$ (dấu hiệu nhận biết hai đường thẳng song song).\\\\
+2) $\\widehat{%s%s%s} = \\widehat{%s%s%s} = %s^\\circ$. Hai góc này ở vị trí đồng vị đối với hai đường thẳng $%s%s, %s%s$ và cát tuyến $%s%s$. Do đó $%s%s // %s%s$ (dấu hiệu nhận biết hai đường thẳng song song).\\\\
 Vậy $%s%s // %s%s$ và $%s%s // %s%s$.'''
         ) % (
             A_pt, C_pt, D_pt, B_pt, A_pt, C_pt, alpha, A_pt, B_pt, C_pt, D_pt, A_pt, C_pt, A_pt, B_pt, C_pt, D_pt,
