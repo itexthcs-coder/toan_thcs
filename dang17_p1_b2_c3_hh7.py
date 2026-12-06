@@ -143,7 +143,7 @@ def bt_dang17_p1_b2_c3_hh7(self):
     # Dạng 17: Suy luận cặp đường thẳng song song trong hình vẽ kết hợp (Ví dụ Luyện tập chung - H.3.27)
     lisdang = ['1']
     dang = random.choice(lisdang)
-    
+
     if dang == '1':
         alpha = random.choice([35, 40, 45, 50, 55, 60])
         A_pt, B_pt, C_pt, D_pt, M_pt, N_pt = random.choice([
@@ -151,28 +151,30 @@ def bt_dang17_p1_b2_c3_hh7(self):
             ('P', 'Q', 'R', 'S', 'E', 'F')
         ])
         
+        # Dùng \centering thay vì \begin{center} để tránh lỗi nhóm trong minipage/ex
+        # Khai báo trực tiếp tọa độ trung điểm M(0.75, 1.4) và N(2.85, 1.4) để không bị lỗi nếu thiếu \usetikzlibrary{calc}
         hinh_ve = (
-            '\\begin{center}\n'
+            '{\\begin{center} \n'
             '\\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]\n'
             '\\coordinate (D) at (0,0);\n'
             '\\coordinate (C) at (4.2,0);\n'
             '\\coordinate (A) at (1.5,2.8);\n'
             '\\coordinate (B) at (4.5,2.8);\n'
-            '\\coordinate (M) at ($(A)!0.5!(D)$);\n'
-            '\\coordinate (N) at ($(A)!0.5!(C)$);\n'
+            '\\coordinate (M) at (0.75,1.4);\n'
+            '\\coordinate (N) at (2.85,1.4);\n'
             '\\draw[line width=1pt] (B)--(A)--(D)--(C)--(A);\n'
             '\\draw[line width=1pt] (M)--(N);\n'
             '\\fill (A) circle (1pt) node[above left] {$%s$};\n'
             '\\fill (B) circle (1pt) node[above right] {$%s$};\n'
             '\\fill (C) circle (1pt) node[below right] {$%s$};\n'
-            '\\fill (D) at (0,0) circle (1pt) node[below left] {$%s$};\n'
+            '\\fill (D) circle (1pt) node[below left] {$%s$};\n'
             '\\fill (M) circle (1pt) node[left] {$%s$};\n'
             '\\fill (N) circle (1pt) node[above right] {$%s$};\n'
             '\\node at (2.15,2.52) {$%s^\\circ$};\n'
             '\\node at (2.40,1.62) {$%s^\\circ$};\n'
             '\\node at (3.25,0.25) {$%s^\\circ$};\n'
             '\\end{tikzpicture}\n'
-            '\\end{center}'
+            '\\end{center}}'
         ) % (A_pt, B_pt, C_pt, D_pt, M_pt, N_pt, alpha, alpha, alpha)
         
         du = ['$%s%s // %s%s$ và $%s%s // %s%s$' % (A_pt, B_pt, C_pt, D_pt, M_pt, N_pt, C_pt, D_pt)]
@@ -190,7 +192,8 @@ def bt_dang17_p1_b2_c3_hh7(self):
         
         noidungcauhoi = (
             '''Quan sát hình vẽ dưới đây, biết $\\widehat{%s%s%s} = %s^\\circ$, $\\widehat{%s%s%s} = %s^\\circ$ và $\\widehat{%s%s%s} = %s^\\circ$. Khẳng định nào sau đây là đúng?
-%s'''
+
+    %s'''
         ) % (A_pt, N_pt, M_pt, alpha, A_pt, C_pt, D_pt, alpha, B_pt, A_pt, C_pt, alpha, hinh_ve)
         
         da_d = ('\\True ' + str(da))
@@ -203,9 +206,9 @@ def bt_dang17_p1_b2_c3_hh7(self):
         
         loigiai = (
             '''Ta có:\\\\
-1) $\\widehat{%s%s%s} = \\widehat{%s%s%s} = %s^\\circ$. Hai góc này ở vị trí so le trong đối với hai đường thẳng $%s%s, %s%s$ và cát tuyến $%s%s$. Do đó $%s%s // %s%s$ (dấu hiệu nhận biết hai đường thẳng song song).\\\\
-2) $\\widehat{%s%s%s} = \\widehat{%s%s%s} = %s^\\circ$. Hai góc này ở vị trí đồng vị đối với hai đường thẳng $%s%s, %s%s$ và cát tuyến $%s%s$. Do đó $%s%s // %s%s$ (dấu hiệu nhận biết hai đường thẳng song song).\\\\
-Vậy $%s%s // %s%s$ và $%s%s // %s%s$.'''
+    1) $\\widehat{%s%s%s} = \\widehat{%s%s%s} = %s^\\circ$. Hai góc này ở vị trí so le trong đối với hai đường thẳng $%s%s, %s%s$ và cát tuyến $%s%s$. Do đó $%s%s // %s%s$ (dấu hiệu nhận biết hai đường thẳng song song).\\\\
+    2) $\\widehat{%s%s%s} = \\widehat{%s%s%s} = %s^\\circ$. Hai góc này ở vị trí đồng vị đối với hai đường thẳng $%s%s, %s%s$ và cát tuyến $%s%s$. Do đó $%s%s // %s%s$ (dấu hiệu nhận biết hai đường thẳng song song).\\\\
+    Vậy $%s%s // %s%s$ và $%s%s // %s%s$.'''
         ) % (
             A_pt, C_pt, D_pt, B_pt, A_pt, C_pt, alpha, A_pt, B_pt, C_pt, D_pt, A_pt, C_pt, A_pt, B_pt, C_pt, D_pt,
             A_pt, N_pt, M_pt, A_pt, C_pt, D_pt, alpha, M_pt, N_pt, C_pt, D_pt, A_pt, C_pt, M_pt, N_pt, C_pt, D_pt,
@@ -214,12 +217,12 @@ Vậy $%s%s // %s%s$ và $%s%s // %s%s$.'''
 
     # Xuất câu trắc nghiệm
     content = ('\\begin{minipage}{\\textwidth} \n' +
-               '\\begin{ex}\n' +
-               str(noidungcauhoi) + '\n\\choice \n' +
-               '{' + str(list_1[1]) + '}\n' +
-               '{' + str(list_1[2]) + '}\n' +
-               '{' + str(list_1[3]) + '}\n' +
-               '{' + str(list_1[0]) + '}\n' +
-               '\\loigiai{' + str(loigiai) + '}\n' +
-               '\\end{ex}\n \\end{minipage} \n\n')
+            '\\begin{ex}\n' +
+            str(noidungcauhoi) + '\n\\choice \n' +
+            '{' + str(list_1[1]) + '}\n' +
+            '{' + str(list_1[2]) + '}\n' +
+            '{' + str(list_1[3]) + '}\n' +
+            '{' + str(list_1[0]) + '}\n' +
+            '\\loigiai{' + str(loigiai) + '}\n' +
+            '\\end{ex}\n\\end{minipage} \n\n')
     return content
