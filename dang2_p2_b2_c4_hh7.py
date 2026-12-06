@@ -181,7 +181,7 @@ def bt_dang2_p2_b2_c4_hh7(self):
     vd_da_1_s = "Số đo góc $F$ bằng $%s^\\circ$" % goc_D
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = (
-        "Vì $\\Delta ABC = \\Delta EFD$ nên $\\widehat{C} = \\widehat{D} = %s^\\circ$ và $\\widehat{F} = \\widehat{B}$.\\"
+        "Vì $\\Delta ABC = \\Delta EFD$ nên $\\widehat{C} = \\widehat{D} = %s^\\circ$ và $\\widehat{F} = \\widehat{B}$.\\\\ "
         "Xét $\\Delta ABC$ có $\\widehat{B} = 180^\\circ - \\widehat{A} - \\widehat{C} = 180^\\circ - %s^\\circ - %s^\\circ = %s^\\circ$. Vậy $\\widehat{F} = %s^\\circ$."
         % (goc_D, goc_A, goc_D, goc_B, goc_B)
     )
@@ -190,7 +190,7 @@ def bt_dang2_p2_b2_c4_hh7(self):
     vdc_da_1_s = "Tổng số đo $\\widehat{B} + \\widehat{E} = %s^\\circ$" % (tong_BE + 15)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        "Vì $\\Delta ABC = \\Delta EFD$ nên $\\widehat{E} = \\widehat{A} = %s^\\circ$.\\"
+        "Vì $\\Delta ABC = \\Delta EFD$ nên $\\widehat{E} = \\widehat{A} = %s^\\circ$.\\\\ "
         "Do đó $\\widehat{B} + \\widehat{E} = %s^\\circ + %s^\\circ = %s^\\circ$."
         % (goc_A, goc_B, goc_A, tong_BE)
     )

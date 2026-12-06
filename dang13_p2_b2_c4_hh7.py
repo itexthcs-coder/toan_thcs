@@ -177,7 +177,7 @@ def bt_dang13_p2_b2_c4_hh7(self):
     th_da_1_s = "$\\Delta ABC = \\Delta ADC$ theo trường hợp cạnh - cạnh - cạnh"
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1 = (
-        "Xét $\\Delta ABC$ và $\\Delta CDA$ có: $AB = CD = %s\\text{ cm}$, $BC = DA = %s\\text{ cm}$, $AC$ là cạnh chung.\\"
+        "Xét $\\Delta ABC$ và $\\Delta CDA$ có: $AB = CD = %s\\text{ cm}$, $BC = DA = %s\\text{ cm}$, $AC$ là cạnh chung.\\\\ "
         "Vậy $\\Delta ABC = \\Delta CDA$ (c.c.c)."
         % (ab, bc)
     )

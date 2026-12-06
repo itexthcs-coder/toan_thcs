@@ -175,7 +175,7 @@ def bt_dang18_p2_b2_c4_hh7(self):
     nb_da_1_s = "Hai nửa cánh diều $\\Delta ABC$ và $\\Delta CDA$ bằng nhau theo trường hợp cạnh - cạnh - cạnh"
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        "Xét $\\Delta ABC$ và $\\Delta ADC$ có: $AB = AD = %s\\text{ cm}$, $CB = CD = %s\\text{ cm}$, $AC$ là cạnh chung.\\"
+        "Xét $\\Delta ABC$ và $\\Delta ADC$ có: $AB = AD = %s\\text{ cm}$, $CB = CD = %s\\text{ cm}$, $AC$ là cạnh chung.\\\\ "
         "Vậy $\\Delta ABC = \\Delta ADC$ (c.c.c)."
         % (ab, bc)
     )
@@ -184,7 +184,7 @@ def bt_dang18_p2_b2_c4_hh7(self):
     th_da_1_s = "Hai phần đầu diều $\\Delta ABO$ và $\\Delta CDO$ bằng nhau theo trường hợp cạnh - cạnh - cạnh"
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1 = (
-        "Xét $\\Delta ABO$ và $\\Delta ADO$ có: $AB = AD = %s\\text{ cm}$, $OB = OD$ (vì $O$ là trung điểm của $BD$), $AO$ là cạnh chung.\\"
+        "Xét $\\Delta ABO$ và $\\Delta ADO$ có: $AB = AD = %s\\text{ cm}$, $OB = OD$ (vì $O$ là trung điểm của $BD$), $AO$ là cạnh chung.\\\\ "
         "Vậy $\\Delta ABO = \\Delta ADO$ (c.c.c)."
         % ab
     )
@@ -198,7 +198,7 @@ def bt_dang18_p2_b2_c4_hh7(self):
     vdc_da_1_s = "Số đo góc ở mỗi bên cánh diều $\\widehat{ABC}$ và $\\widehat{ADC}$ đều bằng $%s^\\circ$" % (goc_ABC + 10)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        "Vì $\\Delta ABC = \\Delta ADC$ nên $\\widehat{BAC} = \\dfrac{\\widehat{BAD}}{2} = %s^\\circ$ và $\\widehat{BCA} = \\dfrac{\\widehat{BCD}}{2} = %s^\\circ$.\\"
+        "Vì $\\Delta ABC = \\Delta ADC$ nên $\\widehat{BAC} = \\dfrac{\\widehat{BAD}}{2} = %s^\\circ$ và $\\widehat{BCA} = \\dfrac{\\widehat{BCD}}{2} = %s^\\circ$.\\\\ "
         "Xét $\\Delta ABC$ có $\\widehat{ABC} = 180^\\circ - %s^\\circ - %s^\\circ = %s^\\circ$. Vậy $\\widehat{ADC} = \\widehat{ABC} = %s^\\circ$."
         % (goc_BAD // 2, goc_BCD // 2, goc_BAD // 2, goc_BCD // 2, goc_ABC, goc_ABC)
     )

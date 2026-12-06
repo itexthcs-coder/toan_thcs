@@ -174,7 +174,7 @@ def bt_dang17_p2_b2_c4_hh7(self):
     nb_da_1_s = "Khi đặt thước vào góc gỗ, ta có $\\Delta OAM = \\Delta BOM$ (c.c.c)"
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        "Xét $\\Delta OAM$ và $\\Delta OBM$ có: $OA = OB = %s\\text{ cm}$, $AM = BM = %s\\text{ cm}$, $OM$ là cạnh chung.\\"
+        "Xét $\\Delta OAM$ và $\\Delta OBM$ có: $OA = OB = %s\\text{ cm}$, $AM = BM = %s\\text{ cm}$, $OM$ là cạnh chung.\\\\ "
         "Vậy $\\Delta OAM = \\Delta OBM$ (c.c.c)."
         % (oa, am)
     )

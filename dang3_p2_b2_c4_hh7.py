@@ -196,8 +196,8 @@ def bt_dang3_p2_b2_c4_hh7(self):
     vdc_da_1_s = "Nếu chu vi tam giác $PQR$ bằng $%s\\text{ cm}$ và chu vi tam giác $XYZ$ bằng $%s\\text{ cm}$ thì $\\Delta PQR = \\Delta XYZ$" % (chu_vi, chu_vi + 2)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        "Chu vi tam giác $PQR$ bằng $%s\\text{ cm}$ nên $PR = %s - %s - %s = %s\\text{ cm}$.\\"
-        "Chu vi tam giác $XYZ$ bằng $%s\\text{ cm}$ nên $XZ = %s - %s - %s = %s\\text{ cm}$.\\"
+        "Chu vi tam giác $PQR$ bằng $%s\\text{ cm}$ nên $PR = %s - %s - %s = %s\\text{ cm}$.\\\\ "
+        "Chu vi tam giác $XYZ$ bằng $%s\\text{ cm}$ nên $XZ = %s - %s - %s = %s\\text{ cm}$.\\\\ "
         "Suy ra $PR = XZ = %s\\text{ cm}$, do đó $\\Delta PQR = \\Delta XYZ$ (c.c.c)."
         % (chu_vi, chu_vi, a, b, c, chu_vi, chu_vi, a, b, c, c)
     )

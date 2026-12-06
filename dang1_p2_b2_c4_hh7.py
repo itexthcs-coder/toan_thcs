@@ -199,8 +199,8 @@ def bt_dang1_p2_b2_c4_hh7(self):
     vd_da_1_s = "Số đo góc $M$ bằng $%s^\\circ$" % (goc_M + 10)
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = (
-        "Vì $\\Delta MNP = \\Delta HKI$ nên $\\widehat{N} = \\widehat{K} = %s^\\circ$.\\"
-        "Xét $\\Delta MNP$ có $\\widehat{M} + \\widehat{N} + \\widehat{P} = 180^\\circ$ (tổng ba góc trong một tam giác).\\"
+        "Vì $\\Delta MNP = \\Delta HKI$ nên $\\widehat{N} = \\widehat{K} = %s^\\circ$.\\\\ "
+        "Xét $\\Delta MNP$ có $\\widehat{M} + \\widehat{N} + \\widehat{P} = 180^\\circ$ (tổng ba góc trong một tam giác).\\\\ "
         "Suy ra $\\widehat{M} = 180^\\circ - %s^\\circ - %s^\\circ = %s^\\circ$."
         % (goc_K, goc_K, goc_P, goc_M)
     )
@@ -210,7 +210,7 @@ def bt_dang1_p2_b2_c4_hh7(self):
     vdc_da_1_s = "Chu vi của tam giác $IKH$ bằng $%s\\text{ cm}$ nếu biết $HI = %s\\text{ cm}$" % (chu_vi + 3, c)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        "Vì $\\Delta MNP = \\Delta HKI$ nên $HK = MN = %s\\text{ cm}$ và $KI = NP = %s\\text{ cm}$.\\"
+        "Vì $\\Delta MNP = \\Delta HKI$ nên $HK = MN = %s\\text{ cm}$ và $KI = NP = %s\\text{ cm}$.\\\\ "
         "Khi $HI = %s\\text{ cm}$, chu vi tam giác $IKH$ là $HK + KI + HI = %s + %s + %s = %s\\text{ cm}$."
         % (a, b, c, a, b, c, chu_vi)
     )

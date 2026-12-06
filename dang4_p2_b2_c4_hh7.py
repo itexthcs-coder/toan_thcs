@@ -170,7 +170,7 @@ def bt_dang4_p2_b2_c4_hh7(self):
     nb_da_1_s = "$\\Delta ABC = \\Delta CDA$ theo trường hợp cạnh - cạnh - cạnh"
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        "Xét $\\Delta ABC$ và $\\Delta ADC$ có: $AB = AD$ (giả thiết), $CB = CD$ (giả thiết), $AC$ là cạnh chung.\\"
+        "Xét $\\Delta ABC$ và $\\Delta ADC$ có: $AB = AD$ (giả thiết), $CB = CD$ (giả thiết), $AC$ là cạnh chung.\\\\ "
         "Vậy $\\Delta ABC = \\Delta ADC$ (c.c.c)."
     )
 

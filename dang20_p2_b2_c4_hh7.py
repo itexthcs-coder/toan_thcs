@@ -173,7 +173,7 @@ def bt_dang20_p2_b2_c4_hh7(self):
     nb_da_1_s = "Hai mảnh gạch tam giác lớn $\\Delta ABC$ và $\\Delta DCA$ bằng nhau theo trường hợp cạnh - cạnh - cạnh"
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        "Xét $\\Delta ABC$ và $\\Delta CDA$ có: $AB = CD = %s\\text{ cm}$, $BC = DA = %s\\text{ cm}$, $AC$ là cạnh chung.\\"
+        "Xét $\\Delta ABC$ và $\\Delta CDA$ có: $AB = CD = %s\\text{ cm}$, $BC = DA = %s\\text{ cm}$, $AC$ là cạnh chung.\\\\ "
         "Vậy $\\Delta ABC = \\Delta CDA$ (c.c.c)."
         % (ab, bc)
     )
@@ -182,7 +182,7 @@ def bt_dang20_p2_b2_c4_hh7(self):
     th_da_1_s = "Hai mảnh gạch kề nhau $\\Delta OAB$ và $\\Delta OBC$ bằng nhau theo trường hợp cạnh - cạnh - cạnh"
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1 = (
-        "Xét $\\Delta OAB$ và $\\Delta OCD$ có: $OA = OC = %s\\text{ cm}$, $OB = OD = %s\\text{ cm}$, $AB = CD = %s\\text{ cm}$.\\"
+        "Xét $\\Delta OAB$ và $\\Delta OCD$ có: $OA = OC = %s\\text{ cm}$, $OB = OD = %s\\text{ cm}$, $AB = CD = %s\\text{ cm}$.\\\\ "
         "Vậy $\\Delta OAB = \\Delta OCD$ (c.c.c)."
         % (oa, oa, ab)
     )

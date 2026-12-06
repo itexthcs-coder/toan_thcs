@@ -172,7 +172,7 @@ def bt_dang15_p2_b2_c4_hh7(self):
     nb_da_1_s = "$\\Delta OAB = \\Delta ODC$ theo trường hợp cạnh - cạnh - cạnh"
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        "Xét $\\Delta OAB$ và $\\Delta OCD$ có: $OA = OC$ (giả thiết), $OB = OD$ (giả thiết), $AB = CD$ (giả thiết).\\"
+        "Xét $\\Delta OAB$ và $\\Delta OCD$ có: $OA = OC$ (giả thiết), $OB = OD$ (giả thiết), $AB = CD$ (giả thiết).\\\\ "
         "Vậy $\\Delta OAB = \\Delta OCD$ (c.c.c)."
     )
 
@@ -190,7 +190,7 @@ def bt_dang15_p2_b2_c4_hh7(self):
     vdc_da_1_s = "Hai tia $OB$ và $OD$ không phải là hai tia đối nhau"
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        "Tia $OC$ nằm giữa hai tia $OB$ và $OD$ nên $\\widehat{BOD} = \\widehat{BOC} + \\widehat{COD} = %s^\\circ + %s^\\circ = 180^\\circ$.\\"
+        "Tia $OC$ nằm giữa hai tia $OB$ và $OD$ nên $\\widehat{BOD} = \\widehat{BOC} + \\widehat{COD} = %s^\\circ + %s^\\circ = 180^\\circ$.\\\\ "
         "Vậy hai tia $OB$ và $OD$ đối nhau, tức là ba điểm $B, O, D$ thẳng hàng."
         % (goc_BOC, goc_AOB)
     )

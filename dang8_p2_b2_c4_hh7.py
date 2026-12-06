@@ -179,7 +179,7 @@ def bt_dang8_p2_b2_c4_hh7(self):
     nb_da_1_s = "Độ dài đoạn thẳng $AC$ bằng $%s\\text{ cm}$" % ab
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        "Vì $A$ nằm giữa $O$ và $B$ nên $AB = OB - OA = %s - %s = %s\\text{ cm}$.\\"
+        "Vì $A$ nằm giữa $O$ và $B$ nên $AB = OB - OA = %s - %s = %s\\text{ cm}$.\\\\ "
         "Vì $C$ thuộc tia đối của tia $Ox$ nên $O$ nằm giữa $C$ và $A$, do đó $AC = OC + OA = %s + %s = %s\\text{ cm}$."
         % (ob, oa, ab, ab, oa, ob)
     )
@@ -197,7 +197,7 @@ def bt_dang8_p2_b2_c4_hh7(self):
         % (oa, ob, goc_xOy, tikz)
     )
     loigiai_th_1 = (
-        "Xét $\\Delta ACD$ và $\\Delta BOE$ có: $AC = BO = %s\\text{ cm}$, $AD = OE$ (giả thiết), $CD = BE$ (giả thiết).\\"
+        "Xét $\\Delta ACD$ và $\\Delta BOE$ có: $AC = BO = %s\\text{ cm}$, $AD = OE$ (giả thiết), $CD = BE$ (giả thiết).\\\\ "
         "Vậy $\\Delta ACD = \\Delta BOE$ (c.c.c)."
         % ob
     )

@@ -175,7 +175,7 @@ def bt_dang12_p2_b2_c4_hh7(self):
     nb_da_1_s = "Hai tam giác $ABC$ và $A'CB$ bằng nhau theo trường hợp cạnh - cạnh - cạnh"
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        "Theo cách vẽ ta có $AB = A'B = %s\\text{ cm}$, $AC = A'C = %s\\text{ cm}$ và $BC$ là cạnh chung.\\"
+        "Theo cách vẽ ta có $AB = A'B = %s\\text{ cm}$, $AC = A'C = %s\\text{ cm}$ và $BC$ là cạnh chung.\\\\ "
         "Vậy $\\Delta ABC = \\Delta A'BC$ (c.c.c)."
         % (ab, ac)
     )

@@ -175,7 +175,7 @@ def bt_dang19_p2_b2_c4_hh7(self):
     nb_da_1_s = "$\\Delta OAB = \\Delta ODC$ theo trường hợp cạnh - cạnh - cạnh"
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        "Xét $\\Delta OAB$ và $\\Delta OCD$ có: $OA = OC = %s\\text{ m}$, $OB = OD = %s\\text{ m}$, $AB = CD$.\\"
+        "Xét $\\Delta OAB$ và $\\Delta OCD$ có: $OA = OC = %s\\text{ m}$, $OB = OD = %s\\text{ m}$, $AB = CD$.\\\\ "
         "Vậy $\\Delta OAB = \\Delta OCD$ (c.c.c)."
         % (oa, ob)
     )

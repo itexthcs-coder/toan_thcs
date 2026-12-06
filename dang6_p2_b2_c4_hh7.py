@@ -169,7 +169,7 @@ def bt_dang6_p2_b2_c4_hh7(self):
     nb_da_1_s = "$\\Delta EMF = \\Delta ENF$ theo trường hợp cạnh - cạnh - cạnh"
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        "Xét $\\Delta EMF$ và $\\Delta FNE$ có: $EM = FN$ (giả thiết), $MF = NE$ (giả thiết), $EF$ là cạnh chung.\\"
+        "Xét $\\Delta EMF$ và $\\Delta FNE$ có: $EM = FN$ (giả thiết), $MF = NE$ (giả thiết), $EF$ là cạnh chung.\\\\ "
         "Vậy $\\Delta EMF = \\Delta FNE$ (c.c.c)."
     )
 

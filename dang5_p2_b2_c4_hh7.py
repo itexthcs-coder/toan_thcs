@@ -174,7 +174,7 @@ def bt_dang5_p2_b2_c4_hh7(self):
     nb_da_1_s = "$\\Delta ABC = \\Delta ABD$ theo trường hợp cạnh - cạnh - cạnh"
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        "Xét $\\Delta ABC$ và $\\Delta BAD$ có: $AC = BD$ (giả thiết), $BC = AD$ (giả thiết), $AB$ là cạnh chung.\\"
+        "Xét $\\Delta ABC$ và $\\Delta BAD$ có: $AC = BD$ (giả thiết), $BC = AD$ (giả thiết), $AB$ là cạnh chung.\\\\ "
         "Vậy $\\Delta ABC = \\Delta BAD$ (c.c.c)."
     )
 
@@ -192,7 +192,7 @@ def bt_dang5_p2_b2_c4_hh7(self):
     vdc_da_1_s = "Nếu $\\widehat{DAB} = %s^\\circ$ và $\\widehat{DBA} = %s^\\circ$ thì $\\widehat{ACB} = %s^\\circ$" % (goc_DAB, goc_DBA, goc_DBA)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        "Xét $\\Delta ABD$ có $\\widehat{BDA} = 180^\\circ - \\widehat{DAB} - \\widehat{DBA} = 180^\\circ - %s^\\circ - %s^\\circ = %s^\\circ$.\\"
+        "Xét $\\Delta ABD$ có $\\widehat{BDA} = 180^\\circ - \\widehat{DAB} - \\widehat{DBA} = 180^\\circ - %s^\\circ - %s^\\circ = %s^\\circ$.\\\\ "
         "Mà $\\Delta ABC = \\Delta BAD$ nên $\\widehat{ACB} = \\widehat{BDA} = %s^\\circ$."
         % (goc_DAB, goc_DBA, goc_ADB, goc_ADB)
     )

@@ -177,7 +177,7 @@ def bt_dang11_p2_b2_c4_hh7(self):
     th_da_1_s = "$\\Delta OAB = \\Delta OBC$ theo trường hợp cạnh - cạnh - cạnh"
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1 = (
-        "Xét $\\Delta OAB$ và $\\Delta OCB$ có: $OA = OC$ (cùng bằng bán kính $R$), $AB = CB$ (giả thiết), $OB$ là cạnh chung.\\"
+        "Xét $\\Delta OAB$ và $\\Delta OCB$ có: $OA = OC$ (cùng bằng bán kính $R$), $AB = CB$ (giả thiết), $OB$ là cạnh chung.\\\\ "
         "Vậy $\\Delta OAB = \\Delta OCB$ (c.c.c)."
     )
 
@@ -190,7 +190,7 @@ def bt_dang11_p2_b2_c4_hh7(self):
     vdc_da_1_s = "Số đo góc $\\widehat{AOC}$ bằng $%s^\\circ$" % (180 - goc_AOB)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        "Vì $OB$ là tia phân giác của góc $AOC$ nên $\\widehat{COB} = \\widehat{AOB} = %s^\\circ$.\\"
+        "Vì $OB$ là tia phân giác của góc $AOC$ nên $\\widehat{COB} = \\widehat{AOB} = %s^\\circ$.\\\\ "
         "Do đó $\\widehat{AOC} = \\widehat{AOB} + \\widehat{COB} = %s^\\circ + %s^\\circ = %s^\\circ$."
         % (goc_AOB, goc_AOB, goc_AOB, goc_AOC)
     )

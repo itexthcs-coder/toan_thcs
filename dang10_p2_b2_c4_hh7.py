@@ -175,7 +175,7 @@ def bt_dang10_p2_b2_c4_hh7(self):
     nb_da_1_s = "$\\Delta ABD = \\Delta AEC$ theo trường hợp cạnh - cạnh - cạnh"
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        "Xét $\\Delta ABD$ và $\\Delta ACE$ có: $AB = AC$ (giả thiết), $BD = CE$ (giả thiết), $AD = AE$ (giả thiết).\\"
+        "Xét $\\Delta ABD$ và $\\Delta ACE$ có: $AB = AC$ (giả thiết), $BD = CE$ (giả thiết), $AD = AE$ (giả thiết).\\\\ "
         "Vậy $\\Delta ABD = \\Delta ACE$ (c.c.c)."
     )
 
@@ -188,7 +188,7 @@ def bt_dang10_p2_b2_c4_hh7(self):
     vd_da_1_s = "Số đo góc $\\widehat{ACB}$ bằng $%s^\\circ$" % (180 - 2 * goc_ABC)
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = (
-        "Vì $\\Delta ABD = \\Delta ACE$ nên $\\widehat{ACE} = \\widehat{ABD} = %s^\\circ$.\\"
+        "Vì $\\Delta ABD = \\Delta ACE$ nên $\\widehat{ACE} = \\widehat{ABD} = %s^\\circ$.\\\\ "
         "Mà $\\widehat{ACB}$ và $\\widehat{ACE}$ kề bù nên $\\widehat{ACB} = 180^\\circ - %s^\\circ = %s^\\circ$."
         % (goc_ABD, goc_ABD, goc_ABC)
     )
@@ -197,8 +197,8 @@ def bt_dang10_p2_b2_c4_hh7(self):
     vdc_da_1_s = "Nếu $\\widehat{DAB} = %s^\\circ$ thì $\\widehat{DAE} = %s^\\circ$" % (goc_DAB, goc_BAC + goc_DAB)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        "Xét $\\Delta ABC$ có $\\widehat{BAC} = 180^\\circ - %s^\\circ - %s^\\circ = %s^\\circ$.\\"
-        "Vì $\\Delta ABD = \\Delta ACE$ nên $\\widehat{EAC} = \\widehat{DAB} = %s^\\circ$.\\"
+        "Xét $\\Delta ABC$ có $\\widehat{BAC} = 180^\\circ - %s^\\circ - %s^\\circ = %s^\\circ$.\\\\ "
+        "Vì $\\Delta ABD = \\Delta ACE$ nên $\\widehat{EAC} = \\widehat{DAB} = %s^\\circ$.\\\\ "
         "Do đó $\\widehat{DAE} = \\widehat{DAB} + \\widehat{BAC} + \\widehat{EAC} = %s^\\circ + %s^\\circ + %s^\\circ = %s^\\circ$."
         % (goc_ABC, goc_ABC, goc_BAC, goc_DAB, goc_DAB, goc_BAC, goc_DAB, goc_DAE)
     )

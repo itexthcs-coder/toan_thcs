@@ -175,7 +175,7 @@ def bt_dang9_p2_b2_c4_hh7(self):
     nb_da_1_s = "$\\Delta MNQ = \\Delta NPQ$ theo trường hợp cạnh - cạnh - cạnh"
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        "Xét $\\Delta MNQ$ và $\\Delta PQN$ có: $MN = PQ$ (giả thiết), $MQ = PN$ (giả thiết), $NQ$ là cạnh chung.\\"
+        "Xét $\\Delta MNQ$ và $\\Delta PQN$ có: $MN = PQ$ (giả thiết), $MQ = PN$ (giả thiết), $NQ$ là cạnh chung.\\\\ "
         "Vậy $\\Delta MNQ = \\Delta PQN$ (c.c.c)."
     )
 
@@ -196,7 +196,7 @@ def bt_dang9_p2_b2_c4_hh7(self):
     vdc_da_1_s = "Số đo góc $\\widehat{MNP}$ bằng $%s^\\circ$" % (2 * goc_MNQ)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        "Vì $\\Delta MNQ = \\Delta PQN$ nên $\\widehat{PNQ} = \\widehat{MQN} = %s^\\circ$.\\"
+        "Vì $\\Delta MNQ = \\Delta PQN$ nên $\\widehat{PNQ} = \\widehat{MQN} = %s^\\circ$.\\\\ "
         "Tia $NQ$ nằm giữa hai tia $NM$ và $NP$ nên $\\widehat{MNP} = \\widehat{MNQ} + \\widehat{PNQ} = %s^\\circ + %s^\\circ = %s^\\circ$."
         % (goc_MQN, goc_MNQ, goc_MQN, goc_MNP)
     )

@@ -176,7 +176,7 @@ def bt_dang14_p2_b2_c4_hh7(self):
     nb_da_1_s = "$\\Delta ABC = \\Delta DFE$ theo trường hợp cạnh - cạnh - cạnh"
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        "Xét $\\Delta ABC$ và $\\Delta DEF$ có: $AB = DE = %s\\text{ cm}$, $AC = DF = %s\\text{ cm}$, $BC = EF = %s\\text{ cm}$.\\"
+        "Xét $\\Delta ABC$ và $\\Delta DEF$ có: $AB = DE = %s\\text{ cm}$, $AC = DF = %s\\text{ cm}$, $BC = EF = %s\\text{ cm}$.\\\\ "
         "Vậy $\\Delta ABC = \\Delta DEF$ (c.c.c)."
         % (ab, ac, bc)
     )
@@ -190,7 +190,7 @@ def bt_dang14_p2_b2_c4_hh7(self):
     vd_da_1_s = "Số đo góc $\\widehat{F}$ bằng $%s^\\circ$" % goc_B
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = (
-        "Xét $\\Delta ABC$ vuông tại $A$ có $\\widehat{C} = 90^\\circ - \\widehat{B} = 90^\\circ - %s^\\circ = %s^\\circ$.\\"
+        "Xét $\\Delta ABC$ vuông tại $A$ có $\\widehat{C} = 90^\\circ - \\widehat{B} = 90^\\circ - %s^\\circ = %s^\\circ$.\\\\ "
         "Vì $\\Delta ABC = \\Delta DEF$ nên $\\widehat{F} = \\widehat{C} = %s^\\circ$."
         % (goc_B, goc_C, goc_C)
     )
@@ -199,7 +199,7 @@ def bt_dang14_p2_b2_c4_hh7(self):
     vdc_da_1_s = "Tổng số đo $\\widehat{C} + \\widehat{E} = %s^\\circ$" % (2 * goc_B)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        "Vì $\\Delta ABC = \\Delta DEF$ nên $\\widehat{E} = \\widehat{B} = %s^\\circ$.\\"
+        "Vì $\\Delta ABC = \\Delta DEF$ nên $\\widehat{E} = \\widehat{B} = %s^\\circ$.\\\\ "
         "Do đó $\\widehat{C} + \\widehat{E} = %s^\\circ + %s^\\circ = 90^\\circ$."
         % (goc_B, goc_C, goc_B)
     )

@@ -175,7 +175,7 @@ def bt_dang16_p2_b2_c4_hh7(self):
     nb_da_1_s = "Hai khung tam giác $ABC$ và $CDA$ bằng nhau theo trường hợp cạnh - cạnh - cạnh"
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        "Xét $\\Delta ABC$ và $\\Delta ADC$ có: $AB = AD = %s\\text{ m}$, $BC = DC = %s\\text{ m}$, $AC$ là cạnh chung.\\"
+        "Xét $\\Delta ABC$ và $\\Delta ADC$ có: $AB = AD = %s\\text{ m}$, $BC = DC = %s\\text{ m}$, $AC$ là cạnh chung.\\\\ "
         "Vậy $\\Delta ABC = \\Delta ADC$ (c.c.c)."
         % (ab_str, bc_str)
     )

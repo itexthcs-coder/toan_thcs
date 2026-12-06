@@ -177,7 +177,7 @@ def bt_dang7_p2_b2_c4_hh7(self):
     th_da_1_s = "$\\Delta ABM = \\Delta AMC$ theo trường hợp cạnh - cạnh - cạnh"
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1 = (
-        "Xét $\\Delta ABM$ và $\\Delta ACM$ có: $AB = AC$ (giả thiết), $MB = MC$ (do $M$ là trung điểm của $BC$), $AM$ là cạnh chung.\\"
+        "Xét $\\Delta ABM$ và $\\Delta ACM$ có: $AB = AC$ (giả thiết), $MB = MC$ (do $M$ là trung điểm của $BC$), $AM$ là cạnh chung.\\\\ "
         "Vậy $\\Delta ABM = \\Delta ACM$ (c.c.c)."
     )
 
@@ -185,8 +185,8 @@ def bt_dang7_p2_b2_c4_hh7(self):
     vd_da_1_s = "Tia $AM$ là tia phân giác của góc $BAC$ và $\\widehat{BAM} = %s^\\circ$" % goc_B
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = (
-        "Vì $\\Delta ABM = \\Delta ACM$ nên $\\widehat{BAM} = \\widehat{CAM}$ và $\\widehat{AMB} = \\widehat{AMC}$.\\"
-        "Mà $\\widehat{AMB} + \\widehat{AMC} = 180^\\circ$ (hai góc kề bù) nên $\\widehat{AMB} = \\widehat{AMC} = 90^\\circ$.\\"
+        "Vì $\\Delta ABM = \\Delta ACM$ nên $\\widehat{BAM} = \\widehat{CAM}$ và $\\widehat{AMB} = \\widehat{AMC}$.\\\\ "
+        "Mà $\\widehat{AMB} + \\widehat{AMC} = 180^\\circ$ (hai góc kề bù) nên $\\widehat{AMB} = \\widehat{AMC} = 90^\\circ$.\\\\ "
         "Xét $\\Delta ABM$ vuông tại $M$ có $\\widehat{BAM} = 90^\\circ - \\widehat{ABM} = 90^\\circ - %s^\\circ = %s^\\circ$."
         % (goc_B, goc_BAM)
     )
