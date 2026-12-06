@@ -72,6 +72,3 @@ def bt_dang7_p4_b4_c3_hh7(self):
         '\\begin{ex}\n' + str(noidungcauhoi) + '\n\\loigiai{\n' + str(loigiai) + '\n}\n\\end{ex}\n\\end{minipage}\n\n'
     )
     return content
-
-if __name__ == '__main__':
-    print(bt_dang7_p4_b4_c3_hh7(None))

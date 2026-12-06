@@ -74,5 +74,3 @@ def bt_dang3_p4_b4_c3_hh7(self):
     )
     return content
 
-if __name__ == '__main__':
-    print(bt_dang3_p4_b4_c3_hh7(None))
