@@ -193,7 +193,7 @@ def bt_dang8_p1_b2_c3_hh7(self):
         noidungcauhoi = (
             '''Quan sát hình vẽ dưới đây (biết đoạn thẳng $%s%s$ nối hai điểm $%s, %s$ lần lượt trên hai cạnh $%s%s, %s%s$ của tam giác $%s%s%s$ và có thêm đoạn thẳng $%s%s$). Góc nào sau đây ở vị trí %s với góc $%s$?
 %s'''
-        ) % (M_pt, N_pt, M_pt, N_pt, A_pt, B_pt, A_pt, C_pt, A_pt, B_pt, C_pt, B_pt, N_pt, vi_tri_hoi, goc_hoi, hinh_ve.replace('\draw[line width=1pt] (M)--(N);', '\draw[line width=1pt] (M)--(N) (B)--(N);'))
+        ) % (M_pt, N_pt, M_pt, N_pt, A_pt, B_pt, A_pt, C_pt, A_pt, B_pt, C_pt, B_pt, N_pt, vi_tri_hoi, goc_hoi, hinh_ve.replace('\\draw[line width=1pt] (M)--(N);', '\\draw[line width=1pt] (M)--(N) (B)--(N);'))
         
         da_d = ('\\True ' + str(da))
         da_s1 = str(das1)
