@@ -155,7 +155,7 @@ def bt_dang14_p1_b2_c4_hh7(self):
         # AB = c1, BC = c2, CA = c3
         # Cho FD = c1, DE = c2, EF = c3 => AB = FD, BC = DE, CA = EF => ABC = FDE
 
-        du = ['$\Delta ABC = \\Delta FDE$']
+        du = ['$\\Delta ABC = \\Delta FDE$']
         da = random.choice(du)
 
         s = [

@@ -158,7 +158,7 @@ def bt_dang5_p1_b2_c4_hh7(self):
         ])
         t1, t2_dung, t2_sai_list = bo_ten
 
-        du = ['$\Delta %s = \\Delta %s$' % (t1, t2_dung)]
+        du = ['$\\Delta %s = \\Delta %s$' % (t1, t2_dung)]
         da = random.choice(du)
 
         s = [

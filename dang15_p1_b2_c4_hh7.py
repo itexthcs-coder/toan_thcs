@@ -157,7 +157,7 @@ def bt_dang15_p1_b2_c4_hh7(self):
         ])
         A, B, C, D = bo_diem
 
-        du = ['$\widehat{%s%s%s}$' % (B, A, C)]
+        du = ['$\\widehat{%s%s%s}$' % (B, A, C)]
         da = random.choice(du)
 
         s = [

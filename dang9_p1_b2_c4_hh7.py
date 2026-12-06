@@ -158,7 +158,7 @@ def bt_dang9_p1_b2_c4_hh7(self):
         ga2, gb2 = random.choice([(60, 40), (55, 55), (65, 45), (70, 30)])
         ga3, gb3 = random.choice([(45, 60), (50, 65), (35, 65), (40, 70)])
 
-        du = ['$\Delta DEF$ có $\\widehat{D} = %s^\\circ$, $\\widehat{E} = %s^\\circ$' % (g1, g2)]
+        du = ['$\\Delta DEF$ có $\\widehat{D} = %s^\\circ$, $\\widehat{E} = %s^\\circ$' % (g1, g2)]
         da = random.choice(du)
 
         s = [
