@@ -190,20 +190,20 @@ def bt_dang1_p1_b3_c3_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Theo nội dung tiên đề Euclid: "Qua một điểm ở ngoài một đường thẳng, chỉ có một đường thẳng song song với đường thẳng đó".\\*
-        Ta đối chiếu từng phát biểu trong bảng phân tích sau:\\*
+        loigiai = ('''Theo nội dung tiên đề Euclid: "Qua một điểm ở ngoài một đường thẳng, chỉ có một đường thẳng song song với đường thẳng đó".\\\\
+        Ta đối chiếu từng phát biểu trong bảng phân tích sau:
         \\begin{center}
         \\begin{tabular}{|l|l|}
         \\hline
-        \\textbf{Đặc điểm mệnh đề} & \\textbf{Đánh giá tính đúng sai} \\
+        \\textbf{Đặc điểm mệnh đề} & \\textbf{Đánh giá tính đúng sai} \\\\
         \\hline
-        Có điểm $%s$ ngoài $%s$ và đường thẳng song song duy nhất & Đúng (Tiên đề Euclid) \\
+        Có điểm $%s$ ngoài $%s$ và đường thẳng song song duy nhất & Đúng (Tiên đề Euclid) \\\\
         \\hline
-        Khẳng định có vô số đường thẳng song song & Sai (trái với tính duy nhất) \\
+        Khẳng định có vô số đường thẳng song song & Sai (trái với tính duy nhất) \\\\
         \\hline
-        Điểm $%s$ bất kỳ (có thể nằm trên đường thẳng $%s$) & Sai (nếu $%s \\in %s$ thì không có đường song song) \\
+        Điểm $%s$ bất kỳ (có thể nằm trên đường thẳng $%s$) & Sai (nếu $%s \\in %s$ thì không có đường song song) \\\\
         \\hline
-        Không chỉ rõ điểm đi qua & Sai (thiếu điều kiện điểm cố định) \\
+        Không chỉ rõ điểm đi qua & Sai (thiếu điều kiện điểm cố định) \\\\
         \\hline
         \\end{tabular}
         \\end{center}

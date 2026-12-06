@@ -167,7 +167,7 @@ def bt_dang10_p1_b3_c3_hh7(self):
         s.remove(das2)
         das3 = random.choice(s)
         
-        noidungcauhoi = ('''Trong định lý: "Nếu một đường thẳng cắt hai đường thẳng song song thì hai góc %s bằng nhau", phần \textbf{giả thiết} của định lý là''' % (loai_goc))
+        noidungcauhoi = ('''Trong định lý: "Nếu một đường thẳng cắt hai đường thẳng song song thì hai góc %s bằng nhau", phần \\textbf{giả thiết} của định lý là''' % (loai_goc))
         
         da_d = ('\\True ' + str(da))
         da_s1 = str(das1)
@@ -177,13 +177,13 @@ def bt_dang10_p1_b3_c3_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Trong một định lý phát biểu dưới dạng "Nếu ... thì ...", phần nằm giữa từ "Nếu" và từ "thì" là giả thiết, phần nằm sau từ "thì" là kết luận.\\*
+        loigiai = ('''Trong một định lý phát biểu dưới dạng "Nếu ... thì ...", phần nằm giữa từ "Nếu" và từ "thì" là giả thiết, phần nằm sau từ "thì" là kết luận.
         \\begin{center}
         \\begin{tabular}{|l|l|}
         \\hline
-        \\textbf{Giả thiết (GT)} & Một đường thẳng cắt hai đường thẳng song song \\
+        \\textbf{Giả thiết (GT)} & Một đường thẳng cắt hai đường thẳng song song \\\\
         \\hline
-        \\textbf{Kết luận (KL)} & Hai góc %s bằng nhau \\
+        \\textbf{Kết luận (KL)} & Hai góc %s bằng nhau \\\\
         \\hline
         \\end{tabular}
         \\end{center}

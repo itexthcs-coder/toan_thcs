@@ -168,7 +168,7 @@ def bt_dang5_p1_b3_c3_hh7(self):
         s.remove(das2)
         das3 = random.choice(s)
         
-        noidungcauhoi = ('''Nếu một đường thẳng $%s$ cắt hai đường thẳng song song $%s$ và $%s$ thì khẳng định nào sau đây \textbf{sai}?
+        noidungcauhoi = ('''Nếu một đường thẳng $%s$ cắt hai đường thẳng song song $%s$ và $%s$ thì khẳng định nào sau đây \\textbf{sai}?
         \\begin{center}
         \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
         \\coordinate (A1) at (0,1.4);
@@ -191,17 +191,17 @@ def bt_dang5_p1_b3_c3_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Theo tính chất của hai đường thẳng song song: Nếu một đường thẳng cắt hai đường thẳng song song thì:\\*
+        loigiai = ('''Theo tính chất của hai đường thẳng song song: Nếu một đường thẳng cắt hai đường thẳng song song thì:
         \\begin{center}
         \\begin{tabular}{|l|l|}
         \\hline
-        \\textbf{Cặp góc tạo thành} & \\textbf{Quan hệ về số đo} \\
+        \\textbf{Cặp góc tạo thành} & \\textbf{Quan hệ về số đo} \\\\
         \\hline
-        Hai góc so le trong & Bằng nhau \\
+        Hai góc so le trong & Bằng nhau \\\\
         \\hline
-        Hai góc đồng vị & Bằng nhau \\
+        Hai góc đồng vị & Bằng nhau \\\\
         \\hline
-        Hai góc so le ngoài & Bằng nhau (suy ra từ đối đỉnh và đồng vị) \\
+        Hai góc so le ngoài & Bằng nhau (suy ra từ đối đỉnh và đồng vị) \\\\
         \\hline
         \\end{tabular}
         \\end{center}

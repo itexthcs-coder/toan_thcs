@@ -178,7 +178,7 @@ def bt_dang4_p3_b2_c3_hh7(self):
         noidungcauhoi = ('''Đường thẳng $c$ cắt hai đường thẳng $a$ và $b$ tại $A$ và $B$ tạo thành bốn góc đỉnh $A$ ($\\widehat{A_1}, \\widehat{A_2}, \\widehat{A_3}, \\widehat{A_4}$) và bốn góc đỉnh $B$ ($\\widehat{B_1}, \\widehat{B_2}, \\widehat{B_3}, \\widehat{B_4}$) được đánh số như hình vẽ. Biết $\\widehat{A_1} = %s^\\circ$, muốn $a // b$ thì góc $\\widehat{B_4}$ phải có số đo bằng bao nhiêu độ?
 %s''' % (goc_A1, hinh_ve))
         
-        loigiai = ('''Ta có bảng phân loại vị trí các cặp góc liên quan như sau:\\\\
+        loigiai = ('''Ta có bảng phân loại vị trí các cặp góc liên quan như sau:
 \\begin{center}
 \\begin{tabular}{|c|c|c|}
 \\hline
@@ -189,7 +189,7 @@ $\\widehat{A_1}$ và $\\widehat{B_3}$ & So le trong & $\\widehat{B_3} = \\wideha
 $\\widehat{B_3}$ và $\\widehat{B_4}$ & Hai góc kề bù & $\\widehat{B_3} + \\widehat{B_4} = 180^\\circ$ \\\\
 \\hline
 \\end{tabular}
-\\end{center}\\\\
+\\end{center}
 Để hai đường thẳng $a$ và $b$ song song với nhau thì cặp góc so le trong $\\widehat{A_1}$ và $\\widehat{B_3}$ phải bằng nhau:\\\\
 $\\widehat{B_3} = \\widehat{A_1} = %s^\\circ$.\\\\
 Mặt khác, $\\widehat{B_3}$ và $\\widehat{B_4}$ là hai góc kề bù nên:\\\\
