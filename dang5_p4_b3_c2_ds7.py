@@ -167,7 +167,7 @@ def bt_dang5_p4_b3_c2_ds7(self):
         pos_str = '; '.join(str(v) for v in pos_vals)
         all_str = '; '.join(str(v) for v in all_vals)
         
-        noidungcauhoi = ('''Liệt kê tất cả các phần tử của tập hợp $M = \\{x \\in \\mathbb{Z} \mid \\sqrt{%s} < |x| \\le \\sqrt{%s}\\}$.'''
+        noidungcauhoi = ('''Liệt kê tất cả các phần tử của tập hợp $M = \\{x \\in \\mathbb{Z} \\mid \\sqrt{%s} < |x| \\le \\sqrt{%s}\\}$.'''
                          % (p, q))
                          
         loigiai = ('''Ta ước lượng giá trị của các căn bậc hai số học:\\\\

@@ -65,8 +65,8 @@ def bt_dang12_p2_b1_c2_ds7(self):
         so_n = '%d\\, %d%d%d,%d(%d%d)' % (nghin, tram, chuc, dv, d1, c1, c2)
         kt_n = '%d\\, %d%d%d,%d%d%d%d%d...' % (nghin, tram, chuc, dv, d1, c1, c2, c1, c2)
         kq_tram = '%d\\, %d00' % (nghin, tram)
-        kq_chuc_dung = '%d\, %d%d0' % (nghin, tram, chuc)
-        kq_chuc_sai = '%d\, %d%d0' % (nghin, tram, chuc + 1)
+        kq_chuc_dung = '%d\\, %d%d0' % (nghin, tram, chuc)
+        kq_chuc_sai = '%d\\, %d%d0' % (nghin, tram, chuc + 1)
 
         noidungcauhoi = ('''Biết số $N = %s$ sau khi làm tròn cho kết quả là $%s$.''' % (so_n, kq_tram))
 
