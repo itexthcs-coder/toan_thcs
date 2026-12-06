@@ -178,16 +178,16 @@ def bt_dang5_p3_b3_c3_hh7(self):
         noidungcauhoi = (
             'Cho hai đường thẳng $xx\x27 // yy\x27$. Đường thẳng $zz\x27$ cắt $xx\x27$ tại $A$ và cắt $yy\x27$ tại $B$ sao cho $\\widehat{x\x27AB} = %s^\\circ$. '
             'Kẻ tia phân giác $At$ của góc $\\widehat{x\x27AB}$, tia $At$ cắt đường thẳng $yy\x27$ tại $C$. '
-            'Tính số đo góc $\\widehat{ACB}$ (đơn vị: độ).\\*'
+            'Tính số đo góc $\\widehat{ACB}$ (đơn vị: độ).\\\\'
             '%s'
             % (goc_to, hinh_ve)
         )
 
         loigiai = (
-            'Vì tia $At$ (hay tia $AC$) là tia phân giác của góc $\\widehat{x\x27AB}$ nên ta có:\\*'
-            '$\\widehat{x\x27AC} = \\widehat{CAB} = \\dfrac{\\widehat{x\x27AB}}{2} = \\dfrac{%s^\\circ}{2} = %s^\\circ$.\\*'
-            'Vì $xx\x27 // yy\x27$ và đường thẳng $AC$ cắt hai đường thẳng đó lần lượt tại $A$ và $C$ nên:\\*'
-            '$\\widehat{ACB} = \\widehat{x\x27AC} = %s^\\circ$ (hai góc so le trong).\\*'
+            'Vì tia $At$ (hay tia $AC$) là tia phân giác của góc $\\widehat{x\x27AB}$ nên ta có:\\\\'
+            '$\\widehat{x\x27AC} = \\widehat{CAB} = \\dfrac{\\widehat{x\x27AB}}{2} = \\dfrac{%s^\\circ}{2} = %s^\\circ$.\\\\'
+            'Vì $xx\x27 // yy\x27$ và đường thẳng $AC$ cắt hai đường thẳng đó lần lượt tại $A$ và $C$ nên:\\\\'
+            '$\\widehat{ACB} = \\widehat{x\x27AC} = %s^\\circ$ (hai góc so le trong).\\\\'
             'Vậy số đo góc $\\widehat{ACB}$ bằng $%s^\\circ$.'
             % (goc_to, kq_str, kq_str, kq_str)
         )

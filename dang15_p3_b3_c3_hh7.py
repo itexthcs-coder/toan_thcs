@@ -181,16 +181,16 @@ def bt_dang15_p3_b3_c3_hh7(self):
         noidungcauhoi = (
             'Cho hai đường thẳng $a // b$. Đường thẳng $c$ vuông góc với $a$ tại $A$ và cắt $b$ tại $B$. '
             'Đường thẳng $d$ đi qua $A$ nằm trong góc vuông tạo bởi $c$ và $a$ sao cho góc nhọn tạo bởi $d$ và $c$ bằng $%s^\\circ$, '
-            'đường thẳng $d$ cắt $b$ tại $C$. Tính số đo góc $\\widehat{ACB}$ (đơn vị: độ).\\*'
+            'đường thẳng $d$ cắt $b$ tại $C$. Tính số đo góc $\\widehat{ACB}$ (đơn vị: độ).\\\\'
             '%s'
             % (g_str, hinh_ve)
         )
 
         loigiai = (
-            'Vì đường thẳng $c$ vuông góc với $a$ tại $A$ nên góc tạo bởi đường thẳng $c$ và đường thẳng $a$ bằng $90^\\circ$.\\*'
-            'Do đường thẳng $d$ đi qua $A$ và tạo với $c$ một góc nhọn bằng $%s^\\circ$ nên góc nhọn tạo bởi đường thẳng $d$ và đường thẳng $a$ bằng:\\*'
-            '$90^\\circ - %s^\\circ = %s^\\circ$.\\*'
-            'Vì $a // b$ nên góc $\\widehat{ACB}$ bằng góc nhọn tạo bởi đường thẳng $d$ và đường thẳng $a$ (hai góc so le trong).\\*'
+            'Vì đường thẳng $c$ vuông góc với $a$ tại $A$ nên góc tạo bởi đường thẳng $c$ và đường thẳng $a$ bằng $90^\\circ$.\\\\'
+            'Do đường thẳng $d$ đi qua $A$ và tạo với $c$ một góc nhọn bằng $%s^\\circ$ nên góc nhọn tạo bởi đường thẳng $d$ và đường thẳng $a$ bằng:\\\\'
+            '$90^\\circ - %s^\\circ = %s^\\circ$.\\\\'
+            'Vì $a // b$ nên góc $\\widehat{ACB}$ bằng góc nhọn tạo bởi đường thẳng $d$ và đường thẳng $a$ (hai góc so le trong).\\\\'
             'Vậy số đo góc $\\widehat{ACB}$ bằng $%s^\\circ$.'
             % (g_str, g_str, kq_str, kq_str)
         )

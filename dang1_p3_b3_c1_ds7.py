@@ -157,10 +157,10 @@ def bt_dang1_p3_b3_c1_ds7(self):
         
         dapan = '\n\\shortans[0]{$%s$}\n' % (str(kq_str))
         
-        loigiai = ('''Ta phân tích các cơ số ra thừa số nguyên tố và đặt nhân tử chung ở tử và mẫu:\\*
-$A = \\dfrac{(2^2)^{%s} \\cdot (3^2)^{%s} + (2 \\cdot 3)^{%s} \\cdot 2^{%s} \\cdot %s}{2^{%s} \\cdot 3^{%s} - 2^{%s} \\cdot 3^{%s}}$\\*
-$A = \\dfrac{2^{%s} \\cdot 3^{%s} + 2^{%s} \\cdot 3^{%s} \\cdot 2^{%s} \\cdot %s}{2^{%s} \\cdot 3^{%s} \\cdot (2 \\cdot 3 - 1)}$\\*
-$A = \\dfrac{2^{%s} \\cdot 3^{%s} + 2^{%s} \\cdot 3^{%s} \\cdot %s}{2^{%s} \\cdot 3^{%s} \\cdot 5}$\\*
+        loigiai = ('''Ta phân tích các cơ số ra thừa số nguyên tố và đặt nhân tử chung ở tử và mẫu:\\\\
+$A = \\dfrac{(2^2)^{%s} \\cdot (3^2)^{%s} + (2 \\cdot 3)^{%s} \\cdot 2^{%s} \\cdot %s}{2^{%s} \\cdot 3^{%s} - 2^{%s} \\cdot 3^{%s}}$\\\\
+$A = \\dfrac{2^{%s} \\cdot 3^{%s} + 2^{%s} \\cdot 3^{%s} \\cdot 2^{%s} \\cdot %s}{2^{%s} \\cdot 3^{%s} \\cdot (2 \\cdot 3 - 1)}$\\\\
+$A = \\dfrac{2^{%s} \\cdot 3^{%s} + 2^{%s} \\cdot 3^{%s} \\cdot %s}{2^{%s} \\cdot 3^{%s} \\cdot 5}$\\\\
 $A = \\dfrac{2^{%s} \\cdot 3^{%s} \\cdot (1 + %s)}{2^{%s} \\cdot 3^{%s} \\cdot 5} = \\dfrac{2 \\cdot %s}{5} = %s$.'''
                    % (m, n, 2*n, p1, k, 2*m, p3, p2, 2*n,
                       2*m, 2*n, 2*n, 2*n, p1, k, p2, 2*n,

@@ -168,14 +168,14 @@ def bt_dang19_p3_b3_c3_hh7(self):
         noidungcauhoi = (
             'Một khung giá đỡ kim loại gồm hai thanh ngang trên $AB$ và dưới $CD$ song song với nhau, '
             'được nối bằng một thanh giằng chéo $BC$ tạo thành hình chữ $Z$ như hình vẽ. '
-            'Biết góc nhọn $\\widehat{ABC} = %s^\\circ$. Tính số đo góc nhọn $\\widehat{BCD}$ tạo bởi thanh ngang dưới và thanh giằng chéo đó (đơn vị: độ).\\*'
+            'Biết góc nhọn $\\widehat{ABC} = %s^\\circ$. Tính số đo góc nhọn $\\widehat{BCD}$ tạo bởi thanh ngang dưới và thanh giằng chéo đó (đơn vị: độ).\\\\'
             '%s'
             % (kq_str, hinh_ve)
         )
 
         loigiai = (
-            'Vì hai thanh ngang $AB$ và $CD$ song song với nhau ($AB // CD$) và đường thẳng $BC$ cắt hai đường thẳng $AB, CD$ lần lượt tại $B, C$ nên:\\*'
-            '$\\widehat{BCD} = \\widehat{ABC} = %s^\\circ$ (hai góc so le trong).\\*'
+            'Vì hai thanh ngang $AB$ và $CD$ song song với nhau ($AB // CD$) và đường thẳng $BC$ cắt hai đường thẳng $AB, CD$ lần lượt tại $B, C$ nên:\\\\'
+            '$\\widehat{BCD} = \\widehat{ABC} = %s^\\circ$ (hai góc so le trong).\\\\'
             'Vậy số đo góc $\\widehat{BCD}$ bằng $%s^\\circ$.'
             % (kq_str, kq_str)
         )

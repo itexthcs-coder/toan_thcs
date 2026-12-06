@@ -160,9 +160,9 @@ def bt_dang14_p3_b2_c1_ds7(self):
         )
         
         loigiai = (
-            '''Ta có: $-\\dfrac{%s}{%s} = %s$.\\*
-            Khi đó, bất đẳng thức trở thành: $%s < x \\le %s$.\\*
-            Vì $x$ là số nguyên nên $x \\in \\{%s; %s; \\dots; 0; 1; \\dots; %s\\}$.\\*
+            '''Ta có: $-\\dfrac{%s}{%s} = %s$.\\\\
+            Khi đó, bất đẳng thức trở thành: $%s < x \\le %s$.\\\\
+            Vì $x$ là số nguyên nên $x \\in \\{%s; %s; \\dots; 0; 1; \\dots; %s\\}$.\\\\
             Số lượng các số nguyên $x$ thỏa mãn là: $%s - \\left(%s\\right) + 1 = %s$ (số).'''
             % (tu, mau, str_dec_left, str_dec_left, str_right,
                x_min, x_min + 1, x_max, x_max, x_min, kq_str)

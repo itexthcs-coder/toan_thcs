@@ -168,7 +168,7 @@ def bt_dang12_p2_b3_c3_hh7(self):
     ) % g
 
     noidungcauhoi = (
-        'Cho góc nhọn $\\widehat{xOy} = %s^\\circ$. Lấy điểm $A$ nằm trong góc $\\widehat{xOy}$. Từ $A$ kẻ tia $Az // Ox$ (cùng chiều với $Ox$) và đường thẳng $tt\\prime$ đi qua $A$ song song với $Oy$ (tia $At$ cùng chiều với $Oy$, tia $At\\prime$ là tia đối của tia $At$). Gọi $M$ là giao điểm của tia $Oy$ và đường thẳng chứa tia $Az$ (như hình vẽ). Xét tính đúng sai của các khẳng định sau:\\*\n%s'
+        'Cho góc nhọn $\\widehat{xOy} = %s^\\circ$. Lấy điểm $A$ nằm trong góc $\\widehat{xOy}$. Từ $A$ kẻ tia $Az // Ox$ (cùng chiều với $Ox$) và đường thẳng $tt\\prime$ đi qua $A$ song song với $Oy$ (tia $At$ cùng chiều với $Oy$, tia $At\\prime$ là tia đối của tia $At$). Gọi $M$ là giao điểm của tia $Oy$ và đường thẳng chứa tia $Az$ (như hình vẽ). Xét tính đúng sai của các khẳng định sau:\\\\\n%s'
         % (g, tikz)
     )
 

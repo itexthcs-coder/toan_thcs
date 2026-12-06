@@ -190,8 +190,8 @@ def bt_dang2_p1_b3_c3_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Vì điểm $%s$ nằm ngoài đường thẳng $%s$ nên theo tiên đề Euclid, qua $%s$ chỉ có một đường thẳng duy nhất song song với $%s$.\\*
-        Mà cả hai đường thẳng $%s$ và $%s$ đều đi qua điểm $%s$ và cùng song song với đường thẳng $%s$.\\*
+        loigiai = ('''Vì điểm $%s$ nằm ngoài đường thẳng $%s$ nên theo tiên đề Euclid, qua $%s$ chỉ có một đường thẳng duy nhất song song với $%s$.\\\\
+        Mà cả hai đường thẳng $%s$ và $%s$ đều đi qua điểm $%s$ và cùng song song với đường thẳng $%s$.\\\\
         Do đó hai đường thẳng $%s$ và $%s$ phải trùng nhau.''' % (P, d, P, d, m, n, P, d, m, n))
 
     # Xuất câu trắc nghiệm

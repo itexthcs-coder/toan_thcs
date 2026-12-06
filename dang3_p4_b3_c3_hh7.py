@@ -58,27 +58,27 @@ def bt_dang3_p4_b3_c3_hh7(self):
         )
         
         noidungcauhoi = (
-            '''Cho đường thẳng $c$ cắt hai đường thẳng song song $a$ và $b$ lần lượt tại $E$ và $F$ sao cho góc so le trong $\\widehat{a\'EF} = %s^\\circ$ (với tia $Ea\'$ hướng về phía phải). Vẽ tia phân giác $Em$ của $\\widehat{a\'EF}$ và tia phân giác $Fn$ của góc so le trong $\\widehat{bFE}$ (với tia $Fb$ hướng về phía trái). Tính số đo $\\widehat{mEF}$ và chứng minh rằng $Em // Fn$.\\*
+            '''Cho đường thẳng $c$ cắt hai đường thẳng song song $a$ và $b$ lần lượt tại $E$ và $F$ sao cho góc so le trong $\\widehat{a\'EF} = %s^\\circ$ (với tia $Ea\'$ hướng về phía phải). Vẽ tia phân giác $Em$ của $\\widehat{a\'EF}$ và tia phân giác $Fn$ của góc so le trong $\\widehat{bFE}$ (với tia $Fb$ hướng về phía trái). Tính số đo $\\widehat{mEF}$ và chứng minh rằng $Em // Fn$.
 %s'''
             % (goc_so_le, tikz_hinh)
         )
         
         loigiai = (
-            '''Vì $a // b$ nên hai góc so le trong bằng nhau, suy ra:\\*
+            '''Vì $a // b$ nên hai góc so le trong bằng nhau, suy ra:\\\\
 '
-            '$\\widehat{bFE} = \\widehat{a\'EF} = %s^\\circ$.\\*
+            '$\\widehat{bFE} = \\widehat{a\'EF} = %s^\\circ$.\\\\
 '
-            'Vì tia $Em$ là tia phân giác của $\\widehat{a\'EF}$ nên:\\*
+            'Vì tia $Em$ là tia phân giác của $\\widehat{a\'EF}$ nên:\\\\
 '
-            '$\\widehat{mEF} = \\dfrac{1}{2} \\widehat{a\'EF} = \\dfrac{1}{2} \\cdot %s^\\circ = %s^\\circ$.\\*
+            '$\\widehat{mEF} = \\dfrac{1}{2} \\widehat{a\'EF} = \\dfrac{1}{2} \\cdot %s^\\circ = %s^\\circ$.\\\\
 '
-            'Vì tia $Fn$ là tia phân giác của $\\widehat{bFE}$ nên:\\*
+            'Vì tia $Fn$ là tia phân giác của $\\widehat{bFE}$ nên:\\\\
 '
-            '$\\widehat{nFE} = \\dfrac{1}{2} \\widehat{bFE} = \\dfrac{1}{2} \\cdot %s^\\circ = %s^\\circ$.\\*
+            '$\\widehat{nFE} = \\dfrac{1}{2} \\widehat{bFE} = \\dfrac{1}{2} \\cdot %s^\\circ = %s^\\circ$.\\\\
 '
-            'Suy ra $\\widehat{mEF} = \\widehat{nFE} = %s^\\circ$.\\*
+            'Suy ra $\\widehat{mEF} = \\widehat{nFE} = %s^\\circ$.\\\\
 '
-            'Mà hai góc $\\widehat{mEF}$ và $\\widehat{nFE}$ nằm ở vị trí so le trong đối với hai đường thẳng $Em, Fn$ và cát tuyến $EF$.\\*
+            'Mà hai góc $\\widehat{mEF}$ và $\\widehat{nFE}$ nằm ở vị trí so le trong đối với hai đường thẳng $Em, Fn$ và cát tuyến $EF$.\\\\
 '
             'Do đó $Em // Fn$ (dấu hiệu nhận biết hai đường thẳng song song).'''
             % (goc_so_le, goc_so_le, goc_nua, goc_so_le, goc_nua, goc_nua)

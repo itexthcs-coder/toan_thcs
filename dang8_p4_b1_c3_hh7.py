@@ -125,16 +125,16 @@ def bt_dang8_p4_b1_c3_hh7(self):
 \\end{tikzpicture}
 \\end{center}"""
 
-        noidungcauhoi = ("""Cho góc bẹt $\\widehat{xOy}$. Trên cùng một nửa mặt phẳng bờ chứa đường thẳng $xy$, vẽ hai tia $Om$ và $On$ sao cho $\\widehat{xOm} = %s^\\circ$ và $\\widehat{yOn} = %s^\\circ$. Chứng tỏ rằng tia $On$ là tia phân giác của góc $\\widehat{mOy}$.\\*
+        noidungcauhoi = ("""Cho góc bẹt $\\widehat{xOy}$. Trên cùng một nửa mặt phẳng bờ chứa đường thẳng $xy$, vẽ hai tia $Om$ và $On$ sao cho $\\widehat{xOm} = %s^\\circ$ và $\\widehat{yOn} = %s^\\circ$. Chứng tỏ rằng tia $On$ là tia phân giác của góc $\\widehat{mOy}$.\\\\
 %s""" % (xom, yon, hinh_ve))
 
-        loigiai = ("""Vì $\\widehat{xOy}$ là góc bẹt nên hai tia $Ox$ và $Oy$ đối nhau, suy ra hai góc $\\widehat{xOm}$ và $\\widehat{mOy}$ là hai góc kề bù.\\*
-Do đó: $\\widehat{xOm} + \\widehat{mOy} = 180^\\circ$\\*
-$\\widehat{mOy} = 180^\\circ - \\widehat{xOm} = 180^\\circ - %s^\\circ = %s^\\circ$.\\*
-Trên cùng một nửa mặt phẳng bờ chứa tia $Oy$, ta có $\\widehat{yOn} < \\widehat{mOy}$ (vì $%s^\\circ < %s^\\circ$) nên tia $On$ nằm giữa hai tia $Om$ và $Oy$.\\*
-Suy ra: $\\widehat{mOn} + \\widehat{nOy} = \\widehat{mOy}$\\*
-$\\widehat{mOn} = \\widehat{mOy} - \\widehat{nOy} = %s^\\circ - %s^\\circ = %s^\\circ$.\\*
-Ta thấy tia $On$ nằm giữa hai tia $Om, Oy$ và $\\widehat{mOn} = \\widehat{nOy} = %s^\\circ$.\\*
+        loigiai = ("""Vì $\\widehat{xOy}$ là góc bẹt nên hai tia $Ox$ và $Oy$ đối nhau, suy ra hai góc $\\widehat{xOm}$ và $\\widehat{mOy}$ là hai góc kề bù.\\\\
+Do đó: $\\widehat{xOm} + \\widehat{mOy} = 180^\\circ$\\\\
+$\\widehat{mOy} = 180^\\circ - \\widehat{xOm} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\
+Trên cùng một nửa mặt phẳng bờ chứa tia $Oy$, ta có $\\widehat{yOn} < \\widehat{mOy}$ (vì $%s^\\circ < %s^\\circ$) nên tia $On$ nằm giữa hai tia $Om$ và $Oy$.\\\\
+Suy ra: $\\widehat{mOn} + \\widehat{nOy} = \\widehat{mOy}$\\\\
+$\\widehat{mOn} = \\widehat{mOy} - \\widehat{nOy} = %s^\\circ - %s^\\circ = %s^\\circ$.\\\\
+Ta thấy tia $On$ nằm giữa hai tia $Om, Oy$ và $\\widehat{mOn} = \\widehat{nOy} = %s^\\circ$.\\\\
 Vậy tia $On$ là tia phân giác của góc $\\widehat{mOy}$.""" % (xom, moy, yon, moy, moy, yon, mon, yon))
 
     content = ('\\begin{minipage}{\\textwidth} \n' +

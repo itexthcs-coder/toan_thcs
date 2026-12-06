@@ -134,15 +134,15 @@ def bt_dang4_p4_b3_c1_ds7(self):
         he_so = 8 * k
         kq_tu = 1 - 4 * k
         
-        noidungcauhoi = ("""Tính giá trị của biểu thức:\\*
+        noidungcauhoi = ("""Tính giá trị của biểu thức:\\\\
 $$D = \\dfrac{5^{%s} \\cdot 20^{%s}}{25^{%s} \\cdot 4^{%s}} + \\left(-\\dfrac{1}{2}\\right)^3 \\cdot %s$$""" % (
             n, n, n, n + 1, he_so
         ))
         
-        loigiai = ("""Ta nhóm các lũy thừa có cùng số mũ $%s$ ở phân thức thứ nhất:\\*
-$D = \\dfrac{(5 \\cdot 20)^{%s}}{(25 \\cdot 4)^{%s} \\cdot 4} + \\left(-\\dfrac{1}{8}\\right) \\cdot %s$\\*
-$= \\dfrac{100^{%s}}{100^{%s} \\cdot 4} - %s$\\*
-$= \\dfrac{1}{4} - %s = \\dfrac{1 - %s}{4} = \\dfrac{%s}{4}$.\\*
+        loigiai = ("""Ta nhóm các lũy thừa có cùng số mũ $%s$ ở phân thức thứ nhất:\\\\
+$D = \\dfrac{(5 \\cdot 20)^{%s}}{(25 \\cdot 4)^{%s} \\cdot 4} + \\left(-\\dfrac{1}{8}\\right) \\cdot %s$\\\\
+$= \\dfrac{100^{%s}}{100^{%s} \\cdot 4} - %s$\\\\
+$= \\dfrac{1}{4} - %s = \\dfrac{1 - %s}{4} = \\dfrac{%s}{4}$.\\\\
 Vậy $D = \\dfrac{%s}{4}$.""" % (
             n, n, n, he_so, n, n, k, k, 4 * k, kq_tu, kq_tu
         ))

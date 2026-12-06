@@ -102,7 +102,7 @@ def bt_dang15_p4_b1_c2_ds7(self):
         
         noidungcauhoi = ("""Viết các phân số $\\dfrac{1}{7}$; $\\dfrac{2}{7}$; $\\dfrac{3}{7}$ dưới dạng số thập phân vô hạn tuần hoàn. Từ quy luật nhận thấy, không cần thực hiện phép chia, hãy suy ra dạng số thập phân vô hạn tuần hoàn viết gọn của phân số $\\dfrac{%s}{7}$ và tính tổng các chữ số trong chu kì của số đó.""" % tu_hoi)
         
-        loigiai = ("""Thực hiện phép chia tử cho mẫu, ta viết được ba phân số đầu tiên dưới dạng số thập phân vô hạn tuần hoàn:\\\\*
+        loigiai = ("""Thực hiện phép chia tử cho mẫu, ta viết được ba phân số đầu tiên dưới dạng số thập phân vô hạn tuần hoàn:\\\\
 \\begin{center}
 \\begin{tabular}{|c|c|c|}
 \\hline
@@ -116,7 +116,7 @@ $\\dfrac{3}{7}$ & $0,(428571)$ & $428571$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}
-Ta nhận thấy chu kì của các phân số $\\dfrac{k}{7}$ ($k \\in \\{1; 2; 3; 4; 5; 6\\}$) đều là hoán vị vòng quanh của $6$ chữ số $1; 4; 2; 8; 5; 7$ bắt đầu từ chữ số thương đầu tiên của phép chia $k$ cho $7$.\\\\*
+Ta nhận thấy chu kì của các phân số $\\dfrac{k}{7}$ ($k \\in \\{1; 2; 3; 4; 5; 6\\}$) đều là hoán vị vòng quanh của $6$ chữ số $1; 4; 2; 8; 5; 7$ bắt đầu từ chữ số thương đầu tiên của phép chia $k$ cho $7$.\\\\
 Vì $\\dfrac{%s}{7} = %s \\cdot \\dfrac{1}{7} = %s \\cdot 0,142857... = 0,%s...$ nên dạng viết gọn là:
 $$\\dfrac{%s}{7} = 0,(%s)$$
 Tổng các chữ số trong chu kì của phân số $\\dfrac{%s}{7}$ là: $1 + 4 + 2 + 8 + 5 + 7 = 27$.""" % (

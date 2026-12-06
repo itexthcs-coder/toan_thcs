@@ -158,9 +158,9 @@ def bt_dang19_p3_b3_c1_ds7(self):
         
         dapan = '\n\\shortans[0]{$%s$}\n' % (str(kq_str))
         
-        loigiai = ('''Sau $n = 2$ năm, tổng số tiền cả gốc lẫn lãi bác An nhận được là:\\*
-$T = %s \\cdot (1 + %s)^2 = %s \\cdot %s^2 = %s$ (triệu đồng).\\*
-Số tiền lãi bác An thu được sau $2$ năm là:\\*
+        loigiai = ('''Sau $n = 2$ năm, tổng số tiền cả gốc lẫn lãi bác An nhận được là:\\\\
+$T = %s \\cdot (1 + %s)^2 = %s \\cdot %s^2 = %s$ (triệu đồng).\\\\
+Số tiền lãi bác An thu được sau $2$ năm là:\\\\
 $%s - %s = %s$ (triệu đồng).'''
                    % (von, r_str, von, base_str, tong_str,
                       tong_str, von, kq_str))

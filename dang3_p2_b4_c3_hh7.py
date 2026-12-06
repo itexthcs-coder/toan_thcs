@@ -166,7 +166,7 @@ def bt_dang3_p2_b4_c3_hh7(self):
             '\\end{center}'
         )
         noidungcauhoi = (
-            'Cho góc nhọn $\\widehat{mOn}$ có số đo bằng $%s^\\circ$. Xét các khẳng định về tia $Ot$ và tia đối $Ot\\prime$ của tia $Ot$:\\*\n'
+            'Cho góc nhọn $\\widehat{mOn}$ có số đo bằng $%s^\\circ$. Xét các khẳng định về tia $Ot$ và tia đối $Ot\\prime$ của tia $Ot$:'
             '%s' % (full_ang, hinh_ve)
         )
 

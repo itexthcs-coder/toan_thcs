@@ -144,9 +144,9 @@ def bt_dang12_p3_b3_c1_ds7(self):
         
         dapan = '\n\\shortans[0]{$%s$}\n' % (str(kq))
         
-        loigiai = ('''Áp dụng công thức lũy thừa của một tích $(x \\cdot y)^m = x^m \\cdot y^m$, ta có:\\*
-$%s^{%s} = (%s \\cdot %s)^{%s} = %s^{%s} \\cdot %s^{%s}$.\\*
-Thay vào biểu thức $K$ và rút gọn:\\*
+        loigiai = ('''Áp dụng công thức lũy thừa của một tích $(x \\cdot y)^m = x^m \\cdot y^m$, ta có:\\\\
+$%s^{%s} = (%s \\cdot %s)^{%s} = %s^{%s} \\cdot %s^{%s}$.\\\\
+Thay vào biểu thức $K$ và rút gọn:\\\\
 $K = \\dfrac{%s^{%s} \\cdot %s^{%s}}{%s^{%s} \\cdot %s^{%s}} = \\dfrac{%s^{%s}}{%s^{%s}} = %s^{%s - %s} = %s^{%s} = %s$.'''
                    % (pq, m, p, q, m, p, m, q, m,
                       p, m, q, m, p, m, q, n, q, m, q, n, q, m, n, q, diff, kq))

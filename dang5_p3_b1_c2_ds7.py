@@ -163,11 +163,11 @@ def bt_dang5_p3_b1_c2_ds7(self):
         )
         
         loigiai = (
-            'Ta tách số đã cho thành tổng của số thập phân hữu hạn và số thập phân vô hạn tuần hoàn đơn:\\* '
-            '$%s,%s(%s) = %s,%s + 0,0(%s) = %s + \\dfrac{%s}{10} + \\dfrac{%s}{90}$.\\* '
-            'Quy đồng và rút gọn về phân số tối giản ta được:\\* '
-            '$%s,%s(%s) = %s + \\dfrac{%s + %s}{90} = %s + \\dfrac{%s}{90} = %s$.\\* '
-            'Suy ra $a = %s$ và $b = %s$.\\* '
+            'Ta tách số đã cho thành tổng của số thập phân hữu hạn và số thập phân vô hạn tuần hoàn đơn:\\\\ '
+            '$%s,%s(%s) = %s,%s + 0,0(%s) = %s + \\dfrac{%s}{10} + \\dfrac{%s}{90}$.\\\\ '
+            'Quy đồng và rút gọn về phân số tối giản ta được:\\\\ '
+            '$%s,%s(%s) = %s + \\dfrac{%s + %s}{90} = %s + \\dfrac{%s}{90} = %s$.\\\\ '
+            'Suy ra $a = %s$ và $b = %s$.\\\\ '
             'Vậy hiệu $a - b = %s - %s = %s$.'
             % (nguyen, khong_th, chu_ki, nguyen, khong_th, chu_ki, nguyen, khong_th, chu_ki,
                nguyen, khong_th, chu_ki, nguyen, khong_th * 9, chu_ki, nguyen, tu_phan_tp, latex(frac_val),

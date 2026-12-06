@@ -199,9 +199,9 @@ def bt_dang17_p1_b3_c3_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Ta lập luận qua ba bước:\\*
-        - Bước 1: Vì $\\widehat{MNE} = \\widehat{NEF} = %s^\\circ$ và hai góc này ở vị trí so le trong nên $MN // EF$.\\*
-        - Bước 2: Vì $\\widehat{DHK} = \\widehat{DEF} = %s^\\circ$ và hai góc này ở vị trí đồng vị nên $HK // EF$.\\*
+        loigiai = ('''Ta lập luận qua ba bước:\\\\
+        - Bước 1: Vì $\\widehat{MNE} = \\widehat{NEF} = %s^\\circ$ và hai góc này ở vị trí so le trong nên $MN // EF$.\\\\
+        - Bước 2: Vì $\\widehat{DHK} = \\widehat{DEF} = %s^\\circ$ và hai góc này ở vị trí đồng vị nên $HK // EF$.\\\\
         - Bước 3: Hai đường thẳng phân biệt $HK$ và $MN$ cùng song song với đường thẳng thứ ba $EF$ nên $HK // MN$.''' % (g_sl, g_dv))
 
     # Xuất câu trắc nghiệm

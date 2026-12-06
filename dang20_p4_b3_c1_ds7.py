@@ -150,13 +150,13 @@ def bt_dang20_p4_b3_c1_ds7(self):
             goc_trieu, lai_phan_tram, nam, nam
         ))
         
-        loigiai = ("""Ta có số tiền gốc ban đầu là $A = %s\\,000\\,000$ đồng và lãi suất mỗi năm là $r = %s\\%% = %s$.\\*
-Biểu thức lũy thừa biểu thị tổng số tiền cả gốc lẫn lãi bác An nhận được sau $%s$ năm là:\\*
-$T = %s\\,000\\,000 \\cdot (1 + %s)^{%s} = %s\\,000\\,000 \\cdot (%s)^{%s}$ (đồng).\\*
-Tính giá trị biểu thức trên, ta được tổng số tiền cả gốc lẫn lãi là:\\*
-$T \\approx %s$ (đồng).\\*
-Số tiền lãi bác An nhận được sau $%s$ năm là:\\*
-$T - A \\approx %s - %s\\,000\\,000 \\approx %s$ (đồng).\\*
+        loigiai = ("""Ta có số tiền gốc ban đầu là $A = %s\\,000\\,000$ đồng và lãi suất mỗi năm là $r = %s\\%% = %s$.\\\\
+Biểu thức lũy thừa biểu thị tổng số tiền cả gốc lẫn lãi bác An nhận được sau $%s$ năm là:\\\\
+$T = %s\\,000\\,000 \\cdot (1 + %s)^{%s} = %s\\,000\\,000 \\cdot (%s)^{%s}$ (đồng).\\\\
+Tính giá trị biểu thức trên, ta được tổng số tiền cả gốc lẫn lãi là:\\\\
+$T \\approx %s$ (đồng).\\\\
+Số tiền lãi bác An nhận được sau $%s$ năm là:\\\\
+$T - A \\approx %s - %s\\,000\\,000 \\approx %s$ (đồng).\\\\
 Vậy sau $%s$ năm bác An lãi được khoảng $%s$ đồng.""" % (
             goc_trieu, lai_phan_tram, str_r,
             nam, goc_trieu, str_r, nam, goc_trieu, str_1r, nam,

@@ -157,8 +157,8 @@ def bt_dang18_p1_b3_c6_ds8(self):
         
         loigiai = ('Áp dụng quy tắc dấu ngoặc từ trong ra ngoài, ta có:\\\\'
                    '$$\\begin{aligned}'
-                   'Q &= \\dfrac{%s}{x - %s} - \\left( \\dfrac{%s}{x + %s} - \\dfrac{%s}{x + %s} + \\dfrac{%s}{x - %s} \\right) \\\\\\'
-                   '&= \\dfrac{%s}{x - %s} - \\dfrac{%s}{x + %s} + \\dfrac{%s}{x + %s} - \\dfrac{%s}{x - %s} \\\\\\'
+                   'Q &= \\dfrac{%s}{x - %s} - \\left( \\dfrac{%s}{x + %s} - \\dfrac{%s}{x + %s} + \\dfrac{%s}{x - %s} \\right) \\\\'
+                   '&= \\dfrac{%s}{x - %s} - \\dfrac{%s}{x + %s} + \\dfrac{%s}{x + %s} - \\dfrac{%s}{x - %s} \\\\'
                    '&= \\left(\\dfrac{%s}{x - %s} - \\dfrac{%s}{x - %s}\\right) + \\left(\\dfrac{%s}{x + %s} - \\dfrac{%s}{x + %s}\\right) = 0.'
                    '\\end{aligned}$$'
                    % (p, a, q, b, q, b, p, a, p, a, q, b, q, b, p, a, p, a, p, a, q, b, q, b))

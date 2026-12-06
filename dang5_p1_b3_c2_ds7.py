@@ -183,7 +183,7 @@ def bt_dang5_p1_b3_c2_ds7(self):
         s.remove(das2)
         das3 = random.choice(s)
         
-        noidungcauhoi = ('''Trên trục số nằm ngang, gọi $%s$ và $%s$ lần lượt là hai điểm biểu diễn của hai số đối nhau khác $0$ (như hình vẽ minh họa). Phát biểu nào sau đây là \\textbf{sai}?\\\\*
+        noidungcauhoi = ('''Trên trục số nằm ngang, gọi $%s$ và $%s$ lần lượt là hai điểm biểu diễn của hai số đối nhau khác $0$ (như hình vẽ minh họa). Phát biểu nào sau đây là \\textbf{sai}?\\\\
 %s''' % (p1, p2, tikz_code))
         
         da_d = ('\\True ' + str(da))
@@ -194,8 +194,8 @@ def bt_dang5_p1_b3_c2_ds7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Trên trục số nằm ngang, hai điểm biểu diễn của hai số đối nhau nằm về hai phía của điểm gốc $O$ và cách đều điểm gốc $O$.\\\\*
-Các điểm nằm trước (bên trái) điểm gốc $O$ biểu diễn các số âm, các điểm nằm sau (bên phải) điểm gốc $O$ biểu diễn các số dương.\\\\*
+        loigiai = ('''Trên trục số nằm ngang, hai điểm biểu diễn của hai số đối nhau nằm về hai phía của điểm gốc $O$ và cách đều điểm gốc $O$.\\\\
+Các điểm nằm trước (bên trái) điểm gốc $O$ biểu diễn các số âm, các điểm nằm sau (bên phải) điểm gốc $O$ biểu diễn các số dương.\\\\
 Do đó phát biểu sai là: ``%s''.''' % kd_sai)
 
     # Xuất câu trắc nghiệm

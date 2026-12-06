@@ -164,9 +164,9 @@ def bt_dang6_p3_b1_c2_ds7(self):
         )
         
         loigiai = (
-            'Ta chuyển các số thập phân vô hạn tuần hoàn sang phân số:\\* '
-            '$0,(%s) = \\dfrac{%s}{99}$ và $0,(%s) = \\dfrac{%s}{99}$.\\* '
-            'Thay vào biểu thức $A$, ta có:\\* '
+            'Ta chuyển các số thập phân vô hạn tuần hoàn sang phân số:\\\\ '
+            '$0,(%s) = \\dfrac{%s}{99}$ và $0,(%s) = \\dfrac{%s}{99}$.\\\\ '
+            'Thay vào biểu thức $A$, ta có:\\\\ '
             '$A = \\dfrac{%s}{99} + \\dfrac{%s}{99} - %s = \\dfrac{%s + %s}{99} - %s = \\dfrac{99}{99} - %s = 1 - %s = %s$.'
             % (ab_str, ab, cd_str, cd, ab, cd, c_str, ab, cd, c_str, c_str, c_str, kq_str)
         )

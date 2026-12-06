@@ -169,10 +169,10 @@ def bt_dang13_p3_b1_c2_ds7(self):
         )
         
         loigiai = (
-            'Làm tròn các số với độ chính xác $0,5$ tức là làm tròn đến hàng đơn vị:\\* '
-            '$%s \\approx %s$; $\\quad %s \\approx %s$;\\* '
-            '$%s \\approx %s$; $\\quad %s \\approx %s$.\\* '
-            'Thay các giá trị làm tròn vào biểu thức $M$, ta ước lượng được:\\* '
+            'Làm tròn các số với độ chính xác $0,5$ tức là làm tròn đến hàng đơn vị:\\\\ '
+            '$%s \\approx %s$; $\\quad %s \\approx %s$;\\\\ '
+            '$%s \\approx %s$; $\\quad %s \\approx %s$.\\\\ '
+            'Thay các giá trị làm tròn vào biểu thức $M$, ta ước lượng được:\\\\ '
             '$M \\approx \\dfrac{%s - %s}{%s + %s} = \\dfrac{%s}{%s} = %s$.'
             % (a_str, a_round, b_str, b_round, c_str, c_round, d_str, d_round,
                a_round, b_round, c_round, d_round, tu_val, mau_val, kq_str)

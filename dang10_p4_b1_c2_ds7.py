@@ -122,9 +122,9 @@ def bt_dang10_p4_b1_c2_ds7(self):
             
         noidungcauhoi = ("""Tìm tất cả các phân số tối giản có tử số là $%s$, mẫu số là số tự nhiên có một chữ số lớn hơn $1$ sao cho phân số đó viết được dưới dạng số thập phân vô hạn tuần hoàn có chu kì gồm đúng $1$ chữ số.""" % tu)
         
-        loigiai = ("""Gọi phân số cần tìm là $\\dfrac{%s}{m}$ với $m \\in \\mathbb{N}$, $1 < m \\le 9$ và $\\text{ƯCLN}(%s, m) = 1$, suy ra $%s$.\\\\*
-Loại các trường hợp $m \\in \\{%s\\}$ vì mẫu không có ước nguyên tố khác $2$ và $5$ nên cho kết quả là số thập phân hữu hạn.\\\\*
-Xét các trường hợp còn lại trong bảng sau:\\\\*
+        loigiai = ("""Gọi phân số cần tìm là $\\dfrac{%s}{m}$ với $m \\in \\mathbb{N}$, $1 < m \\le 9$ và $\\text{ƯCLN}(%s, m) = 1$, suy ra $%s$.\\\\
+Loại các trường hợp $m \\in \\{%s\\}$ vì mẫu không có ước nguyên tố khác $2$ và $5$ nên cho kết quả là số thập phân hữu hạn.\\\\
+Xét các trường hợp còn lại trong bảng sau:\\\\
 \\begin{center}
 \\begin{tabular}{|c|c|c|}
 \\hline

@@ -162,10 +162,10 @@ def bt_dang8_p3_b2_c1_ds7(self):
         )
         
         loigiai = (
-            '''Vì tích của hai thừa số bằng $0$ nên ít nhất một trong hai thừa số phải bằng $0$:\\*
-            Trường hợp 1: $%sx + %s = 0 \\Rightarrow %sx = -%s \\Rightarrow x = -%s : %s = %s$.\\*
-            Trường hợp 2: $%s - %sx = 0 \\Rightarrow %sx = %s \\Rightarrow x = %s : %s = %s$.\\*
-            So sánh hai giá trị tìm được, ta thấy $%s < %s$.\\*
+            '''Vì tích của hai thừa số bằng $0$ nên ít nhất một trong hai thừa số phải bằng $0$:\\\\
+            Trường hợp 1: $%sx + %s = 0 \\Rightarrow %sx = -%s \\Rightarrow x = -%s : %s = %s$.\\\\
+            Trường hợp 2: $%s - %sx = 0 \\Rightarrow %sx = %s \\Rightarrow x = %s : %s = %s$.\\\\
+            So sánh hai giá trị tìm được, ta thấy $%s < %s$.\\\\
             Vậy số hữu tỉ $x$ %s cần tìm là $%s$.'''
             % (str_a, str_b, str_a, str_b, str_b, str_a, str_x1,
                str_c, str_d, str_d, str_c, str_c, str_d, str_x2,

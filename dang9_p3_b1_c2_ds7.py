@@ -173,10 +173,10 @@ def bt_dang9_p3_b1_c2_ds7(self):
         )
         
         loigiai = (
-            'Để kết quả làm tròn có độ chính xác là $50$, ta thực hiện làm tròn số đến hàng trăm.\\* '
-            'Số nguyên âm $x$ khi làm tròn đến hàng trăm cho kết quả là $%s$ thì khoảng cách từ $x$ đến $%s$ không vượt quá $50$ (và chữ số hàng chục không làm tròn lên thành $%s$).\\* '
-            'Ta có minh họa trên trục số như sau:%s\\* '
-            'Suy ra $%s \\le x \\le %s$.\\* '
+            'Để kết quả làm tròn có độ chính xác là $50$, ta thực hiện làm tròn số đến hàng trăm.\\\\ '
+            'Số nguyên âm $x$ khi làm tròn đến hàng trăm cho kết quả là $%s$ thì khoảng cách từ $x$ đến $%s$ không vượt quá $50$ (và chữ số hàng chục không làm tròn lên thành $%s$).\\\\ '
+            'Ta có minh họa trên trục số như sau:%s\\\\ '
+            'Suy ra $%s \\le x \\le %s$.\\\\ '
             'Vậy số nguyên âm $x$ lớn nhất thỏa mãn điều kiện bài toán là $%s$.'
             % (target, target, upper_bound, tikz_hinh, lower_bound, kq, kq_str)
         )

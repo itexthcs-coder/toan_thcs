@@ -126,19 +126,19 @@ def bt_dang14_p4_b1_c3_hh7(self):
 \\end{tikzpicture}
 \\end{center}"""
 
-        noidungcauhoi = ("""Cho góc $\\widehat{xOy} = %s^\\circ$. Vẽ tia $Oz$ nằm trong góc $\\widehat{xOy}$ sao cho $\\widehat{xOz} = \\dfrac{2}{3}\\widehat{yOz}$. Vẽ tia $Om$ là tia phân giác của góc $\\widehat{yOz}$. Tính số đo góc $\\widehat{xOm}$.\\*
+        noidungcauhoi = ("""Cho góc $\\widehat{xOy} = %s^\\circ$. Vẽ tia $Oz$ nằm trong góc $\\widehat{xOy}$ sao cho $\\widehat{xOz} = \\dfrac{2}{3}\\widehat{yOz}$. Vẽ tia $Om$ là tia phân giác của góc $\\widehat{yOz}$. Tính số đo góc $\\widehat{xOm}$.\\\\
 %s""" % (xoy, hinh_ve))
 
-        loigiai = ("""Vì tia $Oz$ nằm trong góc $\\widehat{xOy}$ nên $\\widehat{xOz} + \\widehat{yOz} = \\widehat{xOy} = %s^\\circ$.\\*
-Mặt khác $\\widehat{xOz} = \\dfrac{2}{3}\\widehat{yOz}$, thay vào hệ thức trên ta được:\\*
-$\\dfrac{2}{3}\\widehat{yOz} + \\widehat{yOz} = %s^\\circ$\\*
-$\\dfrac{5}{3}\\widehat{yOz} = %s^\\circ$\\*
-$\\widehat{yOz} = %s^\\circ : \\dfrac{5}{3} = %s^\\circ$.\\*
-Suy ra $\\widehat{xOz} = %s^\\circ - %s^\\circ = %s^\\circ$.\\*
-Vì tia $Om$ là tia phân giác của góc $\\widehat{yOz}$ nên:\\*
-$\\widehat{zOm} = \\dfrac{1}{2}\\widehat{yOz} = \\dfrac{1}{2} \\cdot %s^\\circ = %s^\\circ$.\\*
-Vì tia $Oz$ nằm giữa hai tia $Ox$ và $Om$ nên:\\*
-$\\widehat{xOm} = \\widehat{xOz} + \\widehat{zOm} = %s^\\circ + %s^\\circ = %s^\\circ$.\\*
+        loigiai = ("""Vì tia $Oz$ nằm trong góc $\\widehat{xOy}$ nên $\\widehat{xOz} + \\widehat{yOz} = \\widehat{xOy} = %s^\\circ$.\\\\
+Mặt khác $\\widehat{xOz} = \\dfrac{2}{3}\\widehat{yOz}$, thay vào hệ thức trên ta được:\\\\
+$\\dfrac{2}{3}\\widehat{yOz} + \\widehat{yOz} = %s^\\circ$\\\\
+$\\dfrac{5}{3}\\widehat{yOz} = %s^\\circ$\\\\
+$\\widehat{yOz} = %s^\\circ : \\dfrac{5}{3} = %s^\\circ$.\\\\
+Suy ra $\\widehat{xOz} = %s^\\circ - %s^\\circ = %s^\\circ$.\\\\
+Vì tia $Om$ là tia phân giác của góc $\\widehat{yOz}$ nên:\\\\
+$\\widehat{zOm} = \\dfrac{1}{2}\\widehat{yOz} = \\dfrac{1}{2} \\cdot %s^\\circ = %s^\\circ$.\\\\
+Vì tia $Oz$ nằm giữa hai tia $Ox$ và $Om$ nên:\\\\
+$\\widehat{xOm} = \\widehat{xOz} + \\widehat{zOm} = %s^\\circ + %s^\\circ = %s^\\circ$.\\\\
 Vậy $\\widehat{xOm} = %s^\\circ$.""" % (
             xoy, xoy, xoy, xoy, yoz, xoy, yoz, xoz, yoz, zom, xoz, zom, xom, xom
         ))

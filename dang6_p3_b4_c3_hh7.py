@@ -186,12 +186,12 @@ def bt_dang6_p3_b4_c3_hh7(self):
         )
 
         loigiai = (
-            "Vì $MN // PQ$ nên hai góc trong cùng phía $\\widehat{M}$ và $\\widehat{Q}$ bù nhau, tức là:\\\\*"
-            "$\\widehat{M} + \\widehat{Q} = 180^\\circ \\Rightarrow (%sx + %s^\\circ) + (x + %s^\\circ) = 180^\\circ \\Rightarrow 3x + %s^\\circ = 180^\\circ \\Rightarrow x = %s^\\circ$.\\\\*"
-            "Suy ra $\\widehat{M} = %s \\cdot %s^\\circ + %s^\\circ = %s^\\circ$.\\\\*"
-            "Tương tự, vì $MN // PQ$ nên hai góc trong cùng phía $\\widehat{N}$ và $\\widehat{P}$ bù nhau:\\\\*"
-            "$\\widehat{N} + \\widehat{P} = 180^\\circ$. Thay $\\widehat{N} = %s\\widehat{P}$ ta được $(%s + 1)\\widehat{P} = 180^\\circ \\Rightarrow \\widehat{P} = %s^\\circ$.\\\\*"
-            "Do đó $\\widehat{N} = %s \\cdot %s^\\circ = %s^\\circ$.\\\\*"
+            "Vì $MN // PQ$ nên hai góc trong cùng phía $\\widehat{M}$ và $\\widehat{Q}$ bù nhau, tức là:\\\\"
+            "$\\widehat{M} + \\widehat{Q} = 180^\\circ \\Rightarrow (%sx + %s^\\circ) + (x + %s^\\circ) = 180^\\circ \\Rightarrow 3x + %s^\\circ = 180^\\circ \\Rightarrow x = %s^\\circ$.\\\\"
+            "Suy ra $\\widehat{M} = %s \\cdot %s^\\circ + %s^\\circ = %s^\\circ$.\\\\"
+            "Tương tự, vì $MN // PQ$ nên hai góc trong cùng phía $\\widehat{N}$ và $\\widehat{P}$ bù nhau:\\\\"
+            "$\\widehat{N} + \\widehat{P} = 180^\\circ$. Thay $\\widehat{N} = %s\\widehat{P}$ ta được $(%s + 1)\\widehat{P} = 180^\\circ \\Rightarrow \\widehat{P} = %s^\\circ$.\\\\"
+            "Do đó $\\widehat{N} = %s \\cdot %s^\\circ = %s^\\circ$.\\\\"
             "Vậy $\\widehat{N} - \\widehat{M} = %s^\\circ - %s^\\circ = %s^\\circ$."
             % (a1, b1, b2, tong_b, x_val, a1, x_val, b1, goc_m, k, k, goc_p, k, goc_p, goc_n, goc_n, goc_m, kq_str)
         )

@@ -199,10 +199,10 @@ def bt_dang14_p1_b3_c3_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Qua điểm $C$, kẻ tia $Cz // Ax$ nằm trong góc $\\widehat{ACB}$.\\*
-        - Vì $Cz // Ax$ nên $\\widehat{ACz} = \\widehat{xAC} = %s^\\circ$ (hai góc so le trong).\\*
-        - Vì $Cz // Ax$ và $Ax // By$ nên $Cz // By$. Suy ra $\\widehat{BCz} = \\widehat{yBC} = %s^\\circ$ (hai góc so le trong).\\*
-        Vì tia $Cz$ nằm giữa hai tia $CA$ và $CB$ nên:\\*
+        loigiai = ('''Qua điểm $C$, kẻ tia $Cz // Ax$ nằm trong góc $\\widehat{ACB}$.\\\\
+        - Vì $Cz // Ax$ nên $\\widehat{ACz} = \\widehat{xAC} = %s^\\circ$ (hai góc so le trong).\\\\
+        - Vì $Cz // Ax$ và $Ax // By$ nên $Cz // By$. Suy ra $\\widehat{BCz} = \\widehat{yBC} = %s^\\circ$ (hai góc so le trong).\\\\
+        Vì tia $Cz$ nằm giữa hai tia $CA$ và $CB$ nên:\\\\
         $$\\widehat{ACB} = \\widehat{ACz} + \\widehat{BCz} = %s^\\circ + %s^\\circ = %s^\\circ.$$''' % (g1, g2, g1, g2, tong))
 
     # Xuất câu trắc nghiệm

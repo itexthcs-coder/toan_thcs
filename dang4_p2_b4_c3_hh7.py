@@ -168,7 +168,7 @@ def bt_dang4_p2_b4_c3_hh7(self):
             '\\end{center}'
         )
         noidungcauhoi = (
-            'Cho hai đường thẳng $xx\\prime$ và $yy\\prime$ cắt nhau tại điểm $O$ sao cho $\\widehat{xOy} = %s^\\circ$. Gọi $Oz$ là tia phân giác của $\\widehat{xOy}$ (như hình vẽ).\\*\n'
+            'Cho hai đường thẳng $xx\\prime$ và $yy\\prime$ cắt nhau tại điểm $O$ sao cho $\\widehat{xOy} = %s^\\circ$. Gọi $Oz$ là tia phân giác của $\\widehat{xOy}$ (như hình vẽ).'
             '%s' % (g, hinh_ve)
         )
 
@@ -206,7 +206,7 @@ def bt_dang4_p2_b4_c3_hh7(self):
         vdc_da_1_s = 'Số đo góc $\\widehat{zOy\\prime}$ bằng $%s^\\circ$' % (kb + half_g)
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
         loigiai_vdc_1 = (
-            'Vì $Oz$ là tia phân giác của $\\widehat{xOy}$ nên $\\widehat{zOy} = \\dfrac{\\widehat{xOy}}{2} = \\dfrac{%s^\\circ}{2} = %s^\\circ$.\\* '
+            'Vì $Oz$ là tia phân giác của $\\widehat{xOy}$ nên $\\widehat{zOy} = \\dfrac{\\widehat{xOy}}{2} = \\dfrac{%s^\\circ}{2} = %s^\\circ$.\\\\ '
             'Mặt khác $\\widehat{zOy}$ và $\\widehat{zOy\\prime}$ là hai góc kề bù nên $\\widehat{zOy\\prime} = 180^\\circ - \\widehat{zOy} = 180^\\circ - %s^\\circ = %s^\\circ$.' % (g, half_g, half_g, zoyp)
         )
         list_vdc_2 = [loigiai_vdc_1]

@@ -197,9 +197,9 @@ def bt_dang12_p1_b3_c3_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Ta có $\\widehat{AMN}$ không liên quan trực tiếp, xét tại đỉnh $N$: hai góc $\\widehat{ANM}$ và $\\widehat{MNC}$ là hai góc kề bù nên:\\*
+        loigiai = ('''Ta có $\\widehat{AMN}$ không liên quan trực tiếp, xét tại đỉnh $N$: hai góc $\\widehat{ANM}$ và $\\widehat{MNC}$ là hai góc kề bù nên:\\\\
         $$\\widehat{ANM} + \\widehat{MNC} = 180^\\circ \\Rightarrow \\widehat{ANM} = 180^\\circ - %s^\\circ = %s^\\circ.$$
-        Vì $MN // BC$ nên $\\widehat{ACB}$ và $\\widehat{ANM}$ là hai góc đồng vị bằng nhau.\\*
+        Vì $MN // BC$ nên $\\widehat{ACB}$ và $\\widehat{ANM}$ là hai góc đồng vị bằng nhau.\\\\
         Vậy $\\widehat{ACB} = \\widehat{ANM} = %s^\\circ$.''' % (goc_ke_bu, goc_can_tim, goc_can_tim))
 
     # Xuất câu trắc nghiệm

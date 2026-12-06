@@ -144,13 +144,13 @@ def bt_dang5_p3_b3_c1_ds7(self):
         
         dapan = '\n\\shortans[0]{$%s$}\n' % (str(x_ans))
         
-        loigiai = ('''Ta biến đổi vế trái của bất đẳng thức:\\*
-$%s^{x + %s} + %s^x = %s^x \\cdot %s^{%s} + %s^x = %s^x \\cdot (%s^{%s} + 1) = %s \\cdot %s^x$.\\*
-Khi đó bất đẳng thức trở thành:\\*
-$%s \\cdot %s^x < %s$\\*
-$%s^x < %s : %s$\\*
-$%s^x < %s$\\*
-$%s^x < %s^{%s}$\\*
+        loigiai = ('''Ta biến đổi vế trái của bất đẳng thức:\\\\
+$%s^{x + %s} + %s^x = %s^x \\cdot %s^{%s} + %s^x = %s^x \\cdot (%s^{%s} + 1) = %s \\cdot %s^x$.\\\\
+Khi đó bất đẳng thức trở thành:\\\\
+$%s \\cdot %s^x < %s$\\\\
+$%s^x < %s : %s$\\\\
+$%s^x < %s$\\\\
+$%s^x < %s^{%s}$\\\\
 Suy ra $x < %s$. Vì $x$ là số nguyên lớn nhất nên $x = %s$.'''
                    % (a, k, a, a, a, k, a, a, a, k, he_so, a,
                       he_so, a, vp,

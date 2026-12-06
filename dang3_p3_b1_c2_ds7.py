@@ -168,10 +168,10 @@ def bt_dang3_p3_b1_c2_ds7(self):
         )
         
         loigiai = (
-            'Phân tích mẫu số ra thừa số nguyên tố ta có: $%s = %s$.\\* '
-            'Một phân số tối giản với mẫu dương viết được dưới dạng số thập phân hữu hạn khi và chỉ khi mẫu không có ước nguyên tố nào khác $2$ và $5$.\\* '
-            'Vì mẫu số có chứa thừa số nguyên tố $%s$ nên để phân số $\\dfrac{n}{%s}$ sau khi rút gọn có mẫu không còn ước nguyên tố $%s$ thì tử số $n$ phải chia hết cho $%s$.\\* '
-            'Trong các số tự nhiên $n$ thỏa mãn $0 \\le n \\le %s$, các số chia hết cho $%s$ là: $%s$.\\* '
+            'Phân tích mẫu số ra thừa số nguyên tố ta có: $%s = %s$.\\\\ '
+            'Một phân số tối giản với mẫu dương viết được dưới dạng số thập phân hữu hạn khi và chỉ khi mẫu không có ước nguyên tố nào khác $2$ và $5$.\\\\ '
+            'Vì mẫu số có chứa thừa số nguyên tố $%s$ nên để phân số $\\dfrac{n}{%s}$ sau khi rút gọn có mẫu không còn ước nguyên tố $%s$ thì tử số $n$ phải chia hết cho $%s$.\\\\ '
+            'Trong các số tự nhiên $n$ thỏa mãn $0 \\le n \\le %s$, các số chia hết cho $%s$ là: $%s$.\\\\ '
             'Vậy có tất cả $%s$ số tự nhiên $n$ thỏa mãn yêu cầu bài toán.'
             % (mau, pt_mau, p, mau, p, p, max_n, p, valid_str, kq_str)
         )

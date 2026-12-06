@@ -181,12 +181,12 @@ def bt_dang7_p3_b4_c3_hh7(self):
         )
 
         loigiai = (
-            "Vì tia $Oz$ nằm trong góc $\\widehat{xOy}$ nên $\\widehat{xOz} + \\widehat{yOz} = \\widehat{xOy}$.\\\\*"
-            "Suy ra $\\widehat{yOz} = \\widehat{xOy} - \\widehat{xOz} = %s^\\circ - %s^\\circ = %s^\\circ$.\\\\*"
-            "Vì $Ot$ là tia đối của tia $Oz$ nên hai góc $\\widehat{yOz}$ và $\\widehat{yOt}$ kề bù.\\\\*"
-            "Do đó $\\widehat{yOt} = 180^\\circ - \\widehat{yOz} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\*"
-            "Vì $Om$ là tia phân giác của góc $\\widehat{yOt}$ nên $\\widehat{yOm} = \\dfrac{1}{2}\\widehat{yOt} = %s^\\circ$.\\\\*"
-            "Tia $Om$ nằm trong góc $\\widehat{xOy}$ nên $\\widehat{xOm} = \\widehat{xOy} - \\widehat{yOm} = %s^\\circ - %s^\\circ = %s^\\circ$.\\\\*"
+            "Vì tia $Oz$ nằm trong góc $\\widehat{xOy}$ nên $\\widehat{xOz} + \\widehat{yOz} = \\widehat{xOy}$.\\\\"
+            "Suy ra $\\widehat{yOz} = \\widehat{xOy} - \\widehat{xOz} = %s^\\circ - %s^\\circ = %s^\\circ$.\\\\"
+            "Vì $Ot$ là tia đối của tia $Oz$ nên hai góc $\\widehat{yOz}$ và $\\widehat{yOt}$ kề bù.\\\\"
+            "Do đó $\\widehat{yOt} = 180^\\circ - \\widehat{yOz} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\"
+            "Vì $Om$ là tia phân giác của góc $\\widehat{yOt}$ nên $\\widehat{yOm} = \\dfrac{1}{2}\\widehat{yOt} = %s^\\circ$.\\\\"
+            "Tia $Om$ nằm trong góc $\\widehat{xOy}$ nên $\\widehat{xOm} = \\widehat{xOy} - \\widehat{yOm} = %s^\\circ - %s^\\circ = %s^\\circ$.\\\\"
             "Vậy số đo góc $\\widehat{xOm}$ bằng $%s^\\circ$."
             % (xoy, xoz, yoz, yoz, yot, yom, xoy, yom, xom, kq_str)
         )

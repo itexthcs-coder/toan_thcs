@@ -174,15 +174,15 @@ def bt_dang18_p3_b3_c3_hh7(self):
             'Hai gương phẳng $G_1$ và $G_2$ đặt đối diện và song song với nhau. '
             'Một tia sáng chiếu tới gương $G_1$ tại điểm $I$ hợp với mặt gương $G_1$ một góc $%s^\\circ$, '
             'sau đó phản xạ tới gương $G_2$ tại điểm $K$ (biết tia phản xạ $IK$ hợp với mặt gương $G_1$ một góc cũng bằng $%s^\\circ$ về phía bên phải như hình vẽ). '
-            'Tính số đo góc nhọn hợp bởi tia tới $IK$ và mặt gương $G_2$ (đơn vị: độ).\\*'
+            'Tính số đo góc nhọn hợp bởi tia tới $IK$ và mặt gương $G_2$ (đơn vị: độ).\\\\'
             '%s'
             % (g_tia, g_tia, hinh_ve)
         )
 
         loigiai = (
-            'Vì hai gương phẳng $G_1$ và $G_2$ đặt song song với nhau nên đường thẳng chứa mặt gương $G_1$ song song với đường thẳng chứa mặt gương $G_2$.\\*'
-            'Đường thẳng chứa tia sáng $IK$ cắt hai đường thẳng song song $G_1$ và $G_2$ lần lượt tại $I$ và $K$.\\*'
-            'Do đó, góc nhọn hợp bởi tia $IK$ và mặt gương $G_2$ bằng góc nhọn hợp bởi tia $IK$ và mặt gương $G_1$ (hai góc so le trong) và bằng $%s^\\circ$.\\*'
+            'Vì hai gương phẳng $G_1$ và $G_2$ đặt song song với nhau nên đường thẳng chứa mặt gương $G_1$ song song với đường thẳng chứa mặt gương $G_2$.\\\\'
+            'Đường thẳng chứa tia sáng $IK$ cắt hai đường thẳng song song $G_1$ và $G_2$ lần lượt tại $I$ và $K$.\\\\'
+            'Do đó, góc nhọn hợp bởi tia $IK$ và mặt gương $G_2$ bằng góc nhọn hợp bởi tia $IK$ và mặt gương $G_1$ (hai góc so le trong) và bằng $%s^\\circ$.\\\\'
             'Vậy số đo góc cần tìm bằng $%s^\\circ$.'
             % (kq_str, kq_str)
         )

@@ -171,7 +171,7 @@ def bt_dang10_p2_b3_c3_hh7(self):
     ) % alpha
 
     noidungcauhoi = (
-        'Cho ba đường thẳng phân biệt $d_1, d_2, d_3$ biết $d_1 // d_2$ và $d_2 // d_3$. Đường thẳng $\\Delta$ cắt $d_1, d_2, d_3$ lần lượt tại $A, B, C$. Biết góc nhọn tạo bởi $\\Delta$ và $d_1$ bằng $%s^\\circ$ (như hình vẽ). Xét tính đúng sai của các khẳng định sau:\\*\n%s'
+        'Cho ba đường thẳng phân biệt $d_1, d_2, d_3$ biết $d_1 // d_2$ và $d_2 // d_3$. Đường thẳng $\\Delta$ cắt $d_1, d_2, d_3$ lần lượt tại $A, B, C$. Biết góc nhọn tạo bởi $\\Delta$ và $d_1$ bằng $%s^\\circ$ (như hình vẽ). Xét tính đúng sai của các khẳng định sau:\\\\\n%s'
         % (alpha, tikz)
     )
 

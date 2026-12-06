@@ -167,9 +167,9 @@ def bt_dang2_p3_b1_c2_ds7(self):
         )
         
         loigiai = (
-            'Thực hiện phép chia tử số cho mẫu số, ta viết được phân số $\\dfrac{%s}{%s}$ dưới dạng số thập phân vô hạn tuần hoàn là:\\* '
-            '$\\dfrac{%s}{%s} = 0,%s%s\\dots = 0,(%s)$.\\* '
-            'Số thập phân vô hạn tuần hoàn trên có chu kì là $%s$.\\* '
+            'Thực hiện phép chia tử số cho mẫu số, ta viết được phân số $\\dfrac{%s}{%s}$ dưới dạng số thập phân vô hạn tuần hoàn là:\\\\ '
+            '$\\dfrac{%s}{%s} = 0,%s%s\\dots = 0,(%s)$.\\\\ '
+            'Số thập phân vô hạn tuần hoàn trên có chu kì là $%s$.\\\\ '
             'Tổng các chữ số trong một chu kì là: $%s = %s$.'
             % (tu, mau_choice, tu, mau_choice, chu_ki, chu_ki, chu_ki, chu_ki, tong_str, kq_str)
         )

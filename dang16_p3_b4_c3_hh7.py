@@ -175,11 +175,11 @@ def bt_dang16_p3_b4_c3_hh7(self):
         )
 
         loigiai = (
-            "Hai góc tạo bởi tia laser $d$ với hai chân tường nằm về cùng một phía của tia laser là hai góc trong cùng phía.\\\\*"
+            "Hai góc tạo bởi tia laser $d$ với hai chân tường nằm về cùng một phía của tia laser là hai góc trong cùng phía.\\\\"
             "Theo dấu hiệu nhận biết hai đường thẳng song song (và định lí tính chất hai đường thẳng song song), "
-            "để hai bức tường song song với nhau thì cặp góc trong cùng phía này phải bù nhau (có tổng số đo bằng $180^\\circ$).\\\\*"
-            "Do đó, góc tù tạo bởi tia laser và chân tường thứ hai phải có số đo bằng:\\\\*"
-            "$180^\\circ - %s^\\circ = %s^\\circ$.\\\\*"
+            "để hai bức tường song song với nhau thì cặp góc trong cùng phía này phải bù nhau (có tổng số đo bằng $180^\\circ$).\\\\"
+            "Do đó, góc tù tạo bởi tia laser và chân tường thứ hai phải có số đo bằng:\\\\"
+            "$180^\\circ - %s^\\circ = %s^\\circ$.\\\\"
             "Vậy góc cần tìm bằng $%s^\\circ$."
             % (g_a_str, kq_str, kq_str)
         )

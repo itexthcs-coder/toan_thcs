@@ -71,18 +71,18 @@ def bt_dang6_p4_b2_c1_ds7(self):
         ans = frac(p, q)
         
         noidungcauhoi = (
-            "Tính giá trị của biểu thức sau một cách hợp lí:\\*\n"
+            "Tính giá trị của biểu thức sau một cách hợp lí:\\\\\n"
             "$F = \\dfrac{%s - %s + \\dfrac{%d}{%d} + \\dfrac{%d}{%d}}{%s - %s + \\dfrac{%d}{%d} + \\dfrac{%d}{%d}}$"
             % (num_dec1, num_dec2, p, m1, p, m2,
                den_dec1, den_dec2, q, m1, q, m2)
         )
         
         loigiai = (
-            "Đổi các số thập phân ra phân số: $%s = \\dfrac{%d}{4}$; $%s = \\dfrac{%d}{5}$; $%s = \\dfrac{%d}{4}$; $%s = \\dfrac{%d}{5}$.\\*\n"
-            "Đặt thừa số chung ở cả tử số và mẫu số, ta được:\\*\n"
+            "Đổi các số thập phân ra phân số: $%s = \\dfrac{%d}{4}$; $%s = \\dfrac{%d}{5}$; $%s = \\dfrac{%d}{4}$; $%s = \\dfrac{%d}{5}$.\\\\\n"
+            "Đặt thừa số chung ở cả tử số và mẫu số, ta được:\\\\\n"
             "$\\begin{aligned}\n"
-            "F &= \\dfrac{\\dfrac{%d}{4} - \\dfrac{%d}{5} + \\dfrac{%d}{%d} + \\dfrac{%d}{%d}}{\\dfrac{%d}{4} - \\dfrac{%d}{5} + \\dfrac{%d}{%d} + \\dfrac{%d}{%d}} \\\\*\n"
-            "  &= \\dfrac{%d \\cdot \\left(\\dfrac{1}{4} - \\dfrac{1}{5} + \\dfrac{1}{%d} + \\dfrac{1}{%d}\\right)}{%d \\cdot \\left(\\dfrac{1}{4} - \\dfrac{1}{5} + \\dfrac{1}{%d} + \\dfrac{1}{%d}\\right)} \\\\*\n"
+            "F &= \\dfrac{\\dfrac{%d}{4} - \\dfrac{%d}{5} + \\dfrac{%d}{%d} + \\dfrac{%d}{%d}}{\\dfrac{%d}{4} - \\dfrac{%d}{5} + \\dfrac{%d}{%d} + \\dfrac{%d}{%d}} \\\\\n"
+            "  &= \\dfrac{%d \\cdot \\left(\\dfrac{1}{4} - \\dfrac{1}{5} + \\dfrac{1}{%d} + \\dfrac{1}{%d}\\right)}{%d \\cdot \\left(\\dfrac{1}{4} - \\dfrac{1}{5} + \\dfrac{1}{%d} + \\dfrac{1}{%d}\\right)} \\\\\n"
             "  &= %s.\n"
             "\\end{aligned}$"
             % (num_dec1, p, num_dec2, p, den_dec1, q, den_dec2, q,

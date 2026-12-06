@@ -174,11 +174,11 @@ def bt_dang10_p3_b4_c3_hh7(self):
         )
 
         loigiai = (
-            "Vẽ tia $OB'$ là tia đối của tia $OB$.\\\\*"
-            "Vì $\\widehat{AOB}$ và $\\widehat{AOB'}$ là hai góc kề bù nên $\\widehat{AOB'} = 180^\\circ - \\widehat{AOB} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\*"
-            "Vì $\\widehat{BOC}$ và $\\widehat{COB'}$ là hai góc kề bù nên $\\widehat{COB'} = 180^\\circ - \\widehat{BOC} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\*"
-            "Vì tia $OB'$ nằm trong góc $\\widehat{AOC}$ nên:\\\\*"
-            "$\\widehat{AOC} = \\widehat{AOB'} + \\widehat{COB'} = %s^\\circ + %s^\\circ = %s^\\circ$.\\\\*"
+            "Vẽ tia $OB'$ là tia đối của tia $OB$.\\\\"
+            "Vì $\\widehat{AOB}$ và $\\widehat{AOB'}$ là hai góc kề bù nên $\\widehat{AOB'} = 180^\\circ - \\widehat{AOB} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\"
+            "Vì $\\widehat{BOC}$ và $\\widehat{COB'}$ là hai góc kề bù nên $\\widehat{COB'} = 180^\\circ - \\widehat{BOC} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\"
+            "Vì tia $OB'$ nằm trong góc $\\widehat{AOC}$ nên:\\\\"
+            "$\\widehat{AOC} = \\widehat{AOB'} + \\widehat{COB'} = %s^\\circ + %s^\\circ = %s^\\circ$.\\\\"
             "Vậy số đo góc $\\widehat{AOC}$ bằng $%s^\\circ$."
             % (aob, 180 - aob, boc, 180 - boc, 180 - aob, 180 - boc, aoc, kq_str)
         )

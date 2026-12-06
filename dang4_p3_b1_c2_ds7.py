@@ -162,9 +162,9 @@ def bt_dang4_p3_b1_c2_ds7(self):
         )
         
         loigiai = (
-            'Ta biết rằng $0,(01) = \\dfrac{1}{99}$.\\* '
-            'Do đó: $%s0,(%s) = %s%s \\cdot 0,(01) = %s\\dfrac{%s}{99} = %s$.\\* '
-            'Suy ra $a = %s$ và $b = %s$.\\* '
+            'Ta biết rằng $0,(01) = \\dfrac{1}{99}$.\\\\ '
+            'Do đó: $%s0,(%s) = %s%s \\cdot 0,(01) = %s\\dfrac{%s}{99} = %s$.\\\\ '
+            'Suy ra $a = %s$ và $b = %s$.\\\\ '
             'Vậy tổng $a + b = %s + %s = %s$.'
             % (dau_str, ab, dau_str, ab, dau_str, ab, latex(frac_val), a_tu, b_mau, a_tu, b_mau, kq_str)
         )

@@ -70,20 +70,20 @@ def bt_dang8_p4_b2_c1_ds7(self):
         ans = rhs / coeff
         
         noidungcauhoi = (
-            "Tìm số hữu tỉ $x$, biết:\\*\n"
+            "Tìm số hữu tỉ $x$, biết:\\\\\n"
             "$%sx - 0,%dx + 1\\dfrac{%d}{5}x = %s$"
             % (fmt_frac(f1), d1, m1, fmt_dec(Decimal(rhs_num) / Decimal(5)))
         )
         
         loigiai = (
-            "Đổi các hệ số về dạng phân số tối giản: $0,%d = %s$, $1\\dfrac{%d}{5} = %s$ và $%s = %s$.\\*\n"
-            "Đặt $x$ làm thừa số chung, ta có:\\*\n"
+            "Đổi các hệ số về dạng phân số tối giản: $0,%d = %s$, $1\\dfrac{%d}{5} = %s$ và $%s = %s$.\\\\\n"
+            "Đặt $x$ làm thừa số chung, ta có:\\\\\n"
             "$\\begin{aligned}\n"
-            "\\left(%s - %s + %s\\right)x &= %s \\\\*\n"
-            "%sx &= %s \\\\*\n"
-            "x &= %s : %s \\\\*\n"
+            "\\left(%s - %s + %s\\right)x &= %s \\\\\n"
+            "%sx &= %s \\\\\n"
+            "x &= %s : %s \\\\\n"
             "x &= %s.\n"
-            "\\end{aligned}$\\*\n"
+            "\\end{aligned}$\\\\\n"
             "Vậy $x = %s$."
             % (d1, fmt_frac(f2), m1, fmt_frac(f3), fmt_dec(Decimal(rhs_num)/Decimal(5)), fmt_frac(rhs),
                fmt_frac(f1), fmt_frac(f2), fmt_frac(f3), fmt_frac(rhs),

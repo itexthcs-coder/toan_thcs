@@ -167,7 +167,7 @@ def bt_dang15_p2_b4_c3_hh7(self):
         )
         noidungcauhoi = (
             'Cho tam giác $ABC$. Qua đỉnh $A$, vẽ đường thẳng $xy$ song song với cạnh $BC$ (tia $Ax$ nằm cùng phía với điểm $B$ bờ $AC$, tia $Ay$ nằm cùng phía với điểm $C$ bờ $AB$). '
-            'Biết $\\widehat{B} = %s^\\circ$ và $\\widehat{C} = %s^\\circ$ (như hình vẽ).\\*\n'
+            'Biết $\\widehat{B} = %s^\\circ$ và $\\widehat{C} = %s^\\circ$ (như hình vẽ).\\\\\n'
             '%s' % (gB, gC, hinh_ve)
         )
 

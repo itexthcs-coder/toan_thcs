@@ -171,7 +171,7 @@ def bt_dang11_p2_b3_c3_hh7(self):
     ) % (gB, gC, gB, gA)
 
     noidungcauhoi = (
-        'Cho tam giác $ABC$ có $\\widehat{B} = %s^\\circ$, $\\widehat{C} = %s^\\circ$ (suy ra $\\widehat{A} = %s^\\circ$). Trên cạnh $AB$ lấy điểm $M$, trên cạnh $AC$ lấy điểm $N$ sao cho $\\widehat{AMN} = %s^\\circ$. Trên cạnh $BC$ lấy điểm $P$ sao cho $\\widehat{NPC} = %s^\\circ$ (như hình vẽ). Xét tính đúng sai của các khẳng định sau:\\*\n%s'
+        'Cho tam giác $ABC$ có $\\widehat{B} = %s^\\circ$, $\\widehat{C} = %s^\\circ$ (suy ra $\\widehat{A} = %s^\\circ$). Trên cạnh $AB$ lấy điểm $M$, trên cạnh $AC$ lấy điểm $N$ sao cho $\\widehat{AMN} = %s^\\circ$. Trên cạnh $BC$ lấy điểm $P$ sao cho $\\widehat{NPC} = %s^\\circ$ (như hình vẽ). Xét tính đúng sai của các khẳng định sau:\\\\\n%s'
         % (gB, gC, gA, gB, gA, tikz)
     )
 

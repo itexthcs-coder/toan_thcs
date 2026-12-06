@@ -181,10 +181,10 @@ def bt_dang8_p1_b3_c2_ds7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Ta có:\\\\*
-- Giá trị tuyệt đối của $0$ là $0$, nên $|0| = 0$ (Bạn An viết đúng).\\\\*
-- Giá trị tuyệt đối của một số dương là chính nó, nên $\\left|\\dfrac{%s}{%s}\\right| = \\dfrac{%s}{%s}$ (Bạn Bình viết đúng).\\\\*
-- Giá trị tuyệt đối của một số âm là số đối của nó, nên $|-%s,%s| = %s,%s$ và $\\left|-\\sqrt{%s}\\right| = \\sqrt{%s}$.\\\\*
+        loigiai = ('''Ta có:\\\\
+- Giá trị tuyệt đối của $0$ là $0$, nên $|0| = 0$ (Bạn An viết đúng).\\\\
+- Giá trị tuyệt đối của một số dương là chính nó, nên $\\left|\\dfrac{%s}{%s}\\right| = \\dfrac{%s}{%s}$ (Bạn Bình viết đúng).\\\\
+- Giá trị tuyệt đối của một số âm là số đối của nó, nên $|-%s,%s| = %s,%s$ và $\\left|-\\sqrt{%s}\\right| = \\sqrt{%s}$.\\\\
 Vậy bạn Chi viết sai.''' % (tu, mau, tu, mau, a_int, b_dec, a_int, b_dec, n_irr, n_irr))
 
     # Xuất câu trắc nghiệm

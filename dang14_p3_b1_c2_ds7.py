@@ -165,9 +165,9 @@ def bt_dang14_p3_b1_c2_ds7(self):
         )
         
         loigiai = (
-            'Ta có $0,(ab) = \\dfrac{\\overline{ab}}{99}$ với $10 \\le \\overline{ab} \\le 99$ và $a \\neq b$.\\* '
-            'Để phân số $\\dfrac{\\overline{ab}}{99}$ sau khi rút gọn về phân số tối giản có mẫu số bằng $%s$, ta liệt kê các giá trị $\\overline{ab}$ phù hợp (loại các trường hợp $a = b$ vì khi đó chu kì chỉ gồm $1$ chữ số).\\* '
-            'Các số thỏa mãn điều kiện bài toán là: $%s$.\\* '
+            'Ta có $0,(ab) = \\dfrac{\\overline{ab}}{99}$ với $10 \\le \\overline{ab} \\le 99$ và $a \\neq b$.\\\\ '
+            'Để phân số $\\dfrac{\\overline{ab}}{99}$ sau khi rút gọn về phân số tối giản có mẫu số bằng $%s$, ta liệt kê các giá trị $\\overline{ab}$ phù hợp (loại các trường hợp $a = b$ vì khi đó chu kì chỉ gồm $1$ chữ số).\\\\ '
+            'Các số thỏa mãn điều kiện bài toán là: $%s$.\\\\ '
             'Vậy có tất cả $%s$ số thỏa mãn yêu cầu.'
             % (mau_target, valid_list_str, kq_str)
         )

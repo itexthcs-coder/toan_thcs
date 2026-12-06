@@ -70,11 +70,11 @@ def bt_dang13_p4_b2_c1_ds7(self):
         )
         
         loigiai = (
-            "Gọi hai số hữu tỉ cần tìm là $a$ và $b$ ($b \\neq 0$).\\*\n"
-            "Vì thương của số thứ nhất và số thứ hai bằng $-0,2 = -\\dfrac{1}{5}$ nên $a = -\\dfrac{1}{5}b$.\\*\n"
-            "Thay $a = -\\dfrac{1}{5}b$ vào điều kiện tổng hai số bằng $%s$, ta được:\\*\n"
-            "$-\\dfrac{1}{5}b + b = %s \\Rightarrow \\dfrac{4}{5}b = %s \\Rightarrow b = %s : 0,8 = %s$.\\*\n"
-            "Từ đó suy ra: $a = -\\dfrac{1}{5} \\cdot (%s) = %s$.\\*\n"
+            "Gọi hai số hữu tỉ cần tìm là $a$ và $b$ ($b \\neq 0$).\\\\\n"
+            "Vì thương của số thứ nhất và số thứ hai bằng $-0,2 = -\\dfrac{1}{5}$ nên $a = -\\dfrac{1}{5}b$.\\\\\n"
+            "Thay $a = -\\dfrac{1}{5}b$ vào điều kiện tổng hai số bằng $%s$, ta được:\\\\\n"
+            "$-\\dfrac{1}{5}b + b = %s \\Rightarrow \\dfrac{4}{5}b = %s \\Rightarrow b = %s : 0,8 = %s$.\\\\\n"
+            "Từ đó suy ra: $a = -\\dfrac{1}{5} \\cdot (%s) = %s$.\\\\\n"
             "Vậy hai số hữu tỉ cần tìm là $%s$ và $%s$."
             % (fmt_dec(S_dec), fmt_dec(S_dec), fmt_dec(S_dec), fmt_dec(S_dec), fmt_dec(b_dec),
                fmt_dec(b_dec), fmt_dec(a_dec),

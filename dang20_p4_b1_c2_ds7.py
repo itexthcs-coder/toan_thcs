@@ -112,7 +112,7 @@ def bt_dang20_p4_b1_c2_ds7(self):
         tien_chinh_xac = int(tien_chinh_xac_fr)
         chenh_lech = abs(tien_chinh_xac - tien_uoc_luong)
         
-        noidungcauhoi = ("""Một mảnh vườn hình chữ nhật có chiều dài $%s\\text{ m}$ và chiều rộng $%s\\text{ m}$ (như hình vẽ). Chủ nhà dự định lát gạch toàn bộ mảnh vườn với đơn giá trọn gói là $%s\\text{ đồng/m}^2$.\\\\*
+        noidungcauhoi = ("""Một mảnh vườn hình chữ nhật có chiều dài $%s\\text{ m}$ và chiều rộng $%s\\text{ m}$ (như hình vẽ). Chủ nhà dự định lát gạch toàn bộ mảnh vườn với đơn giá trọn gói là $%s\\text{ đồng/m}^2$.\\\\
 \\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
 \\coordinate (A) at (0,0);
@@ -134,10 +134,10 @@ def bt_dang20_p4_b1_c2_ds7(self):
 \\end{enumEX}""" % (str_dai, str_rong, fmt_int_vn(don_gia), str_dai, str_rong))
         
         loigiai = ("""\\begin{enumEX}[a)]{1}
-\\item Độ chính xác $0,5\\text{ m}$ tương ứng với hàng làm tròn là hàng đơn vị.\\\\*
-Làm tròn chiều dài và chiều rộng đến hàng đơn vị, ta được:\\\\*
-Chiều dài: $%s \\approx %s\\text{ (m)}$; chiều rộng: $%s \\approx %s\\text{ (m)}$.\\\\*
-Diện tích ước lượng của mảnh vườn là: $%s \\cdot %s = %s\\text{ (m}^2\\text{)}$.\\\\*
+\\item Độ chính xác $0,5\\text{ m}$ tương ứng với hàng làm tròn là hàng đơn vị.\\\\
+Làm tròn chiều dài và chiều rộng đến hàng đơn vị, ta được:\\\\
+Chiều dài: $%s \\approx %s\\text{ (m)}$; chiều rộng: $%s \\approx %s\\text{ (m)}$.\\\\
+Diện tích ước lượng của mảnh vườn là: $%s \\cdot %s = %s\\text{ (m}^2\\text{)}$.\\\\
 Số tiền ước tính chủ nhà cần chuẩn bị là:
 $$%s \\cdot %s = %s\\text{ (đồng)}$$
 \\item Đổi các số đo về phân số tối giản:

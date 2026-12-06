@@ -176,7 +176,7 @@ def bt_dang4_p2_b3_c3_hh7(self):
     ) % (a1, b1, a2, b2)
 
     noidungcauhoi = (
-        'Cho hai đường thẳng song song $m$ và $n$. Một đường thẳng $p$ cắt $m$ tại $E$ và cắt $n$ tại $F$ sao cho hai góc so le trong có số đo lần lượt là $(%sx + %s)^\\circ$ và $(%sx - %s)^\\circ$ (như hình vẽ). Xét tính đúng sai của các khẳng định sau:\\*\n%s'
+        'Cho hai đường thẳng song song $m$ và $n$. Một đường thẳng $p$ cắt $m$ tại $E$ và cắt $n$ tại $F$ sao cho hai góc so le trong có số đo lần lượt là $(%sx + %s)^\\circ$ và $(%sx - %s)^\\circ$ (như hình vẽ). Xét tính đúng sai của các khẳng định sau:%s'
         % (a1, b1, a2, b2, tikz)
     )
 

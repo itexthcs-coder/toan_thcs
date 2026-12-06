@@ -180,10 +180,10 @@ def bt_dang11_p3_b4_c3_hh7(self):
         )
 
         loigiai = (
-            "Vì hai đường thẳng $xy$ và $zt$ cắt nhau tại $O$ nên $\\widehat{yOt}$ và $\\widehat{xOz}$ là hai góc đối đỉnh.\\\\*"
-            "Theo định lí hai góc đối đỉnh thì bằng nhau, ta có $\\widehat{AOH} = \\widehat{yOt} = \\widehat{xOz} = %s^\\circ$.\\\\*"
-            "Xét tam giác $AOH$ vuông tại $H$ ($\\widehat{AHO} = 90^\\circ$), ta có tổng ba góc trong tam giác bằng $180^\\circ$ nên:\\\\*"
-            "$\\widehat{OAH} = 180^\\circ - 90^\\circ - \\widehat{AOH} = 90^\\circ - %s^\\circ = %s^\\circ$.\\\\*"
+            "Vì hai đường thẳng $xy$ và $zt$ cắt nhau tại $O$ nên $\\widehat{yOt}$ và $\\widehat{xOz}$ là hai góc đối đỉnh.\\\\"
+            "Theo định lí hai góc đối đỉnh thì bằng nhau, ta có $\\widehat{AOH} = \\widehat{yOt} = \\widehat{xOz} = %s^\\circ$.\\\\"
+            "Xét tam giác $AOH$ vuông tại $H$ ($\\widehat{AHO} = 90^\\circ$), ta có tổng ba góc trong tam giác bằng $180^\\circ$ nên:\\\\"
+            "$\\widehat{OAH} = 180^\\circ - 90^\\circ - \\widehat{AOH} = 90^\\circ - %s^\\circ = %s^\\circ$.\\\\"
             "Vậy số đo góc $\\widehat{OAH}$ bằng $%s^\\circ$."
             % (xoz, xoz, oah, kq_str)
         )

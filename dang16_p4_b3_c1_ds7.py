@@ -134,7 +134,7 @@ def bt_dang16_p4_b3_c1_ds7(self):
         n_lan = (gio * 60) // phut
         n0 = random.choice([3, 5, 7, 9])
         
-        noidungcauhoi = ("""Một loại vi khuẩn trong điều kiện nuôi cấy tiêu chuẩn cứ sau $%s$ phút lại tự phân đôi một lần (tức là từ $1$ tế bào ban đầu sau $%s$ phút tạo thành $2$ tế bào, xem sơ đồ minh họa bên dưới). Giả sử ban đầu trong ống nghiệm có $%s$ tế bào vi khuẩn. Hỏi sau $%s$ giờ, trong ống nghiệm có tất cả bao nhiêu tế bào vi khuẩn? Viết kết quả dưới dạng tích của một số tự nhiên với một lũy thừa của $2$.\\*
+        noidungcauhoi = ("""Một loại vi khuẩn trong điều kiện nuôi cấy tiêu chuẩn cứ sau $%s$ phút lại tự phân đôi một lần (tức là từ $1$ tế bào ban đầu sau $%s$ phút tạo thành $2$ tế bào, xem sơ đồ minh họa bên dưới). Giả sử ban đầu trong ống nghiệm có $%s$ tế bào vi khuẩn. Hỏi sau $%s$ giờ, trong ống nghiệm có tất cả bao nhiêu tế bào vi khuẩn? Viết kết quả dưới dạng tích của một số tự nhiên với một lũy thừa của $2$.\\\\
 \\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
 \\draw[line width=1pt] (0,0) circle (0.35);
@@ -159,9 +159,9 @@ def bt_dang16_p4_b3_c1_ds7(self):
             phut, phut, n0, gio
         ))
         
-        loigiai = ("""Đổi $%s$ giờ $= %s \\cdot 60 = %s$ phút.\\*
-Số lần phân đôi của vi khuẩn trong $%s$ phút là: $%s : %s = %s$ (lần).\\*
-Ta theo dõi quy luật tăng số tế bào từ $1$ tế bào ban đầu qua bảng sau:\\*
+        loigiai = ("""Đổi $%s$ giờ $= %s \\cdot 60 = %s$ phút.\\\\
+Số lần phân đôi của vi khuẩn trong $%s$ phút là: $%s : %s = %s$ (lần).\\\\
+Ta theo dõi quy luật tăng số tế bào từ $1$ tế bào ban đầu qua bảng sau:\\\\
 \\begin{center}
 \\begin{tabular}{|c|c|c|c|c|c|}
 \\hline
@@ -171,7 +171,7 @@ Ta theo dõi quy luật tăng số tế bào từ $1$ tế bào ban đầu qua b
 \\hline
 \\end{tabular}
 \\end{center}
-Vì ban đầu trong ống nghiệm có $%s$ tế bào vi khuẩn nên sau $%s$ giờ ($%s$ lần phân đôi), tổng số tế bào vi khuẩn có trong ống nghiệm là: $%s \\cdot 2^{%s}$ (tế bào).\\*
+Vì ban đầu trong ống nghiệm có $%s$ tế bào vi khuẩn nên sau $%s$ giờ ($%s$ lần phân đôi), tổng số tế bào vi khuẩn có trong ống nghiệm là: $%s \\cdot 2^{%s}$ (tế bào).\\\\
 Vậy sau $%s$ giờ trong ống nghiệm có tất cả $%s \\cdot 2^{%s}$ tế bào vi khuẩn.""" % (
             gio, gio, gio * 60,
             gio * 60, gio * 60, phut, n_lan,

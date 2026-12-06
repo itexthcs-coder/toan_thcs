@@ -79,17 +79,17 @@ def bt_dang1_p4_b2_c1_ds7(self):
         ans = diff_k + d1 + 1
         
         noidungcauhoi = (
-            "Tính giá trị biểu thức sau một cách hợp lí:\\*\n"
+            "Tính giá trị biểu thức sau một cách hợp lí:\\\\"
             "$A = \\left(%s - %s + %s\\right) - \\left(0,4 - %s + %s\\right) + \\left(%s - 1,25\\right) - \\left(%s - 2,25\\right)$"
             % (dec1, frac1, mix1, frac2, mix2, frac3, frac3)
         )
         
         loigiai = (
-            "Áp dụng quy tắc bỏ dấu ngoặc và tính chất giao hoán, kết hợp của phép cộng số hữu tỉ, ta có:\\*\n"
+            "Áp dụng quy tắc bỏ dấu ngoặc và tính chất giao hoán, kết hợp của phép cộng số hữu tỉ, ta có:\\\\"
             "$\\begin{aligned}\n"
-            "A &= %s - %s + %s - 0,4 + %s - %s + %s - 1,25 - %s + 2,25 \\\\*\n"
-            "  &= (%s - %s) + \\left(-%s + %s\\right) + (%s - 0,4) + \\left(%s - %s\\right) + (-1,25 + 2,25) \\\\*\n"
-            "  &= (%s) + 1 + %s + 0 + 1 \\\\*\n"
+            "A &= %s - %s + %s - 0,4 + %s - %s + %s - 1,25 - %s + 2,25 \\\\"
+            "  &= (%s - %s) + \\left(-%s + %s\\right) + (%s - 0,4) + \\left(%s - %s\\right) + (-1,25 + 2,25) \\\\"
+            "  &= (%s) + 1 + %s + 0 + 1 \\\\"
             "  &= %s.\n"
             "\\end{aligned}$"
             % (dec1, frac1, mix1_dec, frac2, mix2_dec, frac3, frac3,

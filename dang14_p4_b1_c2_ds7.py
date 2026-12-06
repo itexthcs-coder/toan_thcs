@@ -105,17 +105,17 @@ def bt_dang14_p4_b1_c2_ds7(self):
         
         noidungcauhoi = ("""Tìm tất cả các số nguyên $n$ sao cho biểu thức $A = \\dfrac{%sn + %s}{%sn + 1}$ có giá trị viết được dưới dạng số thập phân hữu hạn.""" % (a, b, a))
         
-        loigiai = ("""Với $n \\in \\mathbb{Z}$, ta tách biểu thức $A$ như sau:\\\\*
+        loigiai = ("""Với $n \\in \\mathbb{Z}$, ta tách biểu thức $A$ như sau:\\\\
 $$A = \\dfrac{%sn + %s}{%sn + 1} = \\dfrac{(%sn + 1) + %s}{%sn + 1} = 1 + \\dfrac{%s}{%sn + 1}$$
-Để $A$ viết được dưới dạng số thập phân hữu hạn thì phân số $\\dfrac{%s}{%sn + 1}$ phải viết được dưới dạng số thập phân hữu hạn.\\\\*
+Để $A$ viết được dưới dạng số thập phân hữu hạn thì phân số $\\dfrac{%s}{%sn + 1}$ phải viết được dưới dạng số thập phân hữu hạn.\\\\
 Nhận xét:
 \\begin{itemize}
 \\item Với mọi số nguyên $n$, mẫu số $%sn + 1$ luôn là số lẻ nên không có ước nguyên tố là $2$.
 \\item Mặt khác, tử số $%s$ không chia hết cho $5$ nên sau khi rút gọn phân số $\\dfrac{%s}{%sn + 1}$ về tối giản, mẫu số cũng không thể có ước nguyên tố là $5$.
 \\end{itemize}
-Suy ra mẫu số sau khi rút gọn không có ước nguyên tố nào (kể cả $2$ và $5$), tức là mẫu tối giản phải bằng $1$.\\\\*
-Điều này có nghĩa là $\\dfrac{%s}{%sn + 1}$ là một số nguyên, hay $%sn + 1 \\in \\text{Ư}(%s) = \\{%s\\}$.\\\\*
-Lập bảng tìm giá trị nguyên của $n$:\\\\*
+Suy ra mẫu số sau khi rút gọn không có ước nguyên tố nào (kể cả $2$ và $5$), tức là mẫu tối giản phải bằng $1$.\\\\
+Điều này có nghĩa là $\\dfrac{%s}{%sn + 1}$ là một số nguyên, hay $%sn + 1 \\in \\text{Ư}(%s) = \\{%s\\}$.\\\\
+Lập bảng tìm giá trị nguyên của $n$:\\\\
 \\begin{center}
 \\begin{tabular}{|c|""" + "c|" * len(tat_ca_uoc) + """}
 \\hline

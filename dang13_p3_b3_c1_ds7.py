@@ -149,10 +149,10 @@ def bt_dang13_p3_b3_c1_ds7(self):
         
         dapan = '\n\\shortans[0]{$%s$}\n' % (str(x_neg))
         
-        loigiai = ('''Ta có $\\dfrac{%s}{%s} = \\left(\\dfrac{%s}{%s}\\right)^2 = \\left(-\\dfrac{%s}{%s}\\right)^2$.\\*
-Do đó ta xét hai trường hợp:\\*
-- Trường hợp 1: $x + \\dfrac{%s}{%s} = \\dfrac{%s}{%s} \\Rightarrow x = \\dfrac{%s}{%s} - \\dfrac{%s}{%s} = \\dfrac{%s}{%s}$ (không là số nguyên âm, loại).\\*
-- Trường hợp 2: $x + \\dfrac{%s}{%s} = -\\dfrac{%s}{%s} \\Rightarrow x = -\\dfrac{%s}{%s} - \\dfrac{%s}{%s} = -\\dfrac{%s}{%s} = %s$ (thỏa mãn $x$ nguyên âm).\\*
+        loigiai = ('''Ta có $\\dfrac{%s}{%s} = \\left(\\dfrac{%s}{%s}\\right)^2 = \\left(-\\dfrac{%s}{%s}\\right)^2$.\\\\
+Do đó ta xét hai trường hợp:\\\\
+- Trường hợp 1: $x + \\dfrac{%s}{%s} = \\dfrac{%s}{%s} \\Rightarrow x = \\dfrac{%s}{%s} - \\dfrac{%s}{%s} = \\dfrac{%s}{%s}$ (không là số nguyên âm, loại).\\\\
+- Trường hợp 2: $x + \\dfrac{%s}{%s} = -\\dfrac{%s}{%s} \\Rightarrow x = -\\dfrac{%s}{%s} - \\dfrac{%s}{%s} = -\\dfrac{%s}{%s} = %s$ (thỏa mãn $x$ nguyên âm).\\\\
 Vậy $x = %s$.'''
                    % (tu_b2, mau2, tu_b, mau, tu_b, mau,
                       tu_a, mau, tu_b, mau, tu_b, mau, tu_a, mau, x_pos_num, mau,

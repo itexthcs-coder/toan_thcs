@@ -100,13 +100,13 @@ def bt_dang13_p4_b1_c2_ds7(self):
         
         noidungcauhoi = ("""Biết rằng phân số $\\dfrac{\\overline{ab}}{99}$ (với $\\overline{ab}$ là số tự nhiên có hai chữ số, $a \\neq b$) khi viết dưới dạng số thập phân vô hạn tuần hoàn có dạng $0,(xy)$ và thỏa mãn $x + y = %s$, $x - y = %s$. Tìm phân số tối giản của $\\dfrac{\\overline{ab}}{99}$.""" % (tong, hieu))
         
-        loigiai = ("""Vì $x + y = %s$ và $x - y = %s$ nên ta tìm được:\\\\*
-$x = (%s + %s) : 2 = %s$;\\\\*
-$y = (%s - %s) : 2 = %s$.\\\\*
-Do đó, số thập phân vô hạn tuần hoàn đã cho là $0,(%s%s)$.\\\\*
-Đổi số thập phân $0,(%s%s)$ ra phân số, ta được:\\\\*
+        loigiai = ("""Vì $x + y = %s$ và $x - y = %s$ nên ta tìm được:\\\\
+$x = (%s + %s) : 2 = %s$;\\\\
+$y = (%s - %s) : 2 = %s$.\\\\
+Do đó, số thập phân vô hạn tuần hoàn đã cho là $0,(%s%s)$.\\\\
+Đổi số thập phân $0,(%s%s)$ ra phân số, ta được:\\\\
 $$0,(%s%s) = %s%s \\cdot 0,(01) = %s%s \\cdot \\dfrac{1}{99} = \\dfrac{%s%s}{99}$$
-Suy ra $\\overline{ab} = %s%s$.\\\\*
+Suy ra $\\overline{ab} = %s%s$.\\\\
 Rút gọn phân số $\\dfrac{%s}{99}$ về phân số tối giản, ta được: $\\dfrac{%s}{99} = %s$.""" % (
             tong, hieu, tong, hieu, x_val, tong, hieu, y_val,
             x_val, y_val, x_val, y_val,

@@ -134,16 +134,16 @@ def bt_dang15_p4_b3_c1_ds7(self):
         n = 4 * k
         tong4 = a + a**2 + a**3 + a**4
         
-        noidungcauhoi = ("""Tìm chữ số tận cùng của tổng:\\*
+        noidungcauhoi = ("""Tìm chữ số tận cùng của tổng:\\\\
 $$Q = %s^1 + %s^2 + %s^3 + \\dots + %s^{%s}$$""" % (
             a, a, a, a, n
         ))
         
-        loigiai = ("""Tổng $Q$ có tất cả $%s$ số hạng. Vì $%s$ chia hết cho $4$ ($%s = 4 \\cdot %s$) nên ta chia $Q$ thành $%s$ nhóm, mỗi nhóm gồm $4$ số hạng liên tiếp:\\*
-$Q = (%s^1 + %s^2 + %s^3 + %s^4) + (%s^5 + %s^6 + %s^7 + %s^8) + \\dots + (%s^{%s} + %s^{%s} + %s^{%s} + %s^{%s})$\\*
-$= (%s + %s + %s + %s) + %s^4(%s + %s + %s + %s) + \\dots + %s^{%s}(%s + %s + %s + %s)$\\*
-$= %s \\cdot (1 + %s^4 + \\dots + %s^{%s})$.\\*
-Vì $%s$ chia hết cho $10$ (có chữ số tận cùng là $0$) nên tích $%s \\cdot (1 + %s^4 + \\dots + %s^{%s})$ cũng chia hết cho $10$.\\*
+        loigiai = ("""Tổng $Q$ có tất cả $%s$ số hạng. Vì $%s$ chia hết cho $4$ ($%s = 4 \\cdot %s$) nên ta chia $Q$ thành $%s$ nhóm, mỗi nhóm gồm $4$ số hạng liên tiếp:\\\\
+$Q = (%s^1 + %s^2 + %s^3 + %s^4) + (%s^5 + %s^6 + %s^7 + %s^8) + \\dots + (%s^{%s} + %s^{%s} + %s^{%s} + %s^{%s})$\\\\
+$= (%s + %s + %s + %s) + %s^4(%s + %s + %s + %s) + \\dots + %s^{%s}(%s + %s + %s + %s)$\\\\
+$= %s \\cdot (1 + %s^4 + \\dots + %s^{%s})$.\\\\
+Vì $%s$ chia hết cho $10$ (có chữ số tận cùng là $0$) nên tích $%s \\cdot (1 + %s^4 + \\dots + %s^{%s})$ cũng chia hết cho $10$.\\\\
 Vậy tổng $Q$ có chữ số tận cùng là $0$.""" % (
             n, n, n, k, k,
             a, a, a, a, a, a, a, a, a, n - 3, a, n - 2, a, n - 1, a, n,

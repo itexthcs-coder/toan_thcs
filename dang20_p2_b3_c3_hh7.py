@@ -169,7 +169,7 @@ def bt_dang20_p2_b3_c3_hh7(self):
     ) % g_tu
 
     noidungcauhoi = (
-        'Một người thợ lắp đặt hai đường ống dẫn nước chính chạy dọc theo tường nhà sao cho cả hai đường ống đều song song với mặt đất nằm ngang. Để nối hai đường ống này, người thợ dùng một đoạn ống nối chéo $AB$ tạo với đường ống phía trên một góc tù bằng $%s^\\circ$ (như hình vẽ). Ngoài ra, người thợ đóng một thanh nẹp thẳng đứng vuông góc với mặt đất để cố định cả hai đường ống. Xét tính đúng sai của các khẳng định sau:\\*\n%s'
+        'Một người thợ lắp đặt hai đường ống dẫn nước chính chạy dọc theo tường nhà sao cho cả hai đường ống đều song song với mặt đất nằm ngang. Để nối hai đường ống này, người thợ dùng một đoạn ống nối chéo $AB$ tạo với đường ống phía trên một góc tù bằng $%s^\\circ$ (như hình vẽ). Ngoài ra, người thợ đóng một thanh nẹp thẳng đứng vuông góc với mặt đất để cố định cả hai đường ống. Xét tính đúng sai của các khẳng định sau:\\\\\n%s'
         % (g_tu, tikz)
     )
 

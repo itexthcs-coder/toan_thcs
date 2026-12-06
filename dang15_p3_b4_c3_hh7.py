@@ -176,11 +176,11 @@ def bt_dang15_p3_b4_c3_hh7(self):
         )
 
         loigiai = (
-            "Từ giả thiết $a + b = %s$ và $a - b = %s$, ta cộng vế theo vế hai đẳng thức trên được:\\\\*"
-            "$2a = %s + (%s) = %s \\Rightarrow a = %s$.\\\\*"
-            "Thay $a = %s$ vào $a + b = %s$, ta được $b = %s - %s = %s$.\\\\*"
-            "Khi đó giá trị của biểu thức $P$ là:\\\\*"
-            "$P = %s \\cdot %s - %s \\cdot %s = %s - %s = %s$.\\\\*"
+            "Từ giả thiết $a + b = %s$ và $a - b = %s$, ta cộng vế theo vế hai đẳng thức trên được:\\\\"
+            "$2a = %s + (%s) = %s \\Rightarrow a = %s$.\\\\"
+            "Thay $a = %s$ vào $a + b = %s$, ta được $b = %s - %s = %s$.\\\\"
+            "Khi đó giá trị của biểu thức $P$ là:\\\\"
+            "$P = %s \\cdot %s - %s \\cdot %s = %s - %s = %s$.\\\\"
             "Vậy giá trị biểu thức $P$ bằng $%s$."
             % (tong, hieu, tong, hieu, tong + hieu, a_val, a_val, tong, tong, a_val, b_val, m, a_val, n, b_val, m * a_val, n * b_val, p_val, kq_str)
         )

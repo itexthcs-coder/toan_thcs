@@ -187,9 +187,9 @@ def bt_dang18_p1_b3_c2_ds7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Để làm tròn một số với độ chính xác $0,05$, ta làm tròn số đó đến hàng phần mười.\\\\*
-Ta có $%s = %s,%s%s%s%s%s\\ldots$.\\\\*
-Chữ số sau hàng phần mười là $%s > 5$ nên ta cộng thêm $1$ vào chữ số hàng phần mười và bỏ đi các chữ số thập phân phía sau.\\\\*
+        loigiai = ('''Để làm tròn một số với độ chính xác $0,05$, ta làm tròn số đó đến hàng phần mười.\\\\
+Ta có $%s = %s,%s%s%s%s%s\\ldots$.\\\\
+Chữ số sau hàng phần mười là $%s > 5$ nên ta cộng thêm $1$ vào chữ số hàng phần mười và bỏ đi các chữ số thập phân phía sau.\\\\
 Vậy kết quả làm tròn là $%s$.''' % (so_goc_str, nguyen, d1, d2, d3, d2, d3, d2, kq_dung))
 
     # Xuất câu trắc nghiệm

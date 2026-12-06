@@ -138,19 +138,19 @@ def bt_dang9_p4_b3_c1_ds7(self):
         x1 = Rational(Rational(p, q) + b, a)
         x2 = Rational(Rational(-p, q) + b, a)
         
-        noidungcauhoi = ("""Tìm số hữu tỉ $x$, biết:\\*
+        noidungcauhoi = ("""Tìm số hữu tỉ $x$, biết:\\\\
 $$(%sx - %s)^{%s} = \\dfrac{%s}{%s}$$""" % (
             a, b, m, pm, qm
         ))
         
-        loigiai = ("""Ta có: $\\dfrac{%s}{%s} = \\left(\\dfrac{%s}{%s}\\right)^{%s} = \\left(-\\dfrac{%s}{%s}\\right)^{%s}$ (vì số mũ $%s$ chẵn).\\*
-Do đó, từ $(%sx - %s)^{%s} = \\dfrac{%s}{%s}$, ta chia làm hai trường hợp:\\*
-- \textbf{Trường hợp 1:} $%sx - %s = \\dfrac{%s}{%s}$\\*
-$%sx = \\dfrac{%s}{%s} + %s = %s$\\*
-$x = %s$.\\*
-- \textbf{Trường hợp 2:} $%sx - %s = -\\dfrac{%s}{%s}$\\*
-$%sx = -\\dfrac{%s}{%s} + %s = %s$\\*
-$x = %s$.\\*
+        loigiai = ("""Ta có: $\\dfrac{%s}{%s} = \\left(\\dfrac{%s}{%s}\\right)^{%s} = \\left(-\\dfrac{%s}{%s}\\right)^{%s}$ (vì số mũ $%s$ chẵn).\\\\
+Do đó, từ $(%sx - %s)^{%s} = \\dfrac{%s}{%s}$, ta chia làm hai trường hợp:\\\\
+- \textbf{Trường hợp 1:} $%sx - %s = \\dfrac{%s}{%s}$\\\\
+$%sx = \\dfrac{%s}{%s} + %s = %s$\\\\
+$x = %s$.\\\\
+- \textbf{Trường hợp 2:} $%sx - %s = -\\dfrac{%s}{%s}$\\\\
+$%sx = -\\dfrac{%s}{%s} + %s = %s$\\\\
+$x = %s$.\\\\
 Vậy $x \\in \\left\\{%s; %s\\right\\}$.""" % (
             pm, qm, p, q, m, p, q, m, m,
             a, b, m, pm, qm,

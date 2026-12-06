@@ -142,10 +142,10 @@ def bt_dang2_p4_b3_c1_ds7(self):
             nguyen, tu_du, q2, n_exp, str_dec, n_exp
         ))
         
-        loigiai = ("""Trước hết, ta đổi hỗn số và số thập phân về dạng phân số tối giản:\\*
-$%s\\dfrac{%s}{%s} = \\dfrac{%s}{%s} = \\left(\\dfrac{%s}{%s}\\right)^2$ và $%s = \\dfrac{%s}{%s}$.\\*
-Thay vào biểu thức $B$, ta được:\\*
-$B = \\left[\\left(\\dfrac{%s}{%s}\\right)^2\\right]^{%s} : \\left(\\dfrac{%s}{%s}\\right)^{%s} = \\left(\\dfrac{%s}{%s}\\right)^{%s} : \\left(\\dfrac{%s}{%s}\\right)^{%s} = \\left(\\dfrac{%s}{%s}\\right)^{%s - %s} = \\left(\\dfrac{%s}{%s}\\right)^{%s}$.\\*
+        loigiai = ("""Trước hết, ta đổi hỗn số và số thập phân về dạng phân số tối giản:\\\\
+$%s\\dfrac{%s}{%s} = \\dfrac{%s}{%s} = \\left(\\dfrac{%s}{%s}\\right)^2$ và $%s = \\dfrac{%s}{%s}$.\\\\
+Thay vào biểu thức $B$, ta được:\\\\
+$B = \\left[\\left(\\dfrac{%s}{%s}\\right)^2\\right]^{%s} : \\left(\\dfrac{%s}{%s}\\right)^{%s} = \\left(\\dfrac{%s}{%s}\\right)^{%s} : \\left(\\dfrac{%s}{%s}\\right)^{%s} = \\left(\\dfrac{%s}{%s}\\right)^{%s - %s} = \\left(\\dfrac{%s}{%s}\\right)^{%s}$.\\\\
 Vậy $B = \\left(\\dfrac{%s}{%s}\\right)^{%s}$.""" % (
             nguyen, tu_du, q2, p2, q2, p, q, str_dec, p, q,
             p, q, n_exp, p, q, n_exp,

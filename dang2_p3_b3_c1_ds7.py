@@ -145,12 +145,12 @@ def bt_dang2_p3_b3_c1_ds7(self):
         
         dapan = '\n\\shortans[0]{$%s$}\n' % (str(n_ans))
         
-        loigiai = ('''Ta có $\\dfrac{%s}{%s} = \\dfrac{%s^{%s}}{%s^{%s}} = \\left(\\dfrac{%s}{%s}\\right)^{%s}$.\\*
-Khi đó đẳng thức trở thành:\\*
-$\\left(\\dfrac{%s}{%s}\\right)^{%sn - %s} = \\left(\\dfrac{%s}{%s}\\right)^{%s}$\\*
-Suy ra $%sn - %s = %s$\\*
-$%sn = %s + %s$\\*
-$%sn = %s$\\*
+        loigiai = ('''Ta có $\\dfrac{%s}{%s} = \\dfrac{%s^{%s}}{%s^{%s}} = \\left(\\dfrac{%s}{%s}\\right)^{%s}$.\\\\
+Khi đó đẳng thức trở thành:\\\\
+$\\left(\\dfrac{%s}{%s}\\right)^{%sn - %s} = \\left(\\dfrac{%s}{%s}\\right)^{%s}$\\\\
+Suy ra $%sn - %s = %s$\\\\
+$%sn = %s + %s$\\\\
+$%sn = %s$\\\\
 $n = %s$.'''
                    % (tu_k, mau_k, tu, k, mau, k, tu, mau, k,
                       tu, mau, a, b, tu, mau, k,

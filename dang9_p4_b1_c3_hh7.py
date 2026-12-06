@@ -125,16 +125,16 @@ def bt_dang9_p4_b1_c3_hh7(self):
 \\end{tikzpicture}
 \\end{center}""" % ten_dinh
 
-        noidungcauhoi = ("""Cho hai đường thẳng $AB$ và $CD$ cắt nhau tại $%s$. Gọi $%sx$ là tia phân giác của góc $\\widehat{A%sC}$, và $%sy$ là tia đối của tia $%sx$. Chứng minh rằng tia $%sy$ là tia phân giác của góc $\\widehat{B%sD}$.\\*
+        noidungcauhoi = ("""Cho hai đường thẳng $AB$ và $CD$ cắt nhau tại $%s$. Gọi $%sx$ là tia phân giác của góc $\\widehat{A%sC}$, và $%sy$ là tia đối của tia $%sx$. Chứng minh rằng tia $%sy$ là tia phân giác của góc $\\widehat{B%sD}$.\\\\
 %s""" % (ten_dinh, ten_dinh, ten_dinh, ten_dinh, ten_dinh, ten_dinh, ten_dinh, hinh_ve))
 
-        loigiai = ("""Vì hai đường thẳng $AB$ và $CD$ cắt nhau tại $%s$ và $%sy$ là tia đối của tia $%sx$ nên:\\*
-- Hai góc $\\widehat{B%sy}$ và $\\widehat{A%sx}$ là hai góc đối đỉnh, suy ra $\\widehat{B%sy} = \\widehat{A%sx}$. (1)\\*
-- Hai góc $\\widehat{D%sy}$ và $\\widehat{C%sx}$ là hai góc đối đỉnh, suy ra $\\widehat{D%sy} = \\widehat{C%sx}$. (2)\\*
-Mặt khác, vì $%sx$ là tia phân giác của góc $\\widehat{A%sC}$ nên:\\*
-$\\widehat{A%sx} = \\widehat{C%sx}$. (3)\\*
-Từ (1), (2) và (3) suy ra $\\widehat{B%sy} = \\widehat{D%sy}$.\\*
-Hơn nữa, vì $%sx$ nằm giữa hai tia $%sA, %sC$ nên tia đối $%sy$ cũng nằm giữa hai tia đối $%sB$ và $%sD$.\\*
+        loigiai = ("""Vì hai đường thẳng $AB$ và $CD$ cắt nhau tại $%s$ và $%sy$ là tia đối của tia $%sx$ nên:\\\\
+- Hai góc $\\widehat{B%sy}$ và $\\widehat{A%sx}$ là hai góc đối đỉnh, suy ra $\\widehat{B%sy} = \\widehat{A%sx}$. (1)\\\\
+- Hai góc $\\widehat{D%sy}$ và $\\widehat{C%sx}$ là hai góc đối đỉnh, suy ra $\\widehat{D%sy} = \\widehat{C%sx}$. (2)\\\\
+Mặt khác, vì $%sx$ là tia phân giác của góc $\\widehat{A%sC}$ nên:\\\\
+$\\widehat{A%sx} = \\widehat{C%sx}$. (3)\\\\
+Từ (1), (2) và (3) suy ra $\\widehat{B%sy} = \\widehat{D%sy}$.\\\\
+Hơn nữa, vì $%sx$ nằm giữa hai tia $%sA, %sC$ nên tia đối $%sy$ cũng nằm giữa hai tia đối $%sB$ và $%sD$.\\\\
 Vậy tia $%sy$ là tia phân giác của góc $\\widehat{B%sD}$.""" % (
             ten_dinh, ten_dinh, ten_dinh,
             ten_dinh, ten_dinh, ten_dinh, ten_dinh,

@@ -180,16 +180,16 @@ def bt_dang9_p3_b3_c3_hh7(self):
         noidungcauhoi = (
             'Cho hình vẽ bên dưới có hai đường thẳng phân biệt $a$ và $b$ cùng vuông góc với đường thẳng $c$. '
             'Một đường thẳng $d$ cắt $a$ tại $M$ và cắt $b$ tại $N$ tạo thành góc tù có số đo bằng $%s^\\circ$. '
-            'Tính số đo góc nhọn tạo bởi đường thẳng $d$ và đường thẳng $b$ (đơn vị: độ).\\*'
+            'Tính số đo góc nhọn tạo bởi đường thẳng $d$ và đường thẳng $b$ (đơn vị: độ).\\\\'
             '%s'
             % (g_tu_str, hinh_ve)
         )
 
         loigiai = (
-            'Vì hai đường thẳng phân biệt $a$ và $b$ cùng vuông góc với đường thẳng $c$ nên $a // b$.\\*'
-            'Đường thẳng $d$ cắt hai đường thẳng song song $a$ và $b$ lần lượt tại $M$ và $N$ nên góc tù tạo bởi $d$ và $b$ tại đỉnh $N$ bằng góc tù tạo bởi $d$ và $a$ tại đỉnh $M$ (hai góc đồng vị) và bằng $%s^\\circ$.\\*'
-            'Vì góc nhọn và góc tù cùng đỉnh $N$ tạo bởi đường thẳng $d$ và đường thẳng $b$ là hai góc kề bù nên số đo góc nhọn cần tìm là:\\*'
-            '$180^\\circ - %s^\\circ = %s^\\circ$.\\*'
+            'Vì hai đường thẳng phân biệt $a$ và $b$ cùng vuông góc với đường thẳng $c$ nên $a // b$.\\\\'
+            'Đường thẳng $d$ cắt hai đường thẳng song song $a$ và $b$ lần lượt tại $M$ và $N$ nên góc tù tạo bởi $d$ và $b$ tại đỉnh $N$ bằng góc tù tạo bởi $d$ và $a$ tại đỉnh $M$ (hai góc đồng vị) và bằng $%s^\\circ$.\\\\'
+            'Vì góc nhọn và góc tù cùng đỉnh $N$ tạo bởi đường thẳng $d$ và đường thẳng $b$ là hai góc kề bù nên số đo góc nhọn cần tìm là:\\\\'
+            '$180^\\circ - %s^\\circ = %s^\\circ$.\\\\'
             'Vậy số đo góc nhọn tạo bởi $d$ và $b$ bằng $%s^\\circ$.'
             % (g_tu_str, g_tu_str, kq_str, kq_str)
         )

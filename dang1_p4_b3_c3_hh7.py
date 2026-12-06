@@ -55,23 +55,23 @@ def bt_dang1_p4_b3_c3_hh7(self):
         )
         
         noidungcauhoi = (
-            '''Cho hai tia $Ax$ và $By$ song song với nhau và nằm cùng phía đối với đường thẳng $AB$. Lấy điểm $C$ nằm trong miền giữa hai tia $Ax$ và $By$ sao cho $\\widehat{CAx} = %s^\\circ$ và $\\widehat{CBy} = %s^\\circ$. Kẻ tia $Cz$ đi qua $C$ và song song với $Ax$ (như hình vẽ). Tính số đo $\\widehat{ACB}$.\\*
+            '''Cho hai tia $Ax$ và $By$ song song với nhau và nằm cùng phía đối với đường thẳng $AB$. Lấy điểm $C$ nằm trong miền giữa hai tia $Ax$ và $By$ sao cho $\\widehat{CAx} = %s^\\circ$ và $\\widehat{CBy} = %s^\\circ$. Kẻ tia $Cz$ đi qua $C$ và song song với $Ax$ (như hình vẽ). Tính số đo $\\widehat{ACB}$.
 %s'''
             % (goc_a, goc_b, tikz_hinh)
         )
         
         loigiai = (
-            '''Qua điểm $C$ kẻ tia $Cz // Ax$ sao cho tia $Cz$ nằm trong miền trong của $\\widehat{ACB}$.\\*
+            '''Qua điểm $C$ kẻ tia $Cz // Ax$ sao cho tia $Cz$ nằm trong miền trong của $\\widehat{ACB}$.\\\\
 '
-            'Vì $Cz // Ax$ nên $\\widehat{ACz} = \\widehat{CAx} = %s^\\circ$ (hai góc so le trong).\\*
+            'Vì $Cz // Ax$ nên $\\widehat{ACz} = \\widehat{CAx} = %s^\\circ$ (hai góc so le trong).\\\\
 '
-            'Ta có $Ax // By$ và $Cz // Ax$ nên $Cz // By$ (hai đường thẳng phân biệt cùng song song với một đường thẳng thứ ba thì chúng song song với nhau).\\*
+            'Ta có $Ax // By$ và $Cz // Ax$ nên $Cz // By$ (hai đường thẳng phân biệt cùng song song với một đường thẳng thứ ba thì chúng song song với nhau).\\\\
 '
-            'Suy ra $\\widehat{BCz} = \\widehat{CBy} = %s^\\circ$ (hai góc so le trong).\\*
+            'Suy ra $\\widehat{BCz} = \\widehat{CBy} = %s^\\circ$ (hai góc so le trong).\\\\
 '
-            'Vì tia $Cz$ nằm giữa hai tia $CA$ và $CB$ nên:\\*
+            'Vì tia $Cz$ nằm giữa hai tia $CA$ và $CB$ nên:\\\\
 '
-            '$\\widehat{ACB} = \\widehat{ACz} + \\widehat{BCz} = %s^\\circ + %s^\\circ = %s^\\circ$.\\*
+            '$\\widehat{ACB} = \\widehat{ACz} + \\widehat{BCz} = %s^\\circ + %s^\\circ = %s^\\circ$.\\\\
 '
             'Vậy $\\widehat{ACB} = %s^\\circ$.'''
             % (goc_a, goc_b, goc_a, goc_b, goc_c, goc_c)

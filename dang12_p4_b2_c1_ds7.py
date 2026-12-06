@@ -69,12 +69,12 @@ def bt_dang12_p4_b2_c1_ds7(self):
         )
         
         loigiai = (
-            "Điều kiện xác định: $n \\neq -1$.\\*\n"
-            "Ta tách phần nguyên của biểu thức $M$ như sau:\\*\n"
-            "$M = \\dfrac{%d(n + 1) - %d}{n + 1} = %d - \\dfrac{%d}{n + 1}$.\\*\n"
-            "Để $M$ nhận giá trị nguyên thì $\\dfrac{%d}{n + 1}$ phải là số nguyên, suy ra $(n + 1)$ là ước của $%d$.\\*\n"
-            "Ta có $\\text{Ư}(%d) = \\{%s\\}$.\\*\n"
-            "Lần lượt cho $n + 1$ nhận các giá trị trên, ta tìm được $n \\in \\{%s\\}$ (đều thỏa mãn $n \\neq -1$).\\*\n"
+            "Điều kiện xác định: $n \\neq -1$.\\\\\n"
+            "Ta tách phần nguyên của biểu thức $M$ như sau:\\\\\n"
+            "$M = \\dfrac{%d(n + 1) - %d}{n + 1} = %d - \\dfrac{%d}{n + 1}$.\\\\\n"
+            "Để $M$ nhận giá trị nguyên thì $\\dfrac{%d}{n + 1}$ phải là số nguyên, suy ra $(n + 1)$ là ước của $%d$.\\\\\n"
+            "Ta có $\\text{Ư}(%d) = \\{%s\\}$.\\\\\n"
+            "Lần lượt cho $n + 1$ nhận các giá trị trên, ta tìm được $n \\in \\{%s\\}$ (đều thỏa mãn $n \\neq -1$).\\\\\n"
             "Vậy $n \\in \\{%s\\}$."
             % (a, r, a, r, r, r,
                r, "; ".join(str(d) for d in divs),

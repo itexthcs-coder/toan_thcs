@@ -129,16 +129,16 @@ def bt_dang15_p4_b1_c3_hh7(self):
 \\end{tikzpicture}
 \\end{center}"""
 
-        noidungcauhoi = ("""Ba đường thẳng $xx', yy', zz'$ cùng đi qua điểm $O$. Biết $\\widehat{xOy} = %s^\\circ$ và $\\widehat{yOz} = %s^\\circ$ (tia $Oy$ nằm trong góc $\\widehat{xOz}$). Tính số đo các góc $\\widehat{x'Oz'}$ và $\\widehat{zOx'}$.\\*
+        noidungcauhoi = ("""Ba đường thẳng $xx', yy', zz'$ cùng đi qua điểm $O$. Biết $\\widehat{xOy} = %s^\\circ$ và $\\widehat{yOz} = %s^\\circ$ (tia $Oy$ nằm trong góc $\\widehat{xOz}$). Tính số đo các góc $\\widehat{x'Oz'}$ và $\\widehat{zOx'}$.\\\\
 %s""" % (xoy, yoz, hinh_ve))
 
-        loigiai = ("""Vì tia $Oy$ nằm trong góc $\\widehat{xOz}$ nên:\\*
-$\\widehat{xOz} = \\widehat{xOy} + \\widehat{yOz} = %s^\\circ + %s^\\circ = %s^\\circ$.\\*
-Vì hai đường thẳng $xx'$ và $zz'$ cắt nhau tại $O$ nên hai góc $\\widehat{x'Oz'}$ và $\\widehat{xOz}$ là hai góc đối đỉnh.\\*
-Suy ra $\\widehat{x'Oz'} = \\widehat{xOz} = %s^\\circ$.\\*
-Mặt khác, hai góc $\\widehat{zOx'}$ và $\\widehat{xOz}$ là hai góc kề bù nên:\\*
-$\\widehat{zOx'} + \\widehat{xOz} = 180^\\circ$\\*
-$\\widehat{zOx'} = 180^\\circ - %s^\\circ = %s^\\circ$.\\*
+        loigiai = ("""Vì tia $Oy$ nằm trong góc $\\widehat{xOz}$ nên:\\\\
+$\\widehat{xOz} = \\widehat{xOy} + \\widehat{yOz} = %s^\\circ + %s^\\circ = %s^\\circ$.\\\\
+Vì hai đường thẳng $xx'$ và $zz'$ cắt nhau tại $O$ nên hai góc $\\widehat{x'Oz'}$ và $\\widehat{xOz}$ là hai góc đối đỉnh.\\\\
+Suy ra $\\widehat{x'Oz'} = \\widehat{xOz} = %s^\\circ$.\\\\
+Mặt khác, hai góc $\\widehat{zOx'}$ và $\\widehat{xOz}$ là hai góc kề bù nên:\\\\
+$\\widehat{zOx'} + \\widehat{xOz} = 180^\\circ$\\\\
+$\\widehat{zOx'} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\
 Vậy $\\widehat{x'Oz'} = %s^\\circ$ và $\\widehat{zOx'} = %s^\\circ$.""" % (
             xoy, yoz, xoz, xoz, xoz, zoxp, xoz, zoxp
         ))

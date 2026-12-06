@@ -194,11 +194,11 @@ def bt_dang7_p1_b3_c2_ds7(self):
         random.shuffle(list_1)
         
         if is_neg:
-            loigiai = ('''Ta có $%s = %s < 0$ nên số $%s$ mang dấu âm.\\\\*
+            loigiai = ('''Ta có $%s = %s < 0$ nên số $%s$ mang dấu âm.\\\\
 Giá trị tuyệt đối của số âm là số đối của nó, do đó $|%s| = %s$.'''
                        % (ten_bien, so_thuc, ten_bien, ten_bien, gt_abs))
         else:
-            loigiai = ('''Ta có $%s = %s > 0$ nên số $%s$ mang dấu dương.\\\\*
+            loigiai = ('''Ta có $%s = %s > 0$ nên số $%s$ mang dấu dương.\\\\
 Giá trị tuyệt đối của số dương là chính nó, do đó $|%s| = %s$.'''
                        % (ten_bien, so_thuc, ten_bien, ten_bien, gt_abs))
 

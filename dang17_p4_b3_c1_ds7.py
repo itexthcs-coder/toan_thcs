@@ -136,7 +136,7 @@ def bt_dang17_p4_b3_c1_ds7(self):
         tong_kb_exp = gb_exp + 20
         kq_exp = tong_kb_exp - kb_exp
         
-        noidungcauhoi = ("""Trong tin học, các đơn vị đo dung lượng bộ nhớ được quy đổi theo lũy thừa của $2$ như bảng dưới đây:\\*
+        noidungcauhoi = ("""Trong tin học, các đơn vị đo dung lượng bộ nhớ được quy đổi theo lũy thừa của $2$ như bảng dưới đây:\\\\
 \\begin{center}
 \\begin{tabular}{|c|c|c|}
 \\hline
@@ -148,13 +148,13 @@ Một chiếc thẻ nhớ có dung lượng $%s\\text{ GB}$ có thể chứa đ�
             gb_val, kb_val
         ))
         
-        loigiai = ("""Ta quy đổi dung lượng của thẻ nhớ từ đơn vị $\\text{GB}$ sang đơn vị $\\text{KB}$:\\*
-$1\\text{ GB} = 2^{10}\\text{ MB} = 2^{10} \\cdot 2^{10}\\text{ KB} = 2^{20}\\text{ KB}$.\\*
-Vì $%s = 2^{%s}$ nên thẻ nhớ dung lượng $%s\\text{ GB}$ có tổng dung lượng là:\\*
-$2^{%s} \\cdot 2^{20} = 2^{%s + 20} = 2^{%s}\\text{ (KB)}$.\\*
-Dung lượng mỗi tệp tin là $%s\\text{ KB} = 2^{%s}\\text{ KB}$.\\*
-Số tệp tin văn bản tối đa mà thẻ nhớ có thể chứa được là:\\*
-$2^{%s} : 2^{%s} = 2^{%s - %s} = 2^{%s}$ (tệp tin).\\*
+        loigiai = ("""Ta quy đổi dung lượng của thẻ nhớ từ đơn vị $\\text{GB}$ sang đơn vị $\\text{KB}$:\\\\
+$1\\text{ GB} = 2^{10}\\text{ MB} = 2^{10} \\cdot 2^{10}\\text{ KB} = 2^{20}\\text{ KB}$.\\\\
+Vì $%s = 2^{%s}$ nên thẻ nhớ dung lượng $%s\\text{ GB}$ có tổng dung lượng là:\\\\
+$2^{%s} \\cdot 2^{20} = 2^{%s + 20} = 2^{%s}\\text{ (KB)}$.\\\\
+Dung lượng mỗi tệp tin là $%s\\text{ KB} = 2^{%s}\\text{ KB}$.\\\\
+Số tệp tin văn bản tối đa mà thẻ nhớ có thể chứa được là:\\\\
+$2^{%s} : 2^{%s} = 2^{%s - %s} = 2^{%s}$ (tệp tin).\\\\
 Vậy thẻ nhớ có thể chứa tối đa $2^{%s}$ tệp tin văn bản.""" % (
             gb_val, gb_exp, gb_val,
             gb_exp, gb_exp, tong_kb_exp,

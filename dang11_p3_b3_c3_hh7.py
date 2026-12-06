@@ -171,18 +171,18 @@ def bt_dang11_p3_b3_c3_hh7(self):
         noidungcauhoi = (
             'Cho tam giác $ABC$ có $\\widehat{B} = %s^\\circ$, $\\widehat{C} = %s^\\circ$. '
             'Qua đỉnh $A$, kẻ đường thẳng $xy$ duy nhất song song với cạnh $BC$ (tia $Ax$ nằm cùng phía với điểm $B$ bờ $AC$, tia $Ay$ nằm cùng phía với điểm $C$ bờ $AB$). '
-            'Tính số đo góc $\\widehat{BAC}$ (đơn vị: độ).\\*'
+            'Tính số đo góc $\\widehat{BAC}$ (đơn vị: độ).\\\\'
             '%s'
             % (gB, gC, hinh_ve)
         )
 
         loigiai = (
-            'Theo Tiên đề Euclid, qua đỉnh $A$ nằm ngoài đường thẳng $BC$ chỉ có một đường thẳng $xy$ duy nhất song song với $BC$.\\*'
-            'Vì $xy // BC$ nên $\\widehat{xAB} = \\widehat{B} = %s^\\circ$ (hai góc so le trong) và $\\widehat{yAC} = \\widehat{C} = %s^\\circ$ (hai góc so le trong).\\*'
-            'Do tia $AB$ nằm giữa hai tia $Ax$ và $Ay$ nên $\\widehat{xAB} + \\widehat{BAC} = \\widehat{xAC}$.\\*'
-            'Mặt khác $\\widehat{xAC}$ và $\\widehat{yAC}$ là hai góc kề bù nên $\\widehat{xAC} + \\widehat{yAC} = 180^\\circ$.\\*'
-            'Suy ra $\\widehat{xAB} + \\widehat{BAC} + \\widehat{yAC} = 180^\\circ$.\\*'
-            'Do đó $\\widehat{BAC} = 180^\\circ - %s^\\circ - %s^\\circ = %s^\\circ$.\\*'
+            'Theo Tiên đề Euclid, qua đỉnh $A$ nằm ngoài đường thẳng $BC$ chỉ có một đường thẳng $xy$ duy nhất song song với $BC$.\\\\'
+            'Vì $xy // BC$ nên $\\widehat{xAB} = \\widehat{B} = %s^\\circ$ (hai góc so le trong) và $\\widehat{yAC} = \\widehat{C} = %s^\\circ$ (hai góc so le trong).\\\\'
+            'Do tia $AB$ nằm giữa hai tia $Ax$ và $Ay$ nên $\\widehat{xAB} + \\widehat{BAC} = \\widehat{xAC}$.\\\\'
+            'Mặt khác $\\widehat{xAC}$ và $\\widehat{yAC}$ là hai góc kề bù nên $\\widehat{xAC} + \\widehat{yAC} = 180^\\circ$.\\\\'
+            'Suy ra $\\widehat{xAB} + \\widehat{BAC} + \\widehat{yAC} = 180^\\circ$.\\\\'
+            'Do đó $\\widehat{BAC} = 180^\\circ - %s^\\circ - %s^\\circ = %s^\\circ$.\\\\'
             'Vậy số đo góc $\\widehat{BAC}$ bằng $%s^\\circ$.'
             % (gB, gC, gB, gC, kq_str, kq_str)
         )

@@ -154,11 +154,11 @@ def bt_dang10_p3_b2_c1_ds7(self):
         )
         
         loigiai = (
-            '''Vì tỉ số của $a$ và $b$ là $\\dfrac{%s}{%s}$ nên ta đặt $a = %sk$ và $b = %sk$ ($k \\neq 0$).\\*
-            Thay vào điều kiện $a - b = %s$, ta được:\\*
-            $%sk - %sk = %s$\\*
-            $%sk = %s$\\*
-            $k = %s : \\left(%s\\right) = %s$.\\*
+            '''Vì tỉ số của $a$ và $b$ là $\\dfrac{%s}{%s}$ nên ta đặt $a = %sk$ và $b = %sk$ ($k \\neq 0$).\\\\
+            Thay vào điều kiện $a - b = %s$, ta được:\\\\
+            $%sk - %sk = %s$\\\\
+            $%sk = %s$\\\\
+            $k = %s : \\left(%s\\right) = %s$.\\\\
             Suy ra $a = %s \\cdot \\left(%s\\right) = %s$.'''
             % (m, n, m, n, str_h,
                m, n, str_h,

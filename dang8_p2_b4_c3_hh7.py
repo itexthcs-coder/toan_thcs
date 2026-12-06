@@ -174,7 +174,7 @@ def bt_dang8_p2_b4_c3_hh7(self):
         )
         noidungcauhoi = (
             'Cho hai đường thẳng song song $a$ và $b$. Đường thẳng $c$ cắt $a$ tại $A$ và cắt $b$ tại $B$. '
-            'Vẽ hai tia $Am$ và $Bn$ lần lượt là tia phân giác của một cặp góc đồng vị $\\widehat{xAc}$ và $\\widehat{yBc}$ (biết $\\widehat{xAc} = %s^\\circ$, như hình vẽ).\\*\n'
+            'Vẽ hai tia $Am$ và $Bn$ lần lượt là tia phân giác của một cặp góc đồng vị $\\widehat{xAc}$ và $\\widehat{yBc}$ (biết $\\widehat{xAc} = %s^\\circ$, như hình vẽ).\\\\\n'
             '%s' % (g, hinh_ve)
         )
 

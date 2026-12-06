@@ -194,10 +194,10 @@ def bt_dang13_p1_b3_c3_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Vì $xy // BC$ nên:\\*
-        - Hai góc $\\widehat{xAB}$ và $\\widehat{B}$ là hai góc so le trong, suy ra $\\widehat{xAB} = \\widehat{B} = %s^\\circ$.\\*
-        - Hai góc $\\widehat{yAC}$ và $\\widehat{C}$ là hai góc so le trong, suy ra $\\widehat{yAC} = \\widehat{C} = %s^\\circ$.\\*
-        Do đó tổng số đo hai góc là:\\*
+        loigiai = ('''Vì $xy // BC$ nên:\\\\
+        - Hai góc $\\widehat{xAB}$ và $\\widehat{B}$ là hai góc so le trong, suy ra $\\widehat{xAB} = \\widehat{B} = %s^\\circ$.\\\\
+        - Hai góc $\\widehat{yAC}$ và $\\widehat{C}$ là hai góc so le trong, suy ra $\\widehat{yAC} = \\widehat{C} = %s^\\circ$.\\\\
+        Do đó tổng số đo hai góc là:\\\\
         $$\\widehat{xAB} + \\widehat{yAC} = %s^\\circ + %s^\\circ = %s^\\circ.$$''' % (gocB, gocC, gocB, gocC, tong))
 
     # Xuất câu trắc nghiệm

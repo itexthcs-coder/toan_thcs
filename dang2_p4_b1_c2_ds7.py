@@ -105,7 +105,7 @@ def bt_dang2_p4_b1_c2_ds7(self):
         f_100y = int_100y + f_ck2
         f_y = f_100y / 100
         
-        noidungcauhoi = ("""Bằng cách nhân với lũy thừa thích hợp của $10$ để đưa về số thập phân vô hạn tuần hoàn đơn, hãy biểu diễn các số sau dưới dạng phân số tối giản:\\\\*
+        noidungcauhoi = ("""Bằng cách nhân với lũy thừa thích hợp của $10$ để đưa về số thập phân vô hạn tuần hoàn đơn, hãy biểu diễn các số sau dưới dạng phân số tối giản:\\\\
 \\begin{center}
 \\begin{tabular}{|c|c|}
 \\hline
@@ -115,11 +115,11 @@ $x = %s$ & $y = %s$ \\\\
 \\end{center}""" % (str_x, str_y))
         
         loigiai = ("""\\begin{enumEX}[a)]{1}
-\\item Đặt $x = %s$. Nhân cả hai vế với $10$, ta được:\\\\*
-$10x = %s,(%s) = %s + %s \\cdot 0,(01) = %s + %s = %s$.\\\\*
+\\item Đặt $x = %s$. Nhân cả hai vế với $10$, ta được:\\\\
+$10x = %s,(%s) = %s + %s \\cdot 0,(01) = %s + %s = %s$.\\\\
 Suy ra $x = %s : 10 = %s$.
-\\item Đặt $y = %s$. Nhân cả hai vế với $100$, ta được:\\\\*
-$100y = %s,(%s) = %s + %s \\cdot 0,(1) = %s + %s = %s$.\\\\*
+\\item Đặt $y = %s$. Nhân cả hai vế với $100$, ta được:\\\\
+$100y = %s,(%s) = %s + %s \\cdot 0,(1) = %s + %s = %s$.\\\\
 Suy ra $y = %s : 100 = %s$.
 \\end{enumEX}""" % (
             str_x, d1, ck1, d1, ck1, d1, latex(f_ck1), latex(f_10x),

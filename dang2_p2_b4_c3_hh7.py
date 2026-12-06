@@ -156,7 +156,7 @@ def bt_dang2_p2_b4_c3_hh7(self):
             '\\end{center}'
         )
         noidungcauhoi = (
-            'Khi bàn luận về việc chứng minh định lí "Nếu một đường thẳng cắt hai đường thẳng song song thì hai góc trong cùng phía bù nhau" với bảng tóm tắt dưới đây:\\*\n'
+            'Khi bàn luận về việc chứng minh định lí "Nếu một đường thẳng cắt hai đường thẳng song song thì hai góc trong cùng phía bù nhau" với bảng tóm tắt dưới đây:'
             '%s\n'
             'Xét tính đúng sai của các nhận định sau:' % (bang_tom_tat)
         )

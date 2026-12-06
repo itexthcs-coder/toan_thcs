@@ -143,10 +143,10 @@ def bt_dang6_p3_b2_c1_ds7(self):
         )
         
         loigiai = (
-            '''Ta có:\\*
-            $F = \\left(1 - \\dfrac{1}{2}\\right) \\cdot \\left(1 - \\dfrac{1}{3}\\right) \\cdot \\left(1 - \\dfrac{1}{4}\\right) \\cdots \\left(1 - \\dfrac{1}{%s}\\right)$\\*
-            $F = \\dfrac{1}{2} \\cdot \\dfrac{2}{3} \\cdot \\dfrac{3}{4} \\cdots \\dfrac{%s}{%s}$\\*
-            Rút gọn các thừa số chung ở tử và mẫu, ta được:\\*
+            '''Ta có:\\\\
+            $F = \\left(1 - \\dfrac{1}{2}\\right) \\cdot \\left(1 - \\dfrac{1}{3}\\right) \\cdot \\left(1 - \\dfrac{1}{4}\\right) \\cdots \\left(1 - \\dfrac{1}{%s}\\right)$\\\\
+            $F = \\dfrac{1}{2} \\cdot \\dfrac{2}{3} \\cdot \\dfrac{3}{4} \\cdots \\dfrac{%s}{%s}$\\\\
+            Rút gọn các thừa số chung ở tử và mẫu, ta được:\\\\
             $F = \\dfrac{1}{%s} = %s$.'''
             % (n_end, n_end - 1, n_end, n_end, kq_str)
         )

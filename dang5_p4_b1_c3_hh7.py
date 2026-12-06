@@ -128,19 +128,19 @@ def bt_dang5_p4_b1_c3_hh7(self):
 \\end{tikzpicture}
 \\end{center}"""
 
-        noidungcauhoi = ("""Hai đường thẳng $aa'$ và $bb'$ cắt nhau tại điểm $I$. Biết $\\widehat{aIb} = (%sx + %s)^\\circ$ và $\\widehat{a'Ib'} = (%sx - %s)^\\circ$. Tìm giá trị của $x$ và tính số đo các góc tạo thành bởi hai đường thẳng cắt nhau đó.\\*
+        noidungcauhoi = ("""Hai đường thẳng $aa'$ và $bb'$ cắt nhau tại điểm $I$. Biết $\\widehat{aIb} = (%sx + %s)^\\circ$ và $\\widehat{a'Ib'} = (%sx - %s)^\\circ$. Tìm giá trị của $x$ và tính số đo các góc tạo thành bởi hai đường thẳng cắt nhau đó.
 %s""" % (a1, b1, a2, b2, hinh_ve))
 
-        loigiai = ("""Vì hai đường thẳng $aa'$ và $bb'$ cắt nhau tại $I$ nên $\\widehat{aIb}$ và $\\widehat{a'Ib'}$ là hai góc đối đỉnh.\\*
-Do đó $\\widehat{aIb} = \\widehat{a'Ib'}$, suy ra:\\*
-$%sx + %s = %sx - %s$\\*
-$%sx - %sx = %s + %s$\\*
-$2x = %s$\\*
-$x = %s$.\\*
-Khi đó, ta có: $\\widehat{aIb} = \\widehat{a'Ib'} = %s \\cdot %s + %s = %s^\\circ$.\\*
-Vì $\\widehat{aIb}$ và $\\widehat{aIb'}$ là hai góc kề bù nên:\\*
-$\\widehat{aIb'} = 180^\\circ - \\widehat{aIb} = 180^\\circ - %s^\\circ = %s^\\circ$.\\*
-Suy ra $\\widehat{a'Ib} = \\widehat{aIb'} = %s^\\circ$ (hai góc đối đỉnh).\\*
+        loigiai = ("""Vì hai đường thẳng $aa'$ và $bb'$ cắt nhau tại $I$ nên $\\widehat{aIb}$ và $\\widehat{a'Ib'}$ là hai góc đối đỉnh.\\\\
+Do đó $\\widehat{aIb} = \\widehat{a'Ib'}$, suy ra:\\\\
+$%sx + %s = %sx - %s$\\\\
+$%sx - %sx = %s + %s$\\\\
+$2x = %s$\\\\
+$x = %s$.\\\\
+Khi đó, ta có: $\\widehat{aIb} = \\widehat{a'Ib'} = %s \\cdot %s + %s = %s^\\circ$.\\\\
+Vì $\\widehat{aIb}$ và $\\widehat{aIb'}$ là hai góc kề bù nên:\\\\
+$\\widehat{aIb'} = 180^\\circ - \\widehat{aIb} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\
+Suy ra $\\widehat{a'Ib} = \\widehat{aIb'} = %s^\\circ$ (hai góc đối đỉnh).\\\\
 Vậy $x = %s$ và bốn góc tạo thành có số đo lần lượt là $%s^\\circ, %s^\\circ, %s^\\circ, %s^\\circ$.""" % (
             a1, b1, a2, b2, a2, a1, b1, b2, b1 + b2, x_val,
             a1, x_val, b1, goc_nhon, goc_nhon, goc_tu, goc_tu,

@@ -174,9 +174,9 @@ def bt_dang17_p3_b4_c3_hh7(self):
         )
         loigiai = (
             "Vì thanh giằng ngang $MN$ đặt song song với mặt sàn $AB$ ($MN // AB$) nên góc nhọn tạo bởi thanh giằng ngang $MN$ với chân thang $SA$ "
-            "(tức là góc $\\widehat{SMN}$) và góc tạo bởi chân thang $SA$ với mặt sàn (góc $\\widehat{SAB}$) là hai góc đồng vị.\\\\*"
-            "Theo định lí một đường thẳng cắt hai đường thẳng song song thì hai góc đồng vị bằng nhau, ta có:\\\\*"
-            "$\\widehat{SMN} = \\widehat{SAB} = %s^\\circ$.\\\\*"
+            "(tức là góc $\\widehat{SMN}$) và góc tạo bởi chân thang $SA$ với mặt sàn (góc $\\widehat{SAB}$) là hai góc đồng vị.\\\\"
+            "Theo định lí một đường thẳng cắt hai đường thẳng song song thì hai góc đồng vị bằng nhau, ta có:\\\\"
+            "$\\widehat{SMN} = \\widehat{SAB} = %s^\\circ$.\\\\"
             "Tương tự, góc nhọn tạo bởi thanh giằng ngang $MN$ và chân thang $SB$ cũng bằng $%s^\\circ$."
             % (g_san, kq_str)
         )
@@ -210,9 +210,9 @@ def bt_dang17_p3_b4_c3_hh7(self):
             % (g_san, hinh_ve)
         )
         loigiai = (
-            "Vì thanh giằng ngang $MN$ song song với mặt sàn $AB$ ($MN // AB$) nên $\\widehat{AMN}$ và $\\widehat{MAB}$ là hai góc trong cùng phía.\\\\*"
-            "Theo định lí tính chất của hai đường thẳng song song, hai góc trong cùng phía bù nhau nên:\\\\*"
-            "$\\widehat{AMN} + \\widehat{MAB} = 180^\\circ \\Rightarrow \\widehat{AMN} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\*"
+            "Vì thanh giằng ngang $MN$ song song với mặt sàn $AB$ ($MN // AB$) nên $\\widehat{AMN}$ và $\\widehat{MAB}$ là hai góc trong cùng phía.\\\\"
+            "Theo định lí tính chất của hai đường thẳng song song, hai góc trong cùng phía bù nhau nên:\\\\"
+            "$\\widehat{AMN} + \\widehat{MAB} = 180^\\circ \\Rightarrow \\widehat{AMN} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\"
             "Vậy số đo góc tù $\\widehat{AMN}$ bằng $%s^\\circ$."
             % (g_san, g_tu, kq_str)
         )

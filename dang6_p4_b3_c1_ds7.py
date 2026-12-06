@@ -131,16 +131,16 @@ def bt_dang6_p4_b3_c1_ds7(self):
     if dang == '1':
         nam = random.choice([2025, 2026, 2027, 2028])
         
-        noidungcauhoi = ("""Tính giá trị của biểu thức:\\*
+        noidungcauhoi = ("""Tính giá trị của biểu thức:\\\\
 $$F = \\left(1\\dfrac{2}{3} - 0,75\\right)^2 : \\left(-\\dfrac{11}{6}\\right)^2 + \\left(-\\dfrac{%s}{%s}\\right)^0$$""" % (
             nam, nam + 1
         ))
         
-        loigiai = ("""Ta đổi hỗn số và số thập phân sang phân số, đồng thời áp dụng quy ước $x^0 = 1$ ($x \\neq 0$):\\*
-$F = \\left(\\dfrac{5}{3} - \\dfrac{3}{4}\\right)^2 : \\left(-\\dfrac{11}{6}\\right)^2 + 1$\\*
-$= \\left(\\dfrac{20}{12} - \\dfrac{9}{12}\\right)^2 : \\left(-\\dfrac{11}{6}\\right)^2 + 1$\\*
-$= \\left(\\dfrac{11}{12}\\right)^2 : \\left(-\\dfrac{11}{6}\\right)^2 + 1 = \\left[\\dfrac{11}{12} : \\left(-\\dfrac{11}{6}\\right)\\right]^2 + 1$\\*
-$= \\left(-\\dfrac{1}{2}\\right)^2 + 1 = \\dfrac{1}{4} + 1 = \\dfrac{5}{4}$.\\*
+        loigiai = ("""Ta đổi hỗn số và số thập phân sang phân số, đồng thời áp dụng quy ước $x^0 = 1$ ($x \\neq 0$):\\\\
+$F = \\left(\\dfrac{5}{3} - \\dfrac{3}{4}\\right)^2 : \\left(-\\dfrac{11}{6}\\right)^2 + 1$\\\\
+$= \\left(\\dfrac{20}{12} - \\dfrac{9}{12}\\right)^2 : \\left(-\\dfrac{11}{6}\\right)^2 + 1$\\\\
+$= \\left(\\dfrac{11}{12}\\right)^2 : \\left(-\\dfrac{11}{6}\\right)^2 + 1 = \\left[\\dfrac{11}{12} : \\left(-\\dfrac{11}{6}\\right)\\right]^2 + 1$\\\\
+$= \\left(-\\dfrac{1}{2}\\right)^2 + 1 = \\dfrac{1}{4} + 1 = \\dfrac{5}{4}$.\\\\
 Vậy $F = \\dfrac{5}{4}$.""" )
         
     content = ('\\begin{minipage}{\\textwidth} \n' +

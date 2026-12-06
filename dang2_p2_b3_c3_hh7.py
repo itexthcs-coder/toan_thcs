@@ -167,7 +167,7 @@ def bt_dang2_p2_b3_c3_hh7(self):
     ) % (I, M, a, b, c, I, I, M, M)
 
     noidungcauhoi = (
-        'Cho ba đường thẳng phân biệt $%s, %s, %s$ thỏa mãn $%s // %s$ và đường thẳng $%s$ cắt đường thẳng $%s$ tại điểm $%s$. Gọi $%s$ là một điểm bất kỳ thuộc đường thẳng $%s$ (như hình vẽ). Xét tính đúng sai của các khẳng định sau:\\*\n%s'
+        'Cho ba đường thẳng phân biệt $%s, %s, %s$ thỏa mãn $%s // %s$ và đường thẳng $%s$ cắt đường thẳng $%s$ tại điểm $%s$. Gọi $%s$ là một điểm bất kỳ thuộc đường thẳng $%s$ (như hình vẽ). Xét tính đúng sai của các khẳng định sau:%s'
         % (a, b, c, a, b, c, a, I, M, b, tikz)
     )
 

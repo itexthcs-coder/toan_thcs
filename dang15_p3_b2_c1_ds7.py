@@ -171,17 +171,17 @@ def bt_dang15_p3_b2_c1_ds7(self):
         )
         
         noidungcauhoi = (
-            '''Trên trục số, điểm $A$ biểu diễn số hữu tỉ $%s$ và điểm $B$ biểu diễn số hữu tỉ $%s$ (như hình vẽ). Điểm $M$ nằm trên đoạn thẳng $AB$ sao cho khoảng cách từ $M$ đến $A$ gấp đôi khoảng cách từ $M$ đến $B$. Điểm $M$ biểu diễn số hữu tỉ nào?\\*
+            '''Trên trục số, điểm $A$ biểu diễn số hữu tỉ $%s$ và điểm $B$ biểu diễn số hữu tỉ $%s$ (như hình vẽ). Điểm $M$ nằm trên đoạn thẳng $AB$ sao cho khoảng cách từ $M$ đến $A$ gấp đôi khoảng cách từ $M$ đến $B$. Điểm $M$ biểu diễn số hữu tỉ nào?\\\\
             %s'''
             % (str_a, str_b_hon, tikz_code)
         )
         
         loigiai = (
-            '''Đổi hỗn số $%s = %s$.\\*
-            Độ dài đoạn thẳng $AB$ trên trục số là:\\*
-            $AB = %s - \\left(%s\\right) = %s$.\\*
-            Vì điểm $M$ nằm trên đoạn thẳng $AB$ và $MA = 2MB$ nên đoạn thẳng $AB$ được chia thành $3$ phần bằng nhau, trong đó $MB$ chiếm $1$ phần:\\*
-            $MB = \\dfrac{1}{3} \\cdot %s = %s$.\\*
+            '''Đổi hỗn số $%s = %s$.\\\\
+            Độ dài đoạn thẳng $AB$ trên trục số là:\\\\
+            $AB = %s - \\left(%s\\right) = %s$.\\\\
+            Vì điểm $M$ nằm trên đoạn thẳng $AB$ và $MA = 2MB$ nên đoạn thẳng $AB$ được chia thành $3$ phần bằng nhau, trong đó $MB$ chiếm $1$ phần:\\\\
+            $MB = \\dfrac{1}{3} \\cdot %s = %s$.\\\\
             Vậy điểm $M$ biểu diễn số hữu tỉ là: $%s - %s = %s$.'''
             % (str_b_hon, str_b_dec, str_b_dec, str_a, int(ab_len),
                int(ab_len), int(mb_len), str_b_dec, int(mb_len), kq_str)

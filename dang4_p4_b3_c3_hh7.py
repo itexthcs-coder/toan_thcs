@@ -61,29 +61,29 @@ def bt_dang4_p4_b3_c3_hh7(self):
         )
         
         noidungcauhoi = (
-            '''Hai đường thẳng $mn$ và $pq$ song song với nhau bị cắt bởi đường thẳng $xy$ lần lượt tại $I$ và $K$. Biết $\\widehat{nIK} = %s^\\circ$. Tia phân giác của $\\widehat{nIK}$ và tia phân giác của $\\widehat{qKI}$ cắt nhau tại $O$. Tính số đo $\\widehat{IOK}$.\\*
+            '''Hai đường thẳng $mn$ và $pq$ song song với nhau bị cắt bởi đường thẳng $xy$ lần lượt tại $I$ và $K$. Biết $\\widehat{nIK} = %s^\\circ$. Tia phân giác của $\\widehat{nIK}$ và tia phân giác của $\\widehat{qKI}$ cắt nhau tại $O$. Tính số đo $\\widehat{IOK}$.\\\\
 %s'''
             % (goc_nik, tikz_hinh)
         )
         
         loigiai = (
-            '''Vì $mn // pq$ nên $\\widehat{mIK} = \\widehat{qKI}$ (hai góc so le trong).\\*
+            '''Vì $mn // pq$ nên $\\widehat{mIK} = \\widehat{qKI}$ (hai góc so le trong).\\\\
 '
-            'Mà $\\widehat{mIK} + \\widehat{nIK} = 180^\\circ$ (hai góc kề bù), suy ra:\\*
+            'Mà $\\widehat{mIK} + \\widehat{nIK} = 180^\\circ$ (hai góc kề bù), suy ra:\\\\
 '
-            '$\\widehat{qKI} = 180^\\circ - \\widehat{nIK} = 180^\\circ - %s^\\circ = %s^\\circ$.\\*
+            '$\\widehat{qKI} = 180^\\circ - \\widehat{nIK} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\
 '
-            'Vì $IO$ là tia phân giác của $\\widehat{nIK}$ nên:\\*
+            'Vì $IO$ là tia phân giác của $\\widehat{nIK}$ nên:\\\\
 '
-            '$\\widehat{OIK} = \\dfrac{1}{2} \\widehat{nIK} = \\dfrac{1}{2} \\cdot %s^\\circ = %s^\\circ$.\\*
+            '$\\widehat{OIK} = \\dfrac{1}{2} \\widehat{nIK} = \\dfrac{1}{2} \\cdot %s^\\circ = %s^\\circ$.\\\\
 '
-            'Vì $KO$ là tia phân giác của $\\widehat{qKI}$ nên:\\*
+            'Vì $KO$ là tia phân giác của $\\widehat{qKI}$ nên:\\\\
 '
-            '$\\widehat{OKI} = \\dfrac{1}{2} \\widehat{qKI} = \\dfrac{1}{2} \\cdot %s^\\circ = %s^\\circ$.\\*
+            '$\\widehat{OKI} = \\dfrac{1}{2} \\widehat{qKI} = \\dfrac{1}{2} \\cdot %s^\\circ = %s^\\circ$.\\\\
 '
-            'Xét $\\triangle IOK$, tổng ba góc trong một tam giác bằng $180^\\circ$, do đó:\\*
+            'Xét $\\triangle IOK$, tổng ba góc trong một tam giác bằng $180^\\circ$, do đó:\\\\
 '
-            '$\\widehat{IOK} = 180^\\circ - (\\widehat{OIK} + \\widehat{OKI}) = 180^\\circ - (%s^\\circ + %s^\\circ) = 90^\\circ$.\\*
+            '$\\widehat{IOK} = 180^\\circ - (\\widehat{OIK} + \\widehat{OKI}) = 180^\\circ - (%s^\\circ + %s^\\circ) = 90^\\circ$.\\\\
 '
             'Vậy $\\widehat{IOK} = 90^\\circ$.'''
             % (goc_nik, goc_qki, goc_nik, nua_nik, goc_qki, nua_qki, nua_nik, nua_qki)

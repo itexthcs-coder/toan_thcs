@@ -169,7 +169,7 @@ def bt_dang7_p2_b4_c3_hh7(self):
         )
         noidungcauhoi = (
             'Xét định lí: "Nếu hai góc kề bù có số đo góc này gấp $%s$ lần số đo góc kia thì góc lớn hơn bằng $%s^\\circ$". '
-            'Cho $\\widehat{AOB}$ và $\\widehat{BOC}$ là hai góc kề bù với $\\widehat{AOB} = %s\\widehat{BOC}$ (như hình vẽ).\\*\n'
+            'Cho $\\widehat{AOB}$ và $\\widehat{BOC}$ là hai góc kề bù với $\\widehat{AOB} = %s\\widehat{BOC}$ (như hình vẽ).\\\\\n'
             '%s' % (k, aob, k, hinh_ve)
         )
 
@@ -212,7 +212,7 @@ def bt_dang7_p2_b4_c3_hh7(self):
         vdc_da_1_s = 'Nếu vẽ tia phân giác $OD$ của $\\widehat{AOB}$ thì $OD \\perp OC$'
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
         loigiai_vdc_1 = (
-            'Vì $OD$ là tia phân giác của $\\widehat{AOB}$ nên $\\widehat{DOB} = \\dfrac{\\widehat{AOB}}{2} = \\dfrac{%s^\\circ}{2}$.\\* '
+            'Vì $OD$ là tia phân giác của $\\widehat{AOB}$ nên $\\widehat{DOB} = \\dfrac{\\widehat{AOB}}{2} = \\dfrac{%s^\\circ}{2}$.\\\\ '
             'Do tia $OB$ nằm giữa hai tia $OD$ và $OC$ nên $\\widehat{DOC} = \\widehat{DOB} + \\widehat{BOC} = %s^\\circ \\neq 90^\\circ$.' % (aob, str_doc)
         )
         list_vdc_2 = [loigiai_vdc_1]

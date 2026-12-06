@@ -178,10 +178,10 @@ def bt_dang9_p3_b4_c3_hh7(self):
         )
 
         loigiai = (
-            "Vì $a // b$ nên theo định lí tính chất của hai đường thẳng song song, hai góc đồng vị bằng nhau: $\\widehat{A_1} = \\widehat{B_1}$.\\\\*"
-            "Vì $\\widehat{B_1}$ và $\\widehat{B_2}$ là hai góc kề bù nên $\\widehat{B_1} + \\widehat{B_2} = 180^\\circ \\Rightarrow \\widehat{B_2} = 180^\\circ - \\widehat{B_1}$.\\\\*"
-            "Thay $\\widehat{A_1} = \\widehat{B_1}$ và $\\widehat{B_2} = 180^\\circ - \\widehat{B_1}$ vào hệ thức đã cho, ta được:\\\\*"
-            "$%s\\widehat{B_1} - %s(180^\\circ - \\widehat{B_1}) = %s^\\circ \\Rightarrow (%s + %s)\\widehat{B_1} = %s^\\circ + %s^\\circ \\Rightarrow %s\\widehat{B_1} = %s^\\circ \\Rightarrow \\widehat{B_1} = %s^\\circ$.\\\\*"
+            "Vì $a // b$ nên theo định lí tính chất của hai đường thẳng song song, hai góc đồng vị bằng nhau: $\\widehat{A_1} = \\widehat{B_1}$.\\\\"
+            "Vì $\\widehat{B_1}$ và $\\widehat{B_2}$ là hai góc kề bù nên $\\widehat{B_1} + \\widehat{B_2} = 180^\\circ \\Rightarrow \\widehat{B_2} = 180^\\circ - \\widehat{B_1}$.\\\\"
+            "Thay $\\widehat{A_1} = \\widehat{B_1}$ và $\\widehat{B_2} = 180^\\circ - \\widehat{B_1}$ vào hệ thức đã cho, ta được:\\\\"
+            "$%s\\widehat{B_1} - %s(180^\\circ - \\widehat{B_1}) = %s^\\circ \\Rightarrow (%s + %s)\\widehat{B_1} = %s^\\circ + %s^\\circ \\Rightarrow %s\\widehat{B_1} = %s^\\circ \\Rightarrow \\widehat{B_1} = %s^\\circ$.\\\\"
             "Vậy số đo góc $\\widehat{B_1}$ bằng $%s^\\circ$."
             % (p, q, k, p, q, k, q * 180, p + q, k + q * 180, b1, kq_str)
         )

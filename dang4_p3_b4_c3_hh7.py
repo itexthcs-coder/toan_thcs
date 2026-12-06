@@ -179,12 +179,12 @@ def bt_dang4_p3_b4_c3_hh7(self):
         )
 
         loigiai = (
-            "Qua điểm $M$, kẻ tia $Mz$ nằm trong góc $\\widehat{AMB}$ và song song với tia $Ax$.\\\\*"
-            "Vì $Ax // By$ và $Mz // Ax$ nên $Mz // By$.\\\\*"
-            "Ta có $Mz // Ax$ nên hai góc so le trong bằng nhau: $\\widehat{AMz} = \\widehat{xAM} = %s^\\circ$.\\\\*"
-            "Ta có $Mz // By$ nên hai góc so le trong bằng nhau: $\\widehat{BMz} = \\widehat{yBM} = %s^\\circ$.\\\\*"
-            "Vì tia $Mz$ nằm giữa hai tia $MA$ và $MB$ nên:\\\\*"
-            "$\\widehat{AMB} = \\widehat{AMz} + \\widehat{BMz} = %s^\\circ + %s^\\circ = %s^\\circ$.\\\\*"
+            "Qua điểm $M$, kẻ tia $Mz$ nằm trong góc $\\widehat{AMB}$ và song song với tia $Ax$.\\\\"
+            "Vì $Ax // By$ và $Mz // Ax$ nên $Mz // By$.\\\\"
+            "Ta có $Mz // Ax$ nên hai góc so le trong bằng nhau: $\\widehat{AMz} = \\widehat{xAM} = %s^\\circ$.\\\\"
+            "Ta có $Mz // By$ nên hai góc so le trong bằng nhau: $\\widehat{BMz} = \\widehat{yBM} = %s^\\circ$.\\\\"
+            "Vì tia $Mz$ nằm giữa hai tia $MA$ và $MB$ nên:\\\\"
+            "$\\widehat{AMB} = \\widehat{AMz} + \\widehat{BMz} = %s^\\circ + %s^\\circ = %s^\\circ$.\\\\"
             "Vậy số đo góc $\\widehat{AMB}$ bằng $%s^\\circ$."
             % (g1, g2, g1, g2, amb, kq_str)
         )

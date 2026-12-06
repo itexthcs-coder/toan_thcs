@@ -166,9 +166,9 @@ def bt_dang20_p3_b1_c2_ds7(self):
         )
         
         loigiai = (
-            'Để kết quả làm tròn có độ chính xác là $5000$, ta thực hiện làm tròn số đến hàng chục nghìn.\\* '
-            'Làm tròn số $%s$ đến hàng chục nghìn ta được: $%s \\approx %s$ (lượt).\\* '
-            'Đổi sang đơn vị nghìn lượt: $%s\\text{ lượt} = %s\\text{ nghìn lượt}$.\\* '
+            'Để kết quả làm tròn có độ chính xác là $5000$, ta thực hiện làm tròn số đến hàng chục nghìn.\\\\ '
+            'Làm tròn số $%s$ đến hàng chục nghìn ta được: $%s \\approx %s$ (lượt).\\\\ '
+            'Đổi sang đơn vị nghìn lượt: $%s\\text{ lượt} = %s\\text{ nghìn lượt}$.\\\\ '
             'Vậy trên áp phích ghi số lượt khách là $%s$ nghìn lượt.'
             % (tong_str, tong_str, rounded_str, rounded_str, kq_str, kq_str)
         )

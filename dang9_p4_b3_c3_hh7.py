@@ -58,27 +58,27 @@ def bt_dang9_p4_b3_c3_hh7(self):
         )
         
         noidungcauhoi = (
-            '''Đường thẳng $tt\'$ cắt hai đường thẳng song song $uu\'$ và $vv\'$ lần lượt tại hai điểm $G$ và $H$. Biết hiệu số đo giữa góc tù $\\widehat{u\'GH}$ và góc nhọn $\\widehat{GHv\'}$ là $%s^\\circ$. Tìm số đo của mỗi góc $\\widehat{u\'GH}$ và $\\widehat{GHv\'}$.\\*
+            '''Đường thẳng $tt\'$ cắt hai đường thẳng song song $uu\'$ và $vv\'$ lần lượt tại hai điểm $G$ và $H$. Biết hiệu số đo giữa góc tù $\\widehat{u\'GH}$ và góc nhọn $\\widehat{GHv\'}$ là $%s^\\circ$. Tìm số đo của mỗi góc $\\widehat{u\'GH}$ và $\\widehat{GHv\'}$.\\\\
 %s'''
             % (hieu, tikz_hinh)
         )
         
         loigiai = (
-            '''Vì $uu\' // vv\'$ nên $\\widehat{uGH} = \\widehat{GHv\'}$ (hai góc so le trong).\\*
+            '''Vì $uu\' // vv\'$ nên $\\widehat{uGH} = \\widehat{GHv\'}$ (hai góc so le trong).\\\\
 '
-            'Ta có $\\widehat{uGH} + \\widehat{u\'GH} = 180^\\circ$ (hai góc kề bù), suy ra:\\*
+            'Ta có $\\widehat{uGH} + \\widehat{u\'GH} = 180^\\circ$ (hai góc kề bù), suy ra:\\\\
 '
-            '$\\widehat{u\'GH} + \\widehat{GHv\'} = 180^\\circ$ (1).\\*
+            '$\\widehat{u\'GH} + \\widehat{GHv\'} = 180^\\circ$ (1).\\\\
 '
-            'Theo giả thiết, hiệu số đo hai góc là $%s^\\circ$ nên:\\*
+            'Theo giả thiết, hiệu số đo hai góc là $%s^\\circ$ nên:\\\\
 '
-            '$\\widehat{u\'GH} - \\widehat{GHv\'} = %s^\\circ$ (2).\\*
+            '$\\widehat{u\'GH} - \\widehat{GHv\'} = %s^\\circ$ (2).\\\\
 '
-            'Cộng vế theo vế của (1) và (2) ta được:\\*
+            'Cộng vế theo vế của (1) và (2) ta được:\\\\
 '
-            '$2 \\cdot \\widehat{u\'GH} = 180^\\circ + %s^\\circ = %s^\\circ \\Rightarrow \\widehat{u\'GH} = %s^\\circ$.\\*
+            '$2 \\cdot \\widehat{u\'GH} = 180^\\circ + %s^\\circ = %s^\\circ \\Rightarrow \\widehat{u\'GH} = %s^\\circ$.\\\\
 '
-            'Suy ra $\\widehat{GHv\'} = 180^\\circ - %s^\\circ = %s^\\circ$.\\*
+            'Suy ra $\\widehat{GHv\'} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\
 '
             'Vậy $\\widehat{u\'GH} = %s^\\circ$ và $\\widehat{GHv\'} = %s^\\circ$.'''
             % (hieu, hieu, hieu, 180 + hieu, goc_lon, goc_lon, goc_nho, goc_lon, goc_nho)

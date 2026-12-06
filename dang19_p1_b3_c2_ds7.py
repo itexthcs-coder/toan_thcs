@@ -202,9 +202,9 @@ def bt_dang19_p1_b3_c2_ds7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Ta có:\\\\*
-- $|a| = |%s| = %s$ và $|b| = |%s| = %s$, suy ra $|a| \\cdot |b| = %s \\cdot %s = %s$.\\\\*
-- $a + b = %s + %s = %s$, suy ra $|a + b| = |%s| = %s$.\\\\*
+        loigiai = ('''Ta có:\\\\
+- $|a| = |%s| = %s$ và $|b| = |%s| = %s$, suy ra $|a| \\cdot |b| = %s \\cdot %s = %s$.\\\\
+- $a + b = %s + %s = %s$, suy ra $|a + b| = |%s| = %s$.\\\\
 Vậy $|a| \\cdot |b| - |a + b| = %s - %s = %s$.'''
                    % (str_a, str_a_abs, str_b, str_b_abs, str_a_abs, str_b_abs, str_tich,
                       str_a, str_b, str_tong_in, str_tong_in, str_tong_abs,

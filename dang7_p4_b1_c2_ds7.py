@@ -99,11 +99,11 @@ def bt_dang7_p4_b1_c2_ds7(self):
         
         noidungcauhoi = ("""Cho phân số $P = \\dfrac{%sn + %s}{60}$ với $n \\in \\mathbb{N}$ và $1 \\le n \\le %s$. Tìm tất cả các giá trị của $n$ để phân số $P$ viết được dưới dạng số thập phân hữu hạn.""" % (a, b, max_n))
         
-        loigiai = ("""Ta phân tích mẫu số $60$ ra thừa số nguyên tố: $60 = 2^2 \\cdot 3 \\cdot 5$.\\\\*
-Để phân số $P = \\dfrac{%sn + %s}{60}$ viết được dưới dạng số thập phân hữu hạn thì khi rút gọn về phân số tối giản, mẫu số của $P$ không được có ước nguyên tố khác $2$ và $5$.\\\\*
-Điều này xảy ra khi và chỉ khi tử số chia hết cho $3$, tức là $(%sn + %s) \\vdots 3$.\\\\*
-Vì $%s \\vdots 3$ nên để $(%sn + %s) \\vdots 3$ thì $%sn \\vdots 3$.\\\\*
-Mà $\\text{ƯCLN}(%s, 3) = 1$ nên suy ra $n \\vdots 3$.\\\\*
+        loigiai = ("""Ta phân tích mẫu số $60$ ra thừa số nguyên tố: $60 = 2^2 \\cdot 3 \\cdot 5$.\\\\
+Để phân số $P = \\dfrac{%sn + %s}{60}$ viết được dưới dạng số thập phân hữu hạn thì khi rút gọn về phân số tối giản, mẫu số của $P$ không được có ước nguyên tố khác $2$ và $5$.\\\\
+Điều này xảy ra khi và chỉ khi tử số chia hết cho $3$, tức là $(%sn + %s) \\vdots 3$.\\\\
+Vì $%s \\vdots 3$ nên để $(%sn + %s) \\vdots 3$ thì $%sn \\vdots 3$.\\\\
+Mà $\\text{ƯCLN}(%s, 3) = 1$ nên suy ra $n \\vdots 3$.\\\\
 Kết hợp với điều kiện $n \\in \\mathbb{N}$ và $1 \\le n \\le %s$, ta tìm được các giá trị thỏa mãn là: $n \\in \\{%s\\}$.""" % (
             a, b, a, b, b, a, b, a, a, max_n, nghiem_str
         ))

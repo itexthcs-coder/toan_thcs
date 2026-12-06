@@ -127,15 +127,15 @@ def bt_dang16_p4_b1_c3_hh7(self):
 \\end{tikzpicture}
 \\end{center}"""
 
-        noidungcauhoi = ("""Trong vật lý, khi một tia sáng $SI$ chiếu tới gương phẳng $AB$ đặt nằm ngang tại điểm $I$ và phản xạ theo tia $IR$, pháp tuyến $IN$ vuông góc với mặt gương đóng vai trò là tia phân giác của góc $\\widehat{SIR}$. Biết tia sáng tới $SI$ hợp với mặt phẳng gương một góc $\\widehat{AIS} = %s^\\circ$. Hãy tính góc tạo bởi tia tới $SI$ và tia phản xạ $IR$.\\*
+        noidungcauhoi = ("""Trong vật lý, khi một tia sáng $SI$ chiếu tới gương phẳng $AB$ đặt nằm ngang tại điểm $I$ và phản xạ theo tia $IR$, pháp tuyến $IN$ vuông góc với mặt gương đóng vai trò là tia phân giác của góc $\\widehat{SIR}$. Biết tia sáng tới $SI$ hợp với mặt phẳng gương một góc $\\widehat{AIS} = %s^\\circ$. Hãy tính góc tạo bởi tia tới $SI$ và tia phản xạ $IR$.\\\\
 %s""" % (g_guong, hinh_ve))
 
-        loigiai = ("""Vì pháp tuyến $IN$ vuông góc với mặt gương $AB$ tại $I$ nên $\\widehat{AIN} = 90^\\circ$.\\*
-Vì tia $IS$ nằm trong góc $\\widehat{AIN}$ nên:\\*
-$\\widehat{AIS} + \\widehat{SIN} = \\widehat{AIN}$\\*
-$\\widehat{SIN} = 90^\\circ - \\widehat{AIS} = 90^\\circ - %s^\\circ = %s^\\circ$.\\*
-Vì pháp tuyến $IN$ là tia phân giác của góc $\\widehat{SIR}$ nên:\\*
-$\\widehat{SIR} = 2\\widehat{SIN} = 2 \\cdot %s^\\circ = %s^\\circ$.\\*
+        loigiai = ("""Vì pháp tuyến $IN$ vuông góc với mặt gương $AB$ tại $I$ nên $\\widehat{AIN} = 90^\\circ$.\\\\
+Vì tia $IS$ nằm trong góc $\\widehat{AIN}$ nên:\\\\
+$\\widehat{AIS} + \\widehat{SIN} = \\widehat{AIN}$\\\\
+$\\widehat{SIN} = 90^\\circ - \\widehat{AIS} = 90^\\circ - %s^\\circ = %s^\\circ$.\\\\
+Vì pháp tuyến $IN$ là tia phân giác của góc $\\widehat{SIR}$ nên:\\\\
+$\\widehat{SIR} = 2\\widehat{SIN} = 2 \\cdot %s^\\circ = %s^\\circ$.\\\\
 Vậy góc tạo bởi tia tới $SI$ và tia phản xạ $IR$ bằng $%s^\\circ$.""" % (
             g_guong, sin_ang, sin_ang, sir_ang, sir_ang
         ))

@@ -173,14 +173,14 @@ def bt_dang17_p3_b3_c3_hh7(self):
         noidungcauhoi = (
             'Hai đại lộ thẳng $A$ và $B$ chạy song song với nhau trong một khu đô thị. '
             'Một tuyến đường sắt thẳng cắt ngang qua đại lộ $A$ tại ngã tư $M$ tạo thành góc nhọn bằng $%s^\\circ$ và cắt đại lộ $B$ tại ngã tư $N$ (như hình vẽ). '
-            'Tính số đo góc nhọn tạo bởi tuyến đường sắt và đại lộ $B$ tại ngã tư $N$ (đơn vị: độ).\\*'
+            'Tính số đo góc nhọn tạo bởi tuyến đường sắt và đại lộ $B$ tại ngã tư $N$ (đơn vị: độ).\\\\'
             '%s'
             % (g_nhon, hinh_ve)
         )
 
         loigiai = (
-            'Coi hai đại lộ $A, B$ là hai đường thẳng song song và tuyến đường sắt là đường thẳng cắt hai đường thẳng đó lần lượt tại $M$ và $N$.\\*'
-            'Vì đại lộ $A$ song song với đại lộ $B$ nên góc nhọn tạo bởi tuyến đường sắt và đại lộ $B$ tại $N$ bằng góc nhọn tạo bởi tuyến đường sắt và đại lộ $A$ tại $M$ (hai góc đồng vị hoặc so le trong).\\*'
+            'Coi hai đại lộ $A, B$ là hai đường thẳng song song và tuyến đường sắt là đường thẳng cắt hai đường thẳng đó lần lượt tại $M$ và $N$.\\\\'
+            'Vì đại lộ $A$ song song với đại lộ $B$ nên góc nhọn tạo bởi tuyến đường sắt và đại lộ $B$ tại $N$ bằng góc nhọn tạo bởi tuyến đường sắt và đại lộ $A$ tại $M$ (hai góc đồng vị hoặc so le trong).\\\\'
             'Do đó số đo góc nhọn tại ngã tư $N$ bằng $%s^\\circ$.'
             % kq_str
         )

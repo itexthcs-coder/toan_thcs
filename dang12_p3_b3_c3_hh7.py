@@ -179,19 +179,19 @@ def bt_dang12_p3_b3_c3_hh7(self):
         noidungcauhoi = (
             'Cho hai đường thẳng $xx\x27 // yy\x27$. Đường gấp khúc $AMNB$ nối điểm $A \\in xx\x27$ và $B \\in yy\x27$ như hình vẽ, '
             'biết $\\widehat{xAM} = %s^\\circ$, $\\widehat{AMN} = %s^\\circ$ và $\\widehat{MNB} = %s^\\circ$. '
-            'Tính số đo góc nhọn $\\widehat{y\x27BN}$ (đơn vị: độ).\\*'
+            'Tính số đo góc nhọn $\\widehat{y\x27BN}$ (đơn vị: độ).\\\\'
             '%s'
             % (gA, gM, gN, hinh_ve)
         )
 
         loigiai = (
-            'Qua $M$ kẻ tia $Mz // Ax$ (nằm trong góc $\\widehat{AMN}$) và qua $N$ kẻ tia $Nt // By\x27$ (nằm trong góc $\\widehat{MNB}$).\\*'
-            'Vì $Mz // xx\x27$ nên $\\widehat{zMA} = \\widehat{xAM} = %s^\\circ$ (hai góc so le trong).\\*'
-            'Suy ra $\\widehat{zMN} = \\widehat{AMN} - \\widehat{zMA} = %s^\\circ - %s^\\circ = %s^\\circ$.\\*'
-            'Vì $Mz // xx\x27$, $Nt // yy\x27$ và $xx\x27 // yy\x27$ nên $Mz // Nt$.\\*'
-            'Do đó $\\widehat{tNM} = \\widehat{zMN} = %s^\\circ$ (hai góc so le trong).\\*'
-            'Suy ra $\\widehat{tNB} = \\widehat{MNB} - \\widehat{tNM} = %s^\\circ - %s^\\circ = %s^\\circ$.\\*'
-            'Vì $Nt // yy\x27$ nên $\\widehat{y\x27BN} = \\widehat{tNB} = %s^\\circ$ (hai góc so le trong).\\*'
+            'Qua $M$ kẻ tia $Mz // Ax$ (nằm trong góc $\\widehat{AMN}$) và qua $N$ kẻ tia $Nt // By\x27$ (nằm trong góc $\\widehat{MNB}$).\\\\'
+            'Vì $Mz // xx\x27$ nên $\\widehat{zMA} = \\widehat{xAM} = %s^\\circ$ (hai góc so le trong).\\\\'
+            'Suy ra $\\widehat{zMN} = \\widehat{AMN} - \\widehat{zMA} = %s^\\circ - %s^\\circ = %s^\\circ$.\\\\'
+            'Vì $Mz // xx\x27$, $Nt // yy\x27$ và $xx\x27 // yy\x27$ nên $Mz // Nt$.\\\\'
+            'Do đó $\\widehat{tNM} = \\widehat{zMN} = %s^\\circ$ (hai góc so le trong).\\\\'
+            'Suy ra $\\widehat{tNB} = \\widehat{MNB} - \\widehat{tNM} = %s^\\circ - %s^\\circ = %s^\\circ$.\\\\'
+            'Vì $Nt // yy\x27$ nên $\\widehat{y\x27BN} = \\widehat{tNB} = %s^\\circ$ (hai góc so le trong).\\\\'
             'Vậy số đo góc $\\widehat{y\x27BN}$ bằng $%s^\\circ$.'
             % (gA, gM, gA, gM_phu, gM_phu, gN, gM_phu, kq_str, kq_str, kq_str)
         )

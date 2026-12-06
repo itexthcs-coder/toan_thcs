@@ -172,11 +172,11 @@ def bt_dang7_p3_b2_c1_ds7(self):
         
         dau_chuyen = "-" if c_val > 0 else "+"
         loigiai = (
-            '''Đổi các phân số sang số thập phân: $%s = %s$ và $%s = %s$.\\*
-            Ta có:\\*
-            $%sx %s %s = %s$\\*
-            $%sx = %s %s %s$\\*
-            $%sx = %s$\\*
+            '''Đổi các phân số sang số thập phân: $%s = %s$ và $%s = %s$.\\\\
+            Ta có:\\\\
+            $%sx %s %s = %s$\\\\
+            $%sx = %s %s %s$\\\\
+            $%sx = %s$\\\\
             $x = %s : %s = %s$.'''
             % (str_a, str_dec_a, str_d, str_dec_d,
                str_dec_a, dau_c, str_abs_c, str_dec_d,

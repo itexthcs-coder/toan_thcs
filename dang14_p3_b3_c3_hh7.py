@@ -171,15 +171,15 @@ def bt_dang14_p3_b3_c3_hh7(self):
             'Cho đường thẳng $d$ và $%s$ điểm phân biệt $A_1, A_2, \\dots, A_{%s}$ cùng nằm ngoài đường thẳng $d$, '
             'biết rằng không có hai điểm nào cùng nằm trên một đường thẳng song song với $d$. '
             'Qua mỗi điểm đã cho, ta vẽ tất cả các đường thẳng song song với đường thẳng $d$. '
-            'Hỏi có tất cả bao nhiêu đường thẳng được vẽ?\\*'
+            'Hỏi có tất cả bao nhiêu đường thẳng được vẽ?\\\\'
             '%s'
             % (n_diem, n_diem, hinh_ve)
         )
 
         loigiai = (
-            'Theo Tiên đề Euclid: Qua một điểm ở ngoài một đường thẳng, chỉ có một đường thẳng song song với đường thẳng đó.\\*'
-            'Vì mỗi điểm trong $%s$ điểm đã cho đều nằm ngoài đường thẳng $d$ nên qua mỗi điểm ta chỉ vẽ được duy nhất $1$ đường thẳng song song với $d$.\\*'
-            'Mặt khác, theo giả thiết không có hai điểm nào cùng nằm trên một đường thẳng song song với $d$ nên $%s$ đường thẳng vẽ được qua $%s$ điểm này là phân biệt nhau.\\*'
+            'Theo Tiên đề Euclid: Qua một điểm ở ngoài một đường thẳng, chỉ có một đường thẳng song song với đường thẳng đó.\\\\'
+            'Vì mỗi điểm trong $%s$ điểm đã cho đều nằm ngoài đường thẳng $d$ nên qua mỗi điểm ta chỉ vẽ được duy nhất $1$ đường thẳng song song với $d$.\\\\'
+            'Mặt khác, theo giả thiết không có hai điểm nào cùng nằm trên một đường thẳng song song với $d$ nên $%s$ đường thẳng vẽ được qua $%s$ điểm này là phân biệt nhau.\\\\'
             'Vậy có tất cả $%s$ đường thẳng được vẽ.'
             % (n_diem, n_diem, n_diem, kq_str)
         )

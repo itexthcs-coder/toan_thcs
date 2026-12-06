@@ -70,17 +70,17 @@ def bt_dang3_p4_b2_c1_ds7(self):
         ans = frac(a, 1) - step4
         
         noidungcauhoi = (
-            "Tính giá trị của biểu thức phân số tầng sau:\\*\n"
+            "Tính giá trị của biểu thức phân số tầng sau:\\\\"
             "$C = %d - \\dfrac{%d}{%d + \\dfrac{1}{%d - \\dfrac{%d}{%d}}}$"
             % (a, b, c, d, p, q)
         )
         
         loigiai = (
-            "Thực hiện tính giá trị biểu thức theo thứ tự từ dưới lên trên:\\*\n"
-            "- Ta có: $%d - \\dfrac{%d}{%d} = %s$.\\*\n"
-            "- Suy ra: $\\dfrac{1}{%d - \\dfrac{%d}{%d}} = 1 : %s = %s$.\\*\n"
-            "- Tiếp theo: $%d + %s = %s$.\\*\n"
-            "- Do đó: $\\dfrac{%d}{%s} = %d : %s = %s$.\\*\n"
+            "Thực hiện tính giá trị biểu thức theo thứ tự từ dưới lên trên:\\\\"
+            "- Ta có: $%d - \\dfrac{%d}{%d} = %s$.\\\\"
+            "- Suy ra: $\\dfrac{1}{%d - \\dfrac{%d}{%d}} = 1 : %s = %s$.\\\\"
+            "- Tiếp theo: $%d + %s = %s$.\\\\"
+            "- Do đó: $\\dfrac{%d}{%s} = %d : %s = %s$.\\\\"
             "Vậy $C = %d - %s = %s$."
             % (d, p, q, fmt_frac(step1),
                d, p, q, fmt_frac(step1), fmt_frac(step2),

@@ -170,9 +170,9 @@ def bt_dang11_p3_b1_c2_ds7(self):
         )
         
         loigiai = (
-            'Thực hiện phép chia $%s$ cho $%s$, ta được:\\* '
-            '$\\dfrac{%s}{%s} = 0,%s%s\\dots = 0,(%s)$.\\* '
-            'Số thập phân vô hạn tuần hoàn này có chu kì là $%s$.\\* '
+            'Thực hiện phép chia $%s$ cho $%s$, ta được:\\\\ '
+            '$\\dfrac{%s}{%s} = 0,%s%s\\dots = 0,(%s)$.\\\\ '
+            'Số thập phân vô hạn tuần hoàn này có chu kì là $%s$.\\\\ '
             'Vậy chu kì của số đó có $%s$ chữ số.'
             % (tu, mau, tu, mau, ck_str, ck_str, ck_str, ck_str, kq_str)
         )

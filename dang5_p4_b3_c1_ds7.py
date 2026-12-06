@@ -133,15 +133,15 @@ def bt_dang5_p4_b3_c1_ds7(self):
         m = random.choice([8, 9, 10, 11])
         kq_tu = 4 * a - 1
         
-        noidungcauhoi = ("""Thực hiện phép tính hợp lý:\\*
+        noidungcauhoi = ("""Thực hiện phép tính hợp lý:\\\\
 $$E = \\dfrac{%s^{%s} + %s^{%s}}{%s^{%s} + %s^{%s}} - \\left(0,25 - \\dfrac{3}{4}\\right)^2$$""" % (
             a, m + 2, a, m, a, m + 1, a, m - 1
         ))
         
-        loigiai = ("""Ta đặt nhân tử chung ở tử thức và mẫu thức của phân số thứ nhất:\\*
-$E = \\dfrac{%s^{%s} \\cdot (%s^2 + 1)}{%s^{%s} \\cdot (%s^2 + 1)} - \\left(\\dfrac{1}{4} - \\dfrac{3}{4}\\right)^2$\\*
-$= \\dfrac{%s^{%s}}{%s^{%s}} - \\left(-\\dfrac{1}{2}\\right)^2 = %s^{%s - %s} - \\dfrac{1}{4}$\\*
-$= %s - \\dfrac{1}{4} = \\dfrac{%s}{4}$.\\*
+        loigiai = ("""Ta đặt nhân tử chung ở tử thức và mẫu thức của phân số thứ nhất:\\\\
+$E = \\dfrac{%s^{%s} \\cdot (%s^2 + 1)}{%s^{%s} \\cdot (%s^2 + 1)} - \\left(\\dfrac{1}{4} - \\dfrac{3}{4}\\right)^2$\\\\
+$= \\dfrac{%s^{%s}}{%s^{%s}} - \\left(-\\dfrac{1}{2}\\right)^2 = %s^{%s - %s} - \\dfrac{1}{4}$\\\\
+$= %s - \\dfrac{1}{4} = \\dfrac{%s}{4}$.\\\\
 Vậy $E = \\dfrac{%s}{4}$.""" % (
             a, m, a, a, m - 1, a,
             a, m, a, m - 1, a, m, m - 1,

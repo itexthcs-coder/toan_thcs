@@ -142,7 +142,7 @@ def bt_dang19_p4_b3_c1_ds7(self):
         str_ty_so = str(ty_so_v).replace('.', ',')
         str_v2_m3 = str(v2_m3).replace('.', ',')
         
-        noidungcauhoi = ("""Một kỹ sư thiết kế hai bể chứa nước dạng hình lập phương không nắp bằng inox (minh họa như hình vẽ). Bể thứ nhất có độ dài cạnh là $%s\\text{ m}$; bể thứ hai có độ dài cạnh gấp $%s$ lần độ dài cạnh của bể thứ nhất. Hỏi thể tích của bể thứ hai gấp bao nhiêu lần thể tích của bể thứ nhất? Tính cụ thể thể tích nước tối đa (tính theo lít, biết $1\\text{ m}^3 = 1\\,000\\text{ lít}$) mà bể thứ hai có thể chứa được.\\*
+        noidungcauhoi = ("""Một kỹ sư thiết kế hai bể chứa nước dạng hình lập phương không nắp bằng inox (minh họa như hình vẽ). Bể thứ nhất có độ dài cạnh là $%s\\text{ m}$; bể thứ hai có độ dài cạnh gấp $%s$ lần độ dài cạnh của bể thứ nhất. Hỏi thể tích của bể thứ hai gấp bao nhiêu lần thể tích của bể thứ nhất? Tính cụ thể thể tích nước tối đa (tính theo lít, biết $1\\text{ m}^3 = 1\\,000\\text{ lít}$) mà bể thứ hai có thể chứa được.\\\\
 \\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
 \\coordinate (A) at (0,0);
@@ -172,13 +172,13 @@ def bt_dang19_p4_b3_c1_ds7(self):
             str_a1, str_k, str_k
         ))
         
-        loigiai = ("""Gọi độ dài cạnh của bể thứ nhất là $a = %s\\text{ m}$ thì độ dài cạnh của bể thứ hai là $%s a$.\\*
-Thể tích của bể thứ nhất là: $V_1 = a^3$.\\*
-Thể tích của bể thứ hai là: $V_2 = (%s a)^3 = (%s)^3 \\cdot a^3 = %s a^3$.\\*
-Vậy thể tích của bể thứ hai gấp $(%s)^3 = %s$ lần thể tích của bể thứ nhất.\\*
-Độ dài cạnh của bể thứ hai là: $%s \\cdot %s = %s\\text{ (m)}$.\\*
-Thể tích của bể thứ hai là: $V_2 = (%s)^3 = %s\\text{ (m}^3\\text{)}$.\\*
-Đổi sang đơn vị lít: $%s \\cdot 1\\,000 = %s\\text{ (lít)}$.\\*
+        loigiai = ("""Gọi độ dài cạnh của bể thứ nhất là $a = %s\\text{ m}$ thì độ dài cạnh của bể thứ hai là $%s a$.\\\\
+Thể tích của bể thứ nhất là: $V_1 = a^3$.\\\\
+Thể tích của bể thứ hai là: $V_2 = (%s a)^3 = (%s)^3 \\cdot a^3 = %s a^3$.\\\\
+Vậy thể tích của bể thứ hai gấp $(%s)^3 = %s$ lần thể tích của bể thứ nhất.\\\\
+Độ dài cạnh của bể thứ hai là: $%s \\cdot %s = %s\\text{ (m)}$.\\\\
+Thể tích của bể thứ hai là: $V_2 = (%s)^3 = %s\\text{ (m}^3\\text{)}$.\\\\
+Đổi sang đơn vị lít: $%s \\cdot 1\\,000 = %s\\text{ (lít)}$.\\\\
 Vậy bể thứ hai có thể chứa tối đa $%s$ lít nước.""" % (
             str_a1, str_k,
             str_k, str_k, str_ty_so,

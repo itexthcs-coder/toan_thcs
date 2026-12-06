@@ -158,11 +158,11 @@ def bt_dang9_p3_b2_c1_ds7(self):
         )
         
         loigiai = (
-            '''Ta có:\\*
-            $%s - \\dfrac{%s}{x + %s} = %s$\\*
-            $\\dfrac{%s}{x + %s} = %s - %s$\\*
-            $\\dfrac{%s}{x + %s} = %s$\\*
-            $x + %s = %s : %s = %s$\\*
+            '''Ta có:\\\\
+            $%s - \\dfrac{%s}{x + %s} = %s$\\\\
+            $\\dfrac{%s}{x + %s} = %s - %s$\\\\
+            $\\dfrac{%s}{x + %s} = %s$\\\\
+            $x + %s = %s : %s = %s$\\\\
             $x = %s - %s = %s$.'''
             % (str_a, tu_b, str_c, str_d,
                tu_b, str_c, str_a, "\\left(%s\\right)" % str_d if d_val < 0 else str_d,

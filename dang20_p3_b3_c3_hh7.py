@@ -173,17 +173,17 @@ def bt_dang20_p3_b3_c3_hh7(self):
         noidungcauhoi = (
             'Khi đóng một chiếc kệ sách gỗ, người thợ mộc kiểm tra thấy hai tấm ván hông đứng thẳng và cùng vuông góc với tấm ván đáy nằm ngang (như hình vẽ). '
             'Từ điểm $M$ trên tấm ván hông thứ nhất, người thợ lắp một thanh đỡ chéo $MN$ hướng lên trên tạo với tấm ván hông thứ nhất một góc nhọn bằng $%s^\\circ$, '
-            'đầu $N$ chạm tới tấm ván hông thứ hai. Tính số đo góc tù tạo bởi thanh đỡ chéo $MN$ và phần phía trên của tấm ván hông thứ hai (đơn vị: độ).\\*'
+            'đầu $N$ chạm tới tấm ván hông thứ hai. Tính số đo góc tù tạo bởi thanh đỡ chéo $MN$ và phần phía trên của tấm ván hông thứ hai (đơn vị: độ).\\\\'
             '%s'
             % (g_nhon, hinh_ve)
         )
 
         loigiai = (
-            'Vì hai tấm ván hông phân biệt cùng vuông góc với tấm ván đáy nằm ngang nên hai tấm ván hông song song với nhau.\\*'
-            'Thanh đỡ chéo $MN$ cắt hai tấm ván hông song song đó lần lượt tại $M$ và $N$.\\*'
-            'Góc nhọn tạo bởi thanh đỡ $MN$ và phần phía dưới của tấm ván hông thứ hai bằng góc nhọn tạo bởi $MN$ và phần phía trên của tấm ván hông thứ nhất (hai góc so le trong) và bằng $%s^\\circ$.\\*'
-            'Vì góc tù cần tìm kề bù với góc nhọn $%s^\\circ$ này tại điểm $N$ nên số đo góc tù bằng:\\*'
-            '$180^\\circ - %s^\\circ = %s^\\circ$.\\*'
+            'Vì hai tấm ván hông phân biệt cùng vuông góc với tấm ván đáy nằm ngang nên hai tấm ván hông song song với nhau.\\\\'
+            'Thanh đỡ chéo $MN$ cắt hai tấm ván hông song song đó lần lượt tại $M$ và $N$.\\\\'
+            'Góc nhọn tạo bởi thanh đỡ $MN$ và phần phía dưới của tấm ván hông thứ hai bằng góc nhọn tạo bởi $MN$ và phần phía trên của tấm ván hông thứ nhất (hai góc so le trong) và bằng $%s^\\circ$.\\\\'
+            'Vì góc tù cần tìm kề bù với góc nhọn $%s^\\circ$ này tại điểm $N$ nên số đo góc tù bằng:\\\\'
+            '$180^\\circ - %s^\\circ = %s^\\circ$.\\\\'
             'Vậy góc tù tạo bởi thanh đỡ chéo và tấm ván hông thứ hai bằng $%s^\\circ$.'
             % (g_nhon, g_nhon, g_nhon, kq_str, kq_str)
         )

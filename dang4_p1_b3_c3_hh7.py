@@ -194,8 +194,8 @@ def bt_dang4_p1_b3_c3_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Theo hệ quả của tiên đề Euclid: "Nếu một đường thẳng cắt một trong hai đường thẳng song song thì nó cũng cắt đường thẳng còn lại".\\*
-        Thật vậy, giả sử $%s$ không cắt $%s$ thì $%s // %s$ (vì $%s$ không trùng $%s$). Khi đó qua điểm $%s$ nằm ngoài $%s$ có hai đường thẳng phân biệt $%s$ và $%s$ cùng song song với $%s$, trái với tiên đề Euclid.\\*
+        loigiai = ('''Theo hệ quả của tiên đề Euclid: "Nếu một đường thẳng cắt một trong hai đường thẳng song song thì nó cũng cắt đường thẳng còn lại".\\\\
+        Thật vậy, giả sử $%s$ không cắt $%s$ thì $%s // %s$ (vì $%s$ không trùng $%s$). Khi đó qua điểm $%s$ nằm ngoài $%s$ có hai đường thẳng phân biệt $%s$ và $%s$ cùng song song với $%s$, trái với tiên đề Euclid.\\\\
         Vậy $%s$ cắt $%s$.''' % (z_dt, y_dt, z_dt, y_dt, z_dt, y_dt, K, y_dt, x_dt, z_dt, y_dt, z_dt, y_dt))
 
     # Xuất câu trắc nghiệm

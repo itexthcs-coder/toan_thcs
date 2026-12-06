@@ -177,12 +177,12 @@ def bt_dang13_p3_b4_c3_hh7(self):
         )
 
         loigiai = (
-            "Qua điểm $C$, kẻ tia $Cz$ song song và cùng hướng với tia $Ax$.\\\\*"
-            "Vì $Ax // By$ và $Cz // Ax$ nên $Cz // By$.\\\\*"
-            "Ta có $Cz // Ax$ nên hai góc so le trong bằng nhau: $\\widehat{ACz} = \\widehat{xAC} = %s^\\circ$.\\\\*"
-            "Ta có $Cz // By$ nên hai góc so le trong bằng nhau: $\\widehat{BCz} = \\widehat{yBC} = %s^\\circ$.\\\\*"
-            "Vì tia $CA$ nằm trong góc $\\widehat{BCz}$ nên:\\\\*"
-            "$\\widehat{ACB} = \\widehat{BCz} - \\widehat{ACz} = %s^\\circ - %s^\\circ = %s^\\circ$.\\\\*"
+            "Qua điểm $C$, kẻ tia $Cz$ song song và cùng hướng với tia $Ax$.\\\\"
+            "Vì $Ax // By$ và $Cz // Ax$ nên $Cz // By$.\\\\"
+            "Ta có $Cz // Ax$ nên hai góc so le trong bằng nhau: $\\widehat{ACz} = \\widehat{xAC} = %s^\\circ$.\\\\"
+            "Ta có $Cz // By$ nên hai góc so le trong bằng nhau: $\\widehat{BCz} = \\widehat{yBC} = %s^\\circ$.\\\\"
+            "Vì tia $CA$ nằm trong góc $\\widehat{BCz}$ nên:\\\\"
+            "$\\widehat{ACB} = \\widehat{BCz} - \\widehat{ACz} = %s^\\circ - %s^\\circ = %s^\\circ$.\\\\"
             "Vậy số đo góc $\\widehat{ACB}$ bằng $%s^\\circ$."
             % (xac, ybc, ybc, xac, acb, kq_str)
         )

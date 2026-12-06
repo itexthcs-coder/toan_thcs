@@ -137,12 +137,12 @@ def bt_dang14_p4_b3_c1_ds7(self):
             a, n + 2, a, n + 1, a, n, uoc
         ))
         
-        loigiai = ("""Ta đặt lũy thừa có số mũ nhỏ nhất là $%s^{%s}$ làm nhân tử chung:\\*
-$P = %s^{%s} + %s^{%s} - %s^{%s}$\\*
-$= %s^{%s} \\cdot %s^2 + %s^{%s} \\cdot %s - %s^{%s} \\cdot 1$\\*
-$= %s^{%s} \\cdot (%s^2 + %s - 1)$\\*
-$= %s^{%s} \\cdot (%s + %s - 1) = %s^{%s} \\cdot %s$.\\*
-Vì $%s^{%s}$ là số tự nhiên nên tích $%s^{%s} \\cdot %s$ luôn chia hết cho $%s$.\\*
+        loigiai = ("""Ta đặt lũy thừa có số mũ nhỏ nhất là $%s^{%s}$ làm nhân tử chung:\\\\
+$P = %s^{%s} + %s^{%s} - %s^{%s}$\\\\
+$= %s^{%s} \\cdot %s^2 + %s^{%s} \\cdot %s - %s^{%s} \\cdot 1$\\\\
+$= %s^{%s} \\cdot (%s^2 + %s - 1)$\\\\
+$= %s^{%s} \\cdot (%s + %s - 1) = %s^{%s} \\cdot %s$.\\\\
+Vì $%s^{%s}$ là số tự nhiên nên tích $%s^{%s} \\cdot %s$ luôn chia hết cho $%s$.\\\\
 Vậy $P \\; \\vdots \\; %s$ (điều phải chứng minh).""" % (
             a, n,
             a, n + 2, a, n + 1, a, n,

@@ -182,11 +182,11 @@ def bt_dang20_p3_b4_c3_hh7(self):
         tri_tuyet_doi = str(abs(sai_so)).replace('.', ',')
 
         loigiai = (
-            "Vì thanh $AB$ và thanh $CD$ nằm về hai phía của thanh nối $BC$ nên $\\widehat{ABC}$ và $\\widehat{BCD}$ là hai góc ở vị trí so le trong.\\\\*"
-            "Theo định lí về dấu hiệu nhận biết hai đường thẳng song song, để $AB // CD$ thì hai góc so le trong này phải bằng nhau, tức là:\\\\*"
-            "$\\widehat{BCD} = \\widehat{ABC} = %s^\\circ$.\\\\*"
-            "Vì góc thực tế đo được là $%s^\\circ$ nên lượng góc cần điều chỉnh tại đỉnh $C$ là:\\\\*"
-            "$%s^\\circ - %s^\\circ = %s^\\circ$ (tức là cần %s $%s^\\circ$).\\\\*"
+            "Vì thanh $AB$ và thanh $CD$ nằm về hai phía của thanh nối $BC$ nên $\\widehat{ABC}$ và $\\widehat{BCD}$ là hai góc ở vị trí so le trong.\\\\"
+            "Theo định lí về dấu hiệu nhận biết hai đường thẳng song song, để $AB // CD$ thì hai góc so le trong này phải bằng nhau, tức là:\\\\"
+            "$\\widehat{BCD} = \\widehat{ABC} = %s^\\circ$.\\\\"
+            "Vì góc thực tế đo được là $%s^\\circ$ nên lượng góc cần điều chỉnh tại đỉnh $C$ là:\\\\"
+            "$%s^\\circ - %s^\\circ = %s^\\circ$ (tức là cần %s $%s^\\circ$).\\\\"
             "Vậy số cần điền là $%s$."
             % (g_chuan_str, g_do_str, g_chuan_str, g_do_str, kq_str, hanh_dong, tri_tuyet_doi, kq_str)
         )

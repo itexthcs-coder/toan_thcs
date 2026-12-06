@@ -197,10 +197,10 @@ def bt_dang3_p1_b3_c2_ds7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Xét các phần tử của tập hợp $M$:\\\\*
-- Các số $%s$; $%s$; $%s$; $%s$ là các số hữu tỉ.\\\\*
-- Số $%s = -%s$ là số nguyên nên cũng là số hữu tỉ.\\\\*
-- Số $%s$ là số thập phân vô hạn không tuần hoàn nên là số vô tỉ.\\\\*
+        loigiai = ('''Xét các phần tử của tập hợp $M$:\\\\
+- Các số $%s$; $%s$; $%s$; $%s$ là các số hữu tỉ.\\\\
+- Số $%s = -%s$ là số nguyên nên cũng là số hữu tỉ.\\\\
+- Số $%s$ là số thập phân vô hạn không tuần hoàn nên là số vô tỉ.\\\\
 Vậy tập hợp $N$ gồm các số vô tỉ thuộc tập hợp $M$ là $N = \\left\\{%s\\right\\}$.'''
                    % (s1, s3, s4, s6, s5, k_cp, s2, s2))
 

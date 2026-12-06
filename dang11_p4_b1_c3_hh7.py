@@ -124,14 +124,14 @@ def bt_dang11_p4_b1_c3_hh7(self):
 \\end{tikzpicture}
 \\end{center}"""
 
-        noidungcauhoi = ("""Cho góc $\\widehat{xOy}$ nhọn. Vẽ tia $Oz$ là tia đối của tia $Ox$ và tia $Ot$ là tia phân giác của góc $\\widehat{xOy}$. Biết $\\widehat{zOt} = %s^\\circ$, hãy tính số đo góc $\\widehat{xOy}$.\\*
+        noidungcauhoi = ("""Cho góc $\\widehat{xOy}$ nhọn. Vẽ tia $Oz$ là tia đối của tia $Ox$ và tia $Ot$ là tia phân giác của góc $\\widehat{xOy}$. Biết $\\widehat{zOt} = %s^\\circ$, hãy tính số đo góc $\\widehat{xOy}$.\\\\
 %s""" % (zot, hinh_ve))
 
-        loigiai = ("""Vì tia $Oz$ là tia đối của tia $Ox$ nên hai góc $\\widehat{xOt}$ và $\\widehat{zOt}$ là hai góc kề bù.\\*
-Do đó: $\\widehat{xOt} + \\widehat{zOt} = 180^\\circ$\\*
-$\\widehat{xOt} = 180^\\circ - \\widehat{zOt} = 180^\\circ - %s^\\circ = %s^\\circ$.\\*
-Mặt khác, vì tia $Ot$ là tia phân giác của góc $\\widehat{xOy}$ nên:\\*
-$\\widehat{xOt} = \\dfrac{1}{2}\\widehat{xOy} \\Rightarrow \\widehat{xOy} = 2\\widehat{xOt} = 2 \\cdot %s^\\circ = %s^\\circ$.\\*
+        loigiai = ("""Vì tia $Oz$ là tia đối của tia $Ox$ nên hai góc $\\widehat{xOt}$ và $\\widehat{zOt}$ là hai góc kề bù.\\\\
+Do đó: $\\widehat{xOt} + \\widehat{zOt} = 180^\\circ$\\\\
+$\\widehat{xOt} = 180^\\circ - \\widehat{zOt} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\
+Mặt khác, vì tia $Ot$ là tia phân giác của góc $\\widehat{xOy}$ nên:\\\\
+$\\widehat{xOt} = \\dfrac{1}{2}\\widehat{xOy} \\Rightarrow \\widehat{xOy} = 2\\widehat{xOt} = 2 \\cdot %s^\\circ = %s^\\circ$.\\\\
 Vậy $\\widehat{xOy} = %s^\\circ$.""" % (zot, xot, xot, xoy, xoy))
 
     content = ('\\begin{minipage}{\\textwidth} \n' +

@@ -166,7 +166,7 @@ def bt_dang3_p2_b3_c3_hh7(self):
     ) % g1
 
     noidungcauhoi = (
-        'Cho hai đường thẳng song song $xx\\prime$ và $yy\\prime$. Đường thẳng $zz\\prime$ cắt $xx\\prime$ tại $A$ và cắt $yy\\prime$ tại $B$. Biết tia $Ax$ và tia $By$ nằm cùng một phía đối với đường thẳng $zz\\prime$ và $\\widehat{xAB} = %s^\\circ$ (như hình vẽ). Xét tính đúng sai của các khẳng định sau:\\*\n%s'
+        'Cho hai đường thẳng song song $xx\\prime$ và $yy\\prime$. Đường thẳng $zz\\prime$ cắt $xx\\prime$ tại $A$ và cắt $yy\\prime$ tại $B$. Biết tia $Ax$ và tia $By$ nằm cùng một phía đối với đường thẳng $zz\\prime$ và $\\widehat{xAB} = %s^\\circ$ (như hình vẽ). Xét tính đúng sai của các khẳng định sau:%s'
         % (g1, tikz)
     )
 

@@ -106,7 +106,7 @@ def bt_dang1_p4_b1_c2_ds7(self):
         str_b = '-%s,(%s)' % (int2, c2)
         str_c = '%s,(%s)' % (int3, c3)
         
-        noidungcauhoi = ("""Viết các số thập phân vô hạn tuần hoàn sau dưới dạng phân số tối giản:\\\\*
+        noidungcauhoi = ("""Viết các số thập phân vô hạn tuần hoàn sau dưới dạng phân số tối giản:\\\\
 \\begin{center}
 \\begin{tabular}{|c|c|c|}
 \\hline
@@ -115,7 +115,7 @@ $a = %s$ & $b = %s$ & $c = %s$ \\\\
 \\end{tabular}
 \\end{center}""" % (str_a, str_b, str_c))
         
-        loigiai = ("""Áp dụng quy tắc đổi số thập phân vô hạn tuần hoàn đơn sang phân số: $0,(1) = \\dfrac{1}{9}$; $0,(01) = \\dfrac{1}{99}$; $0,(001) = \\dfrac{1}{999}$, ta có:\\\\*
+        loigiai = ("""Áp dụng quy tắc đổi số thập phân vô hạn tuần hoàn đơn sang phân số: $0,(1) = \\dfrac{1}{9}$; $0,(01) = \\dfrac{1}{99}$; $0,(001) = \\dfrac{1}{999}$, ta có:\\\\
 \\begin{enumEX}[a)]{1}
 \\item $a = %s = %s \\cdot 0,(1) = \\dfrac{%s}{9} = %s$.
 \\item $b = %s = -\\left(%s + %s \\cdot 0,(01)\\right) = -\\left(%s + \\dfrac{%s}{99}\\right) = -\\left(%s + %s\\right) = %s$.

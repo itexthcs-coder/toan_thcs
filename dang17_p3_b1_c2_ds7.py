@@ -164,9 +164,9 @@ def bt_dang17_p3_b1_c2_ds7(self):
         )
         
         loigiai = (
-            'Khối lượng thực tế của mỗi bao cà phê là: $\\dfrac{%s}{%s} = %s\\text{ (kg)}$.\\* '
-            'Để kết quả làm tròn có độ chính xác là $0,05\\text{ kg}$, ta làm tròn số đến hàng phần mười.\\* '
-            'Làm tròn số $%s$ đến hàng phần mười ta được $%s$.\\* '
+            'Khối lượng thực tế của mỗi bao cà phê là: $\\dfrac{%s}{%s} = %s\\text{ (kg)}$.\\\\ '
+            'Để kết quả làm tròn có độ chính xác là $0,05\\text{ kg}$, ta làm tròn số đến hàng phần mười.\\\\ '
+            'Làm tròn số $%s$ đến hàng phần mười ta được $%s$.\\\\ '
             'Vậy trên phiếu xuất kho ghi mỗi bao nặng $%s\\text{ kg}$.'
             % (tong_kg, so_bao, sample_str, sample_str, kq_str, kq_str)
         )

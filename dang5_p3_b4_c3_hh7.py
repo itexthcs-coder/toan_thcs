@@ -183,12 +183,12 @@ def bt_dang5_p3_b4_c3_hh7(self):
         )
 
         loigiai = (
-            "Vì hai đường thẳng $xx'$ và $yy'$ cắt nhau tại $O$ nên $\\widehat{xOy}$ và $\\widehat{x'Oy'}$ là hai góc đối đỉnh.\\\\*"
-            "Theo định lí hai góc đối đỉnh thì bằng nhau, ta có $\\widehat{x'Oy'} = \\widehat{xOy} = %s^\\circ$.\\\\*"
-            "Vì $Om$ là tia phân giác của $\\widehat{xOy}$ nên $\\widehat{mOy} = \\dfrac{1}{2}\\widehat{xOy} = %s^\\circ$.\\\\*"
-            "Vì $On$ là tia phân giác của $\\widehat{x'Oy'}$ nên $\\widehat{x'On} = \\dfrac{1}{2}\\widehat{x'Oy'} = %s^\\circ$.\\\\*"
-            "Mặt khác, hai góc $\\widehat{yOx'}$ và $\\widehat{xOy}$ kề bù nên $\\widehat{yOx'} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\*"
-            "Do đó $\\widehat{mOn} = \\widehat{mOy} + \\widehat{yOx'} + \\widehat{x'On} = %s^\\circ + %s^\\circ + %s^\\circ = 180^\\circ$.\\\\*"
+            "Vì hai đường thẳng $xx'$ và $yy'$ cắt nhau tại $O$ nên $\\widehat{xOy}$ và $\\widehat{x'Oy'}$ là hai góc đối đỉnh.\\\\"
+            "Theo định lí hai góc đối đỉnh thì bằng nhau, ta có $\\widehat{x'Oy'} = \\widehat{xOy} = %s^\\circ$.\\\\"
+            "Vì $Om$ là tia phân giác của $\\widehat{xOy}$ nên $\\widehat{mOy} = \\dfrac{1}{2}\\widehat{xOy} = %s^\\circ$.\\\\"
+            "Vì $On$ là tia phân giác của $\\widehat{x'Oy'}$ nên $\\widehat{x'On} = \\dfrac{1}{2}\\widehat{x'Oy'} = %s^\\circ$.\\\\"
+            "Mặt khác, hai góc $\\widehat{yOx'}$ và $\\widehat{xOy}$ kề bù nên $\\widehat{yOx'} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\"
+            "Do đó $\\widehat{mOn} = \\widehat{mOy} + \\widehat{yOx'} + \\widehat{x'On} = %s^\\circ + %s^\\circ + %s^\\circ = 180^\\circ$.\\\\"
             "Vậy số đo góc $\\widehat{mOn}$ bằng $%s^\\circ$."
             % (xoy, xoy // 2, xoy // 2, xoy, 180 - xoy, xoy // 2, 180 - xoy, xoy // 2, kq_str)
         )

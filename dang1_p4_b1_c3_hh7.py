@@ -125,16 +125,16 @@ def bt_dang1_p4_b1_c3_hh7(self):
 \\end{tikzpicture}
 \\end{center}"""
 
-        noidungcauhoi = ("""Cho hai góc kề bù $\\widehat{xOy}$ và $\\widehat{yOz}$, biết $\\widehat{xOy} = %s^\\circ$. Vẽ tia $Ot$ là tia phân giác của góc $\\widehat{yOz}$. Tính số đo góc $\\widehat{xOt}$.\\*
+        noidungcauhoi = ("""Cho hai góc kề bù $\\widehat{xOy}$ và $\\widehat{yOz}$, biết $\\widehat{xOy} = %s^\\circ$. Vẽ tia $Ot$ là tia phân giác của góc $\\widehat{yOz}$. Tính số đo góc $\\widehat{xOt}$.\\\\
 %s""" % (a, hinh_ve))
 
-        loigiai = ("""Ta có hai góc $\\widehat{xOy}$ và $\\widehat{yOz}$ là hai góc kề bù nên:\\*
-$\\widehat{xOy} + \\widehat{yOz} = 180^\\circ$\\*
-Suy ra $\\widehat{yOz} = 180^\\circ - \\widehat{xOy} = 180^\\circ - %s^\\circ = %s^\\circ$.\\*
-Vì tia $Ot$ là tia phân giác của góc $\\widehat{yOz}$ nên:\\*
-$\\widehat{yOt} = \\widehat{tOz} = \\dfrac{1}{2}\\widehat{yOz} = \\dfrac{1}{2} \\cdot %s^\\circ = %s^\\circ$.\\*
-Vì tia $Oy$ nằm giữa hai tia $Ox$ và $Ot$ nên:\\*
-$\\widehat{xOt} = \\widehat{xOy} + \\widehat{yOt} = %s^\\circ + %s^\\circ = %s^\\circ$.\\*
+        loigiai = ("""Ta có hai góc $\\widehat{xOy}$ và $\\widehat{yOz}$ là hai góc kề bù nên:\\\\
+$\\widehat{xOy} + \\widehat{yOz} = 180^\\circ$\\\\
+Suy ra $\\widehat{yOz} = 180^\\circ - \\widehat{xOy} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\
+Vì tia $Ot$ là tia phân giác của góc $\\widehat{yOz}$ nên:\\\\
+$\\widehat{yOt} = \\widehat{tOz} = \\dfrac{1}{2}\\widehat{yOz} = \\dfrac{1}{2} \\cdot %s^\\circ = %s^\\circ$.\\\\
+Vì tia $Oy$ nằm giữa hai tia $Ox$ và $Ot$ nên:\\\\
+$\\widehat{xOt} = \\widehat{xOy} + \\widehat{yOt} = %s^\\circ + %s^\\circ = %s^\\circ$.\\\\
 Vậy $\\widehat{xOt} = %s^\\circ$.""" % (a, yoz, yoz, yot, a, yot, xot, xot))
 
     content = ('\\begin{minipage}{\\textwidth} \n' +

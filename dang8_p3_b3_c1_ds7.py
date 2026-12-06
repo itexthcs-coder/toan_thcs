@@ -152,11 +152,11 @@ def bt_dang8_p3_b3_c1_ds7(self):
         
         dapan = '\n\\shortans[0]{$%s$}\n' % (str(tong_str))
         
-        loigiai = ('''Vì lũy thừa với số mũ chẵn của một số hữu tỉ luôn không âm nên với mọi $x, y \\in \\mathbb{Q}$, ta có:\\*
-$(x - %s)^2 \\ge 0$ và $(2y + %s)^4 \\ge 0$.\\*
-Do đó $(x - %s)^2 + (2y + %s)^4 = 0$ khi và chỉ khi đồng thời xảy ra:\\*
-- $x - %s = 0 \\Rightarrow x = %s$.\\*
-- $2y + %s = 0 \\Rightarrow 2y = -%s \\Rightarrow y = -\\dfrac{%s}{2} = %s$.\\*
+        loigiai = ('''Vì lũy thừa với số mũ chẵn của một số hữu tỉ luôn không âm nên với mọi $x, y \\in \\mathbb{Q}$, ta có:\\\\
+$(x - %s)^2 \\ge 0$ và $(2y + %s)^4 \\ge 0$.\\\\
+Do đó $(x - %s)^2 + (2y + %s)^4 = 0$ khi và chỉ khi đồng thời xảy ra:\\\\
+- $x - %s = 0 \\Rightarrow x = %s$.\\\\
+- $2y + %s = 0 \\Rightarrow 2y = -%s \\Rightarrow y = -\\dfrac{%s}{2} = %s$.\\\\
 Vậy giá trị của biểu thức $P$ là: $P = x + y = %s + (%s) = %s$.'''
                    % (x_str, y_num,
                       x_str, y_num,

@@ -107,7 +107,7 @@ def bt_dang16_p4_b1_c2_ds7(self):
         chenh_lech = abs(Decimal(tong_kg) - tong_nhan)
         loai_chenh = 'ít hơn' if tong_nhan < tong_kg else 'nhiều hơn'
         
-        noidungcauhoi = ("""Một hợp tác xã thu hoạch được $%s\\text{ kg}$ hạt điều và muốn chia đều vào $%s$ bao tải lớn để vận chuyển.\\\\*
+        noidungcauhoi = ("""Một hợp tác xã thu hoạch được $%s\\text{ kg}$ hạt điều và muốn chia đều vào $%s$ bao tải lớn để vận chuyển.\\\\
 \\begin{enumEX}[a)]{1}
 \\item Viết khối lượng hạt điều trong mỗi bao dưới dạng số thập phân vô hạn tuần hoàn (đơn vị: $\\text{kg}$).
 \\item Để in nhãn mác dán lên bao bì, người quản lí cần làm tròn khối lượng mỗi bao với độ chính xác $0,05\\text{ kg}$. Hỏi trên mỗi nhãn mác ghi khối lượng là bao nhiêu? Nếu cộng tổng khối lượng ghi trên nhãn của cả $%s$ bao thì chênh lệch bao nhiêu ki-lô-gam so với thực tế?
@@ -116,9 +116,9 @@ def bt_dang16_p4_b1_c2_ds7(self):
         loigiai = ("""\\begin{enumEX}[a)]{1}
 \\item Khối lượng hạt điều thực tế trong mỗi bao là:
 $$\\dfrac{%s}{%s} = %s\\text{ (kg)}$$
-\\item Độ chính xác $0,05\\text{ kg}$ tương ứng với hàng làm tròn là hàng phần mười.\\\\*
-Làm tròn số $%s$ đến hàng phần mười, ta được: $%s \\approx %s\\text{ (kg)}$.\\\\*
-Vậy trên mỗi nhãn mác ghi khối lượng là $%s\\text{ kg}$.\\\\*
+\\item Độ chính xác $0,05\\text{ kg}$ tương ứng với hàng làm tròn là hàng phần mười.\\\\
+Làm tròn số $%s$ đến hàng phần mười, ta được: $%s \\approx %s\\text{ (kg)}$.\\\\
+Vậy trên mỗi nhãn mác ghi khối lượng là $%s\\text{ kg}$.\\\\
 Tổng khối lượng ghi trên nhãn của cả $%s$ bao là:
 $$%s \\cdot %s = %s\\text{ (kg)}$$
 So với khối lượng thực tế ban đầu ($%s\\text{ kg}$), tổng khối lượng ghi trên nhãn %s thực tế là: $%s\\text{ kg}$.

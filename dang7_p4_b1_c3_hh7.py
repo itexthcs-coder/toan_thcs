@@ -126,16 +126,16 @@ def bt_dang7_p4_b1_c3_hh7(self):
 \\end{tikzpicture}
 \\end{center}"""
 
-        noidungcauhoi = ("""Hai đường thẳng $xx'$ và $yy'$ cắt nhau tại $O$ sao cho $\\widehat{xOy} = %s^\\circ$. Vẽ tia $Oz$ là tia phân giác của góc $\\widehat{x'Oy'}$. Tính số đo góc $\\widehat{xOz}$.\\*
+        noidungcauhoi = ("""Hai đường thẳng $xx'$ và $yy'$ cắt nhau tại $O$ sao cho $\\widehat{xOy} = %s^\\circ$. Vẽ tia $Oz$ là tia phân giác của góc $\\widehat{x'Oy'}$. Tính số đo góc $\\widehat{xOz}$.\\\\
 %s""" % (xoy, hinh_ve))
 
-        loigiai = ("""Vì hai đường thẳng $xx'$ và $yy'$ cắt nhau tại $O$ nên $\\widehat{xOy}$ và $\\widehat{x'Oy'}$ là hai góc đối đỉnh.\\*
-Suy ra $\\widehat{x'Oy'} = \\widehat{xOy} = %s^\\circ$.\\*
-Vì tia $Oz$ là tia phân giác của góc $\\widehat{x'Oy'}$ nên:\\*
-$\\widehat{x'Oz} = \\dfrac{1}{2}\\widehat{x'Oy'} = \\dfrac{1}{2} \\cdot %s^\\circ = %s^\\circ$.\\*
-Vì $Ox$ và $Ox'$ là hai tia đối nhau nên hai góc $\\widehat{xOz}$ và $\\widehat{x'Oz}$ là hai góc kề bù, do đó:\\*
-$\\widehat{xOz} + \\widehat{x'Oz} = 180^\\circ$\\*
-$\\widehat{xOz} = 180^\\circ - %s^\\circ = %s^\\circ$.\\*
+        loigiai = ("""Vì hai đường thẳng $xx'$ và $yy'$ cắt nhau tại $O$ nên $\\widehat{xOy}$ và $\\widehat{x'Oy'}$ là hai góc đối đỉnh.\\\\
+Suy ra $\\widehat{x'Oy'} = \\widehat{xOy} = %s^\\circ$.\\\\
+Vì tia $Oz$ là tia phân giác của góc $\\widehat{x'Oy'}$ nên:\\\\
+$\\widehat{x'Oz} = \\dfrac{1}{2}\\widehat{x'Oy'} = \\dfrac{1}{2} \\cdot %s^\\circ = %s^\\circ$.\\\\
+Vì $Ox$ và $Ox'$ là hai tia đối nhau nên hai góc $\\widehat{xOz}$ và $\\widehat{x'Oz}$ là hai góc kề bù, do đó:\\\\
+$\\widehat{xOz} + \\widehat{x'Oz} = 180^\\circ$\\\\
+$\\widehat{xOz} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\
 Vậy $\\widehat{xOz} = %s^\\circ$.""" % (xoy, xoy, xpoz, xpoz, xoz, xoz))
 
     content = ('\\begin{minipage}{\\textwidth} \n' +

@@ -163,7 +163,7 @@ def bt_dang13_p2_b4_c3_hh7(self):
                 '\\end{center}'
             )
             de_bai = (
-                'Vẽ năm đường thẳng phân biệt $d_1, d_2, d_3, d_4, d_5$ sao cho $d_1 // d_2$, $d_2 // d_3$, $d_4 \\perp d_1$ và $d_5 // d_4$ (như hình vẽ).\\*\n'
+                'Vẽ năm đường thẳng phân biệt $d_1, d_2, d_3, d_4, d_5$ sao cho $d_1 // d_2$, $d_2 // d_3$, $d_4 \\perp d_1$ và $d_5 // d_4$ (như hình vẽ).\\\\\n'
                 '%s' % (hinh_ve)
             )
         else:
@@ -182,7 +182,7 @@ def bt_dang13_p2_b4_c3_hh7(self):
                 '\\end{center}'
             )
             de_bai = (
-                'Vẽ sáu đường thẳng phân biệt $d_1, d_2, d_3, d_4, d_5, d_6$ sao cho $d_1 // d_2$, $d_2 // d_3$, $d_3 // d_4$, $d_5 \\perp d_1$ và $d_6 // d_5$ (như hình vẽ).\\*\n'
+                'Vẽ sáu đường thẳng phân biệt $d_1, d_2, d_3, d_4, d_5, d_6$ sao cho $d_1 // d_2$, $d_2 // d_3$, $d_3 // d_4$, $d_5 \\perp d_1$ và $d_6 // d_5$ (như hình vẽ).\\\\\n'
                 '%s' % (hinh_ve)
             )
         noidungcauhoi = de_bai

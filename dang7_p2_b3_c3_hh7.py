@@ -168,7 +168,7 @@ def bt_dang7_p2_b3_c3_hh7(self):
     ) % g1
 
     noidungcauhoi = (
-        'Cho hình vẽ có $a // b$, đường thẳng $c$ vuông góc với đường thẳng $a$ tại $A$ và cắt $b$ tại $B$. Một đường thẳng $d$ đi qua $A$ cắt $b$ tại $C$ sao cho $\\widehat{BAC} = %s^\\circ$. Xét tính đúng sai của các khẳng định sau:\\*\n%s'
+        'Cho hình vẽ có $a // b$, đường thẳng $c$ vuông góc với đường thẳng $a$ tại $A$ và cắt $b$ tại $B$. Một đường thẳng $d$ đi qua $A$ cắt $b$ tại $C$ sao cho $\\widehat{BAC} = %s^\\circ$. Xét tính đúng sai của các khẳng định sau:\\\\\n%s'
         % (g1, tikz)
     )
 

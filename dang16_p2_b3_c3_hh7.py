@@ -168,7 +168,7 @@ def bt_dang16_p2_b3_c3_hh7(self):
     ) % g1
 
     noidungcauhoi = (
-        'Một cầu thang nối từ tầng $1$ lên tầng $2$ có mặt sàn tầng $1$ và mặt sàn tầng $2$ nằm trên hai đường thẳng song song với nhau. Thanh tay vịn cầu thang thẳng (đoạn $AB$), nghiêng một góc $%s^\\circ$ so với phương ngang của mặt sàn tầng $1$. Các thanh song tiện thẳng đứng vuông góc với mặt sàn tầng $1$ (như hình vẽ minh họa). Xét tính đúng sai của các khẳng định sau:\\*\n%s'
+        'Một cầu thang nối từ tầng $1$ lên tầng $2$ có mặt sàn tầng $1$ và mặt sàn tầng $2$ nằm trên hai đường thẳng song song với nhau. Thanh tay vịn cầu thang thẳng (đoạn $AB$), nghiêng một góc $%s^\\circ$ so với phương ngang của mặt sàn tầng $1$. Các thanh song tiện thẳng đứng vuông góc với mặt sàn tầng $1$ (như hình vẽ minh họa). Xét tính đúng sai của các khẳng định sau:\\\\\n%s'
         % (g1, tikz)
     )
 

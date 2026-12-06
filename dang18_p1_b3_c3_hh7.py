@@ -201,8 +201,8 @@ def bt_dang18_p1_b3_c3_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Vì $a // b$ nên hai góc đồng vị $\\widehat{A_1}$ và $\\widehat{B_1}$ bằng nhau.\\*
-        Ta có phương trình:\\*
+        loigiai = ('''Vì $a // b$ nên hai góc đồng vị $\\widehat{A_1}$ và $\\widehat{B_1}$ bằng nhau.\\\\
+        Ta có phương trình:\\\\
         $$%sx + %s^\\circ = %sx - %s^\\circ$$
         $$%sx - %sx = %s^\\circ + %s^\\circ$$
         $$x = %s^\\circ.$$

@@ -167,7 +167,7 @@ def bt_dang20_p2_b4_c3_hh7(self):
         noidungcauhoi = (
             'Bác thợ mộc lắp hai thanh giá đỡ $a$ và $b$ song song theo phương thẳng đứng trên tường để đặt một tấm ván nằm ngang $c$. '
             'Bác đo góc tạo bởi tấm ván $c$ với thanh giá đỡ bên trái $a$ thấy bằng $90^\\circ$. '
-            'Đồng thời, bác gắn thêm một thanh giằng chéo $AB$ nối từ thanh bên trái sang thanh bên phải tạo với thanh bên trái một góc nhọn bằng $%s^\\circ$ (như hình vẽ).\\*\n'
+            'Đồng thời, bác gắn thêm một thanh giằng chéo $AB$ nối từ thanh bên trái sang thanh bên phải tạo với thanh bên trái một góc nhọn bằng $%s^\\circ$ (như hình vẽ).\\\\\n'
             '%s' % (goc_giang, hinh_ve)
         )
 

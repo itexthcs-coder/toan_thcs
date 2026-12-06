@@ -176,8 +176,8 @@ def bt_dang8_p3_b4_c3_hh7(self):
         )
 
         loigiai = (
-            "Theo định lí một đường thẳng vuông góc với một trong hai đường thẳng song song thì nó cũng vuông góc với đường thẳng còn lại:\\\\*"
-            "Vì mỗi đường thẳng trong nhóm $%s$ đường thẳng ($%s$) đều vuông góc với $d_1$, mà $%s$, nên mỗi đường thẳng này đều vuông góc với tất cả $%s$ đường thẳng trong nhóm song song.\\\\*"
+            "Theo định lí một đường thẳng vuông góc với một trong hai đường thẳng song song thì nó cũng vuông góc với đường thẳng còn lại:\\\\"
+            "Vì mỗi đường thẳng trong nhóm $%s$ đường thẳng ($%s$) đều vuông góc với $d_1$, mà $%s$, nên mỗi đường thẳng này đều vuông góc với tất cả $%s$ đường thẳng trong nhóm song song.\\\\"
             "Do đó, tổng số cặp đường thẳng vuông góc với nhau là $%s \\cdot %s = %s$ (cặp)."
             % (n, ds_vuonggoc, ky_hieu_ss, m, m, n, kq_str)
         )
@@ -212,9 +212,9 @@ def bt_dang8_p3_b4_c3_hh7(self):
         )
 
         loigiai = (
-            "Trong nhóm 1 có $%s$ đường thẳng đôi một song song với nhau nên số cặp đường thẳng song song trong nhóm này là $\\dfrac{%s \\cdot (%s - 1)}{2} = %s$ (cặp).\\\\*"
-            "Theo định lí hai đường thẳng phân biệt cùng vuông góc với một đường thẳng thứ ba thì chúng song song với nhau, $%s$ đường thẳng trong nhóm 2 cùng vuông góc với $d_1$ nên đôi một song song với nhau.\\\\*"
-            "Số cặp đường thẳng song song trong nhóm 2 là $\\dfrac{%s \\cdot (%s - 1)}{2} = %s$ (cặp).\\\\*"
+            "Trong nhóm 1 có $%s$ đường thẳng đôi một song song với nhau nên số cặp đường thẳng song song trong nhóm này là $\\dfrac{%s \\cdot (%s - 1)}{2} = %s$ (cặp).\\\\"
+            "Theo định lí hai đường thẳng phân biệt cùng vuông góc với một đường thẳng thứ ba thì chúng song song với nhau, $%s$ đường thẳng trong nhóm 2 cùng vuông góc với $d_1$ nên đôi một song song với nhau.\\\\"
+            "Số cặp đường thẳng song song trong nhóm 2 là $\\dfrac{%s \\cdot (%s - 1)}{2} = %s$ (cặp).\\\\"
             "Vậy tổng số cặp đường thẳng song song là $%s + %s = %s$ (cặp)."
             % (m, m, m, m * (m - 1) // 2, n, n, n, n * (n - 1) // 2, m * (m - 1) // 2, n * (n - 1) // 2, kq_str)
         )

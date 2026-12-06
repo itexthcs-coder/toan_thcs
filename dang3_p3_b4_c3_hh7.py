@@ -164,9 +164,9 @@ def bt_dang3_p3_b4_c3_hh7(self):
             % (hinh_ve)
         )
         loigiai = (
-            "Ta có $b // c$ và $a \\perp b$. Theo định lí một đường thẳng vuông góc với một trong hai đường thẳng song song thì nó cũng vuông góc với đường thẳng còn lại, suy ra $a \\perp c$.\\\\*"
-            "Mặt khác, theo giả thiết ta có $d \\perp c$ và $a, d$ là hai đường thẳng phân biệt.\\\\*"
-            "Theo định lí hai đường thẳng phân biệt cùng vuông góc với một đường thẳng thứ ba thì chúng song song với nhau, suy ra $a // d$.\\\\*"
+            "Ta có $b // c$ và $a \\perp b$. Theo định lí một đường thẳng vuông góc với một trong hai đường thẳng song song thì nó cũng vuông góc với đường thẳng còn lại, suy ra $a \\perp c$.\\\\"
+            "Mặt khác, theo giả thiết ta có $d \\perp c$ và $a, d$ là hai đường thẳng phân biệt.\\\\"
+            "Theo định lí hai đường thẳng phân biệt cùng vuông góc với một đường thẳng thứ ba thì chúng song song với nhau, suy ra $a // d$.\\\\"
             "Vậy có tất cả $2$ cặp đường thẳng song song với nhau là $(b; c)$ và $(a; d)$."
         )
         dapan = '\\shortans[0]{$%s$}\n' % (str(kq_str))
@@ -190,8 +190,8 @@ def bt_dang3_p3_b4_c3_hh7(self):
             % (hinh_ve)
         )
         loigiai = (
-            "Vì $b // c$ và $a \\perp b$ nên theo định lí về quan hệ giữa tính vuông góc và tính song song, ta suy ra $a \\perp c$.\\\\*"
-            "Tương tự, vì $b // c$ và $d \\perp c$ nên ta suy ra $d \\perp b$.\\\\*"
+            "Vì $b // c$ và $a \\perp b$ nên theo định lí về quan hệ giữa tính vuông góc và tính song song, ta suy ra $a \\perp c$.\\\\"
+            "Tương tự, vì $b // c$ và $d \\perp c$ nên ta suy ra $d \\perp b$.\\\\"
             "Như vậy, có tất cả $4$ cặp đường thẳng vuông góc với nhau là: $(a; b)$, $(a; c)$, $(d; b)$ và $(d; c)$."
         )
         dapan = '\\shortans[0]{$%s$}\n' % (str(kq_str))

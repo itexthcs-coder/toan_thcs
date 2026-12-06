@@ -176,10 +176,10 @@ def bt_dang2_p3_b2_c1_ds7(self):
         )
         
         loigiai = (
-            '''Đổi các số hữu tỉ về dạng số thập phân: $%s = %s$ và $%s = %s$.\\*
-            Khi đó, ta có:\\*
-            $B = %s \\cdot %s + %s \\cdot %s$\\*
-            $B = %s \\cdot \\left(%s + %s\\right)$\\*
+            '''Đổi các số hữu tỉ về dạng số thập phân: $%s = %s$ và $%s = %s$.\\\\
+            Khi đó, ta có:\\\\
+            $B = %s \\cdot %s + %s \\cdot %s$\\\\
+            $B = %s \\cdot \\left(%s + %s\\right)$\\\\
             $B = %s \\cdot %s = %s$.'''
             % (str_frac_c, str_dec_c, str_frac_a, str_dec_a,
                str_dec_c, str_dec_a if dec_a > 0 else "\\left(%s\\right)" % str_dec_a, str_dec_c, str_dec_b_ngoac,

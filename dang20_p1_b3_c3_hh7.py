@@ -198,9 +198,9 @@ def bt_dang20_p1_b3_c3_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Vì $Am$ là tia phân giác của góc $\\widehat{xAB}$ nên:\\*
+        loigiai = ('''Vì $Am$ là tia phân giác của góc $\\widehat{xAB}$ nên:\\\\
         $$\\widehat{xAC} = \\frac{\\widehat{xAB}}{2} = \\frac{%s^\\circ}{2} = %s^\\circ.$$
-        Vì $xx' // yy'$ nên $\\widehat{ACB}$ và $\\widehat{xAC}$ là hai góc so le trong bằng nhau.\\*
+        Vì $xx' // yy'$ nên $\\widehat{ACB}$ và $\\widehat{xAC}$ là hai góc so le trong bằng nhau.\\\\
         Suy ra $\\widehat{ACB} = \\widehat{xAC} = %s^\\circ$.''' % (g_goc, g_phan_giac, g_phan_giac))
 
     # Xuất câu trắc nghiệm

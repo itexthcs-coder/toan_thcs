@@ -125,14 +125,14 @@ def bt_dang19_p4_b1_c3_hh7(self):
 \\end{tikzpicture}
 \\end{center}"""
 
-        noidungcauhoi = ("""Trên sân bóng đá, một cầu thủ đứng tại điểm $P$ thực hiện cú sút phạt trực tiếp hướng về khung thành có hai cột dọc tại $A$ và $B$. Biết góc sút $\\widehat{APB} = %s^\\circ$. Thủ môn đứng ở vị trí $M$ trên vạch vôi sao cho tia $PM$ là tia phân giác của góc $\\widehat{APB}$. Nếu cầu thủ sút bóng đi theo hướng tia $PC$ nằm trong góc $\\widehat{APM}$ và lệch khỏi hướng thủ môn đứng một góc $\\widehat{MPC} = %s^\\circ$, hãy tính góc lệch $\\widehat{APC}$ của đường bóng so với cột dọc gần nhất $PA$.\\*
+        noidungcauhoi = ("""Trên sân bóng đá, một cầu thủ đứng tại điểm $P$ thực hiện cú sút phạt trực tiếp hướng về khung thành có hai cột dọc tại $A$ và $B$. Biết góc sút $\\widehat{APB} = %s^\\circ$. Thủ môn đứng ở vị trí $M$ trên vạch vôi sao cho tia $PM$ là tia phân giác của góc $\\widehat{APB}$. Nếu cầu thủ sút bóng đi theo hướng tia $PC$ nằm trong góc $\\widehat{APM}$ và lệch khỏi hướng thủ môn đứng một góc $\\widehat{MPC} = %s^\\circ$, hãy tính góc lệch $\\widehat{APC}$ của đường bóng so với cột dọc gần nhất $PA$.\\\\
 %s""" % (apb, mpc, hinh_ve))
 
-        loigiai = ("""Vì tia $PM$ là tia phân giác của góc $\\widehat{APB}$ nên:\\*
-$\\widehat{APM} = \\dfrac{1}{2}\\widehat{APB} = \\dfrac{1}{2} \\cdot %s^\\circ = %s^\\circ$.\\*
-Vì tia $PC$ nằm trong góc $\\widehat{APM}$ nên:\\*
-$\\widehat{APC} + \\widehat{MPC} = \\widehat{APM}$\\*
-$\\widehat{APC} = \\widehat{APM} - \\widehat{MPC} = %s^\\circ - %s^\\circ = %s^\\circ$.\\*
+        loigiai = ("""Vì tia $PM$ là tia phân giác của góc $\\widehat{APB}$ nên:\\\\
+$\\widehat{APM} = \\dfrac{1}{2}\\widehat{APB} = \\dfrac{1}{2} \\cdot %s^\\circ = %s^\\circ$.\\\\
+Vì tia $PC$ nằm trong góc $\\widehat{APM}$ nên:\\\\
+$\\widehat{APC} + \\widehat{MPC} = \\widehat{APM}$\\\\
+$\\widehat{APC} = \\widehat{APM} - \\widehat{MPC} = %s^\\circ - %s^\\circ = %s^\\circ$.\\\\
 Vậy góc lệch của đường bóng so với cột dọc gần nhất $PA$ bằng $%s^\\circ$.""" % (
             apb, apm, apm, mpc, apc, apc
         ))

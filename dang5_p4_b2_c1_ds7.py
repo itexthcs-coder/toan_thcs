@@ -62,16 +62,16 @@ def bt_dang5_p4_b2_c1_ds7(self):
         ans = frac(m_start - 1, m_end)
         
         noidungcauhoi = (
-            "Tính giá trị của tích các số hữu tỉ sau:\\*\n"
+            "Tính giá trị của tích các số hữu tỉ sau:\\\\"
             "$E = \\left(1 - \\dfrac{1}{%d}\\right) \\cdot \\left(1 - \\dfrac{1}{%d}\\right) \\cdot \\left(1 - \\dfrac{1}{%d}\\right) \\cdots \\left(1 - \\dfrac{1}{%d}\\right)$"
             % (m_start, m_start + 1, m_start + 2, m_end)
         )
         
         loigiai = (
-            "Biến đổi từng thừa số trong ngoặc về dạng phân số tối giản:\\*\n"
+            "Biến đổi từng thừa số trong ngoặc về dạng phân số tối giản:\\\\"
             "$\\begin{aligned}\n"
-            "E &= \\dfrac{%d}{%d} \\cdot \\dfrac{%d}{%d} \\cdot \\dfrac{%d}{%d} \\cdots \\dfrac{%d}{%d} \\\\*\n"
-            "  &= \\dfrac{%d \\cdot %d \\cdot %d \\cdots %d}{%d \\cdot %d \\cdot %d \\cdots %d} \\\\*\n"
+            "E &= \\dfrac{%d}{%d} \\cdot \\dfrac{%d}{%d} \\cdot \\dfrac{%d}{%d} \\cdots \\dfrac{%d}{%d} \\\\"
+            "  &= \\dfrac{%d \\cdot %d \\cdot %d \\cdots %d}{%d \\cdot %d \\cdot %d \\cdots %d} \\\\"
             "  &= %s.\n"
             "\\end{aligned}$"
             % (m_start - 1, m_start, m_start, m_start + 1, m_start + 1, m_start + 2, m_end - 1, m_end,

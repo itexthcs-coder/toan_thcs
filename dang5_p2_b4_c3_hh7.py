@@ -166,7 +166,7 @@ def bt_dang5_p2_b4_c3_hh7(self):
             '\\end{center}'
         )
         noidungcauhoi = (
-            'Đường thẳng $c$ cắt hai đường thẳng $a$ và $b$ lần lượt tại $M$ và $N$. Biết rằng tại đỉnh $M$ có $\\widehat{M_1} = %s^\\circ$ và tại đỉnh $N$ có góc đồng vị $\\widehat{N_1} = %s^\\circ$.\\*\n'
+            'Đường thẳng $c$ cắt hai đường thẳng $a$ và $b$ lần lượt tại $M$ và $N$. Biết rằng tại đỉnh $M$ có $\\widehat{M_1} = %s^\\circ$ và tại đỉnh $N$ có góc đồng vị $\\widehat{N_1} = %s^\\circ$.'
             '%s' % (goc, goc, hinh_ve)
         )
 

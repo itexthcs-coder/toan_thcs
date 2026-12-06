@@ -151,9 +151,9 @@ def bt_dang15_p3_b3_c1_ds7(self):
         
         dapan = '\n\\shortans[0]{$%s$}\n' % (str(ans_str))
         
-        loigiai = ('''Với mọi số hữu tỉ $x$, ta luôn có $\\left(x^2 - \\dfrac{%s}{%s}\\right)^2 \\ge 0$.\\*
-Suy ra $D = \\left(x^2 - \\dfrac{%s}{%s}\\right)^2 - %s \\ge 0 - %s = %s$.\\*
-Dấu "$=$" xảy ra khi $x^2 - \\dfrac{%s}{%s} = 0 \\Leftrightarrow x^2 = \\dfrac{%s}{%s} \\Leftrightarrow x = \\dfrac{%s}{%s}$ hoặc $x = -\\dfrac{%s}{%s}$.\\*
+        loigiai = ('''Với mọi số hữu tỉ $x$, ta luôn có $\\left(x^2 - \\dfrac{%s}{%s}\\right)^2 \\ge 0$.\\\\
+Suy ra $D = \\left(x^2 - \\dfrac{%s}{%s}\\right)^2 - %s \\ge 0 - %s = %s$.\\\\
+Dấu "$=$" xảy ra khi $x^2 - \\dfrac{%s}{%s} = 0 \\Leftrightarrow x^2 = \\dfrac{%s}{%s} \\Leftrightarrow x = \\dfrac{%s}{%s}$ hoặc $x = -\\dfrac{%s}{%s}$.\\\\
 Vậy giá trị nhỏ nhất của biểu thức $D$ là $%s$.'''
                    % (p2, q2,
                       p2, q2, c_str, c_str, ans_str,

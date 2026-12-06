@@ -121,9 +121,9 @@ def bt_dang5_p4_b1_c2_ds7(self):
             
         noidungcauhoi = ("""Viết phân số $\\dfrac{%s}{%s}$ dưới dạng số thập phân vô hạn tuần hoàn rồi xác định chữ số thập phân thứ $%s$ đứng sau dấu phẩy của số đó.""" % (tu, mau, vi_tri))
         
-        loigiai = ("""Thực hiện phép chia tử cho mẫu, ta viết được phân số $\\dfrac{%s}{%s}$ dưới dạng số thập phân vô hạn tuần hoàn như sau:\\\\*
+        loigiai = ("""Thực hiện phép chia tử cho mẫu, ta viết được phân số $\\dfrac{%s}{%s}$ dưới dạng số thập phân vô hạn tuần hoàn như sau:\\\\
 $$\\dfrac{%s}{%s} = 0,%s%s%s... = %s$$
-Ta thấy phần thập phân của số $%s$ gồm chữ số đầu tiên là $%s$, tiếp theo là chu kì $(%s)$ gồm $3$ chữ số lặp lại vô hạn lần:\\\\*
+Ta thấy phần thập phân của số $%s$ gồm chữ số đầu tiên là $%s$, tiếp theo là chu kì $(%s)$ gồm $3$ chữ số lặp lại vô hạn lần:\\\\
 \\begin{center}
 \\begin{tabular}{|c|c|c|c|c|c|c|c|}
 \\hline
@@ -133,8 +133,8 @@ Chữ số tương ứng & $%s$ & $%s$ & $%s$ & $%s$ & $%s$ & $%s$ & $%s$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}
-Không kể chữ số thập phân thứ nhất là $%s$, từ chữ số thứ $2$ đến chữ số thứ $%s$ có tất cả: $%s - 1 = %s$ (chữ số).\\\\*
-Thực hiện phép chia có dư: $%s = 3 \\cdot %s + %s$ (%s).\\\\*
+Không kể chữ số thập phân thứ nhất là $%s$, từ chữ số thứ $2$ đến chữ số thứ $%s$ có tất cả: $%s - 1 = %s$ (chữ số).\\\\
+Thực hiện phép chia có dư: $%s = 3 \\cdot %s + %s$ (%s).\\\\
 Vậy chữ số thập phân thứ $%s$ đứng sau dấu phẩy của số đó là chữ số $%s$.""" % (
             tu, mau, tu, mau, d_first, chu_ki_str, chu_ki_str, thap_phan_str,
             thap_phan_str, d_first, chu_ki_str,

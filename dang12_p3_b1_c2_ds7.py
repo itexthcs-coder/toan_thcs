@@ -172,8 +172,8 @@ def bt_dang12_p3_b1_c2_ds7(self):
         )
         
         loigiai = (
-            'Một phân số tối giản với mẫu dương viết được dưới dạng số thập phân hữu hạn khi mẫu số chỉ có ước nguyên tố là $2$ và $5$.\\* '
-            'Lần lượt thử các số tự nhiên $x > %s$, ta thấy với $x = %s$ thì phân số $\\dfrac{%s}{%s} = %s = %s$ là số thập phân hữu hạn.\\* '
+            'Một phân số tối giản với mẫu dương viết được dưới dạng số thập phân hữu hạn khi mẫu số chỉ có ước nguyên tố là $2$ và $5$.\\\\ '
+            'Lần lượt thử các số tự nhiên $x > %s$, ta thấy với $x = %s$ thì phân số $\\dfrac{%s}{%s} = %s = %s$ là số thập phân hữu hạn.\\\\ '
             'Vậy số tự nhiên $x$ nhỏ nhất cần tìm là $%s$.'
             % (min_x, kq, tu, kq, latex(f_res), dec_val, kq_str)
         )

@@ -214,9 +214,9 @@ def bt_dang9_p2_b3_c1_ds7(self):
                '{' + str(shuffled_answers_vdc[0]) + '}\n' +
                '\\loigiai{ \n' +
                '\\begin{enumEX}[a)]{1} \n' +
-               '\\item ' + str(shuffled_solutions_nb[0]) + '\\\\*\n' +
-               '\\item ' + str(shuffled_solutions_th[0]) + '\\\\*\n' +
-               '\\item ' + str(shuffled_solutions_vd[0]) + '\\\\*\n' +
+               '\\item ' + str(shuffled_solutions_nb[0]) + '\\\\\n' +
+               '\\item ' + str(shuffled_solutions_th[0]) + '\\\\\n' +
+               '\\item ' + str(shuffled_solutions_vd[0]) + '\\\\\n' +
                '\\item ' + str(shuffled_solutions_vdc[0]) + '\n' +
                '\\end{enumEX}} \n' +
                '\\end{ex}\n \\end{minipage}\n\n')

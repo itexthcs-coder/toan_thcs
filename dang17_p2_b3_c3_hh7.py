@@ -166,7 +166,7 @@ def bt_dang17_p2_b3_c3_hh7(self):
     ) % g_tu
 
     noidungcauhoi = (
-        'Trên bản đồ quy hoạch một khu đô thị, hai đại lộ Hòa Bình và Thống Nhất được thiết kế song song với nhau. Đường Lê Lợi cắt đại lộ Hòa Bình tại ngã tư $A$ và cắt đại lộ Thống Nhất tại ngã tư $B$, tạo với đại lộ Hòa Bình một góc tù bằng $%s^\\circ$ (như hình vẽ). Một tuyến đường thẳng mang tên Nguyễn Trãi đi qua ngã tư $B$. Xét tính đúng sai của các khẳng định sau:\\*\n%s'
+        'Trên bản đồ quy hoạch một khu đô thị, hai đại lộ Hòa Bình và Thống Nhất được thiết kế song song với nhau. Đường Lê Lợi cắt đại lộ Hòa Bình tại ngã tư $A$ và cắt đại lộ Thống Nhất tại ngã tư $B$, tạo với đại lộ Hòa Bình một góc tù bằng $%s^\\circ$ (như hình vẽ). Một tuyến đường thẳng mang tên Nguyễn Trãi đi qua ngã tư $B$. Xét tính đúng sai của các khẳng định sau:\\\\\n%s'
         % (g_tu, tikz)
     )
 

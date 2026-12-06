@@ -155,8 +155,8 @@ def bt_dang3_p4_b4_c6_ds8(self):
         Khi đó:\\\\
         $$B = \\frac{2}{x + %s} \\cdot \\frac{(x + %s)^2}{2(x - %s)} = \\frac{x + %s}{x - %s}.$$ \n
         \\item Để $B > 0$ thì $\\frac{x + %s}{x - %s} > 0$, tức là $x + %s$ và $x - %s$ cùng dấu.\\\\
-        - Trường hợp 1: $\\begin{cases} x + %s > 0 \\\\\\\\ x - %s > 0 \\end{cases} \\Leftrightarrow \\begin{cases} x > -%s \\\\\\\\ x > %s \\end{cases} \\Leftrightarrow x > %s$.\\\\
-        - Trường hợp 2: $\\begin{cases} x + %s < 0 \\\\\\\\ x - %s < 0 \\end{cases} \\Leftrightarrow \\begin{cases} x < -%s \\\\\\\\ x < %s \\end{cases} \\Leftrightarrow x < -%s$.\\\\
+        - Trường hợp 1: $\\begin{cases} x + %s > 0 \\\\\\ x - %s > 0 \\end{cases} \\Leftrightarrow \\begin{cases} x > -%s \\\\\\ x > %s \\end{cases} \\Leftrightarrow x > %s$.\\\\
+        - Trường hợp 2: $\\begin{cases} x + %s < 0 \\\\\\ x - %s < 0 \\end{cases} \\Leftrightarrow \\begin{cases} x < -%s \\\\\\ x < %s \\end{cases} \\Leftrightarrow x < -%s$.\\\\
         Kết hợp điều kiện xác định, vậy $x > %s$ hoặc $x < -%s$ thì $B > 0$. \n
         \\end{enumEX} \n"""
                    % (a, a, 2*a, latex(mau_chung), a, a, 2*a, a, a, a, a, a, a,

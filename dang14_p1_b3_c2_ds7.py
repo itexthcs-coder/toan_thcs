@@ -187,8 +187,8 @@ def bt_dang14_p1_b3_c2_ds7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Để $%s < %s$ thì phần giá trị tuyệt đối phải thỏa mãn: $%s,%s\\mathbf{?}15 > %s,%s%s29$.\\\\*
-So sánh chữ số hàng phần trăm của hai số dương này (vì $15 < 29$ ở các hàng sau), chữ số cần điền phải lớn hơn $%s$.\\\\*
+        loigiai = ('''Để $%s < %s$ thì phần giá trị tuyệt đối phải thỏa mãn: $%s,%s\\mathbf{?}15 > %s,%s%s29$.\\\\
+So sánh chữ số hàng phần trăm của hai số dương này (vì $15 < 29$ ở các hàng sau), chữ số cần điền phải lớn hơn $%s$.\\\\
 Trong các chữ số đã cho, chỉ có chữ số $%s > %s$ thỏa mãn (vì $-%s,%s%s15 < -%s,%s%s29$).'''
                    % (vt, vp, nguyen, d1, nguyen, d1, d2, d2, d_dung, d2, nguyen, d1, d_dung, nguyen, d1, d2))
 

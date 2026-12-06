@@ -176,7 +176,7 @@ def bt_dang15_p1_b3_c2_ds7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Trên trục số, có hai điểm cách điểm gốc $O$ một khoảng bằng $\\sqrt{%s}$ là điểm $\\sqrt{%s}$ và điểm $-\\sqrt{%s}$.\\\\*
+        loigiai = ('''Trên trục số, có hai điểm cách điểm gốc $O$ một khoảng bằng $\\sqrt{%s}$ là điểm $\\sqrt{%s}$ và điểm $-\\sqrt{%s}$.\\\\
 Do đó $|x| = \\sqrt{%s}$ thì $x = \\sqrt{%s}$ hoặc $x = -\\sqrt{%s}$.'''
                    % (n_irr, n_irr, n_irr, n_irr, n_irr, n_irr))
 

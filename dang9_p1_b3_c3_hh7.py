@@ -185,7 +185,7 @@ def bt_dang9_p1_b3_c3_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Theo nhận xét trong bài học: "Hai đường thẳng phân biệt cùng song song với một đường thẳng thứ ba thì chúng song song với nhau".\\*
+        loigiai = ('''Theo nhận xét trong bài học: "Hai đường thẳng phân biệt cùng song song với một đường thẳng thứ ba thì chúng song song với nhau".\\\\
         Vì $%s, %s, %s$ là ba đường thẳng phân biệt thỏa mãn $%s // %s$ và $%s // %s$ nên $%s // %s$.''' % (a, b, c, a, c, b, c, a, b))
 
     # Xuất câu trắc nghiệm

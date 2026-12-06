@@ -107,18 +107,18 @@ def bt_dang4_p4_b1_c2_ds7(self):
         s2 = '%s,%s(%s)' % (int2, d2, ck2)
         s3 = '%s,(%s)' % (int3, ck3)
         
-        noidungcauhoi = ("""Tìm số hữu tỉ $x$, biết:\\\\*
+        noidungcauhoi = ("""Tìm số hữu tỉ $x$, biết:\\\\
 $$%s \\cdot x + %s = %s$$""" % (s1, s2, s3))
         
-        loigiai = ("""Đổi các số thập phân vô hạn tuần hoàn sang phân số tối giản:\\\\*
-$%s = \\dfrac{%s}{99} = %s$;\\\\*
-$%s = %s + \\dfrac{%s}{90} = %s$;\\\\*
-$%s = %s + \\dfrac{%s}{9} = %s$.\\\\*
-Phương trình đã cho trở thành:\\\\*
-$%s \\cdot x + %s = %s$\\\\*
-$%s \\cdot x = %s - %s$\\\\*
-$%s \\cdot x = %s$\\\\*
-$x = %s : %s = %s$.\\\\*
+        loigiai = ("""Đổi các số thập phân vô hạn tuần hoàn sang phân số tối giản:\\\\
+$%s = \\dfrac{%s}{99} = %s$;\\\\
+$%s = %s + \\dfrac{%s}{90} = %s$;\\\\
+$%s = %s + \\dfrac{%s}{9} = %s$.\\\\
+Phương trình đã cho trở thành:\\\\
+$%s \\cdot x + %s = %s$\\\\
+$%s \\cdot x = %s - %s$\\\\
+$%s \\cdot x = %s$\\\\
+$x = %s : %s = %s$.\\\\
 Vậy $x = %s$.""" % (
             s1, ck1, latex(f1),
             s2, int2, d2 * 9 + ck2, latex(f2),

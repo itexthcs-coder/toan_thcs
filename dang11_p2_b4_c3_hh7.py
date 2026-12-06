@@ -173,7 +173,7 @@ def bt_dang11_p2_b4_c3_hh7(self):
         )
         noidungcauhoi = (
             'Cho hai đường thẳng song song $a$ và $b$. Lấy điểm $A \\in a$, điểm $B \\in b$ và một điểm $C$ nằm trong miền giữa hai đường thẳng $a, b$ '
-            'sao cho $\\widehat{CAa} = %s^\\circ$ và $\\widehat{CBb} = %s^\\circ$ (hai tia $Aa, Bb$ cùng hướng về bên phải của đoạn thẳng $AB$, như hình vẽ).\\*\n'
+            'sao cho $\\widehat{CAa} = %s^\\circ$ và $\\widehat{CBb} = %s^\\circ$ (hai tia $Aa, Bb$ cùng hướng về bên phải của đoạn thẳng $AB$, như hình vẽ).\\\\\n'
             '%s' % (gA_tu, gB_tu, hinh_ve)
         )
 

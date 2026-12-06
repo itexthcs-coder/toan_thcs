@@ -97,11 +97,11 @@ def bt_dang8_p4_b1_c2_ds7(self):
         
         noidungcauhoi = ("""Cho phân số $Q = \\dfrac{x + %s}{14}$ với $x \\in \\mathbb{N}$ và $x < %s$. Tìm các giá trị của $x$ để $Q$ viết được dưới dạng số thập phân vô hạn tuần hoàn.""" % (b, max_x))
         
-        loigiai = ("""Ta có mẫu số $14 = 2 \\cdot 7$ chứa ước nguyên tố $7$ khác $2$ và $5$.\\\\*
-Để phân số $Q = \\dfrac{x + %s}{14}$ viết được dưới dạng số thập phân vô hạn tuần hoàn thì sau khi rút gọn về phân số tối giản, mẫu số của $Q$ vẫn phải chứa ước nguyên tố $7$.\\\\*
-Do đó, tử số $x + %s$ không chia hết cho $7$.\\\\*
-Xét các giá trị $x \\in \\mathbb{N}$, $x < %s$ mà $x + %s$ chia hết cho $7$:\\\\*
-Ta thấy $(x + %s) \\vdots 7 \\Rightarrow x \\in \\{%s\\}$.\\\\*
+        loigiai = ("""Ta có mẫu số $14 = 2 \\cdot 7$ chứa ước nguyên tố $7$ khác $2$ và $5$.\\\\
+Để phân số $Q = \\dfrac{x + %s}{14}$ viết được dưới dạng số thập phân vô hạn tuần hoàn thì sau khi rút gọn về phân số tối giản, mẫu số của $Q$ vẫn phải chứa ước nguyên tố $7$.\\\\
+Do đó, tử số $x + %s$ không chia hết cho $7$.\\\\
+Xét các giá trị $x \\in \\mathbb{N}$, $x < %s$ mà $x + %s$ chia hết cho $7$:\\\\
+Ta thấy $(x + %s) \\vdots 7 \\Rightarrow x \\in \\{%s\\}$.\\\\
 Loại đi các giá trị trên, các giá trị của $x$ cần tìm là: $x \\in \\{0; 1; 2; \\dots; %s\\} \\setminus \\{%s\\}$.""" % (
             b, b, max_x, b, b, loai_str, max_x - 1, loai_str
         ))

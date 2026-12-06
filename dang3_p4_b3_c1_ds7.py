@@ -140,14 +140,14 @@ def bt_dang3_p4_b3_c1_ds7(self):
         exp_3_tu = 2 * b
         exp_2_mau = c + 3 * d
         
-        noidungcauhoi = ("""Rút gọn biểu thức sau về dạng một lũy thừa:\\*
+        noidungcauhoi = ("""Rút gọn biểu thức sau về dạng một lũy thừa:\\\\
 $$C = \\dfrac{4^{%s} \\cdot 9^{%s}}{6^{%s} \\cdot 8^{%s}}$$""" % (a, b, c, d))
         
-        loigiai = ("""Ta phân tích các cơ số $4, 9, 6, 8$ ra thừa số nguyên tố:\\*
-$4^{%s} = (2^2)^{%s} = 2^{%s}$; $\\quad 9^{%s} = (3^2)^{%s} = 3^{%s}$;\\*
-$6^{%s} = (2 \\cdot 3)^{%s} = 2^{%s} \\cdot 3^{%s}$; $\\quad 8^{%s} = (2^3)^{%s} = 2^{%s}$.\\*
-Thay vào biểu thức $C$, ta có:\\*
-$C = \\dfrac{2^{%s} \\cdot 3^{%s}}{2^{%s} \\cdot 3^{%s} \\cdot 2^{%s}} = \\dfrac{2^{%s} \\cdot 3^{%s}}{2^{%s} \\cdot 3^{%s}} = 2^{%s - %s} \\cdot 3^{%s - %s} = 2^{%s} \\cdot 3^{%s} = (2 \\cdot 3)^{%s} = 6^{%s}$.\\*
+        loigiai = ("""Ta phân tích các cơ số $4, 9, 6, 8$ ra thừa số nguyên tố:\\\\
+$4^{%s} = (2^2)^{%s} = 2^{%s}$; $\\quad 9^{%s} = (3^2)^{%s} = 3^{%s}$;\\\\
+$6^{%s} = (2 \\cdot 3)^{%s} = 2^{%s} \\cdot 3^{%s}$; $\\quad 8^{%s} = (2^3)^{%s} = 2^{%s}$.\\\\
+Thay vào biểu thức $C$, ta có:\\\\
+$C = \\dfrac{2^{%s} \\cdot 3^{%s}}{2^{%s} \\cdot 3^{%s} \\cdot 2^{%s}} = \\dfrac{2^{%s} \\cdot 3^{%s}}{2^{%s} \\cdot 3^{%s}} = 2^{%s - %s} \\cdot 3^{%s - %s} = 2^{%s} \\cdot 3^{%s} = (2 \\cdot 3)^{%s} = 6^{%s}$.\\\\
 Vậy $C = 6^{%s}$.""" % (
             a, a, exp_2_tu, b, b, exp_3_tu,
             c, c, c, c, d, d, 3 * d,

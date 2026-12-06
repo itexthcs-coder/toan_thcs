@@ -191,8 +191,8 @@ def bt_dang3_p1_b3_c3_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Vì $%s%s%s%s$ là hình thang có hai đáy $%s%s$ và $%s%s$ nên đỉnh $%s$ nằm ngoài đường thẳng chứa cạnh $%s%s$.\\*
-        Theo tiên đề Euclid, qua điểm $%s$ ở ngoài đường thẳng $%s%s$, chỉ có một đường thẳng duy nhất song song với đường thẳng $%s%s$ (chính là đường thẳng chứa cạnh đáy $%s%s$).\\*
+        loigiai = ('''Vì $%s%s%s%s$ là hình thang có hai đáy $%s%s$ và $%s%s$ nên đỉnh $%s$ nằm ngoài đường thẳng chứa cạnh $%s%s$.\\\\
+        Theo tiên đề Euclid, qua điểm $%s$ ở ngoài đường thẳng $%s%s$, chỉ có một đường thẳng duy nhất song song với đường thẳng $%s%s$ (chính là đường thẳng chứa cạnh đáy $%s%s$).\\\\
         Vậy có thể vẽ được $1$ đường thẳng thỏa mãn yêu cầu.''' % (A, B, C, D, A, B, C, D, A, C, D, A, C, D, C, D, A, B))
 
     # Xuất câu trắc nghiệm

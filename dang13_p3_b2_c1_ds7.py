@@ -155,7 +155,7 @@ def bt_dang13_p3_b2_c1_ds7(self):
         dau_m = "+" if m > 0 else "-"
         
         noidungcauhoi = (
-            '''Cho dãy số hữu tỉ gồm $5$ số hạng được biểu diễn trong bảng sau:\\*
+            '''Cho dãy số hữu tỉ gồm $5$ số hạng được biểu diễn trong bảng sau:\\\\
             \\begin{center}
             \\begin{tabular}{|c|c|c|c|c|c|}
             \\hline
@@ -170,10 +170,10 @@ def bt_dang13_p3_b2_c1_ds7(self):
         )
         
         loigiai = (
-            '''Áp dụng quy luật của dãy số, ta lần lượt tính các số hạng tiếp theo:\\*
-            - Số hạng thứ hai là: $\\left(%s\\right) \\cdot \\left(%s\\right) %s %s = %s$.\\*
-            - Số hạng thứ ba là: $\\left(%s\\right) \\cdot \\left(%s\\right) %s %s = %s$.\\*
-            - Số hạng thứ tư là: $\\left(%s\\right) \\cdot \\left(%s\\right) %s %s = %s$.\\*
+            '''Áp dụng quy luật của dãy số, ta lần lượt tính các số hạng tiếp theo:\\\\
+            - Số hạng thứ hai là: $\\left(%s\\right) \\cdot \\left(%s\\right) %s %s = %s$.\\\\
+            - Số hạng thứ ba là: $\\left(%s\\right) \\cdot \\left(%s\\right) %s %s = %s$.\\\\
+            - Số hạng thứ tư là: $\\left(%s\\right) \\cdot \\left(%s\\right) %s %s = %s$.\\\\
             - Số hạng thứ năm là: $\\left(%s\\right) \\cdot \\left(%s\\right) %s %s = %s$.'''
             % (s_u[0], s_k, dau_m, s_m, s_u[1],
                s_u[1], s_k, dau_m, s_m, s_u[2],

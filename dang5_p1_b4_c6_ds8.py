@@ -174,7 +174,7 @@ def bt_dang5_p1_b4_c6_ds8(self):
         random.shuffle(list_1)
         
         loigiai = ("""Biểu thức $K = \\frac{%s}{%s} : \\frac{%s}{%s}$ xác định khi tất cả các mẫu thức khác $0$ và phân thức chia khác $0$, tức là:\\\\
-        $$\\begin{cases} %s \\neq 0 \\\\\\\\ %s \\neq 0 \\\\\\\\ %s \\neq 0 \\end{cases} \\Leftrightarrow \\begin{cases} x \\neq %s \\\\\\\\ x \\neq %s \\\\\\\\ x \\neq %s \\end{cases}$$\\\\
+        $$\\begin{cases} %s \\neq 0 \\\\\\ %s \\neq 0 \\\\\\ %s \\neq 0 \\end{cases} \\Leftrightarrow \\begin{cases} x \\neq %s \\\\\\ x \\neq %s \\\\\\ x \\neq %s \\end{cases}$$\\\\
         Vậy điều kiện xác định của $K$ là $x \\neq %s$, $x \\neq %s$ và $x \\neq %s$."""
                    % (latex(tu1), latex(mau1), latex(tu2), latex(mau2),
                       latex(mau1), latex(mau2), latex(tu2),

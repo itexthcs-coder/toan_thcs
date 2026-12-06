@@ -196,7 +196,7 @@ def bt_dang1_p2_b2_c3_hh7(self):
     th_da_1_s = 'Cặp góc so le trong còn lại có số đo bằng $%s^\\circ$' % (sai_beta)
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1 = (
-        '''Ta có $\\widehat{M_4}$ và $\\widehat{M_1}$ là hai góc kề bù nên $\\widehat{M_4} = 180^\\circ - \\widehat{M_1} = 180^\\circ - %s^\\circ = %s^\\circ$.\\* Do $a // b$ nên cặp góc so le trong còn lại là $\\widehat{M_4}$ và $\\widehat{N_2}$ bằng nhau và cùng bằng $%s^\\circ$.'''
+        '''Ta có $\\widehat{M_4}$ và $\\widehat{M_1}$ là hai góc kề bù nên $\\widehat{M_4} = 180^\\circ - \\widehat{M_1} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\ Do $a // b$ nên cặp góc so le trong còn lại là $\\widehat{M_4}$ và $\\widehat{N_2}$ bằng nhau và cùng bằng $%s^\\circ$.'''
         % (alpha, beta, beta)
     )
     list_th_2 = [loigiai_th_1]

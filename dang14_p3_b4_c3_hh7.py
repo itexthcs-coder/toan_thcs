@@ -182,11 +182,11 @@ def bt_dang14_p3_b4_c3_hh7(self):
         )
 
         loigiai = (
-            "Vì $\\widehat{AOB}$ và $\\widehat{BOC}$ là hai góc kề bù nên $\\widehat{AOB} + \\widehat{BOC} = 180^\\circ$.\\\\*"
-            "Thay $\\widehat{AOB} = \\dfrac{1}{%s}\\widehat{BOC}$, ta được $\\left(\\dfrac{1}{%s} + 1\\right)\\widehat{BOC} = 180^\\circ \\Rightarrow \\widehat{BOC} = %s^\\circ$ và $\\widehat{AOB} = %s^\\circ$.\\\\*"
-            "Vì $OD \\perp OB$ và tia $OD$ nằm trong góc $\\widehat{BOC}$ nên $\\widehat{BOD} = 90^\\circ$.\\\\*"
-            "Do đó $\\widehat{DOC} = \\widehat{BOC} - \\widehat{BOD} = %s^\\circ - 90^\\circ = %s^\\circ$.\\\\*"
-            "Vì tia $OB$ nằm giữa hai tia $OA$ và $OD$ nên $\\widehat{AOD} = \\widehat{AOB} + \\widehat{BOD} = %s^\\circ + 90^\\circ = %s^\\circ$.\\\\*"
+            "Vì $\\widehat{AOB}$ và $\\widehat{BOC}$ là hai góc kề bù nên $\\widehat{AOB} + \\widehat{BOC} = 180^\\circ$.\\\\"
+            "Thay $\\widehat{AOB} = \\dfrac{1}{%s}\\widehat{BOC}$, ta được $\\left(\\dfrac{1}{%s} + 1\\right)\\widehat{BOC} = 180^\\circ \\Rightarrow \\widehat{BOC} = %s^\\circ$ và $\\widehat{AOB} = %s^\\circ$.\\\\"
+            "Vì $OD \\perp OB$ và tia $OD$ nằm trong góc $\\widehat{BOC}$ nên $\\widehat{BOD} = 90^\\circ$.\\\\"
+            "Do đó $\\widehat{DOC} = \\widehat{BOC} - \\widehat{BOD} = %s^\\circ - 90^\\circ = %s^\\circ$.\\\\"
+            "Vì tia $OB$ nằm giữa hai tia $OA$ và $OD$ nên $\\widehat{AOD} = \\widehat{AOB} + \\widehat{BOD} = %s^\\circ + 90^\\circ = %s^\\circ$.\\\\"
             "Vậy tỉ số $\\dfrac{\\widehat{AOD}}{\\widehat{DOC}} = \\dfrac{%s}{%s} = %s \\approx %s$."
             % (k, k, latex(boc), latex(aob), latex(boc), latex(doc), latex(aob), latex(aod), latex(aod), latex(doc), latex(ty_so), str(kq_str))
         )

@@ -169,7 +169,7 @@ def bt_dang12_p2_b4_c3_hh7(self):
         )
         noidungcauhoi = (
             'Cho ba tia chung gốc $Ox, Oy, Oz$ không có hai tia nào đối nhau, biết $\\widehat{xOy} = %s^\\circ$ và $\\widehat{yOz} = %s^\\circ$ '
-            '(tia $Oy$ và hai tia $Ox, Oz$ nằm ở hai nửa mặt phẳng đối nhau bờ là đường thẳng chứa tia $Oy$, như hình vẽ).\\*\n'
+            '(tia $Oy$ và hai tia $Ox, Oz$ nằm ở hai nửa mặt phẳng đối nhau bờ là đường thẳng chứa tia $Oy$, như hình vẽ).\\\\\n'
             '%s' % (xoy, yoz, hinh_ve)
         )
 

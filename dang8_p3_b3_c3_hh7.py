@@ -179,16 +179,16 @@ def bt_dang8_p3_b3_c3_hh7(self):
             'Cho ba đường thẳng phân biệt $a, b, c$ sao cho $a // b$ và $b // c$. '
             'Một đường thẳng $d$ cắt $a, b, c$ lần lượt tại $A, B, C$. '
             'Biết một góc nhọn tạo bởi đường thẳng $d$ và đường thẳng $a$ có số đo bằng $%s^\\circ$, '
-            'tính số đo góc tù tạo bởi đường thẳng $d$ và đường thẳng $c$ (đơn vị: độ).\\*'
+            'tính số đo góc tù tạo bởi đường thẳng $d$ và đường thẳng $c$ (đơn vị: độ).\\\\'
             '%s'
             % (g_nhon, hinh_ve)
         )
 
         loigiai = (
-            'Vì ba đường thẳng $a, b, c$ phân biệt có $a // b$ và $b // c$ nên theo tính chất bắc cầu ta suy ra $a // c$.\\*'
-            'Đường thẳng $d$ cắt hai đường thẳng song song $a$ và $c$ lần lượt tại $A$ và $C$ nên góc nhọn tạo bởi $d$ và $c$ tại đỉnh $C$ bằng góc nhọn tạo bởi $d$ và $a$ tại đỉnh $A$ (hai góc đồng vị) và bằng $%s^\\circ$.\\*'
-            'Vì góc tù và góc nhọn cùng đỉnh $C$ tạo bởi đường thẳng $d$ và đường thẳng $c$ là hai góc kề bù nên số đo góc tù cần tìm là:\\*'
-            '$180^\\circ - %s^\\circ = %s^\\circ$.\\*'
+            'Vì ba đường thẳng $a, b, c$ phân biệt có $a // b$ và $b // c$ nên theo tính chất bắc cầu ta suy ra $a // c$.\\\\'
+            'Đường thẳng $d$ cắt hai đường thẳng song song $a$ và $c$ lần lượt tại $A$ và $C$ nên góc nhọn tạo bởi $d$ và $c$ tại đỉnh $C$ bằng góc nhọn tạo bởi $d$ và $a$ tại đỉnh $A$ (hai góc đồng vị) và bằng $%s^\\circ$.\\\\'
+            'Vì góc tù và góc nhọn cùng đỉnh $C$ tạo bởi đường thẳng $d$ và đường thẳng $c$ là hai góc kề bù nên số đo góc tù cần tìm là:\\\\'
+            '$180^\\circ - %s^\\circ = %s^\\circ$.\\\\'
             'Vậy số đo góc tù tạo bởi $d$ và $c$ bằng $%s^\\circ$.'
             % (g_nhon, g_nhon, kq_str, kq_str)
         )

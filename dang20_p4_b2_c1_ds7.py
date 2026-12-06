@@ -87,7 +87,7 @@ def bt_dang20_p4_b2_c1_ds7(self):
         f_rem = fmt_frac(remain)
         
         noidungcauhoi = (
-            "Hai vòi nước cùng chảy vào một bể cạn với thời gian chảy riêng đầy bể và thời gian mở từng vòi được cho trong bảng sau:\\*\n"
+            "Hai vòi nước cùng chảy vào một bể cạn với thời gian chảy riêng đầy bể và thời gian mở từng vòi được cho trong bảng sau:\\\\\n"
             "\\begin{center}\n"
             "\\begin{tabular}{|c|c|c|}\n"
             "\\hline\n"
@@ -95,15 +95,15 @@ def bt_dang20_p4_b2_c1_ds7(self):
             "Vòi thứ nhất & $%s\\text{ giờ}$ & $%s\\text{ giờ}$ \\\\ \\hline\n"
             "Vòi thứ hai & $%d\\text{ giờ}$ & $%s\\text{ giờ}$ \\\\ \\hline\n"
             "\\end{tabular}\n"
-            "\\end{center}\\*\n"
+            "\\end{center}\\\\\n"
             "Người ta mở vòi thứ nhất chảy một mình hết thời gian quy định rồi khóa lại, sau đó mở tiếp vòi thứ hai chảy một mình hết thời gian quy định rồi khóa lại. Hỏi còn lại bao nhiêu phần của bể chưa có nước?"
             % (s_t1, s_run1, t2_int, s_run2)
         )
         
-        line1 = "- Trong $1\\text{ giờ}$, vòi thứ nhất chảy một mình được: $1 : %s = %s$ (bể).\\*\n" % (s_t1, f_rate1)
-        line2 = "- Trong $1\\text{ giờ}$, vòi thứ hai chảy một mình được: $1 : %d = %s$ (bể).\\*\n" % (t2_int, f_rate2)
-        line3 = "- Lượng nước vòi thứ nhất chảy được trong $%s\\text{ giờ}$ là: $%s \\cdot %s = %s \\cdot %s = %s$ (bể).\\*\n" % (s_run1, f_rate1, s_run1, f_rate1, f_run1, f_part1)
-        line4 = "- Lượng nước vòi thứ hai chảy được trong $%s\\text{ giờ}$ là: $%s \\cdot %s = %s \\cdot %s = %s$ (bể).\\*\n" % (s_run2, f_rate2, s_run2, f_rate2, f_run2, f_part2)
+        line1 = "- Trong $1\\text{ giờ}$, vòi thứ nhất chảy một mình được: $1 : %s = %s$ (bể).\\\\\n" % (s_t1, f_rate1)
+        line2 = "- Trong $1\\text{ giờ}$, vòi thứ hai chảy một mình được: $1 : %d = %s$ (bể).\\\\\n" % (t2_int, f_rate2)
+        line3 = "- Lượng nước vòi thứ nhất chảy được trong $%s\\text{ giờ}$ là: $%s \\cdot %s = %s \\cdot %s = %s$ (bể).\\\\\n" % (s_run1, f_rate1, s_run1, f_rate1, f_run1, f_part1)
+        line4 = "- Lượng nước vòi thứ hai chảy được trong $%s\\text{ giờ}$ là: $%s \\cdot %s = %s \\cdot %s = %s$ (bể).\\\\\n" % (s_run2, f_rate2, s_run2, f_rate2, f_run2, f_part2)
         line5 = "- Phần bể còn lại chưa có nước là: $1 - \\left(%s + %s\\right) = 1 - %s = %s$ (bể)." % (f_part1, f_part2, f_tot, f_rem)
         loigiai = line1 + line2 + line3 + line4 + line5
 

@@ -138,7 +138,7 @@ def bt_dang17_p3_b3_c1_ds7(self):
         diff_exp = total_exp - file_exp
         ans = 2 ** diff_exp
         
-        noidungcauhoi = ('''Trong hệ thống máy tính, các đơn vị đo dung lượng dữ liệu quy đổi theo lũy thừa của $2$ như bảng dưới đây:\\*
+        noidungcauhoi = ('''Trong hệ thống máy tính, các đơn vị đo dung lượng dữ liệu quy đổi theo lũy thừa của $2$ như bảng dưới đây:\\\\
 \\begin{center}
 \\begin{tabular}{|c|c|}
 \\hline
@@ -155,9 +155,9 @@ Một chiếc thẻ nhớ có dung lượng $%s\\text{ GB}$ có thể chứa t�
         
         dapan = '\n\\shortans[0]{$%s$}\n' % (str(ans))
         
-        loigiai = ('''Ta đổi dung lượng của thẻ nhớ sang đơn vị $\\text{KB}$:\\*
-$%s\\text{ GB} = 2^{%s}\\text{ GB} = 2^{%s} \\cdot 2^{10}\\text{ MB} = 2^{%s} \\cdot 2^{10} \\cdot 2^{10}\\text{ KB} = 2^{%s + 10 + 10}\\text{ KB} = 2^{%s}\\text{ KB}$.\\*
-Số lượng tệp tin hình ảnh tối đa mà thẻ nhớ chứa được là:\\*
+        loigiai = ('''Ta đổi dung lượng của thẻ nhớ sang đơn vị $\\text{KB}$:\\\\
+$%s\\text{ GB} = 2^{%s}\\text{ GB} = 2^{%s} \\cdot 2^{10}\\text{ MB} = 2^{%s} \\cdot 2^{10} \\cdot 2^{10}\\text{ KB} = 2^{%s + 10 + 10}\\text{ KB} = 2^{%s}\\text{ KB}$.\\\\
+Số lượng tệp tin hình ảnh tối đa mà thẻ nhớ chứa được là:\\\\
 $2^{%s} : 2^{%s} = 2^{%s - %s} = 2^{%s} = %s$ (tệp tin).'''
                    % (gb, exp_gb, exp_gb, exp_gb, exp_gb, total_exp,
                       total_exp, file_exp, total_exp, file_exp, diff_exp, ans))

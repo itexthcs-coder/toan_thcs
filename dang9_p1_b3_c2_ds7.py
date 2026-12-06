@@ -182,8 +182,8 @@ def bt_dang9_p1_b3_c2_ds7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Một phân số tối giản với mẫu dương viết được dưới dạng số thập phân hữu hạn nếu mẫu không có ước nguyên tố nào khác $2$ và $5$.\\\\*
-- Các mẫu số $80 = 2^4 \\cdot 5$, $125 = 5^3$, $16 = 2^4$ chỉ có ước nguyên tố là $2$ và $5$ nên các phân số $%s$; $%s$; $%s$ đều viết được dưới dạng số thập phân hữu hạn.\\\\*
+        loigiai = ('''Một phân số tối giản với mẫu dương viết được dưới dạng số thập phân hữu hạn nếu mẫu không có ước nguyên tố nào khác $2$ và $5$.\\\\
+- Các mẫu số $80 = 2^4 \\cdot 5$, $125 = 5^3$, $16 = 2^4$ chỉ có ước nguyên tố là $2$ và $5$ nên các phân số $%s$; $%s$; $%s$ đều viết được dưới dạng số thập phân hữu hạn.\\\\
 - Phân số tối giản $%s$ có mẫu số $%s$ chia hết cho ước nguyên tố $%s$ (khác $2$ và $5$) nên không viết được dưới dạng số thập phân hữu hạn.'''
                    % (ps_hh1, ps_hh2, ps_hh3, ps_vh, mau_vh, uoc_la))
 

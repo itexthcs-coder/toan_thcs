@@ -170,7 +170,7 @@ def bt_dang6_p2_b3_c3_hh7(self):
     )
 
     noidungcauhoi = (
-        'Cho hai đường thẳng song song $xy$ và $zt$. Đường thẳng $uv$ cắt $xy$ tại $A$ và cắt $zt$ tại $B$. Kẻ tia $Am$ là tia phân giác của góc $\\widehat{yAB}$, kẻ tia $Bn$ là tia phân giác của góc $\\widehat{zBA}$ (hai tia $Am, Bn$ nằm về hai phía đối với đường thẳng $uv$). Biết $\\widehat{yAB} = %s^\\circ$ (như hình vẽ). Xét tính đúng sai của các khẳng định sau:\\*\n%s'
+        'Cho hai đường thẳng song song $xy$ và $zt$. Đường thẳng $uv$ cắt $xy$ tại $A$ và cắt $zt$ tại $B$. Kẻ tia $Am$ là tia phân giác của góc $\\widehat{yAB}$, kẻ tia $Bn$ là tia phân giác của góc $\\widehat{zBA}$ (hai tia $Am, Bn$ nằm về hai phía đối với đường thẳng $uv$). Biết $\\widehat{yAB} = %s^\\circ$ (như hình vẽ). Xét tính đúng sai của các khẳng định sau:%s'
         % (g, tikz)
     )
 

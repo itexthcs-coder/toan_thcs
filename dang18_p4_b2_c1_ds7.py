@@ -67,7 +67,7 @@ def bt_dang18_p4_b2_c1_ds7(self):
         profit = rev - cost
         
         noidungcauhoi = (
-            "Một cửa hàng trái cây nhập về một lô táo với thông tin chi tiết được ghi lại trong bảng dưới đây:\\*\n"
+            "Một cửa hàng trái cây nhập về một lô táo với thông tin chi tiết được ghi lại trong bảng dưới đây:\\\\\n"
             "\\begin{center}\n"
             "\\begin{tabular}{|l|c|}\n"
             "\\hline\n"
@@ -77,19 +77,19 @@ def bt_dang18_p4_b2_c1_ds7(self):
             "Tỉ lệ táo bị hỏng không bán được & $\\dfrac{1}{%d}$ khối lượng nhập \\\\ \\hline\n"
             "Giá bán ra phần táo đạt chuẩn & $%s$ nghìn đồng/kg \\\\ \\hline\n"
             "\\end{tabular}\n"
-            "\\end{center}\\*\n"
+            "\\end{center}\\\\\n"
             "Hỏi sau khi bán hết toàn bộ số táo đạt chuẩn, cửa hàng thu được lợi nhuận là bao nhiêu nghìn đồng?"
             % (qty, fmt_dec(p_in), m_loss, fmt_dec(p_out))
         )
         
         loigiai = (
-            "- Tổng số tiền vốn cửa hàng bỏ ra để nhập lô táo ban đầu là:\\*\n"
-            "$%d \\cdot %s = %s$ (nghìn đồng).\\*\n"
-            "- Khối lượng táo đạt chuẩn còn lại để bán là:\\*\n"
-            "$%d \\cdot \\left(1 - \\dfrac{1}{%d}\\right) = %d \\cdot \\dfrac{%d}{%d} = %d\\text{ (kg)}$.\\*\n"
-            "- Tổng doanh thu khi bán hết số táo đạt chuẩn là:\\*\n"
-            "$%d \\cdot %s = %s$ (nghìn đồng).\\*\n"
-            "- Lợi nhuận cửa hàng thu được sau khi bán hết lô táo là:\\*\n"
+            "- Tổng số tiền vốn cửa hàng bỏ ra để nhập lô táo ban đầu là:\\\\\n"
+            "$%d \\cdot %s = %s$ (nghìn đồng).\\\\\n"
+            "- Khối lượng táo đạt chuẩn còn lại để bán là:\\\\\n"
+            "$%d \\cdot \\left(1 - \\dfrac{1}{%d}\\right) = %d \\cdot \\dfrac{%d}{%d} = %d\\text{ (kg)}$.\\\\\n"
+            "- Tổng doanh thu khi bán hết số táo đạt chuẩn là:\\\\\n"
+            "$%d \\cdot %s = %s$ (nghìn đồng).\\\\\n"
+            "- Lợi nhuận cửa hàng thu được sau khi bán hết lô táo là:\\\\\n"
             "$%s - %s = %s$ (nghìn đồng)."
             % (qty, fmt_dec(p_in), fmt_dec(cost),
                qty, m_loss, qty, m_loss - 1, m_loss, qty_good,

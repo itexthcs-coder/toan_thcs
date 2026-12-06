@@ -133,17 +133,17 @@ def bt_dang6_p4_b1_c3_hh7(self):
 \\end{tikzpicture}
 \\end{center}"""
 
-        noidungcauhoi = ("""Cho ba tia $Ox, Oy, Oz$ chung gốc sao cho $Ox$ và $Oy$ là hai tia đối nhau. Biết $\\widehat{xOz} = (%sx + %s)^\\circ$ và $\\widehat{zOy} = (%s + %s)^\\circ$. Tìm $x$ và tính số đo góc $\\widehat{xOz}$.\\*
+        noidungcauhoi = ("""Cho ba tia $Ox, Oy, Oz$ chung gốc sao cho $Ox$ và $Oy$ là hai tia đối nhau. Biết $\\widehat{xOz} = (%sx + %s)^\\circ$ và $\\widehat{zOy} = (%s + %s)^\\circ$. Tìm $x$ và tính số đo góc $\\widehat{xOz}$.\\\\
 %s""" % (a1, b1, str_a2, b2, hinh_ve))
 
-        loigiai = ("""Vì $Ox$ và $Oy$ là hai tia đối nhau nên $\\widehat{xOz}$ và $\\widehat{zOy}$ là hai góc kề bù.\\*
-Do đó $\\widehat{xOz} + \\widehat{zOy} = 180^\\circ$, hay:\\*
-$(%sx + %s) + (%s + %s) = 180$\\*
-$%sx + %s = 180$\\*
-$%sx = 180 - %s = %s$\\*
-$x = %s$.\\*
-Thay $x = %s$ vào biểu thức của góc $\\widehat{xOz}$, ta được:\\*
-$\\widehat{xOz} = %s \\cdot %s + %s = %s^\\circ$.\\*
+        loigiai = ("""Vì $Ox$ và $Oy$ là hai tia đối nhau nên $\\widehat{xOz}$ và $\\widehat{zOy}$ là hai góc kề bù.\\\\
+Do đó $\\widehat{xOz} + \\widehat{zOy} = 180^\\circ$, hay:\\\\
+$(%sx + %s) + (%s + %s) = 180$\\\\
+$%sx + %s = 180$\\\\
+$%sx = 180 - %s = %s$\\\\
+$x = %s$.\\\\
+Thay $x = %s$ vào biểu thức của góc $\\widehat{xOz}$, ta được:\\\\
+$\\widehat{xOz} = %s \\cdot %s + %s = %s^\\circ$.\\\\
 Vậy $x = %s$ và $\\widehat{xOz} = %s^\\circ$.""" % (
             a1, b1, str_a2, b2, a1 + a2, b1 + b2,
             a1 + a2, b1 + b2, 180 - (b1 + b2), x_val,

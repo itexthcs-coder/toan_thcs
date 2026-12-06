@@ -183,8 +183,8 @@ def bt_dang11_p1_b3_c2_ds7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Ta viết số $y$ dưới dạng khai triển thập phân: $y = %s = %s$.\\\\*
-So sánh hai số $x = %s$ và $y = %s$, ta thấy phần nguyên và chữ số hàng phần mười đều giống nhau, nhưng ở hàng phần trăm thì $%s < %s$.\\\\*
+        loigiai = ('''Ta viết số $y$ dưới dạng khai triển thập phân: $y = %s = %s$.\\\\
+So sánh hai số $x = %s$ và $y = %s$, ta thấy phần nguyên và chữ số hàng phần mười đều giống nhau, nhưng ở hàng phần trăm thì $%s < %s$.\\\\
 Do đó $x < y$.''' % (y_str, y_expand, x_str, y_expand, d2_nho, d2_lon))
 
     # Xuất câu trắc nghiệm

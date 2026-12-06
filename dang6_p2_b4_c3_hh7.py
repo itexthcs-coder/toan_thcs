@@ -170,7 +170,7 @@ def bt_dang6_p2_b4_c3_hh7(self):
             '\\end{center}'
         )
         noidungcauhoi = (
-            'Cho ba đường thẳng phân biệt $x, y, z$ thỏa mãn $x \\perp z$ và $y \\perp z$. Một đường thẳng $t$ cắt $x$ và $y$ lần lượt tại $P$ và $Q$ sao cho một trong các góc tạo thành tại $P$ bằng $%s^\\circ$ (như hình vẽ).\\*\n'
+            'Cho ba đường thẳng phân biệt $x, y, z$ thỏa mãn $x \\perp z$ và $y \\perp z$. Một đường thẳng $t$ cắt $x$ và $y$ lần lượt tại $P$ và $Q$ sao cho một trong các góc tạo thành tại $P$ bằng $%s^\\circ$ (như hình vẽ).'
             '%s' % (goc_nhon, hinh_ve)
         )
 

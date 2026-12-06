@@ -167,14 +167,14 @@ def bt_dang7_p3_b1_c2_ds7(self):
         )
         
         loigiai = (
-            'Đổi các số thập phân vô hạn tuần hoàn sang dạng phân số:\\* '
-            '$0,(%s) = \\dfrac{%s}{9} = %s$;\\* '
-            '$%s,(%s) = %s + \\dfrac{%s}{9} = %s$.\\* '
-            'Phương trình đã cho trở thành:\\* '
-            '$%s \\cdot x + %s = %s$\\* '
-            '$%s \\cdot x = %s - %s$\\* '
-            '$%s \\cdot x = %s$\\* '
-            '$x = %s : %s = %s$.\\* '
+            'Đổi các số thập phân vô hạn tuần hoàn sang dạng phân số:\\\\ '
+            '$0,(%s) = \\dfrac{%s}{9} = %s$;\\\\ '
+            '$%s,(%s) = %s + \\dfrac{%s}{9} = %s$.\\\\ '
+            'Phương trình đã cho trở thành:\\\\ '
+            '$%s \\cdot x + %s = %s$\\\\ '
+            '$%s \\cdot x = %s - %s$\\\\ '
+            '$%s \\cdot x = %s$\\\\ '
+            '$x = %s : %s = %s$.\\\\ '
             'Vậy $x = %s$.'
             % (a_ck, a_ck, latex(frac_a),
                b_ng, b_ck, b_ng, b_ck, latex(frac_b),

@@ -159,7 +159,7 @@ def bt_dang13_p2_b3_c3_hh7(self):
     ) % (a, b, c, d)
 
     noidungcauhoi = (
-        'Cho các đường thẳng phân biệt $%s, %s, %s, %s$ trong cùng một mặt phẳng (tham khảo hình vẽ minh họa quan hệ song song và vuông góc). Xét tính đúng sai của các khẳng định sau:\\*\n%s'
+        'Cho các đường thẳng phân biệt $%s, %s, %s, %s$ trong cùng một mặt phẳng (tham khảo hình vẽ minh họa quan hệ song song và vuông góc). Xét tính đúng sai của các khẳng định sau:\\\\\n%s'
         % (a, b, c, d, tikz)
     )
 

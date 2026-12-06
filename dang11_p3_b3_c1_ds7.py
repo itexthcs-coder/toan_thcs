@@ -140,11 +140,11 @@ def bt_dang11_p3_b3_c1_ds7(self):
         
         dapan = '\n\\shortans[0]{$%s$}\n' % (str(k_ans))
         
-        loigiai = ('''Nhân cả hai vế của biểu thức $C$ với $3$, ta được:\\*
-$3C = 3 + 3^2 + 3^3 + 3^4 + \\dots + 3^{%s}$.\\*
-Lấy $3C - C$, ta có:\\*
-$2C = (3 + 3^2 + 3^3 + \\dots + 3^{%s}) - (1 + 3 + 3^2 + \\dots + 3^{%s}) = 3^{%s} - 1$.\\*
-Suy ra $2C + 1 = 3^{%s}$.\\*
+        loigiai = ('''Nhân cả hai vế của biểu thức $C$ với $3$, ta được:\\\\
+$3C = 3 + 3^2 + 3^3 + 3^4 + \\dots + 3^{%s}$.\\\\
+Lấy $3C - C$, ta có:\\\\
+$2C = (3 + 3^2 + 3^3 + \\dots + 3^{%s}) - (1 + 3 + 3^2 + \\dots + 3^{%s}) = 3^{%s} - 1$.\\\\
+Suy ra $2C + 1 = 3^{%s}$.\\\\
 Đối chiếu với giả thiết $2C + 1 = 3^k$, ta tìm được $k = %s$.'''
                    % (k_ans,
                       k_ans, n, k_ans,

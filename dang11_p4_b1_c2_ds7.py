@@ -101,12 +101,12 @@ def bt_dang11_p4_b1_c2_ds7(self):
         
         noidungcauhoi = ("""Một số thập phân $x$ sau khi làm tròn với độ chính xác $0,05$ thì cho kết quả là $%s$. Hãy xác định khoảng giá trị của số $x$ ban đầu (viết dưới dạng bất đẳng thức) và minh họa trên trục số.""" % s_kq)
         
-        loigiai = ("""Ta biết khi làm tròn số đến một hàng nào đó, kết quả làm tròn có độ chính xác bằng một nửa đơn vị hàng làm tròn.\\\\*
-Vì độ chính xác là $0,05$ nên hàng làm tròn là hàng phần mười (do $0,1 : 2 = 0,05$).\\\\*
-Kết quả làm tròn là $%s$ có nghĩa là khoảng cách từ điểm $x$ đến điểm $%s$ trên trục số nhỏ hơn hoặc bằng $0,05$ (theo quy ước làm tròn lên khi chữ số hàng phần trăm bằng $5$).\\\\*
+        loigiai = ("""Ta biết khi làm tròn số đến một hàng nào đó, kết quả làm tròn có độ chính xác bằng một nửa đơn vị hàng làm tròn.\\\\
+Vì độ chính xác là $0,05$ nên hàng làm tròn là hàng phần mười (do $0,1 : 2 = 0,05$).\\\\
+Kết quả làm tròn là $%s$ có nghĩa là khoảng cách từ điểm $x$ đến điểm $%s$ trên trục số nhỏ hơn hoặc bằng $0,05$ (theo quy ước làm tròn lên khi chữ số hàng phần trăm bằng $5$).\\\\
 Do đó:
 $$%s - 0,05 \\le x < %s + 0,05 \\Leftrightarrow %s \\le x < %s$$
-Minh họa khoảng giá trị của $x$ trên trục số:\\\\*
+Minh họa khoảng giá trị của $x$ trên trục số:\\\\
 \\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
 \\draw[line width=1pt, ->] (0,0) -- (8,0);

@@ -166,7 +166,7 @@ def bt_dang9_p2_b4_c3_hh7(self):
         )
         noidungcauhoi = (
             'Cho tứ giác $MNPQ$ có cạnh $MQ$ vuông góc với hai cạnh $MN$ và $PQ$. '
-            'Biết rằng số đo góc tại đỉnh $N$ lớn hơn số đo góc tại đỉnh $P$ là $%s^\\circ$ (như hình vẽ).\\*\n'
+            'Biết rằng số đo góc tại đỉnh $N$ lớn hơn số đo góc tại đỉnh $P$ là $%s^\\circ$ (như hình vẽ).\\\\\n'
             '%s' % (diff_g, hinh_ve)
         )
 

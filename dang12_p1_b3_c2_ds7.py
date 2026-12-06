@@ -190,8 +190,8 @@ def bt_dang12_p1_b3_c2_ds7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Ta có $%s = \\sqrt{%s^2} = \\sqrt{%s}$.\\\\*
-Vì $%s > %s > 0$ nên $\\sqrt{%s} > \\sqrt{%s}$, suy ra $\\sqrt{%s} > %s$.\\\\*
+        loigiai = ('''Ta có $%s = \\sqrt{%s^2} = \\sqrt{%s}$.\\\\
+Vì $%s > %s > 0$ nên $\\sqrt{%s} > \\sqrt{%s}$, suy ra $\\sqrt{%s} > %s$.\\\\
 (Ngoài ra, $\\sqrt{%s}$ là số vô tỉ nên không thể bằng số thập phân hữu hạn $%s$, và vì $%s < %s$ nên $\\sqrt{%s} < %s$).'''
                    % (r_small, r_small, r_small_sq,
                       n_irr, r_small_sq, n_irr, r_small_sq, n_irr, r_small,

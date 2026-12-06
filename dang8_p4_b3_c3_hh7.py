@@ -58,25 +58,25 @@ def bt_dang8_p4_b3_c3_hh7(self):
         )
         
         noidungcauhoi = (
-            '''Cho đường thẳng $zz\'$ cắt hai đường thẳng song song $xx\'$ và $yy\'$ lần lượt tại $U$ và $V$. Biết rằng số đo $\\widehat{x\'UV}$ gấp $%s$ lần số đo $\\widehat{UVy\'}$. Tính số đo của hai góc $\\widehat{x\'UV}$ và $\\widehat{UVy\'}$.\\*
+            '''Cho đường thẳng $zz\'$ cắt hai đường thẳng song song $xx\'$ và $yy\'$ lần lượt tại $U$ và $V$. Biết rằng số đo $\\widehat{x\'UV}$ gấp $%s$ lần số đo $\\widehat{UVy\'}$. Tính số đo của hai góc $\\widehat{x\'UV}$ và $\\widehat{UVy\'}$.\\\\
 %s'''
             % (k, tikz_hinh)
         )
         
         loigiai = (
-            '''Vì $xx\' // yy\'$ nên $\\widehat{xUV} = \\widehat{UVy\'}$ (hai góc so le trong).\\*
+            '''Vì $xx\' // yy\'$ nên $\\widehat{xUV} = \\widehat{UVy\'}$ (hai góc so le trong).\\\\
 '
-            'Mặt khác, $\\widehat{xUV} + \\widehat{x\'UV} = 180^\\circ$ (hai góc kề bù), suy ra:\\*
+            'Mặt khác, $\\widehat{xUV} + \\widehat{x\'UV} = 180^\\circ$ (hai góc kề bù), suy ra:\\\\
 '
-            '$\\widehat{x\'UV} + \\widehat{UVy\'} = 180^\\circ$.\\*
+            '$\\widehat{x\'UV} + \\widehat{UVy\'} = 180^\\circ$.\\\\
 '
-            'Theo đề bài, $\\widehat{x\'UV} = %s \\cdot \\widehat{UVy\'}$, thay vào hệ thức trên ta được:\\*
+            'Theo đề bài, $\\widehat{x\'UV} = %s \\cdot \\widehat{UVy\'}$, thay vào hệ thức trên ta được:\\\\
 '
-            '$%s \\cdot \\widehat{UVy\'} + \\widehat{UVy\'} = 180^\\circ \\Rightarrow %s \\cdot \\widehat{UVy\'} = 180^\\circ$.\\*
+            '$%s \\cdot \\widehat{UVy\'} + \\widehat{UVy\'} = 180^\\circ \\Rightarrow %s \\cdot \\widehat{UVy\'} = 180^\\circ$.\\\\
 '
-            'Suy ra $\\widehat{UVy\'} = \\dfrac{180^\\circ}{%s} = %s^\\circ$.\\*
+            'Suy ra $\\widehat{UVy\'} = \\dfrac{180^\\circ}{%s} = %s^\\circ$.\\\\
 '
-            'Từ đó tính được $\\widehat{x\'UV} = %s \\cdot %s^\\circ = %s^\\circ$.\\*
+            'Từ đó tính được $\\widehat{x\'UV} = %s \\cdot %s^\\circ = %s^\\circ$.\\\\
 '
             'Vậy $\\widehat{x\'UV} = %s^\\circ$ và $\\widehat{UVy\'} = %s^\\circ$.'''
             % (k, k, k + 1, k + 1, goc_nho, k, goc_nho, goc_lon, goc_lon, goc_nho)

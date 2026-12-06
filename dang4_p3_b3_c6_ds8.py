@@ -139,7 +139,7 @@ def bt_dang4_p3_b3_c6_ds8(self):
         loigiai = ('Điều kiện xác định: $x \\neq -%s$.\\\\'
                    'Phân tích tử thức thành nhân tử và rút gọn từng phân thức:\\\\'
                    '$$\\begin{aligned}'
-                   'C &= \\dfrac{(x - %s)(x^2 + %sx + %s)}{x^2 + %sx + %s} - \\dfrac{(x - %s)(x + %s)}{x + %s}%s \\\\\\'
+                   'C &= \\dfrac{(x - %s)(x^2 + %sx + %s)}{x^2 + %sx + %s} - \\dfrac{(x - %s)(x + %s)}{x + %s}%s \\\\'
                    '&= (x - %s) - (x - %s)%s = %s.'
                    '\\end{aligned}$$\\\\'
                    'Vậy với mọi $x \\neq -%s$ (bao gồm $x = %s$), giá trị của biểu thức $C$ luôn bằng $%s$.'

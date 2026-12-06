@@ -127,13 +127,13 @@ def bt_dang13_p4_b1_c3_hh7(self):
 \\end{tikzpicture}
 \\end{center}"""
 
-        noidungcauhoi = ("""Cho hai góc kề bù $\\widehat{xOy}$ và $\\widehat{yOz}$ biết $\\widehat{xOy} = %s^\\circ$. Trên cùng một nửa mặt phẳng bờ $xz$ chứa tia $Oy$, vẽ tia $Ot$ vuông góc với tia $Ox$. Tính số đo góc $\\widehat{yOt}$ và kiểm tra xem tia $Oy$ có phải là tia phân giác của góc $\\widehat{xOt}$ hay không.\\*
+        noidungcauhoi = ("""Cho hai góc kề bù $\\widehat{xOy}$ và $\\widehat{yOz}$ biết $\\widehat{xOy} = %s^\\circ$. Trên cùng một nửa mặt phẳng bờ $xz$ chứa tia $Oy$, vẽ tia $Ot$ vuông góc với tia $Ox$. Tính số đo góc $\\widehat{yOt}$ và kiểm tra xem tia $Oy$ có phải là tia phân giác của góc $\\widehat{xOt}$ hay không.\\\\
 %s""" % (xoy, hinh_ve))
 
-        loigiai = ("""Vì tia $Ot$ vuông góc với tia $Ox$ nên $\\widehat{xOt} = 90^\\circ$.\\*
-Trên cùng một nửa mặt phẳng bờ chứa tia $Ox$, ta có $\\widehat{xOy} < \\widehat{xOt}$ (vì $%s^\\circ < 90^\\circ$) nên tia $Oy$ nằm giữa hai tia $Ox$ và $Ot$.\\*
-Do đó: $\\widehat{xOy} + \\widehat{yOt} = \\widehat{xOt}$\\*
-$\\widehat{yOt} = \\widehat{xOt} - \\widehat{xOy} = 90^\\circ - %s^\\circ = %s^\\circ$.\\*
+        loigiai = ("""Vì tia $Ot$ vuông góc với tia $Ox$ nên $\\widehat{xOt} = 90^\\circ$.\\\\
+Trên cùng một nửa mặt phẳng bờ chứa tia $Ox$, ta có $\\widehat{xOy} < \\widehat{xOt}$ (vì $%s^\\circ < 90^\\circ$) nên tia $Oy$ nằm giữa hai tia $Ox$ và $Ot$.\\\\
+Do đó: $\\widehat{xOy} + \\widehat{yOt} = \\widehat{xOt}$\\\\
+$\\widehat{yOt} = \\widehat{xOt} - \\widehat{xOy} = 90^\\circ - %s^\\circ = %s^\\circ$.\\\\
 %s""" % (xoy, xoy, yot, ket_luan))
 
     content = ('\\begin{minipage}{\\textwidth} \n' +

@@ -51,19 +51,19 @@ def bt_dang7_p4_b3_c3_hh7(self):
         ) % ten_diem
         
         noidungcauhoi = (
-            '''Cho ba đường thẳng phân biệt $a, b, c$ sao cho $a // b$ và đường thẳng $c$ cắt đường thẳng $b$ tại điểm $%s$. Sử dụng Tiên đề Euclid, hãy lập luận chặt chẽ để chứng minh rằng đường thẳng $c$ không thể song song với đường thẳng $a$ (tức $c$ cắt $a$).\\*
+            '''Cho ba đường thẳng phân biệt $a, b, c$ sao cho $a // b$ và đường thẳng $c$ cắt đường thẳng $b$ tại điểm $%s$. Sử dụng Tiên đề Euclid, hãy lập luận chặt chẽ để chứng minh rằng đường thẳng $c$ không thể song song với đường thẳng $a$ (tức $c$ cắt $a$).\\\\
 %s'''
             % (ten_diem, tikz_hinh)
         )
         
         loigiai = (
-            '''Vì đường thẳng $c$ cắt đường thẳng $b$ tại điểm $%s$ nên điểm $%s$ thuộc đường thẳng $b$.\\*
+            '''Vì đường thẳng $c$ cắt đường thẳng $b$ tại điểm $%s$ nên điểm $%s$ thuộc đường thẳng $b$.\\\\
 '
-            'Mặt khác, $a // b$ nên hai đường thẳng $a$ và $b$ không có điểm chung. Suy ra điểm $%s$ nằm ngoài đường thẳng $a$.\\*
+            'Mặt khác, $a // b$ nên hai đường thẳng $a$ và $b$ không có điểm chung. Suy ra điểm $%s$ nằm ngoài đường thẳng $a$.\\\\
 '
-            'Theo Tiên đề Euclid, qua điểm $%s$ nằm ngoài đường thẳng $a$ chỉ có một đường thẳng duy nhất song song với đường thẳng $a$, đó chính là đường thẳng $b$.\\*
+            'Theo Tiên đề Euclid, qua điểm $%s$ nằm ngoài đường thẳng $a$ chỉ có một đường thẳng duy nhất song song với đường thẳng $a$, đó chính là đường thẳng $b$.\\\\
 '
-            'Giả sử đường thẳng $c$ cũng song song với đường thẳng $a$. Khi đó qua điểm $%s$ có hai đường thẳng phân biệt $b$ và $c$ cùng song song với đường thẳng $a$ (mâu thuẫn với Tiên đề Euclid).\\*
+            'Giả sử đường thẳng $c$ cũng song song với đường thẳng $a$. Khi đó qua điểm $%s$ có hai đường thẳng phân biệt $b$ và $c$ cùng song song với đường thẳng $a$ (mâu thuẫn với Tiên đề Euclid).\\\\
 '
             'Vậy đường thẳng $c$ không thể song song với đường thẳng $a$, tức là đường thẳng $c$ phải cắt đường thẳng $a$.'''
             % (ten_diem, ten_diem, ten_diem, ten_diem, ten_diem)

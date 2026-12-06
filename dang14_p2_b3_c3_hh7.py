@@ -173,7 +173,7 @@ def bt_dang14_p2_b3_c3_hh7(self):
     ) % gA
 
     noidungcauhoi = (
-        'Cho hai đường thẳng song song $a$ và $b$ cắt hai đường thẳng song song $c$ và $d$ lần lượt tại bốn điểm $A, B, C, D$ (như hình vẽ). Biết góc nhọn tại đỉnh $A$ là $\\widehat{DAB} = %s^\\circ$. Xét tính đúng sai của các khẳng định sau:\\*\n%s'
+        'Cho hai đường thẳng song song $a$ và $b$ cắt hai đường thẳng song song $c$ và $d$ lần lượt tại bốn điểm $A, B, C, D$ (như hình vẽ). Biết góc nhọn tại đỉnh $A$ là $\\widehat{DAB} = %s^\\circ$. Xét tính đúng sai của các khẳng định sau:\\\\\n%s'
         % (gA, tikz)
     )
 

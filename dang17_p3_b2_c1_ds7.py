@@ -158,10 +158,10 @@ def bt_dang17_p3_b2_c1_ds7(self):
         )
         
         loigiai = (
-            '''Quãng đường tàu ngầm nổi lên trong $%s$ phút đầu là:\\*
-            $%s \\cdot %s = %s\\text{ (m)}$.\\*
-            Đổi độ sâu tàu lặn thêm ở giai đoạn hai: $%s = %s\\text{ (m)}$.\\*
-            Độ cao mới của tàu ngầm so với mực nước biển là:\\*
+            '''Quãng đường tàu ngầm nổi lên trong $%s$ phút đầu là:\\\\
+            $%s \\cdot %s = %s\\text{ (m)}$.\\\\
+            Đổi độ sâu tàu lặn thêm ở giai đoạn hai: $%s = %s\\text{ (m)}$.\\\\
+            Độ cao mới của tàu ngầm so với mực nước biển là:\\\\
             $%s + %s - %s = %s\\text{ (m)}$.'''
             % (t_noi, s_v, t_noi, s_noi_total,
                s_lan_frac, s_lan_dec,

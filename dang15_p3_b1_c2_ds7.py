@@ -162,10 +162,10 @@ def bt_dang15_p3_b1_c2_ds7(self):
         )
         
         loigiai = (
-            'Nhóm phần nguyên và phần thập phân của hai số âm đã cho, ta có:\\* '
-            '$P = -\\left[%s,(%s) + %s,(%s)\\right]$\\* '
-            '$P = -\\left[(%s + %s) + 0,(%s) + 0,(%s)\\right]$\\* '
-            'Vì $0,(%s) + 0,(%s) = \\dfrac{%s}{999999} + \\dfrac{%s}{999999} = \\dfrac{999999}{999999} = 1$, nên:\\* '
+            'Nhóm phần nguyên và phần thập phân của hai số âm đã cho, ta có:\\\\ '
+            '$P = -\\left[%s,(%s) + %s,(%s)\\right]$\\\\ '
+            '$P = -\\left[(%s + %s) + 0,(%s) + 0,(%s)\\right]$\\\\ '
+            'Vì $0,(%s) + 0,(%s) = \\dfrac{%s}{999999} + \\dfrac{%s}{999999} = \\dfrac{999999}{999999} = 1$, nên:\\\\ '
             '$P = -(%s + 1) = %s$.'
             % (x1, ck1, x2, ck2, x1, x2, ck1, ck2, ck1, ck2, ck1_int, ck2_int, x1 + x2, kq_str)
         )

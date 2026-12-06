@@ -127,17 +127,17 @@ def bt_dang4_p4_b1_c3_hh7(self):
 \\end{tikzpicture}
 \\end{center}"""
 
-        noidungcauhoi = ("""Cho hai góc kề bù $\\widehat{xOy}$ và $\\widehat{yOz}$ ($\\widehat{xOy} = %s^\\circ$). Gọi $Om$ và $On$ lần lượt là tia phân giác của các góc $\\widehat{xOy}$ và $\\widehat{yOz}$. Tính số đo góc $\\widehat{mOn}$ và rút ra nhận xét về vị trí của hai tia $Om, On$.\\*
+        noidungcauhoi = ("""Cho hai góc kề bù $\\widehat{xOy}$ và $\\widehat{yOz}$ ($\\widehat{xOy} = %s^\\circ$). Gọi $Om$ và $On$ lần lượt là tia phân giác của các góc $\\widehat{xOy}$ và $\\widehat{yOz}$. Tính số đo góc $\\widehat{mOn}$ và rút ra nhận xét về vị trí của hai tia $Om, On$.
 %s""" % (xoy, hinh_ve))
 
-        loigiai = ("""Vì hai góc $\\widehat{xOy}$ và $\\widehat{yOz}$ là hai góc kề bù nên:\\*
-$\\widehat{xOy} + \\widehat{yOz} = 180^\\circ \\Rightarrow \\widehat{yOz} = 180^\\circ - %s^\\circ = %s^\\circ$.\\*
-Vì $Om$ là tia phân giác của góc $\\widehat{xOy}$ nên:\\*
-$\\widehat{mOy} = \\dfrac{1}{2}\\widehat{xOy} = \\dfrac{1}{2} \\cdot %s^\\circ = %s^\\circ$.\\*
-Vì $On$ là tia phân giác của góc $\\widehat{yOz}$ nên:\\*
-$\\widehat{nOy} = \\dfrac{1}{2}\\widehat{yOz} = \\dfrac{1}{2} \\cdot %s^\\circ = %s^\\circ$.\\*
-Vì tia $Oy$ nằm giữa hai tia $Om$ và $On$ nên:\\*
-$\\widehat{mOn} = \\widehat{mOy} + \\widehat{nOy} = %s^\\circ + %s^\\circ = 90^\\circ$.\\*
+        loigiai = ("""Vì hai góc $\\widehat{xOy}$ và $\\widehat{yOz}$ là hai góc kề bù nên:\\\\
+$\\widehat{xOy} + \\widehat{yOz} = 180^\\circ \\Rightarrow \\widehat{yOz} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\
+Vì $Om$ là tia phân giác của góc $\\widehat{xOy}$ nên:\\\\
+$\\widehat{mOy} = \\dfrac{1}{2}\\widehat{xOy} = \\dfrac{1}{2} \\cdot %s^\\circ = %s^\\circ$.\\\\
+Vì $On$ là tia phân giác của góc $\\widehat{yOz}$ nên:\\\\
+$\\widehat{nOy} = \\dfrac{1}{2}\\widehat{yOz} = \\dfrac{1}{2} \\cdot %s^\\circ = %s^\\circ$.\\\\
+Vì tia $Oy$ nằm giữa hai tia $Om$ và $On$ nên:\\\\
+$\\widehat{mOn} = \\widehat{mOy} + \\widehat{nOy} = %s^\\circ + %s^\\circ = 90^\\circ$.\\\\
 Nhận xét: Hai tia $Om$ và $On$ vuông góc với nhau ($Om \\perp On$).""" % (xoy, yoz, xoy, moy, yoz, noy, moy, noy))
 
     content = ('\\begin{minipage}{\\textwidth} \n' +

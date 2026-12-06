@@ -180,11 +180,11 @@ def bt_dang10_p3_b1_c2_ds7(self):
         )
         
         loigiai = (
-            'Làm tròn số $x$ với độ chính xác $0,05$ tức là làm tròn $x$ đến hàng phần mười.\\* '
-            'Vì kết quả làm tròn đến hàng phần mười là $%s$ nên khoảng cách từ $x$ đến $%s$ nhỏ hơn hoặc bằng $0,05$.\\* '
-            'Do đó ta có: $%s \\le x < %s$.\\* '
-            'Ta biểu diễn khoảng chứa $x$ trên trục số:%s\\* '
-            'Hai số nguyên nằm ngay sát bên ngoài khoảng trên là $%s$ và $%s$.\\* '
+            'Làm tròn số $x$ với độ chính xác $0,05$ tức là làm tròn $x$ đến hàng phần mười.\\\\ '
+            'Vì kết quả làm tròn đến hàng phần mười là $%s$ nên khoảng cách từ $x$ đến $%s$ nhỏ hơn hoặc bằng $0,05$.\\\\ '
+            'Do đó ta có: $%s \\le x < %s$.\\\\ '
+            'Ta biểu diễn khoảng chứa $x$ trên trục số:%s\\\\ '
+            'Hai số nguyên nằm ngay sát bên ngoài khoảng trên là $%s$ và $%s$.\\\\ '
             'Vậy tổng cần tìm là: $%s + %s = %s$.'
             % (val_str, val_str, low_str, high_str, tikz_hinh, int_low, int_high, int_low, int_high, kq_str)
         )

@@ -161,16 +161,16 @@ def bt_dang20_p3_b3_c1_ds7(self):
 \\end{tikzpicture}
 \\end{center}''')
         
-        noidungcauhoi = ('''Một tờ giấy A4 tiêu chuẩn có độ dày khoảng $0,1\\text{ mm}$. Nếu thực hiện gấp đôi tờ giấy này liên tiếp $%s$ lần (mỗi lần gấp số lớp giấy tăng lên gấp đôi như hình minh họa) thì độ dày của chồng giấy thu được bằng bao nhiêu xăng-ti-mét ($\\text{cm}$)? (Làm tròn kết quả đến hàng phần mười).\\*
+        noidungcauhoi = ('''Một tờ giấy A4 tiêu chuẩn có độ dày khoảng $0,1\\text{ mm}$. Nếu thực hiện gấp đôi tờ giấy này liên tiếp $%s$ lần (mỗi lần gấp số lớp giấy tăng lên gấp đôi như hình minh họa) thì độ dày của chồng giấy thu được bằng bao nhiêu xăng-ti-mét ($\\text{cm}$)? (Làm tròn kết quả đến hàng phần mười).\\\\
 %s'''
                          % (so_lan, hinh_ve))
         
         dapan = '\n\\shortans[0]{$%s$}\n' % (str(kq_str))
         
-        loigiai = ('''Sau mỗi lần gấp đôi, số lớp giấy tăng lên gấp $2$ lần nên sau $%s$ lần gấp đôi, chồng giấy có tất cả $2^{%s} = %s$ lớp giấy.\\*
-Độ dày của chồng giấy tính theo mi-li-mét là:\\*
-$0,1 \\cdot 2^{%s} = 0,1 \\cdot %s = %s\\text{ (mm)}$.\\*
-Đổi sang đơn vị xăng-ti-mét ($1\\text{ cm} = 10\\text{ mm}$), ta được:\\*
+        loigiai = ('''Sau mỗi lần gấp đôi, số lớp giấy tăng lên gấp $2$ lần nên sau $%s$ lần gấp đôi, chồng giấy có tất cả $2^{%s} = %s$ lớp giấy.\\\\
+Độ dày của chồng giấy tính theo mi-li-mét là:\\\\
+$0,1 \\cdot 2^{%s} = 0,1 \\cdot %s = %s\\text{ (mm)}$.\\\\
+Đổi sang đơn vị xăng-ti-mét ($1\\text{ cm} = 10\\text{ mm}$), ta được:\\\\
 $%s : 10 = %s \\approx %s\\text{ (cm)}$.'''
                    % (so_lan, so_lan, 2 ** so_lan,
                       so_lan, 2 ** so_lan, mm_str,

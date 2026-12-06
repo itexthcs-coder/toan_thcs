@@ -168,7 +168,7 @@ def bt_dang1_p2_b4_c3_hh7(self):
             '\\end{center}'
         )
         noidungcauhoi = (
-            'Xét khẳng định: "Nếu hai góc có tổng số đo bằng $180^\\circ$ thì hai góc đó kề bù".\\*\n'
+            'Xét khẳng định: "Nếu hai góc có tổng số đo bằng $180^\\circ$ thì hai góc đó kề bù".'
             '%s' % (hinh_ve)
         )
 
@@ -207,7 +207,7 @@ def bt_dang1_p2_b4_c3_hh7(self):
         vdc_da_1_s = 'Không thể tìm được phản ví dụ nào cho khẳng định trên vì mọi cặp góc bù nhau đều kề nhau'
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
         loigiai_vdc_1 = (
-            'Xét hai góc $\\widehat{AOB} = %s^\\circ$ và $\\widehat{EDF} = %s^\\circ$ có hai đỉnh $O$ và $D$ phân biệt (như hình vẽ).\\* '
+            'Xét hai góc $\\widehat{AOB} = %s^\\circ$ và $\\widehat{EDF} = %s^\\circ$ có hai đỉnh $O$ và $D$ phân biệt (như hình vẽ).\\\\ '
             'Ta có $\\widehat{AOB} + \\widehat{EDF} = %s^\\circ + %s^\\circ = 180^\\circ$, nhưng hai góc này không kề nhau nên không phải là hai góc kề bù. '
             'Đây chính là một phản ví dụ bác bỏ khẳng định đã cho.' % (g1, g2, g1, g2)
         )

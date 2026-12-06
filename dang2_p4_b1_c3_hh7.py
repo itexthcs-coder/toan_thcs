@@ -122,17 +122,17 @@ def bt_dang2_p4_b1_c3_hh7(self):
 \\end{tikzpicture}
 \\end{center}"""
 
-        noidungcauhoi = ("""Cho hai góc kề bù $\\widehat{mOn}$ và $\\widehat{nOp}$ sao cho số đo góc $\\widehat{mOn}$ gấp $%s$ lần số đo góc $\\widehat{nOp}$. Tính số đo mỗi góc.\\*
+        noidungcauhoi = ("""Cho hai góc kề bù $\\widehat{mOn}$ và $\\widehat{nOp}$ sao cho số đo góc $\\widehat{mOn}$ gấp $%s$ lần số đo góc $\\widehat{nOp}$. Tính số đo mỗi góc.
 %s""" % (k, hinh_ve))
 
-        loigiai = ("""Vì hai góc $\\widehat{mOn}$ và $\\widehat{nOp}$ là hai góc kề bù nên:\\*
-$\\widehat{mOn} + \\widehat{nOp} = 180^\\circ$.\\*
-Mặt khác, theo đề bài ta có $\\widehat{mOn} = %s\\widehat{nOp}$.\\*
-Thay $\\widehat{mOn} = %s\\widehat{nOp}$ vào hệ thức trên, ta được:\\*
-$%s\\widehat{nOp} + \\widehat{nOp} = 180^\\circ$\\*
-$%s\\widehat{nOp} = 180^\\circ$\\*
-$\\widehat{nOp} = \\dfrac{180^\\circ}{%s} = %s^\\circ$.\\*
-Suy ra $\\widehat{mOn} = %s \\cdot %s^\\circ = %s^\\circ$.\\*
+        loigiai = ("""Vì hai góc $\\widehat{mOn}$ và $\\widehat{nOp}$ là hai góc kề bù nên:\\\\
+$\\widehat{mOn} + \\widehat{nOp} = 180^\\circ$.\\\\
+Mặt khác, theo đề bài ta có $\\widehat{mOn} = %s\\widehat{nOp}$.\\\\
+Thay $\\widehat{mOn} = %s\\widehat{nOp}$ vào hệ thức trên, ta được:\\\\
+$%s\\widehat{nOp} + \\widehat{nOp} = 180^\\circ$\\\\
+$%s\\widehat{nOp} = 180^\\circ$\\\\
+$\\widehat{nOp} = \\dfrac{180^\\circ}{%s} = %s^\\circ$.\\\\
+Suy ra $\\widehat{mOn} = %s \\cdot %s^\\circ = %s^\\circ$.\\\\
 Vậy $\\widehat{mOn} = %s^\\circ$ và $\\widehat{nOp} = %s^\\circ$.""" % (k, k, k, k + 1, k + 1, nop, k, nop, mon, mon, nop))
 
     content = ('\\begin{minipage}{\\textwidth} \n' +

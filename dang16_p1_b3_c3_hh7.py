@@ -199,9 +199,9 @@ def bt_dang16_p1_b3_c3_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Ta có $\\widehat{x'AB} = \\widehat{ABy} = %s^\\circ$, mà hai góc này ở vị trí so le trong nên $Ax' // By$.\\*
-        Lại có đường thẳng $HK$ vuông góc với $Ax'$ tại $H$ ($Ax' \\perp HK$).\\*
-        Theo nhận xét về quan hệ giữa tính vuông góc và tính song song: một đường thẳng vuông góc với một trong hai đường thẳng song song thì nó cũng vuông góc với đường thẳng kia, suy ra $By \\perp HK$ tại $K$.\\*
+        loigiai = ('''Ta có $\\widehat{x'AB} = \\widehat{ABy} = %s^\\circ$, mà hai góc này ở vị trí so le trong nên $Ax' // By$.\\\\
+        Lại có đường thẳng $HK$ vuông góc với $Ax'$ tại $H$ ($Ax' \\perp HK$).\\\\
+        Theo nhận xét về quan hệ giữa tính vuông góc và tính song song: một đường thẳng vuông góc với một trong hai đường thẳng song song thì nó cũng vuông góc với đường thẳng kia, suy ra $By \\perp HK$ tại $K$.\\\\
         Vậy $\\widehat{BKH} = 90^\\circ$.''' % (g_sl))
 
     # Xuất câu trắc nghiệm

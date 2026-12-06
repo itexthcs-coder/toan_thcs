@@ -168,7 +168,7 @@ def bt_dang19_p2_b3_c3_hh7(self):
     ) % g1
 
     noidungcauhoi = (
-        'Một tia sáng truyền trong không khí chiếu tới mặt trên của một tấm kính phẳng có hai mặt trên và mặt dưới song song với nhau tại điểm $I$. Tia sáng bị khúc xạ đi vào trong kính theo đường thẳng $IJ$ tạo với mặt trên của kính một góc nhọn bằng $%s^\\circ$, sau đó tới mặt dưới của kính tại điểm $J$ rồi ló ra ngoài không khí theo tia $JR$ (như hình vẽ). Xét tính đúng sai của các khẳng định sau:\\*\n%s'
+        'Một tia sáng truyền trong không khí chiếu tới mặt trên của một tấm kính phẳng có hai mặt trên và mặt dưới song song với nhau tại điểm $I$. Tia sáng bị khúc xạ đi vào trong kính theo đường thẳng $IJ$ tạo với mặt trên của kính một góc nhọn bằng $%s^\\circ$, sau đó tới mặt dưới của kính tại điểm $J$ rồi ló ra ngoài không khí theo tia $JR$ (như hình vẽ). Xét tính đúng sai của các khẳng định sau:\\\\\n%s'
         % (g1, tikz)
     )
 

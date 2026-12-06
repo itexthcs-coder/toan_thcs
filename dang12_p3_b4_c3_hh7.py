@@ -180,10 +180,10 @@ def bt_dang12_p3_b4_c3_hh7(self):
         )
 
         loigiai = (
-            "Trên cùng một nửa mặt phẳng bờ $xy$, ta có tổng ba góc tạo thành góc bẹt $\\widehat{xOy}$ bằng $180^\\circ$:\\\\*"
-            "$\\widehat{xOz} + \\widehat{zOt} + \\widehat{yOt} = 180^\\circ \\Rightarrow \\widehat{zOt} = 180^\\circ - (%s^\\circ + %s^\\circ) = %s^\\circ$.\\\\*"
-            "Vì $Om$ là tia đối của tia $Oz$ nên hai góc $\\widehat{zOt}$ và $\\widehat{tOm}$ kề bù.\\\\*"
-            "Suy ra $\\widehat{tOm} = 180^\\circ - \\widehat{zOt} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\*"
+            "Trên cùng một nửa mặt phẳng bờ $xy$, ta có tổng ba góc tạo thành góc bẹt $\\widehat{xOy}$ bằng $180^\\circ$:\\\\"
+            "$\\widehat{xOz} + \\widehat{zOt} + \\widehat{yOt} = 180^\\circ \\Rightarrow \\widehat{zOt} = 180^\\circ - (%s^\\circ + %s^\\circ) = %s^\\circ$.\\\\"
+            "Vì $Om$ là tia đối của tia $Oz$ nên hai góc $\\widehat{zOt}$ và $\\widehat{tOm}$ kề bù.\\\\"
+            "Suy ra $\\widehat{tOm} = 180^\\circ - \\widehat{zOt} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\"
             "Vậy số đo góc $\\widehat{tOm}$ bằng $%s^\\circ$."
             % (xoz, yot, zot, zot, tom, kq_str)
         )

@@ -117,20 +117,20 @@ def bt_dang12_p4_b1_c2_ds7(self):
             chenh = abs(tong_c1 - tong_c2)
             nhan_xet = 'Hai kết quả làm tròn theo hai cách có sự chênh lệch nhau $%s$ đơn vị do sai số tích lũy khi làm tròn từng số hạng trước.' % fmt_vn(chenh)
             
-        noidungcauhoi = ("""Cho hai số thập phân vô hạn tuần hoàn $x = %s$ và $y = %s$.\\\\*
+        noidungcauhoi = ("""Cho hai số thập phân vô hạn tuần hoàn $x = %s$ và $y = %s$.\\\\
 \\begin{enumEX}[a)]{1}
 \\item Làm tròn $x$ và $y$ với độ chính xác $0,05$ rồi tính tổng hai kết quả vừa làm tròn.
 \\item Tính tổng $x + y$ dưới dạng số thập phân rồi làm tròn tổng đó với độ chính xác $0,05$. Nhận xét về hai kết quả thu được ở câu a và câu b.
 \\end{enumEX}""" % (s_x, s_y))
         
-        loigiai = ("""Độ chính xác $0,05$ tương ứng với hàng làm tròn là hàng phần mười.\\\\*
+        loigiai = ("""Độ chính xác $0,05$ tương ứng với hàng làm tròn là hàng phần mười.\\\\
 \\begin{enumEX}[a)]{1}
-\\item Ta có $x = %s = %s,%s%s%s%s... \\approx %s$;\\\\*
-$y = %s = %s,%s%s%s%s... \\approx %s$.\\\\*
+\\item Ta có $x = %s = %s,%s%s%s%s... \\approx %s$;\\\\
+$y = %s = %s,%s%s%s%s... \\approx %s$.\\\\
 Tổng hai kết quả vừa làm tròn là: $%s + %s = %s$.
-\\item Cộng theo từng hàng thập phân của $x$ và $y$, ta được:\\\\*
-$x + y = %s,%s%s%s%s... + %s,%s%s%s%s... = %s...$\\\\*
-Làm tròn kết quả này đến hàng phần mười (độ chính xác $0,05$), ta được: $x + y \\approx %s$.\\\\*
+\\item Cộng theo từng hàng thập phân của $x$ và $y$, ta được:\\\\
+$x + y = %s,%s%s%s%s... + %s,%s%s%s%s... = %s...$\\\\
+Làm tròn kết quả này đến hàng phần mười (độ chính xác $0,05$), ta được: $x + y \\approx %s$.\\\\
 \\textit{Nhận xét:} %s
 \\end{enumEX}""" % (
             s_x, int1, ck1_a, ck1_b, ck1_a, ck1_b, fmt_vn(x_rt),

@@ -182,13 +182,13 @@ def bt_dang1_p3_b1_c2_ds7(self):
         )
         
         loigiai = (
-            'Ta có số $x = %s,%s(%s) = %s,%s%s%s\\dots$\\* '
-            'Chữ số đứng ngay sau dấu phẩy (vị trí thứ $1$) là $%s$.\\* '
-            'Ta lập bảng minh họa các chữ số ở phần thập phân như sau:%s\\* '
-            'Từ vị trí thứ $2$ trở đi là sự lặp lại liên tiếp của chu kì $(%s)$ gồm $5$ chữ số.\\* '
-            'Số vị trí tính từ vị trí thứ $2$ đến vị trí thứ $%s$ là: $%s - 1 = %s$ (vị trí).\\* '
-            'Thực hiện phép chia có dư: $%s = 5 \\cdot %s + %s$.\\* '
-            'Vì %s.\\* '
+            'Ta có số $x = %s,%s(%s) = %s,%s%s%s\\dots$\\\\ '
+            'Chữ số đứng ngay sau dấu phẩy (vị trí thứ $1$) là $%s$.\\\\ '
+            'Ta lập bảng minh họa các chữ số ở phần thập phân như sau:%s\\\\ '
+            'Từ vị trí thứ $2$ trở đi là sự lặp lại liên tiếp của chu kì $(%s)$ gồm $5$ chữ số.\\\\ '
+            'Số vị trí tính từ vị trí thứ $2$ đến vị trí thứ $%s$ là: $%s - 1 = %s$ (vị trí).\\\\ '
+            'Thực hiện phép chia có dư: $%s = 5 \\cdot %s + %s$.\\\\ '
+            'Vì %s.\\\\ '
             'Vậy chữ số thập phân thứ $%s$ sau dấu phẩy của $x$ là $%s$.'
             % (a, b, chu_ki, a, b, chu_ki, chu_ki, b, bang_minh_hoa, chu_ki, n_pos, n_pos, n_pos - 1, n_pos - 1, thuong_val, du_val, ket_luan_vi_tri, n_pos, kq_str)
         )

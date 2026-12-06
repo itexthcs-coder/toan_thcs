@@ -63,15 +63,15 @@ def bt_dang9_p4_b2_c1_ds7(self):
         x2 = frac(-b, 7) / frac(3, 5)
         
         noidungcauhoi = (
-            "Tìm tất cả các số hữu tỉ $x$ thỏa mãn đẳng thức:\\*\n"
+            "Tìm tất cả các số hữu tỉ $x$ thỏa mãn đẳng thức:\\\\\n"
             "$\\left(1,25x - \\dfrac{%d}{6}\\right) \\cdot \\left(\\dfrac{%d}{7} + 0,6x\\right) = 0$"
             % (a, b)
         )
         
         loigiai = (
-            "Tích của hai số hữu tỉ bằng $0$ khi và chỉ khi có ít nhất một thừa số bằng $0$. Ta xét hai trường hợp:\\*\n"
-            "- Trường hợp 1: $1,25x - \\dfrac{%d}{6} = 0 \\Rightarrow \\dfrac{5}{4}x = \\dfrac{%d}{6} \\Rightarrow x = \\dfrac{%d}{6} : \\dfrac{5}{4} = \\dfrac{%d}{6} \\cdot \\dfrac{4}{5} = %s$.\\*\n"
-            "- Trường hợp 2: $\\dfrac{%d}{7} + 0,6x = 0 \\Rightarrow \\dfrac{3}{5}x = -\\dfrac{%d}{7} \\Rightarrow x = -\\dfrac{%d}{7} : \\dfrac{3}{5} = -\\dfrac{%d}{7} \\cdot \\dfrac{5}{3} = %s$.\\*\n"
+            "Tích của hai số hữu tỉ bằng $0$ khi và chỉ khi có ít nhất một thừa số bằng $0$. Ta xét hai trường hợp:\\\\\n"
+            "- Trường hợp 1: $1,25x - \\dfrac{%d}{6} = 0 \\Rightarrow \\dfrac{5}{4}x = \\dfrac{%d}{6} \\Rightarrow x = \\dfrac{%d}{6} : \\dfrac{5}{4} = \\dfrac{%d}{6} \\cdot \\dfrac{4}{5} = %s$.\\\\\n"
+            "- Trường hợp 2: $\\dfrac{%d}{7} + 0,6x = 0 \\Rightarrow \\dfrac{3}{5}x = -\\dfrac{%d}{7} \\Rightarrow x = -\\dfrac{%d}{7} : \\dfrac{3}{5} = -\\dfrac{%d}{7} \\cdot \\dfrac{5}{3} = %s$.\\\\\n"
             "Vậy $x \\in \\left\\{%s; %s\\right\\}$."
             % (a, a, a, a, fmt_frac(x1),
                b, b, b, b, fmt_frac(x2),

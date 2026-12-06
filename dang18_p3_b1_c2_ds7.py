@@ -174,16 +174,16 @@ def bt_dang18_p3_b1_c2_ds7(self):
         ) % (m1_str, p1_str, m2_str, p2_str)
 
         noidungcauhoi = (
-            'Bác Lan đi siêu thị mua hai mặt hàng với khối lượng và đơn giá được cho trong bảng sau:%s\\* '
+            'Bác Lan đi siêu thị mua hai mặt hàng với khối lượng và đơn giá được cho trong bảng sau:%s\\\\ '
             'Hãy ước lượng tổng số tiền bác Lan phải trả (tính theo đơn vị nghìn đồng) bằng cách làm tròn tất cả các số liệu về khối lượng và đơn giá với độ chính xác $0,5$.'
             % bang_mua_sam
         )
         
         loigiai = (
-            'Làm tròn các số liệu với độ chính xác $0,5$ tức là làm tròn đến hàng đơn vị:\\* '
-            '- Khối lượng thịt lợn: $%s \\approx %s\\text{ (kg)}$; đơn giá: $%s \\approx %s$ (nghìn đồng/kg).\\* '
-            '- Khối lượng cam sành: $%s \\approx %s\\text{ (kg)}$; đơn giá: $%s \\approx %s$ (nghìn đồng/kg).\\* '
-            'Tổng số tiền bác Lan phải trả được ước lượng là:\\* '
+            'Làm tròn các số liệu với độ chính xác $0,5$ tức là làm tròn đến hàng đơn vị:\\\\ '
+            '- Khối lượng thịt lợn: $%s \\approx %s\\text{ (kg)}$; đơn giá: $%s \\approx %s$ (nghìn đồng/kg).\\\\ '
+            '- Khối lượng cam sành: $%s \\approx %s\\text{ (kg)}$; đơn giá: $%s \\approx %s$ (nghìn đồng/kg).\\\\ '
+            'Tổng số tiền bác Lan phải trả được ước lượng là:\\\\ '
             '$%s \\cdot %s + %s \\cdot %s = %s + %s = %s$ (nghìn đồng).'
             % (m1_str, m1_round, p1_str, p1_round, m2_str, m2_round, p2_str, p2_round,
                m1_round, p1_round, m2_round, p2_round, m1_round * p1_round, m2_round * p2_round, kq_str)

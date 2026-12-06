@@ -170,16 +170,16 @@ def bt_dang16_p3_b3_c1_ds7(self):
 \\end{tikzpicture}
 \\end{center}''')
         
-        noidungcauhoi = ('''Một loại vi khuẩn trong điều kiện nuôi cấy thích hợp cứ sau $%s$ phút lại phân đôi một lần (minh họa như sơ đồ dưới đây). Ban đầu trong bình nuôi cấy có $%s$ tế bào vi khuẩn. Hỏi sau $%s$ giờ, số lượng tế bào vi khuẩn trong bình là bao nhiêu?\\*
+        noidungcauhoi = ('''Một loại vi khuẩn trong điều kiện nuôi cấy thích hợp cứ sau $%s$ phút lại phân đôi một lần (minh họa như sơ đồ dưới đây). Ban đầu trong bình nuôi cấy có $%s$ tế bào vi khuẩn. Hỏi sau $%s$ giờ, số lượng tế bào vi khuẩn trong bình là bao nhiêu?\\\\
 %s'''
                          % (chu_ki, n0, gio, hinh_ve))
         
         dapan = '\n\\shortans[0]{$%s$}\n' % (str(ans))
         
-        loigiai = ('''Đổi $%s$ giờ $= %s \\cdot 60 = %s$ phút.\\*
-Số lần phân đôi của vi khuẩn sau $%s$ giờ là: $%s : %s = %s$ (lần).\\*
-Cứ mỗi lần phân đôi, số tế bào lại gấp lên $2$ lần nên sau $%s$ lần phân đôi, mỗi tế bào ban đầu tạo thành $2^{%s}$ tế bào.\\*
-Vậy sau $%s$ giờ, tổng số tế bào vi khuẩn thu được là:\\*
+        loigiai = ('''Đổi $%s$ giờ $= %s \\cdot 60 = %s$ phút.\\\\
+Số lần phân đôi của vi khuẩn sau $%s$ giờ là: $%s : %s = %s$ (lần).\\\\
+Cứ mỗi lần phân đôi, số tế bào lại gấp lên $2$ lần nên sau $%s$ lần phân đôi, mỗi tế bào ban đầu tạo thành $2^{%s}$ tế bào.\\\\
+Vậy sau $%s$ giờ, tổng số tế bào vi khuẩn thu được là:\\\\
 $%s \\cdot 2^{%s} = %s \\cdot %s = %s$ (tế bào).'''
                    % (gio, gio, tong_phut,
                       gio, tong_phut, chu_ki, so_lan,

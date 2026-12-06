@@ -180,9 +180,9 @@ def bt_dang18_p3_b4_c3_hh7(self):
         )
 
         loigiai = (
-            "Vì hai gương phẳng vuông góc với nhau tại $O$ nên tam giác $AOB$ vuông tại $O$ ($\\widehat{AOB} = 90^\\circ$).\\\\*"
-            "Trong tam giác vuông $AOB$, tổng hai góc nhọn bằng $90^\\circ$ nên:\\\\*"
-            "$\\widehat{OAB} + \\widehat{OBA} = 90^\\circ \\Rightarrow \\widehat{OBA} = 90^\\circ - %s^\\circ = %s^\\circ$.\\\\*"
+            "Vì hai gương phẳng vuông góc với nhau tại $O$ nên tam giác $AOB$ vuông tại $O$ ($\\widehat{AOB} = 90^\\circ$).\\\\"
+            "Trong tam giác vuông $AOB$, tổng hai góc nhọn bằng $90^\\circ$ nên:\\\\"
+            "$\\widehat{OAB} + \\widehat{OBA} = 90^\\circ \\Rightarrow \\widehat{OBA} = 90^\\circ - %s^\\circ = %s^\\circ$.\\\\"
             "Theo định luật phản xạ ánh sáng, góc nhọn tạo bởi tia phản xạ cuối cùng với mặt gương thứ hai bằng $\\widehat{OBA}$, do đó bằng $%s^\\circ$."
             % (g1, g2, kq_str)
         )

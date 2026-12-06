@@ -178,8 +178,8 @@ def bt_dang16_p1_b3_c2_ds7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Vì $x \\in \\mathbb{Z}$ và $|x| < %s$ nên $-%s < x < %s$.\\\\*
-Liệt kê các phần tử của tập hợp $P$, ta được: $P = \\{%s\\}$.\\\\*
+        loigiai = ('''Vì $x \\in \\mathbb{Z}$ và $|x| < %s$ nên $-%s < x < %s$.\\\\
+Liệt kê các phần tử của tập hợp $P$, ta được: $P = \\{%s\\}$.\\\\
 Vậy tập hợp $P$ có tất cả $%s$ phần tử.''' % (m, m, m, ds_pt, so_pt))
 
     # Xuất câu trắc nghiệm

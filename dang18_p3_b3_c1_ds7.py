@@ -151,7 +151,7 @@ def bt_dang18_p3_b3_c1_ds7(self):
 \\end{tikzpicture}
 \\end{center}''' % (hanh_tinh, dist_coeff, dist_exp))
         
-        noidungcauhoi = ('''Ánh sáng truyền đi trong chân không với vận tốc khoảng $3 \\cdot 10^5\\text{ km/s}$. Biết khoảng cách từ Mặt Trời đến %s khoảng $%s \\cdot 10^{%s}\\text{ km}$. Hỏi ánh sáng từ Mặt Trời mất khoảng bao nhiêu giây để truyền tới %s?\\*
+        noidungcauhoi = ('''Ánh sáng truyền đi trong chân không với vận tốc khoảng $3 \\cdot 10^5\\text{ km/s}$. Biết khoảng cách từ Mặt Trời đến %s khoảng $%s \\cdot 10^{%s}\\text{ km}$. Hỏi ánh sáng từ Mặt Trời mất khoảng bao nhiêu giây để truyền tới %s?\\\\
 %s'''
                          % (hanh_tinh, dist_coeff, dist_exp, hanh_tinh, hinh_ve))
         
@@ -161,7 +161,7 @@ def bt_dang18_p3_b3_c1_ds7(self):
         coeff_div = Decimal(dist_coeff.replace(',', '.')) / Decimal(3)
         coeff_div_str = str(coeff_div).replace('.', ',')
         
-        loigiai = ('''Thời gian ánh sáng truyền từ Mặt Trời đến %s là:\\*
+        loigiai = ('''Thời gian ánh sáng truyền từ Mặt Trời đến %s là:\\\\
 $t = \\dfrac{%s \\cdot 10^{%s}}{3 \\cdot 10^5} = \\left(\\dfrac{%s}{3}\\right) \\cdot \\left(10^{%s} : 10^5\\right) = %s \\cdot 10^{%s - 5} = %s \\cdot 10^{%s} = %s$ (giây).'''
                    % (hanh_tinh,
                       dist_coeff, dist_exp, dist_coeff, dist_exp, coeff_div_str, dist_exp, coeff_div_str, exp_diff, ans_sec))

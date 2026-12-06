@@ -169,7 +169,7 @@ def bt_dang16_p2_b4_c3_hh7(self):
         )
         noidungcauhoi = (
             'Trong thi công xây dựng, để kiểm tra hai bức tường thẳng đứng $a$ và $b$ của một hành lang có song song với nhau hay không, '
-            'người thợ dùng thước ê-ke lớn kiểm tra thấy cả hai bức tường đều vuông góc với mặt sàn phẳng nằm ngang $d$ (xét trên mặt cắt ngang vuông góc với hành lang, như hình vẽ).\\*\n'
+            'người thợ dùng thước ê-ke lớn kiểm tra thấy cả hai bức tường đều vuông góc với mặt sàn phẳng nằm ngang $d$ (xét trên mặt cắt ngang vuông góc với hành lang, như hình vẽ).\\\\\n'
             '%s' % (hinh_ve)
         )
 

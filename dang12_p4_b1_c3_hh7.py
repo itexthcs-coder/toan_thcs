@@ -130,18 +130,18 @@ def bt_dang12_p4_b1_c3_hh7(self):
 \\end{tikzpicture}
 \\end{center}"""
 
-        noidungcauhoi = ("""Cho hai đường thẳng $mm'$ và $nn'$ cắt nhau tại điểm $K$ với $\\widehat{mKn} = %s^\\circ$. Gọi $Kp$ là tia phân giác của góc $\\widehat{mKn}$ và $Kq$ là tia phân giác của góc $\\widehat{m'Kn'}$. Tính số đo góc $\\widehat{pKq}$, từ đó suy ra quan hệ vị trí của hai tia $Kp$ và $Kq$.\\*
+        noidungcauhoi = ("""Cho hai đường thẳng $mm'$ và $nn'$ cắt nhau tại điểm $K$ với $\\widehat{mKn} = %s^\\circ$. Gọi $Kp$ là tia phân giác của góc $\\widehat{mKn}$ và $Kq$ là tia phân giác của góc $\\widehat{m'Kn'}$. Tính số đo góc $\\widehat{pKq}$, từ đó suy ra quan hệ vị trí của hai tia $Kp$ và $Kq$.\\\\
 %s""" % (mkn, hinh_ve))
 
-        loigiai = ("""Vì hai đường thẳng $mm'$ và $nn'$ cắt nhau tại $K$ nên $\\widehat{mKn}$ và $\\widehat{m'Kn'}$ là hai góc đối đỉnh, suy ra $\\widehat{m'Kn'} = \\widehat{mKn} = %s^\\circ$.\\*
-Vì $Kp$ là tia phân giác của góc $\\widehat{mKn}$ nên:\\*
-$\\widehat{pKn} = \\dfrac{1}{2}\\widehat{mKn} = \\dfrac{1}{2} \\cdot %s^\\circ = %s^\\circ$.\\*
-Vì $Kq$ là tia phân giác của góc $\\widehat{m'Kn'}$ nên:\\*
-$\\widehat{m'Kq} = \\dfrac{1}{2}\\widehat{m'Kn'} = \\dfrac{1}{2} \\cdot %s^\\circ = %s^\\circ$.\\*
-Mặt khác, hai góc $\\widehat{mKn}$ và $\\widehat{m'Kn}$ kề bù nên:\\*
-$\\widehat{m'Kn} = 180^\\circ - \\widehat{mKn} = 180^\\circ - %s^\\circ = %s^\\circ$.\\*
-Từ hình vẽ ta có tia $Kn$ và tia $Km'$ nằm giữa hai tia $Kp$ và $Kq$, do đó:\\*
-$\\widehat{pKq} = \\widehat{pKn} + \\widehat{m'Kn} + \\widehat{m'Kq} = %s^\\circ + %s^\\circ + %s^\\circ = %s^\\circ$.\\*
+        loigiai = ("""Vì hai đường thẳng $mm'$ và $nn'$ cắt nhau tại $K$ nên $\\widehat{mKn}$ và $\\widehat{m'Kn'}$ là hai góc đối đỉnh, suy ra $\\widehat{m'Kn'} = \\widehat{mKn} = %s^\\circ$.\\\\
+Vì $Kp$ là tia phân giác của góc $\\widehat{mKn}$ nên:\\\\
+$\\widehat{pKn} = \\dfrac{1}{2}\\widehat{mKn} = \\dfrac{1}{2} \\cdot %s^\\circ = %s^\\circ$.\\\\
+Vì $Kq$ là tia phân giác của góc $\\widehat{m'Kn'}$ nên:\\\\
+$\\widehat{m'Kq} = \\dfrac{1}{2}\\widehat{m'Kn'} = \\dfrac{1}{2} \\cdot %s^\\circ = %s^\\circ$.\\\\
+Mặt khác, hai góc $\\widehat{mKn}$ và $\\widehat{m'Kn}$ kề bù nên:\\\\
+$\\widehat{m'Kn} = 180^\\circ - \\widehat{mKn} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\
+Từ hình vẽ ta có tia $Kn$ và tia $Km'$ nằm giữa hai tia $Kp$ và $Kq$, do đó:\\\\
+$\\widehat{pKq} = \\widehat{pKn} + \\widehat{m'Kn} + \\widehat{m'Kq} = %s^\\circ + %s^\\circ + %s^\\circ = %s^\\circ$.\\\\
 Vì $\\widehat{pKq} = 180^\\circ$ nên hai tia $Kp$ và $Kq$ là hai tia đối nhau.""" % (
             mkn, mkn, pkn, mkn, qkp, mkn, mpkn, pkn, mpkn, qkp, pkq
         ))

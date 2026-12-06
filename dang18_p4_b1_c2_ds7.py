@@ -109,7 +109,7 @@ def bt_dang18_p4_b1_c2_ds7(self):
         val_eur = Decimal(vnd_total) / Decimal(ty_gia)
         eur_rt = val_eur.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
         
-        noidungcauhoi = ("""Tỉ giá niêm yết tại một ngân hàng là $1\\text{ Euro} = %s\\text{ đồng}$. Một khách du lịch muốn đổi $%s\\text{ đồng}$ sang tiền Euro.\\\\*
+        noidungcauhoi = ("""Tỉ giá niêm yết tại một ngân hàng là $1\\text{ Euro} = %s\\text{ đồng}$. Một khách du lịch muốn đổi $%s\\text{ đồng}$ sang tiền Euro.\\\\
 \\begin{enumEX}[a)]{1}
 \\item Hãy biểu diễn số tiền Euro khách du lịch nhận được dưới dạng phân số tối giản và số thập phân vô hạn tuần hoàn.
 \\item Trong giao dịch thẻ quốc tế, ngân hàng làm tròn số tiền ngoại tệ với độ chính xác $0,005\\text{ Euro}$. Hỏi tài khoản của khách hàng được ghi nhận bao nhiêu Euro?
@@ -118,8 +118,8 @@ def bt_dang18_p4_b1_c2_ds7(self):
         loigiai = ("""\\begin{enumEX}[a)]{1}
 \\item Số tiền Euro khách du lịch nhận được là:
 $$\\dfrac{%s}{%s} = %s = %s\\text{ (Euro)}$$
-\\item Độ chính xác $0,005\\text{ Euro}$ tương ứng với hàng làm tròn là hàng phần trăm.\\\\*
-Làm tròn số $%s$ đến hàng phần trăm, ta được: $%s \\approx %s\\text{ (Euro)}$.\\\\*
+\\item Độ chính xác $0,005\\text{ Euro}$ tương ứng với hàng làm tròn là hàng phần trăm.\\\\
+Làm tròn số $%s$ đến hàng phần trăm, ta được: $%s \\approx %s\\text{ (Euro)}$.\\\\
 Vậy tài khoản của khách hàng được ghi nhận $%s\\text{ Euro}$.
 \\end{enumEX}""" % (
             fmt_int_vn(vnd_total), fmt_int_vn(ty_gia), latex(f_eur), eur_tp_str,

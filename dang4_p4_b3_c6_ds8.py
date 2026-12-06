@@ -140,7 +140,7 @@ def bt_dang4_p4_b3_c6_ds8(self):
                    'Thay vào biểu thức $D$ và thực hiện cộng, trừ các phân thức cùng mẫu, ta được:\\\\'
                    '$$\\begin{aligned}'
                    'D &= \\dfrac{x - %s}{x + %s} + \\dfrac{%s}{x + %s} - \\dfrac{x - %s}{x + %s} \\\\'
-                   '&= \\left(\\dfrac{x - %s}{x + %s} - \\dfrac{x - %s}{x + %s}\\right) + \\dfrac{%s}{x + %s} \\\\\\'
+                   '&= \\left(\\dfrac{x - %s}{x + %s} - \\dfrac{x - %s}{x + %s}\\right) + \\dfrac{%s}{x + %s} \\\\'
                    '&= 0 + \\dfrac{%s}{x + %s} = \\dfrac{%s}{x + %s}.'
                    '\\end{aligned}$$'
                    % (str_a2y2, str_2axy, str_a2y2, str_ay, str_ay, str_ay, str_ay, str_ay,

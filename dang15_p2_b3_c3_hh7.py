@@ -163,7 +163,7 @@ def bt_dang15_p2_b3_c3_hh7(self):
     ) % (K, a, b, c, K, K)
 
     noidungcauhoi = (
-        'Cho ba đường thẳng phân biệt $%s, %s, %s$ sao cho $%s // %s$. Biết đường thẳng $%s$ cắt đường thẳng $%s$ tại điểm $%s$ (như hình vẽ). Xét tính đúng sai của các khẳng định sau:\\*\n%s'
+        'Cho ba đường thẳng phân biệt $%s, %s, %s$ sao cho $%s // %s$. Biết đường thẳng $%s$ cắt đường thẳng $%s$ tại điểm $%s$ (như hình vẽ). Xét tính đúng sai của các khẳng định sau:\\\\\n%s'
         % (a, b, c, a, b, c, b, K, tikz)
     )
 

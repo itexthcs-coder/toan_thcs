@@ -98,10 +98,10 @@ def bt_dang9_p4_b1_c2_ds7(self):
         s_c = '0,%s%s(%s)' % (d1, d2, d3)
         s_d = '0,%s%s%s' % (d1, d2, d3)
         
-        noidungcauhoi = ("""Sắp xếp các số hữu tỉ sau theo thứ tự từ bé đến lớn:\\\\*
+        noidungcauhoi = ("""Sắp xếp các số hữu tỉ sau theo thứ tự từ bé đến lớn:\\\\
 $$a = %s; \\quad b = %s; \\quad c = %s; \\quad d = %s$$""" % (s_a, s_b, s_c, s_d))
         
-        loigiai = ("""Ta viết khai triển $5$ chữ số thập phân đầu tiên đứng sau dấu phẩy của mỗi số để dễ so sánh:\\\\*
+        loigiai = ("""Ta viết khai triển $5$ chữ số thập phân đầu tiên đứng sau dấu phẩy của mỗi số để dễ so sánh:\\\\
 \\begin{center}
 \\begin{tabular}{|c|c|c|c|c|c|}
 \\hline
@@ -117,9 +117,9 @@ $d = %s$ & $%s$ & $%s$ & $%s$ & $0$ & $0$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}
-So sánh các chữ số ở cùng một hàng từ trái sang phải, ta thấy ba chữ số thập phân đầu tiên của bốn số đều giống nhau ($%s%s%s$).\\\\*
-Ở hàng phần chục nghìn, ta có: $0 < %s < %s < %s$.\\\\*
-Do đó: $%s < %s < %s < %s$.\\\\*
+So sánh các chữ số ở cùng một hàng từ trái sang phải, ta thấy ba chữ số thập phân đầu tiên của bốn số đều giống nhau ($%s%s%s$).\\\\
+Ở hàng phần chục nghìn, ta có: $0 < %s < %s < %s$.\\\\
+Do đó: $%s < %s < %s < %s$.\\\\
 Vậy thứ tự từ bé đến lớn là: $%s$; $%s$; $%s$; $%s$.""" % (
             s_a, d1, d2, d3, d2, d3,
             s_b, d1, d2, d3, d1, d2,

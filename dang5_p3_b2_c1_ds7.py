@@ -168,9 +168,9 @@ def bt_dang5_p3_b2_c1_ds7(self):
         )
         
         loigiai = (
-            '''Nhận xét: Với mọi số tự nhiên $n \\ge 1$, ta có $\\dfrac{%s}{n(n+%s)} = \\dfrac{1}{n} - \\dfrac{1}{n+%s}$.\\*
-            Áp dụng công thức trên, ta được:\\*
-            $E = %s - %s + %s - %s + %s - %s + \\dots + %s - %s$\\*
+            '''Nhận xét: Với mọi số tự nhiên $n \\ge 1$, ta có $\\dfrac{%s}{n(n+%s)} = \\dfrac{1}{n} - \\dfrac{1}{n+%s}$.\\\\
+            Áp dụng công thức trên, ta được:\\\\
+            $E = %s - %s + %s - %s + %s - %s + \\dots + %s - %s$\\\\
             $E = %s - %s = %s$.'''
             % (k, k, k, f_a, f_ak, f_ak, f_a2k, f_a2k, "\\dfrac{1}{%s}" % (a + 3 * k), f_bk, f_b, f_a, f_b, kq_str)
         )

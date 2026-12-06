@@ -163,9 +163,9 @@ def bt_dang19_p3_b1_c2_ds7(self):
         )
         
         loigiai = (
-            'Đổi thời gian di chuyển sang đơn vị giờ: $1\\text{ giờ } %s\\text{ phút} = 1 + \\dfrac{%s}{60} = %s\\text{ (giờ)}$.\\* '
-            'Vận tốc trung bình thực tế của vận động viên là: $%s : %s = %s\\text{ (km/h)}$.\\* '
-            'Làm tròn kết quả với độ chính xác $0,05\\text{ km/h}$ tức là làm tròn đến hàng phần mười, ta được: $%s \\approx %s\\text{ (km/h)}$.\\* '
+            'Đổi thời gian di chuyển sang đơn vị giờ: $1\\text{ giờ } %s\\text{ phút} = 1 + \\dfrac{%s}{60} = %s\\text{ (giờ)}$.\\\\ '
+            'Vận tốc trung bình thực tế của vận động viên là: $%s : %s = %s\\text{ (km/h)}$.\\\\ '
+            'Làm tròn kết quả với độ chính xác $0,05\\text{ km/h}$ tức là làm tròn đến hàng phần mười, ta được: $%s \\approx %s\\text{ (km/h)}$.\\\\ '
             'Vậy bảng điện tử hiển thị vận tốc của vận động viên là $%s\\text{ km/h}$.'
             % (phut, phut, tg_str, quang_duong, tg_str, vt_sample, vt_sample, kq_str, kq_str)
         )

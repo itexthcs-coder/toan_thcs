@@ -64,7 +64,7 @@ def bt_dang16_p4_b2_c1_ds7(self):
         s_final = s2 * Decimal('0.25')
         
         noidungcauhoi = (
-            "Đầu tháng, tài khoản ngân hàng của anh Minh có số dư là $%s$ triệu đồng. Biến động giao dịch trong hai tuần đầu tháng được thống kê như bảng sau:\\*\n"
+            "Đầu tháng, tài khoản ngân hàng của anh Minh có số dư là $%s$ triệu đồng. Biến động giao dịch trong hai tuần đầu tháng được thống kê như bảng sau:\\\\\n"
             "\\begin{center}\n"
             "\\begin{tabular}{|c|l|l|}\n"
             "\\hline\n"
@@ -72,17 +72,17 @@ def bt_dang16_p4_b2_c1_ds7(self):
             "Tuần 1 & Chi tiêu hết $\\dfrac{2}{5}$ số dư đầu tháng & Mua sắm thiết yếu \\\\ \\hline\n"
             "Tuần 2 & Nhận thưởng thêm $%s$ triệu đồng, sau đó chi $\\dfrac{3}{4}$ tổng số tiền hiện có & Đóng tiền nhà và sinh hoạt \\\\ \\hline\n"
             "\\end{tabular}\n"
-            "\\end{center}\\*\n"
+            "\\end{center}\\\\\n"
             "Hỏi sau hai tuần, số dư trong tài khoản của anh Minh còn lại bao nhiêu triệu đồng?"
             % (fmt_dec(s0), fmt_dec(bonus))
         )
         
         loigiai = (
-            "- Số tiền anh Minh còn lại sau tuần thứ nhất là:\\*\n"
-            "$%s - %s \\cdot \\dfrac{2}{5} = %s - %s = %s$ (triệu đồng).\\*\n"
-            "- Tổng số tiền trong tài khoản sau khi nhận thưởng ở tuần thứ hai là:\\*\n"
-            "$%s + %s = %s$ (triệu đồng).\\*\n"
-            "- Số dư cuối cùng trong tài khoản sau khi đóng tiền nhà và sinh hoạt phí là:\\*\n"
+            "- Số tiền anh Minh còn lại sau tuần thứ nhất là:\\\\\n"
+            "$%s - %s \\cdot \\dfrac{2}{5} = %s - %s = %s$ (triệu đồng).\\\\\n"
+            "- Tổng số tiền trong tài khoản sau khi nhận thưởng ở tuần thứ hai là:\\\\\n"
+            "$%s + %s = %s$ (triệu đồng).\\\\\n"
+            "- Số dư cuối cùng trong tài khoản sau khi đóng tiền nhà và sinh hoạt phí là:\\\\\n"
             "$%s \\cdot \\left(1 - \\dfrac{3}{4}\\right) = %s \\cdot 0,25 = %s$ (triệu đồng)."
             % (fmt_dec(s0), fmt_dec(s0), fmt_dec(s0), fmt_dec(s0 * Decimal('0.4')), fmt_dec(s1),
                fmt_dec(s1), fmt_dec(bonus), fmt_dec(s2),

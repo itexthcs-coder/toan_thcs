@@ -157,13 +157,13 @@ def bt_dang18_p3_b2_c1_ds7(self):
         )
         
         loigiai = (
-            '''Số tiền vốn cửa hàng bỏ ra để nhập cam là:\\*
-            $%s \\cdot %s = %s$ (nghìn đồng).\\*
-            Số ki-lô-gam cam còn lại bán được là:\\*
-            $%s \\cdot \\left(1 - \\dfrac{1}{%s}\\right) = %s \\cdot \\dfrac{%s}{%s} = %s\\text{ (kg)}$.\\*
-            Số tiền cửa hàng thu về sau khi bán hết số cam còn lại là:\\*
-            $%s \\cdot %s = %s$ (nghìn đồng).\\*
-            Vậy số tiền lãi cửa hàng thu được là:\\*
+            '''Số tiền vốn cửa hàng bỏ ra để nhập cam là:\\\\
+            $%s \\cdot %s = %s$ (nghìn đồng).\\\\
+            Số ki-lô-gam cam còn lại bán được là:\\\\
+            $%s \\cdot \\left(1 - \\dfrac{1}{%s}\\right) = %s \\cdot \\dfrac{%s}{%s} = %s\\text{ (kg)}$.\\\\
+            Số tiền cửa hàng thu về sau khi bán hết số cam còn lại là:\\\\
+            $%s \\cdot %s = %s$ (nghìn đồng).\\\\
+            Vậy số tiền lãi cửa hàng thu được là:\\\\
             $%s - %s = %s$ (nghìn đồng).'''
             % (kg_nhap, s_gia_nhap, int(von),
                kg_nhap, mau_hong, kg_nhap, mau_hong - 1, mau_hong, kg_ban,

@@ -61,17 +61,17 @@ def bt_dang14_p4_b2_c1_ds7(self):
         m_bound = 4*k + 4
         
         noidungcauhoi = (
-            "Không quy đồng mẫu số, hãy so sánh hai số hữu tỉ sau:\\*\n"
+            "Không quy đồng mẫu số, hãy so sánh hai số hữu tỉ sau:\\\\\n"
             "$P = \\dfrac{-1}{%d} + \\dfrac{-1}{%d} + \\dfrac{-1}{%d} + \\dfrac{-1}{%d}$ và $Q = -\\dfrac{1}{%d}$."
             % (m1, m2, m3, m4, k)
         )
         
         loigiai = (
-            "Vì $%d < %d < %d < %d < %d$ nên với các phân số âm cùng tử số $-1$, ta có:\\*\n"
-            "$\\dfrac{-1}{%d} > \\dfrac{-1}{%d}$; $\\quad \\dfrac{-1}{%d} > \\dfrac{-1}{%d}$; $\\quad \\dfrac{-1}{%d} > \\dfrac{-1}{%d}$; $\\quad \\dfrac{-1}{%d} > \\dfrac{-1}{%d}$.\\*\n"
-            "Cộng từng vế bốn bất đẳng thức trên, ta được:\\*\n"
-            "$P > \\dfrac{-1}{%d} \\cdot 4 = -\\dfrac{4}{%d} = -\\dfrac{1}{%d}$.\\*\n"
-            "Mặt khác, vì $%d > %d$ nên $-\\dfrac{1}{%d} > -\\dfrac{1}{%d} = Q$.\\*\n"
+            "Vì $%d < %d < %d < %d < %d$ nên với các phân số âm cùng tử số $-1$, ta có:\\\\\n"
+            "$\\dfrac{-1}{%d} > \\dfrac{-1}{%d}$; $\\quad \\dfrac{-1}{%d} > \\dfrac{-1}{%d}$; $\\quad \\dfrac{-1}{%d} > \\dfrac{-1}{%d}$; $\\quad \\dfrac{-1}{%d} > \\dfrac{-1}{%d}$.\\\\\n"
+            "Cộng từng vế bốn bất đẳng thức trên, ta được:\\\\\n"
+            "$P > \\dfrac{-1}{%d} \\cdot 4 = -\\dfrac{4}{%d} = -\\dfrac{1}{%d}$.\\\\\n"
+            "Mặt khác, vì $%d > %d$ nên $-\\dfrac{1}{%d} > -\\dfrac{1}{%d} = Q$.\\\\\n"
             "Theo tính chất bắc cầu, suy ra $P > Q$."
             % (m1, m2, m3, m4, m_bound,
                m1, m_bound, m2, m_bound, m3, m_bound, m4, m_bound,

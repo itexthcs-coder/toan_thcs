@@ -137,22 +137,22 @@ def bt_dang1_p4_b3_c1_ds7(self):
         ak = a ** k
         coso_kq = ak * b
         
-        noidungcauhoi = ("""Viết biểu thức $A = %s^{%s} \\cdot %s^{%s}$ dưới dạng lũy thừa của một số hữu tỉ.\\*
+        noidungcauhoi = ("""Viết biểu thức $A = %s^{%s} \\cdot %s^{%s}$ dưới dạng lũy thừa của một số hữu tỉ.
 \\begin{center}
 \\begin{tabular}{|c|c|}
 \\hline
-\\textbf{Công thức vận dụng} & \\textbf{Ý nghĩa biến đổi} \\
+\\textbf{Công thức vận dụng} & \\textbf{Ý nghĩa biến đổi} \\\\
 \\hline
-$(x^m)^n = x^{m \\cdot n}$ & Đưa hai lũy thừa về cùng số mũ \\
+$(x^m)^n = x^{m \\cdot n}$ & Đưa hai lũy thừa về cùng số mũ \\\\
 \\hline
-$x^n \\cdot y^n = (x \\cdot y)^n$ & Nhân hai lũy thừa cùng số mũ \\
+$x^n \\cdot y^n = (x \\cdot y)^n$ & Nhân hai lũy thừa cùng số mũ \\\\
 \\hline
 \\end{tabular}
 \\end{center}""" % (a, m, b, n))
         
-        loigiai = ("""Ta biến đổi lũy thừa thứ nhất để xuất hiện số mũ chung là $%s$:\\*
-$A = %s^{%s} \\cdot %s^{%s} = %s^{%s \\cdot %s} \\cdot %s^{%s} = \\left(%s^{%s}\\right)^{%s} \\cdot %s^{%s}$\\*
-$= %s^{%s} \\cdot %s^{%s} = (%s \\cdot %s)^{%s} = %s^{%s}$.\\*
+        loigiai = ("""Ta biến đổi lũy thừa thứ nhất để xuất hiện số mũ chung là $%s$:\\\\
+$A = %s^{%s} \\cdot %s^{%s} = %s^{%s \\cdot %s} \\cdot %s^{%s} = \\left(%s^{%s}\\right)^{%s} \\cdot %s^{%s}$\\\\
+$= %s^{%s} \\cdot %s^{%s} = (%s \\cdot %s)^{%s} = %s^{%s}$.\\\\
 Vậy $A = %s^{%s}$.""" % (
             n, a, m, b, n, a, k, n, b, n, a, k, n, b, n,
             ak, n, b, n, ak, b, n, coso_kq, n, coso_kq, n

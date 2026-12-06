@@ -152,9 +152,9 @@ def bt_dang11_p3_b2_c1_ds7(self):
         )
         
         loigiai = (
-            '''Quy đồng mẫu thức biểu thức $M$, ta có:\\*
-            $M = \\dfrac{1}{x} + \\dfrac{1}{y} = \\dfrac{y}{x \\cdot y} + \\dfrac{x}{x \\cdot y} = \\dfrac{x + y}{x \\cdot y}$.\\*
-            Thay $x + y = %s$ và $x \\cdot y = %s$ vào biểu thức trên, ta được:\\*
+            '''Quy đồng mẫu thức biểu thức $M$, ta có:\\\\
+            $M = \\dfrac{1}{x} + \\dfrac{1}{y} = \\dfrac{y}{x \\cdot y} + \\dfrac{x}{x \\cdot y} = \\dfrac{x + y}{x \\cdot y}$.\\\\
+            Thay $x + y = %s$ và $x \\cdot y = %s$ vào biểu thức trên, ta được:\\\\
             $M = \\dfrac{%s}{%s} = %s : \\left(%s\\right) = %s$.'''
             % (str_S, str_P, str_S, str_P, str_S, str_P, kq_str)
         )

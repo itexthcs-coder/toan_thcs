@@ -104,15 +104,15 @@ def bt_dang6_p4_b1_c2_ds7(self):
         
         noidungcauhoi = ("""Cho số thập phân vô hạn tuần hoàn $M = %s$. Tính tổng của $%s$ chữ số thập phân đầu tiên đứng sau dấu phẩy của số $M$.""" % (so_str, n_chu_so))
         
-        loigiai = ("""Ta viết khai triển phần thập phân của số $M = %s = %s,%s%s%s...$\\\\*
+        loigiai = ("""Ta viết khai triển phần thập phân của số $M = %s = %s,%s%s%s...$\\\\
 Trong $%s$ chữ số thập phân đầu tiên đứng sau dấu phẩy của $M$:
 \\begin{itemize}
 \\item Chữ số thập phân thứ nhất là $%s$.
 \\item Số chữ số thập phân còn lại là: $%s - 1 = %s$ (chữ số).
 \\end{itemize}
-Vì chu kì $(%s)$ gồm $3$ chữ số nên $%s$ chữ số tiếp theo gồm đúng: $%s : 3 = %s$ (chu kì trọn vẹn).\\\\*
-Tổng các chữ số trong mỗi chu kì là: $%s + %s + %s = %s$.\\\\*
-Do đó, tổng của $%s$ chữ số thập phân đầu tiên đứng sau dấu phẩy của số $M$ là:\\\\*
+Vì chu kì $(%s)$ gồm $3$ chữ số nên $%s$ chữ số tiếp theo gồm đúng: $%s : 3 = %s$ (chu kì trọn vẹn).\\\\
+Tổng các chữ số trong mỗi chu kì là: $%s + %s + %s = %s$.\\\\
+Do đó, tổng của $%s$ chữ số thập phân đầu tiên đứng sau dấu phẩy của số $M$ là:\\\\
 $$S = %s + %s \\cdot %s = %s + %s = %s$$""" % (
             so_str, phan_nguyen, d1, chu_ki_str, chu_ki_str,
             n_chu_so, d1, n_chu_so, n_chu_so - 1,

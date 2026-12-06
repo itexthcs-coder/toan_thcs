@@ -162,11 +162,11 @@ def bt_dang19_p3_b2_c1_ds7(self):
         )
         
         loigiai = (
-            '''Vận tốc của xe máy đi từ $B$ là:\\*
-            $%s \\cdot \\dfrac{%s}{%s} = %s\\text{ (km/h)}$.\\*
-            Tổng vận tốc của hai xe máy là:\\*
-            $%s + %s = %s\\text{ (km/h)}$.\\*
-            Thời gian kể từ lúc xuất phát đến khi hai xe gặp nhau là:\\*
+            '''Vận tốc của xe máy đi từ $B$ là:\\\\
+            $%s \\cdot \\dfrac{%s}{%s} = %s\\text{ (km/h)}$.\\\\
+            Tổng vận tốc của hai xe máy là:\\\\
+            $%s + %s = %s\\text{ (km/h)}$.\\\\
+            Thời gian kể từ lúc xuất phát đến khi hai xe gặp nhau là:\\\\
             $%s : %s = %s$ (giờ).'''
             % (s_v1, tu_ti_so, mau_ti_so, s_v2,
                s_v1, s_v2, s_vtong,

@@ -169,7 +169,7 @@ def bt_dang9_p2_b3_c3_hh7(self):
     ) % (gA, gB)
 
     noidungcauhoi = (
-        'Cho hai tia $Ax$ và $By$ song song với nhau và nằm cùng một phía đối với đoạn thẳng $AB$. Lấy điểm $M$ nằm giữa hai đường thẳng chứa tia $Ax$ và $By$ sao cho $\\widehat{xAM} = %s^\\circ$ và $\\widehat{yBM} = %s^\\circ$. Kẻ tia $Mz$ nằm trong góc $\\widehat{AMB}$ sao cho $Mz // Ax$ (như hình vẽ). Xét tính đúng sai của các khẳng định sau:\\*\n%s'
+        'Cho hai tia $Ax$ và $By$ song song với nhau và nằm cùng một phía đối với đoạn thẳng $AB$. Lấy điểm $M$ nằm giữa hai đường thẳng chứa tia $Ax$ và $By$ sao cho $\\widehat{xAM} = %s^\\circ$ và $\\widehat{yBM} = %s^\\circ$. Kẻ tia $Mz$ nằm trong góc $\\widehat{AMB}$ sao cho $Mz // Ax$ (như hình vẽ). Xét tính đúng sai của các khẳng định sau:\\\\\n%s'
         % (gA, gB, tikz)
     )
 

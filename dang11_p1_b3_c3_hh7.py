@@ -197,9 +197,9 @@ def bt_dang11_p1_b3_c3_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Ta có $\\widehat{yAB}$ và $\\widehat{xAm}$ là hai góc đối đỉnh nên:\\*
+        loigiai = ('''Ta có $\\widehat{yAB}$ và $\\widehat{xAm}$ là hai góc đối đỉnh nên:\\\\
         $$\\widehat{yAB} = \\widehat{xAm} = %s^\\circ.$$
-        Mặt khác, vì $xy // zt$ nên $\\widehat{ABt}$ và $\\widehat{yAB}$ là hai góc so le trong bằng nhau.\\*
+        Mặt khác, vì $xy // zt$ nên $\\widehat{ABt}$ và $\\widehat{yAB}$ là hai góc so le trong bằng nhau.\\\\
         Suy ra $\\widehat{ABt} = \\widehat{yAB} = %s^\\circ$.''' % (goc, goc))
 
     # Xuất câu trắc nghiệm

@@ -177,11 +177,11 @@ def bt_dang19_p3_b4_c3_hh7(self):
 
         loigiai = (
             "Vì hai tuyến đường cao tốc song song với nhau nên tại giao điểm $B$ với tuyến cao tốc phía Bắc, "
-            "góc nhọn tạo bởi tuyến đường sắt và tuyến cao tốc phía Bắc bằng góc nhọn tại $A$ (hai góc đồng vị hoặc so le trong) và bằng $%s^\\circ$.\\\\*"
-            "Góc tù tạo bởi tuyến đường sắt và tuyến cao tốc phía Bắc kề bù với góc nhọn $%s^\\circ$ này nên có số đo bằng:\\\\*"
-            "$180^\\circ - %s^\\circ = %s^\\circ$.\\\\*"
-            "Vì lối rẽ nhánh là tia phân giác của góc tù $%s^\\circ$ nên góc nhọn tạo bởi lối rẽ nhánh với tuyến cao tốc phía Bắc là:\\\\*"
-            "$\\dfrac{%s^\\circ}{2} = %s^\\circ$.\\\\*"
+            "góc nhọn tạo bởi tuyến đường sắt và tuyến cao tốc phía Bắc bằng góc nhọn tại $A$ (hai góc đồng vị hoặc so le trong) và bằng $%s^\\circ$.\\\\"
+            "Góc tù tạo bởi tuyến đường sắt và tuyến cao tốc phía Bắc kề bù với góc nhọn $%s^\\circ$ này nên có số đo bằng:\\\\"
+            "$180^\\circ - %s^\\circ = %s^\\circ$.\\\\"
+            "Vì lối rẽ nhánh là tia phân giác của góc tù $%s^\\circ$ nên góc nhọn tạo bởi lối rẽ nhánh với tuyến cao tốc phía Bắc là:\\\\"
+            "$\\dfrac{%s^\\circ}{2} = %s^\\circ$.\\\\"
             "Vậy góc cần tìm bằng $%s^\\circ$."
             % (g_nhon, g_nhon, g_nhon, g_tu, g_tu, g_tu, g_re, kq_str)
         )

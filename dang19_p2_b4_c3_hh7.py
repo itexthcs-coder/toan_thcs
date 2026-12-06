@@ -170,7 +170,7 @@ def bt_dang19_p2_b4_c3_hh7(self):
         noidungcauhoi = (
             'Một chiếc bánh pizza hình tròn được cắt thành hai nửa bằng nhau theo một đường kính $AB$ đi qua tâm $O$. '
             'Trên một nửa chiếc bánh, người ta cắt thêm một nhát dao từ tâm $O$ ra mép bánh theo tia $OC$ sao cho miếng bánh thứ nhất có góc ở tâm $\\widehat{AOC} = %s^\\circ$. '
-            'Sau đó, một bạn dùng dao chia đôi mỗi miếng bánh vừa cắt theo hai tia phân giác $OM$ (của $\\widehat{AOC}$) và $ON$ (của $\\widehat{COB}$) (như hình vẽ).\\*\n'
+            'Sau đó, một bạn dùng dao chia đôi mỗi miếng bánh vừa cắt theo hai tia phân giác $OM$ (của $\\widehat{AOC}$) và $ON$ (của $\\widehat{COB}$) (như hình vẽ).\\\\\n'
             '%s' % (aoc, hinh_ve)
         )
 

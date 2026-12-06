@@ -203,9 +203,9 @@ def bt_dang15_p1_b3_c3_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Ta có $\\widehat{t'Ax'} = %s^\\circ$ và $\\widehat{ABy'} = %s^\\circ$, suy ra $\\widehat{t'Ax'} = \\widehat{ABy'}$.\\*
-        Mà hai góc này ở vị trí đồng vị nên theo dấu hiệu nhận biết hai đường thẳng song song, ta được $xx' // yy'$.\\*
-        Vì $xx' // yy'$ nên hai góc so le trong $\\widehat{MNB}$ và $\\widehat{x'MN}$ bằng nhau.\\*
+        loigiai = ('''Ta có $\\widehat{t'Ax'} = %s^\\circ$ và $\\widehat{ABy'} = %s^\\circ$, suy ra $\\widehat{t'Ax'} = \\widehat{ABy'}$.\\\\
+        Mà hai góc này ở vị trí đồng vị nên theo dấu hiệu nhận biết hai đường thẳng song song, ta được $xx' // yy'$.\\\\
+        Vì $xx' // yy'$ nên hai góc so le trong $\\widehat{MNB}$ và $\\widehat{x'MN}$ bằng nhau.\\\\
         Vậy $\\widehat{MNB} = \\widehat{x'MN} = %s^\\circ$.''' % (g_dau_hieu, g_dau_hieu, g_tinh))
 
     # Xuất câu trắc nghiệm

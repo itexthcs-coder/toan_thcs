@@ -125,14 +125,14 @@ def bt_dang17_p4_b1_c3_hh7(self):
 \\end{tikzpicture}
 \\end{center}"""
 
-        noidungcauhoi = ("""Một ngôi nhà có phần mái thiết kế dạng chữ A cân đối với góc đỉnh mái là $\\widehat{BAC} = %s^\\circ$. Để tăng độ vững chắc, kỹ sư lắp đặt một thanh kèo thẳng đứng $AH$ nối từ đỉnh mái $A$ xuống thanh xà ngang $BC$, đồng thời $AH$ là tia phân giác của góc đỉnh mái $\\widehat{BAC}$. Một thanh giằng phụ $AD$ được lắp thêm nằm giữa $AB$ và $AH$ sao cho $\\widehat{BAD} = %s^\\circ$. Tính góc tạo bởi thanh giằng phụ $AD$ và thanh kèo thẳng đứng $AH$.\\*
+        noidungcauhoi = ("""Một ngôi nhà có phần mái thiết kế dạng chữ A cân đối với góc đỉnh mái là $\\widehat{BAC} = %s^\\circ$. Để tăng độ vững chắc, kỹ sư lắp đặt một thanh kèo thẳng đứng $AH$ nối từ đỉnh mái $A$ xuống thanh xà ngang $BC$, đồng thời $AH$ là tia phân giác của góc đỉnh mái $\\widehat{BAC}$. Một thanh giằng phụ $AD$ được lắp thêm nằm giữa $AB$ và $AH$ sao cho $\\widehat{BAD} = %s^\\circ$. Tính góc tạo bởi thanh giằng phụ $AD$ và thanh kèo thẳng đứng $AH$.\\\\
 %s""" % (bac, bad, hinh_ve))
 
-        loigiai = ("""Vì $AH$ là tia phân giác của góc $\\widehat{BAC}$ nên:\\*
-$\\widehat{BAH} = \\dfrac{1}{2}\\widehat{BAC} = \\dfrac{1}{2} \\cdot %s^\\circ = %s^\\circ$.\\*
-Vì thanh giằng phụ $AD$ nằm giữa hai cạnh $AB$ và $AH$ nên:\\*
-$\\widehat{BAD} + \\widehat{DAH} = \\widehat{BAH}$\\*
-$\\widehat{DAH} = \\widehat{BAH} - \\widehat{BAD} = %s^\\circ - %s^\\circ = %s^\\circ$.\\*
+        loigiai = ("""Vì $AH$ là tia phân giác của góc $\\widehat{BAC}$ nên:\\\\
+$\\widehat{BAH} = \\dfrac{1}{2}\\widehat{BAC} = \\dfrac{1}{2} \\cdot %s^\\circ = %s^\\circ$.\\\\
+Vì thanh giằng phụ $AD$ nằm giữa hai cạnh $AB$ và $AH$ nên:\\\\
+$\\widehat{BAD} + \\widehat{DAH} = \\widehat{BAH}$\\\\
+$\\widehat{DAH} = \\widehat{BAH} - \\widehat{BAD} = %s^\\circ - %s^\\circ = %s^\\circ$.\\\\
 Vậy góc tạo bởi thanh giằng phụ $AD$ và thanh kèo thẳng đứng $AH$ bằng $%s^\\circ$.""" % (
             bac, bah, bah, bad, dah, dah
         ))

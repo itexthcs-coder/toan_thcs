@@ -136,18 +136,18 @@ def bt_dang8_p4_b3_c1_ds7(self):
         qk = q ** k
         n_kq = (k + 1) // 2
         
-        noidungcauhoi = ("""Tìm số tự nhiên $n$, biết:\\*
+        noidungcauhoi = ("""Tìm số tự nhiên $n$, biết:\\\\
 $$\\left(\\dfrac{%s}{%s}\\right)^{2n - 1} = \\dfrac{%s}{%s}$$""" % (
             p, q, pk, qk
         ))
         
-        loigiai = ("""Ta viết vế phải dưới dạng lũy thừa có cơ số $\\dfrac{%s}{%s}$:\\*
-Vì $\\dfrac{%s}{%s} = \\dfrac{%s^{%s}}{%s^{%s}} = \\left(\\dfrac{%s}{%s}\\right)^{%s}$ nên ta có:\\*
-$\\left(\\dfrac{%s}{%s}\\right)^{2n - 1} = \\left(\\dfrac{%s}{%s}\\right)^{%s}$\\*
-Suy ra: $2n - 1 = %s$\\*
-$2n = %s + 1$\\*
-$2n = %s$\\*
-$n = %s$ (thỏa mãn $n \\in \\mathbb{N}$).\\*
+        loigiai = ("""Ta viết vế phải dưới dạng lũy thừa có cơ số $\\dfrac{%s}{%s}$:\\\\
+Vì $\\dfrac{%s}{%s} = \\dfrac{%s^{%s}}{%s^{%s}} = \\left(\\dfrac{%s}{%s}\\right)^{%s}$ nên ta có:\\\\
+$\\left(\\dfrac{%s}{%s}\\right)^{2n - 1} = \\left(\\dfrac{%s}{%s}\\right)^{%s}$\\\\
+Suy ra: $2n - 1 = %s$\\\\
+$2n = %s + 1$\\\\
+$2n = %s$\\\\
+$n = %s$ (thỏa mãn $n \\in \\mathbb{N}$).\\\\
 Vậy $n = %s$.""" % (
             p, q, pk, qk, p, k, q, k, p, q, k,
             p, q, p, q, k,

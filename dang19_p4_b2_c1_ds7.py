@@ -68,7 +68,7 @@ def bt_dang19_p4_b2_c1_ds7(self):
         pct = Decimal(m_salt * 100) / Decimal(m_new)
         
         noidungcauhoi = (
-            "Trong phòng thí nghiệm, bạn Lan có một cốc đựng $%d\\text{ g}$ dung dịch nước muối có khối lượng muối chiếm $\\dfrac{1}{%d}$ tổng khối lượng dung dịch. Bạn Lan đổ thêm vào cốc $%d\\text{ g}$ nước nguyên chất và khuấy đều (như sơ đồ minh họa). Hãy tính tỉ số phần trăm khối lượng muối có trong dung dịch mới sau khi pha loãng.\\*\n"
+            "Trong phòng thí nghiệm, bạn Lan có một cốc đựng $%d\\text{ g}$ dung dịch nước muối có khối lượng muối chiếm $\\dfrac{1}{%d}$ tổng khối lượng dung dịch. Bạn Lan đổ thêm vào cốc $%d\\text{ g}$ nước nguyên chất và khuấy đều (như sơ đồ minh họa). Hãy tính tỉ số phần trăm khối lượng muối có trong dung dịch mới sau khi pha loãng.\\\\\n"
             "\\begin{center}\n"
             "\\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]\n"
             "\\draw[line width=1pt] (0,2) -- (0,0) -- (1.6,0) -- (1.6,2);\n"
@@ -84,11 +84,11 @@ def bt_dang19_p4_b2_c1_ds7(self):
         )
         
         loigiai = (
-            "- Khối lượng muối nguyên chất có trong cốc ban đầu là:\\*\n"
-            "$%d \\cdot \\dfrac{1}{%d} = %d\\text{ (g)}$.\\*\n"
-            "- Tổng khối lượng dung dịch nước muối sau khi đổ thêm nước nguyên chất là:\\*\n"
-            "$%d + %d = %d\\text{ (g)}$.\\*\n"
-            "- Tỉ số phần trăm khối lượng muối có trong dung dịch mới là:\\*\n"
+            "- Khối lượng muối nguyên chất có trong cốc ban đầu là:\\\\\n"
+            "$%d \\cdot \\dfrac{1}{%d} = %d\\text{ (g)}$.\\\\\n"
+            "- Tổng khối lượng dung dịch nước muối sau khi đổ thêm nước nguyên chất là:\\\\\n"
+            "$%d + %d = %d\\text{ (g)}$.\\\\\n"
+            "- Tỉ số phần trăm khối lượng muối có trong dung dịch mới là:\\\\\n"
             "$\\dfrac{%d}{%d} = %s = %s\\%%$."
             % (m_dd, k, m_salt,
                m_dd, m_add, m_new,

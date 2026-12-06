@@ -176,20 +176,20 @@ def bt_dang4_p3_b3_c3_hh7(self):
         noidungcauhoi = (
             'Cho hai đường thẳng $a // b$. Đường thẳng $c$ cắt $a$ tại $M$ và cắt $b$ tại $N$. '
             'Biết một góc tại đỉnh $M$ có số đo là $(%sx + %s)^\\circ$ và góc so le trong với góc kề bù của nó tại đỉnh $N$ có số đo là $(%sx - %s)^\\circ$. '
-            'Tìm giá trị của $x$.\\*'
+            'Tìm giá trị của $x$.'
             '%s'
             % (a, b, c, d, hinh_ve)
         )
 
         loigiai = (
-            'Gọi góc tại đỉnh $M$ đã cho là $\\widehat{M_1} = (%sx + %s)^\\circ$ và góc kề bù với nó là $\\widehat{M_2}$.\\*'
-            'Vì $\\widehat{M_1}$ và $\\widehat{M_2}$ là hai góc kề bù nên $\\widehat{M_1} + \\widehat{M_2} = 180^\\circ$.\\*'
-            'Mặt khác, đường thẳng $c$ cắt hai đường thẳng song song $a$ và $b$ nên góc tại đỉnh $N$ ở vị trí so le trong với $\\widehat{M_2}$ sẽ bằng $\\widehat{M_2}$ và bằng $(%sx - %s)^\\circ$.\\*'
-            'Do đó ta có:\\*'
-            '$(%sx + %s) + (%sx - %s) = 180$\\*'
-            '$%sx + %s = 180$\\*'
-            '$%sx = %s$\\*'
-            '$x = %s$.\\*'
+            'Gọi góc tại đỉnh $M$ đã cho là $\\widehat{M_1} = (%sx + %s)^\\circ$ và góc kề bù với nó là $\\widehat{M_2}$.\\\\'
+            'Vì $\\widehat{M_1}$ và $\\widehat{M_2}$ là hai góc kề bù nên $\\widehat{M_1} + \\widehat{M_2} = 180^\\circ$.\\\\'
+            'Mặt khác, đường thẳng $c$ cắt hai đường thẳng song song $a$ và $b$ nên góc tại đỉnh $N$ ở vị trí so le trong với $\\widehat{M_2}$ sẽ bằng $\\widehat{M_2}$ và bằng $(%sx - %s)^\\circ$.\\\\'
+            'Do đó ta có:\\\\'
+            '$(%sx + %s) + (%sx - %s) = 180$\\\\'
+            '$%sx + %s = 180$\\\\'
+            '$%sx = %s$\\\\'
+            '$x = %s$.\\\\'
             'Vậy giá trị cần tìm là $x = %s$.'
             % (a, b, c, d, a, b, c, d, a + c, b - d, a + c, 180 - (b - d), kq_str, kq_str)
         )

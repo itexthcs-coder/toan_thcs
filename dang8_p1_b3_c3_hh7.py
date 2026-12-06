@@ -196,7 +196,7 @@ def bt_dang8_p1_b3_c3_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Theo nhận xét về tính chất của hai đường thẳng song song: "Một đường thẳng vuông góc với một trong hai đường thẳng song song thì nó cũng vuông góc với đường thẳng kia".\\*
+        loigiai = ('''Theo nhận xét về tính chất của hai đường thẳng song song: "Một đường thẳng vuông góc với một trong hai đường thẳng song song thì nó cũng vuông góc với đường thẳng kia".\\\\
         Cụ thể, vì $%s \\perp %s$ nên góc tạo bởi $%s$ và $%s$ tại $A$ bằng $90^\\circ$. Mà $%s // %s$ nên góc đồng vị tương ứng tại $B$ cũng bằng $90^\\circ$, suy ra $%s \\perp %s$.''' % (d, m, d, m, m, n, d, n))
 
     # Xuất câu trắc nghiệm

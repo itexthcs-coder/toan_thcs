@@ -162,10 +162,10 @@ def bt_dang12_p3_b2_c1_ds7(self):
         )
         
         loigiai = (
-            '''Tổng của ba số hữu tỉ $a, b, c$ là:\\*
-            $a + b + c = 3 \\cdot \\left(%s\\right) = %s$.\\*
-            Đổi hỗn số $b = %s = %s$.\\*
-            Tổng của hai số $a$ và $b$ là: $a + b = %s + %s = %s$.\\*
+            '''Tổng của ba số hữu tỉ $a, b, c$ là:\\\\
+            $a + b + c = 3 \\cdot \\left(%s\\right) = %s$.\\\\
+            Đổi hỗn số $b = %s = %s$.\\\\
+            Tổng của hai số $a$ và $b$ là: $a + b = %s + %s = %s$.\\\\
             Vậy giá trị của $c$ là: $c = %s - \\left(%s\\right) = %s$.'''
             % (str_tbc, str_tong, str_b_hon, str_b_dec, str_a, str_b_dec, str_ab, str_tong, str_ab, kq_str)
         )

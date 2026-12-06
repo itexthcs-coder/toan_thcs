@@ -144,10 +144,10 @@ def bt_dang4_p3_b3_c1_ds7(self):
         
         dapan = '\n\\shortans[0]{$2$}\n'
         
-        loigiai = ('''Ta có $\\dfrac{%s}{%s} = \\left(\\dfrac{%s}{%s}\\right)^{%s} = \\left(-\\dfrac{%s}{%s}\\right)^{%s}$.\\*
-Do số mũ $%s$ là số chẵn nên ta có hai trường hợp:\\*
-- Trường hợp 1: $x + %s = \\dfrac{%s}{%s} \\Rightarrow x = \\dfrac{%s}{%s} - %s$.\\*
-- Trường hợp 2: $x + %s = -\\dfrac{%s}{%s} \\Rightarrow x = -\\dfrac{%s}{%s} - %s$.\\*
+        loigiai = ('''Ta có $\\dfrac{%s}{%s} = \\left(\\dfrac{%s}{%s}\\right)^{%s} = \\left(-\\dfrac{%s}{%s}\\right)^{%s}$.\\\\
+Do số mũ $%s$ là số chẵn nên ta có hai trường hợp:\\\\
+- Trường hợp 1: $x + %s = \\dfrac{%s}{%s} \\Rightarrow x = \\dfrac{%s}{%s} - %s$.\\\\
+- Trường hợp 2: $x + %s = -\\dfrac{%s}{%s} \\Rightarrow x = -\\dfrac{%s}{%s} - %s$.\\\\
 Hai giá trị tìm được đều phân biệt nên có tất cả $2$ giá trị của $x$ thỏa mãn đẳng thức.'''
                    % (tu_mu, mau_mu, tu, mau, mu, tu, mau, mu,
                       mu,

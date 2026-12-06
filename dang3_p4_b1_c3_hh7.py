@@ -122,14 +122,14 @@ def bt_dang3_p4_b1_c3_hh7(self):
 \\end{tikzpicture}
 \\end{center}"""
 
-        noidungcauhoi = ("""Cho hai góc kề bù $\\widehat{aOb}$ và $\\widehat{bOc}$, biết rằng $\\widehat{aOb} - \\widehat{bOc} = %s^\\circ$. Tính số đo của hai góc $\\widehat{aOb}$ và $\\widehat{bOc}$.\\*
+        noidungcauhoi = ("""Cho hai góc kề bù $\\widehat{aOb}$ và $\\widehat{bOc}$, biết rằng $\\widehat{aOb} - \\widehat{bOc} = %s^\\circ$. Tính số đo của hai góc $\\widehat{aOb}$ và $\\widehat{bOc}$.\\\\
 %s""" % (d, hinh_ve))
 
-        loigiai = ("""Vì hai góc $\\widehat{aOb}$ và $\\widehat{bOc}$ là hai góc kề bù nên tổng số đo của chúng bằng $180^\\circ$:\\*
-$\\widehat{aOb} + \\widehat{bOc} = 180^\\circ$.\\*
-Kết hợp với giả thiết $\\widehat{aOb} - \\widehat{bOc} = %s^\\circ$, ta tính được:\\*
-$\\widehat{aOb} = \\dfrac{180^\\circ + %s^\\circ}{2} = \\dfrac{%s^\\circ}{2} = %s^\\circ$.\\*
-$\\widehat{bOc} = 180^\\circ - %s^\\circ = %s^\\circ$.\\*
+        loigiai = ("""Vì hai góc $\\widehat{aOb}$ và $\\widehat{bOc}$ là hai góc kề bù nên tổng số đo của chúng bằng $180^\\circ$:\\\\
+$\\widehat{aOb} + \\widehat{bOc} = 180^\\circ$.\\\\
+Kết hợp với giả thiết $\\widehat{aOb} - \\widehat{bOc} = %s^\\circ$, ta tính được:\\\\
+$\\widehat{aOb} = \\dfrac{180^\\circ + %s^\\circ}{2} = \\dfrac{%s^\\circ}{2} = %s^\\circ$.\\\\
+$\\widehat{bOc} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\
 Vậy $\\widehat{aOb} = %s^\\circ$ và $\\widehat{bOc} = %s^\\circ$.""" % (d, d, 180 + d, aob, aob, boc, aob, boc))
 
     content = ('\\begin{minipage}{\\textwidth} \n' +

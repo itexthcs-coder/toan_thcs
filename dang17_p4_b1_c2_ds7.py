@@ -109,20 +109,20 @@ def bt_dang17_p4_b1_c2_ds7(self):
         s2_rt = val_s2.quantize(Decimal('1'), rounding=ROUND_HALF_UP)
         s2_gan_dung = val_s2.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
         
-        noidungcauhoi = ("""Một ô tô đi quãng đường dài $%s\\text{ km}$ hết $2\\text{ giờ } 15\\text{ phút}$.\\\\*
+        noidungcauhoi = ("""Một ô tô đi quãng đường dài $%s\\text{ km}$ hết $2\\text{ giờ } 15\\text{ phút}$.\\\\
 \\begin{enumEX}[a)]{1}
 \\item Tính vận tốc trung bình của ô tô dưới dạng phân số tối giản và viết dưới dạng số thập phân vô hạn tuần hoàn (đơn vị: $\\text{km/h}$).
 \\item Nếu ô tô tiếp tục giữ nguyên vận tốc này đi thêm $%s\\text{ phút}$ nữa thì đi được quãng đường bao nhiêu ki-lô-mét (làm tròn kết quả với độ chính xác $0,5\\text{ km}$)?
 \\end{enumEX}""" % (quang_duong, phut_them))
         
         loigiai = ("""\\begin{enumEX}[a)]{1}
-\\item Đổi $2\\text{ giờ } 15\\text{ phút} = 2 + \\dfrac{15}{60} = %s\\text{ (giờ)}$.\\\\*
+\\item Đổi $2\\text{ giờ } 15\\text{ phút} = 2 + \\dfrac{15}{60} = %s\\text{ (giờ)}$.\\\\
 Vận tốc trung bình của ô tô là:
 $$v = %s : %s = %s = %s\\text{ (km/h)}$$
-\\item Đổi $%s\\text{ phút} = \\dfrac{%s}{60} = %s\\text{ (giờ)}$.\\\\*
+\\item Đổi $%s\\text{ phút} = \\dfrac{%s}{60} = %s\\text{ (giờ)}$.\\\\
 Quãng đường ô tô đi thêm được trong $%s\\text{ phút}$ là:
 $$s = %s \\cdot %s = %s \\approx %s...\\text{ (km)}$$
-Độ chính xác $0,5\\text{ km}$ tương ứng với hàng làm tròn là hàng đơn vị.\\\\*
+Độ chính xác $0,5\\text{ km}$ tương ứng với hàng làm tròn là hàng đơn vị.\\\\
 Làm tròn kết quả trên đến hàng đơn vị, ta được quãng đường đi thêm xấp xỉ $%s\\text{ km}$.
 \\end{enumEX}""" % (
             latex(f_tg1), quang_duong, latex(f_tg1), latex(f_v), v_tp_str,

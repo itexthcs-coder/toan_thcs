@@ -142,10 +142,10 @@ def bt_dang12_p4_b3_c1_ds7(self):
             a, m1, b, m2
         ))
         
-        loigiai = ("""Ta đưa hai lũy thừa về dạng có cùng số mũ là $%s$:\\*
-$%s^{%s} = %s^{%s \\cdot %s} = (%s^{%s})^{%s} = %s^{%s}$;\\*
-$%s^{%s} = %s^{%s \\cdot %s} = (%s^{%s})^{%s} = %s^{%s}$.\\*
-Vì $%s %s %s$ và số mũ $%s > 0$ nên $%s^{%s} %s %s^{%s}$.\\*
+        loigiai = ("""Ta đưa hai lũy thừa về dạng có cùng số mũ là $%s$:\\\\
+$%s^{%s} = %s^{%s \\cdot %s} = (%s^{%s})^{%s} = %s^{%s}$;\\\\
+$%s^{%s} = %s^{%s \\cdot %s} = (%s^{%s})^{%s} = %s^{%s}$.\\\\
+Vì $%s %s %s$ và số mũ $%s > 0$ nên $%s^{%s} %s %s^{%s}$.\\\\
 Vậy $%s^{%s} %s %s^{%s}$.""" % (
             k,
             a, m1, a, p, k, a, p, k, ap, k,

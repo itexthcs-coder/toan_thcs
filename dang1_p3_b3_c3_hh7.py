@@ -176,18 +176,18 @@ def bt_dang1_p3_b3_c3_hh7(self):
             'Cho hai đường thẳng $xx\x27$ và $yy\x27$ song song với nhau như hình vẽ bên dưới. '
             'Điểm $A$ nằm trên $xx\x27$, điểm $B$ nằm trên $yy\x27$ và điểm $M$ nằm trong miền giữa hai đường thẳng đó '
             'sao cho $\\widehat{xAM} = %s^\\circ$ và $\\widehat{yBM} = %s^\\circ$. '
-            'Tính số đo góc $\\widehat{AMB}$ (đơn vị: độ).\\*'
+            'Tính số đo góc $\\widehat{AMB}$ (đơn vị: độ).'
             '%s'
             % (g1, g2, hinh_ve)
         )
 
         loigiai = (
-            'Qua điểm $M$, kẻ đường thẳng $Mz$ song song với đường thẳng $xx\x27$ (tia $Mz$ nằm cùng phía với hai tia $Ax$ và $By$ bờ $AB$).\\*'
-            'Vì $Mz // xx\x27$ nên $\\widehat{zMA} = \\widehat{xAM} = %s^\\circ$ (hai góc so le trong).\\*'
-            'Vì $xx\x27 // yy\x27$ và $Mz // xx\x27$ nên $Mz // yy\x27$ (hai đường thẳng phân biệt cùng song song với một đường thẳng thứ ba thì chúng song song với nhau).\\*'
-            'Suy ra $\\widehat{zMB} = \\widehat{yBM} = %s^\\circ$ (hai góc so le trong).\\*'
-            'Do tia $Mz$ nằm giữa hai tia $MA$ và $MB$ nên ta có:\\*'
-            '$\\widehat{AMB} = \\widehat{zMA} + \\widehat{zMB} = %s^\\circ + %s^\\circ = %s^\\circ$.\\*'
+            'Qua điểm $M$, kẻ đường thẳng $Mz$ song song với đường thẳng $xx\x27$ (tia $Mz$ nằm cùng phía với hai tia $Ax$ và $By$ bờ $AB$).\\\\'
+            'Vì $Mz // xx\x27$ nên $\\widehat{zMA} = \\widehat{xAM} = %s^\\circ$ (hai góc so le trong).\\\\'
+            'Vì $xx\x27 // yy\x27$ và $Mz // xx\x27$ nên $Mz // yy\x27$ (hai đường thẳng phân biệt cùng song song với một đường thẳng thứ ba thì chúng song song với nhau).\\\\'
+            'Suy ra $\\widehat{zMB} = \\widehat{yBM} = %s^\\circ$ (hai góc so le trong).\\\\'
+            'Do tia $Mz$ nằm giữa hai tia $MA$ và $MB$ nên ta có:\\\\'
+            '$\\widehat{AMB} = \\widehat{zMA} + \\widehat{zMB} = %s^\\circ + %s^\\circ = %s^\\circ$.\\\\'
             'Vậy số đo góc $\\widehat{AMB}$ bằng $%s^\\circ$.'
             % (g1, g2, g1, g2, kq_str, kq_str)
         )

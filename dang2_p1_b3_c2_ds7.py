@@ -189,7 +189,7 @@ def bt_dang2_p1_b3_c2_ds7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Mỗi số thực $a$ đều có một số đối kí hiệu là $-a$.\\\\*
+        loigiai = ('''Mỗi số thực $a$ đều có một số đối kí hiệu là $-a$.\\\\
 Do đó số đối của số thực $%s$ là $-(%s) = %s$.''' % (so_goc, so_goc, so_doi))
 
     # Xuất câu trắc nghiệm

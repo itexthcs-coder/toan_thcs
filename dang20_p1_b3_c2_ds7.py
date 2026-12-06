@@ -183,7 +183,7 @@ def bt_dang20_p1_b3_c2_ds7(self):
         s.remove(das2)
         das3 = random.choice(s)
         
-        noidungcauhoi = ('''Quan sát bảng quy luật dưới đây và tính giá trị của biểu thức $\\sqrt{%s}$:\\\\*
+        noidungcauhoi = ('''Quan sát bảng quy luật dưới đây và tính giá trị của biểu thức $\\sqrt{%s}$:\\\\
 %s''' % (bieu_thuc, bang_minh_hoa))
         
         da_d = ('\\True ' + str(da))
@@ -194,8 +194,8 @@ def bt_dang20_p1_b3_c2_ds7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Ta tính tổng các số hạng dưới dấu căn:\\\\*
-$%s = %s = %s^2$.\\\\*
+        loigiai = ('''Ta tính tổng các số hạng dưới dấu căn:\\\\
+$%s = %s = %s^2$.\\\\
 Vì $%s > 0$ nên $\\sqrt{%s} = \\sqrt{%s^2} = %s$.'''
                    % (bieu_thuc, tong, n, n, bieu_thuc, n, n))
 

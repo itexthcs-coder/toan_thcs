@@ -162,7 +162,7 @@ def bt_dang1_p2_b3_c3_hh7(self):
     ) % (A, B, C, d, A, A, B, B, C, C)
 
     noidungcauhoi = (
-        'Cho đường thẳng $%s$ và điểm $%s$ nằm ngoài đường thẳng $%s$. Lấy hai điểm phân biệt $%s$ và $%s$ sao cho đường thẳng $%s%s // %s$ và đường thẳng $%s%s // %s$ (như hình vẽ minh họa). Xét tính đúng sai của các khẳng định sau:\\*\n%s'
+        'Cho đường thẳng $%s$ và điểm $%s$ nằm ngoài đường thẳng $%s$. Lấy hai điểm phân biệt $%s$ và $%s$ sao cho đường thẳng $%s%s // %s$ và đường thẳng $%s%s // %s$ (như hình vẽ minh họa). Xét tính đúng sai của các khẳng định sau: %s'
         % (d, A, d, B, C, A, B, d, A, C, d, tikz)
     )
 

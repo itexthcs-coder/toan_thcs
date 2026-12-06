@@ -55,19 +55,19 @@ def bt_dang14_p4_b3_c3_hh7(self):
         )
         
         noidungcauhoi = (
-            '''Cho góc nhọn $\\widehat{xOy} = %s^\\circ$. Lấy điểm $A$ nằm trong góc $\\widehat{xOy}$. Qua $A$ vẽ tia $Am$ song song và cùng chiều với tia $Ox$, vẽ tia $An$ song song và cùng chiều với tia $Oy$. Kéo dài tia đối của tia $An$ cắt tia $Ox$ tại $K$ (như hình vẽ). Tính số đo $\\widehat{mAn}$.\\*
+            '''Cho góc nhọn $\\widehat{xOy} = %s^\\circ$. Lấy điểm $A$ nằm trong góc $\\widehat{xOy}$. Qua $A$ vẽ tia $Am$ song song và cùng chiều với tia $Ox$, vẽ tia $An$ song song và cùng chiều với tia $Oy$. Kéo dài tia đối của tia $An$ cắt tia $Ox$ tại $K$ (như hình vẽ). Tính số đo $\\widehat{mAn}$.\\\\
 %s'''
             % (goc_o, tikz_hinh)
         )
         
         loigiai = (
-            '''Vì đường thẳng $An$ song song với đường thẳng $Oy$ nên $AK // Oy$.\\*
+            '''Vì đường thẳng $An$ song song với đường thẳng $Oy$ nên $AK // Oy$.\\\\
 '
-            'Suy ra $\\widehat{AKx} = \\widehat{xOy} = %s^\\circ$ (hai góc đồng vị).\\*
+            'Suy ra $\\widehat{AKx} = \\widehat{xOy} = %s^\\circ$ (hai góc đồng vị).\\\\
 '
-            'Mặt khác, tia $Am$ song song với tia $Ox$ nên $Am // Kx$.\\*
+            'Mặt khác, tia $Am$ song song với tia $Ox$ nên $Am // Kx$.\\\\
 '
-            'Suy ra $\\widehat{mAn} = \\widehat{AKx} = %s^\\circ$ (hai góc đồng vị).\\*
+            'Suy ra $\\widehat{mAn} = \\widehat{AKx} = %s^\\circ$ (hai góc đồng vị).\\\\
 '
             'Vậy $\\widehat{mAn} = %s^\\circ$.'''
             % (goc_o, goc_o, goc_o)

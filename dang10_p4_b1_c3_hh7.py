@@ -124,14 +124,14 @@ def bt_dang10_p4_b1_c3_hh7(self):
 \\end{tikzpicture}
 \\end{center}"""
 
-        noidungcauhoi = ("""Cho góc $\\widehat{AOB} = %s^\\circ$. Vẽ tia $OC$ là tia đối của tia $OA$ và tia $OD$ là tia phân giác của góc $\\widehat{AOB}$. Tính số đo góc $\\widehat{COD}$.\\*
+        noidungcauhoi = ("""Cho góc $\\widehat{AOB} = %s^\\circ$. Vẽ tia $OC$ là tia đối của tia $OA$ và tia $OD$ là tia phân giác của góc $\\widehat{AOB}$. Tính số đo góc $\\widehat{COD}$.\\\\
 %s""" % (aob, hinh_ve))
 
-        loigiai = ("""Vì tia $OD$ là tia phân giác của góc $\\widehat{AOB}$ nên:\\*
-$\\widehat{AOD} = \\widehat{DOB} = \\dfrac{1}{2}\\widehat{AOB} = \\dfrac{1}{2} \\cdot %s^\\circ = %s^\\circ$.\\*
-Vì tia $OC$ là tia đối của tia $OA$ nên hai góc $\\widehat{AOD}$ và $\\widehat{COD}$ là hai góc kề bù.\\*
-Do đó: $\\widehat{AOD} + \\widehat{COD} = 180^\\circ$\\*
-$\\widehat{COD} = 180^\\circ - \\widehat{AOD} = 180^\\circ - %s^\\circ = %s^\\circ$.\\*
+        loigiai = ("""Vì tia $OD$ là tia phân giác của góc $\\widehat{AOB}$ nên:\\\\
+$\\widehat{AOD} = \\widehat{DOB} = \\dfrac{1}{2}\\widehat{AOB} = \\dfrac{1}{2} \\cdot %s^\\circ = %s^\\circ$.\\\\
+Vì tia $OC$ là tia đối của tia $OA$ nên hai góc $\\widehat{AOD}$ và $\\widehat{COD}$ là hai góc kề bù.\\\\
+Do đó: $\\widehat{AOD} + \\widehat{COD} = 180^\\circ$\\\\
+$\\widehat{COD} = 180^\\circ - \\widehat{AOD} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\
 Vậy $\\widehat{COD} = %s^\\circ$.""" % (aob, aod, aod, cod, cod))
 
     content = ('\\begin{minipage}{\\textwidth} \n' +

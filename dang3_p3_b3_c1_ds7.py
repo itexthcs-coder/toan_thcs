@@ -146,10 +146,10 @@ def bt_dang3_p3_b3_c1_ds7(self):
         
         dapan = '\n\\shortans[0]{$%s$}\n' % (str(x_ans))
         
-        loigiai = ('''Ta có $%s = (%s)^3$.\\*
-Do đó $(%sx %s %s)^3 = (%s)^3$\\*
-Suy ra $%sx %s %s = %s$\\*
-$%sx = %s$\\*
+        loigiai = ('''Ta có $%s = (%s)^3$.\\\\
+Do đó $(%sx %s %s)^3 = (%s)^3$\\\\
+Suy ra $%sx %s %s = %s$\\\\
+$%sx = %s$\\\\
 $x = %s$.'''
                    % (c3, c,
                       a, dau, abs_b, c,

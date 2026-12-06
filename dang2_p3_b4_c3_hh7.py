@@ -184,13 +184,13 @@ def bt_dang2_p3_b4_c3_hh7(self):
         )
 
         loigiai = (
-            "Vì $\\widehat{xOy}$ và $\\widehat{yOz}$ là hai góc kề bù nên $\\widehat{xOy} + \\widehat{yOz} = 180^\\circ$.\\\\*"
-            "Mặt khác $\\widehat{xOy} - \\widehat{yOz} = %s^\\circ$ nên ta tính được:\\\\*"
-            "$\\widehat{xOy} = \\dfrac{180^\\circ + %s^\\circ}{2} = %s^\\circ$ và $\\widehat{yOz} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\*"
-            "Theo định lí về góc tạo bởi hai tia phân giác của hai góc kề bù, ta có:\\\\*"
-            "$\\widehat{mOn} = \\widehat{mOy} + \\widehat{yOn} = \\dfrac{1}{2}\\widehat{xOy} + \\dfrac{1}{2}\\widehat{yOz} = %s^\\circ + %s^\\circ = %s^\\circ$.\\\\*"
-            "Vì $Ot$ là tia đối của tia $Om$ nên hai góc $\\widehat{mOn}$ và $\\widehat{tOn}$ kề bù.\\\\*"
-            "Suy ra $\\widehat{tOn} = 180^\\circ - \\widehat{mOn} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\*"
+            "Vì $\\widehat{xOy}$ và $\\widehat{yOz}$ là hai góc kề bù nên $\\widehat{xOy} + \\widehat{yOz} = 180^\\circ$.\\\\"
+            "Mặt khác $\\widehat{xOy} - \\widehat{yOz} = %s^\\circ$ nên ta tính được:\\\\"
+            "$\\widehat{xOy} = \\dfrac{180^\\circ + %s^\\circ}{2} = %s^\\circ$ và $\\widehat{yOz} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\"
+            "Theo định lí về góc tạo bởi hai tia phân giác của hai góc kề bù, ta có:\\\\"
+            "$\\widehat{mOn} = \\widehat{mOy} + \\widehat{yOn} = \\dfrac{1}{2}\\widehat{xOy} + \\dfrac{1}{2}\\widehat{yOz} = %s^\\circ + %s^\\circ = %s^\\circ$.\\\\"
+            "Vì $Ot$ là tia đối của tia $Om$ nên hai góc $\\widehat{mOn}$ và $\\widehat{tOn}$ kề bù.\\\\"
+            "Suy ra $\\widehat{tOn} = 180^\\circ - \\widehat{mOn} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\"
             "Vậy số đo góc $\\widehat{tOn}$ bằng $%s^\\circ$."
             % (hieu, hieu, xoy, xoy, yoz, moy, yon, mon, mon, ton, kq_str)
         )

@@ -124,14 +124,14 @@ def bt_dang18_p4_b1_c3_hh7(self):
 \\end{tikzpicture}
 \\end{center}"""
 
-        noidungcauhoi = ("""Một cánh tay robot công nghiệp có khớp xoay đặt tại điểm $O$ trên băng chuyền thẳng $xy$. Ở trạng thái ban đầu, cánh tay robot $OA$ tạo với hướng băng chuyền $Ox$ một góc $\\widehat{xOA} = %s^\\circ$. Để gắp vật liệu ở phía đối diện, cánh tay robot xoay sang vị trí $OB$ sao cho tia $OB$ là tia phân giác của góc $\\widehat{AOy}$. Tính góc xoay $\\widehat{AOB}$ mà cánh tay robot đã thực hiện.\\*
+        noidungcauhoi = ("""Một cánh tay robot công nghiệp có khớp xoay đặt tại điểm $O$ trên băng chuyền thẳng $xy$. Ở trạng thái ban đầu, cánh tay robot $OA$ tạo với hướng băng chuyền $Ox$ một góc $\\widehat{xOA} = %s^\\circ$. Để gắp vật liệu ở phía đối diện, cánh tay robot xoay sang vị trí $OB$ sao cho tia $OB$ là tia phân giác của góc $\\widehat{AOy}$. Tính góc xoay $\\widehat{AOB}$ mà cánh tay robot đã thực hiện.\\\\
 %s""" % (xoa, hinh_ve))
 
-        loigiai = ("""Vì hai tia $Ox$ và $Oy$ đối nhau nên hai góc $\\widehat{xOA}$ và $\\widehat{AOy}$ là hai góc kề bù.\\*
-Do đó: $\\widehat{xOA} + \\widehat{AOy} = 180^\\circ$\\*
-$\\widehat{AOy} = 180^\\circ - \\widehat{xOA} = 180^\\circ - %s^\\circ = %s^\\circ$.\\*
-Vì tia $OB$ là tia phân giác của góc $\\widehat{AOy}$ nên:\\*
-$\\widehat{AOB} = \\dfrac{1}{2}\\widehat{AOy} = \\dfrac{1}{2} \\cdot %s^\\circ = %s^\\circ$.\\*
+        loigiai = ("""Vì hai tia $Ox$ và $Oy$ đối nhau nên hai góc $\\widehat{xOA}$ và $\\widehat{AOy}$ là hai góc kề bù.\\\\
+Do đó: $\\widehat{xOA} + \\widehat{AOy} = 180^\\circ$\\\\
+$\\widehat{AOy} = 180^\\circ - \\widehat{xOA} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\
+Vì tia $OB$ là tia phân giác của góc $\\widehat{AOy}$ nên:\\\\
+$\\widehat{AOB} = \\dfrac{1}{2}\\widehat{AOy} = \\dfrac{1}{2} \\cdot %s^\\circ = %s^\\circ$.\\\\
 Vậy góc xoay $\\widehat{AOB}$ mà cánh tay robot đã thực hiện bằng $%s^\\circ$.""" % (
             xoa, aoy, aoy, aob, aob
         ))

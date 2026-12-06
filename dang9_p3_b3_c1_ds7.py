@@ -140,12 +140,12 @@ def bt_dang9_p3_b3_c1_ds7(self):
         
         dapan = '\n\\shortans[0]{$0$}\n'
         
-        loigiai = ('''Ta tính tổng $S$ bằng cách nhân cả hai vế với $2$:\\*
-$2S = 2^2 + 2^3 + 2^4 + \\dots + 2^{%s}$.\\*
-Lấy $2S - S$, ta được:\\*
-$S = (2^2 + 2^3 + \\dots + 2^{%s}) - (2^1 + 2^2 + \\dots + 2^{%s}) = 2^{%s} - 2$.\\*
-Ta có $2^{%s} = 2^{4 \\cdot %s + 1} = (2^4)^{%s} \\cdot 2 = 16^{%s} \\cdot 2$.\\*
-Vì số có chữ số tận cùng là $6$ nâng lên lũy thừa nguyên dương bất kì vẫn có chữ số tận cùng là $6$, nên $16^{%s} \\cdot 2$ có chữ số tận cùng là $2$.\\*
+        loigiai = ('''Ta tính tổng $S$ bằng cách nhân cả hai vế với $2$:\\\\
+$2S = 2^2 + 2^3 + 2^4 + \\dots + 2^{%s}$.\\\\
+Lấy $2S - S$, ta được:\\\\
+$S = (2^2 + 2^3 + \\dots + 2^{%s}) - (2^1 + 2^2 + \\dots + 2^{%s}) = 2^{%s} - 2$.\\\\
+Ta có $2^{%s} = 2^{4 \\cdot %s + 1} = (2^4)^{%s} \\cdot 2 = 16^{%s} \\cdot 2$.\\\\
+Vì số có chữ số tận cùng là $6$ nâng lên lũy thừa nguyên dương bất kì vẫn có chữ số tận cùng là $6$, nên $16^{%s} \\cdot 2$ có chữ số tận cùng là $2$.\\\\
 Suy ra $S = 2^{%s} - 2$ có chữ số tận cùng là $2 - 2 = 0$.'''
                    % (n + 1,
                       n + 1, n, n + 1,

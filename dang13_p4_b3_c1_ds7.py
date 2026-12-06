@@ -139,11 +139,11 @@ def bt_dang13_p4_b3_c1_ds7(self):
             m1, m2
         ))
         
-        loigiai = ("""Vì $%s$ và $%s$ đều là các số lẻ nên giá trị của $M$ và $N$ đều là số âm. Ta biến đổi chúng về cùng cơ số $\\dfrac{1}{2}$:\\*
-$M = \\left(-\\dfrac{1}{16}\\right)^{%s} = -\\left(\\dfrac{1}{16}\\right)^{%s} = -\\left[\\left(\\dfrac{1}{2}\\right)^4\\right]^{%s} = -\\left(\\dfrac{1}{2}\\right)^{%s}$;\\*
-$N = \\left(-\\dfrac{1}{32}\\right)^{%s} = -\\left(\\dfrac{1}{32}\\right)^{%s} = -\\left[\\left(\\dfrac{1}{2}\\right)^5\\right]^{%s} = -\\left(\\dfrac{1}{2}\\right)^{%s}$.\\*
-Ta thấy $0 < \\dfrac{1}{2} < 1$ và $%s > %s$ nên $\\left(\\dfrac{1}{2}\\right)^{%s} < \\left(\\dfrac{1}{2}\\right)^{%s}$.\\*
-Nhân hai vế với $-1$ (đổi chiều bất đẳng thức), ta được: $-\\left(\\dfrac{1}{2}\\right)^{%s} > -\\left(\\dfrac{1}{2}\\right)^{%s}$.\\*
+        loigiai = ("""Vì $%s$ và $%s$ đều là các số lẻ nên giá trị của $M$ và $N$ đều là số âm. Ta biến đổi chúng về cùng cơ số $\\dfrac{1}{2}$:\\\\
+$M = \\left(-\\dfrac{1}{16}\\right)^{%s} = -\\left(\\dfrac{1}{16}\\right)^{%s} = -\\left[\\left(\\dfrac{1}{2}\\right)^4\\right]^{%s} = -\\left(\\dfrac{1}{2}\\right)^{%s}$;\\\\
+$N = \\left(-\\dfrac{1}{32}\\right)^{%s} = -\\left(\\dfrac{1}{32}\\right)^{%s} = -\\left[\\left(\\dfrac{1}{2}\\right)^5\\right]^{%s} = -\\left(\\dfrac{1}{2}\\right)^{%s}$.\\\\
+Ta thấy $0 < \\dfrac{1}{2} < 1$ và $%s > %s$ nên $\\left(\\dfrac{1}{2}\\right)^{%s} < \\left(\\dfrac{1}{2}\\right)^{%s}$.\\\\
+Nhân hai vế với $-1$ (đổi chiều bất đẳng thức), ta được: $-\\left(\\dfrac{1}{2}\\right)^{%s} > -\\left(\\dfrac{1}{2}\\right)^{%s}$.\\\\
 Vậy $M > N$.""" % (
             m1, m2,
             m1, m1, m1, exp1,

@@ -178,7 +178,7 @@ def bt_dang10_p1_b3_c2_ds7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Theo định nghĩa căn bậc hai số học, với số thực không âm $a$, ta có $\\left(\\sqrt{a}\\right)^2 = a$.\\\\*
+        loigiai = ('''Theo định nghĩa căn bậc hai số học, với số thực không âm $a$, ta có $\\left(\\sqrt{a}\\right)^2 = a$.\\\\
 Vì $%s > 0$ nên $\\left(\\sqrt{%s}\\right)^2 = %s$.''' % (so_str, so_str, so_str))
 
     # Xuất câu trắc nghiệm

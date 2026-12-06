@@ -199,8 +199,8 @@ def bt_dang6_p1_b3_c3_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Vì $a // b$ và đường thẳng $c$ cắt $a, b$ lần lượt tại $M, N$ nên hai góc so le trong bằng nhau.\\*
-        Ta có $\\widehat{N_1}$ và $\\widehat{M_1}$ là hai góc so le trong, suy ra:\\*
+        loigiai = ('''Vì $a // b$ và đường thẳng $c$ cắt $a, b$ lần lượt tại $M, N$ nên hai góc so le trong bằng nhau.\\\\
+        Ta có $\\widehat{N_1}$ và $\\widehat{M_1}$ là hai góc so le trong, suy ra:\\\\
         $$\\widehat{N_1} = \\widehat{M_1} = %s^\\circ.$$
         Vậy số đo góc $\\widehat{N_1}$ là $%s^\\circ$.''' % (goc, goc))
 

@@ -184,7 +184,7 @@ def bt_dang6_p1_b3_c2_ds7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Giá trị tuyệt đối của một số âm là số đối của nó.\\\\*
+        loigiai = ('''Giá trị tuyệt đối của một số âm là số đối của nó.\\\\
 Vì $%s < 0$ nên $\\left|%s\\right| = -(%s) = %s$.''' % (so_am, so_am, so_am, so_duong))
 
     # Xuất câu trắc nghiệm

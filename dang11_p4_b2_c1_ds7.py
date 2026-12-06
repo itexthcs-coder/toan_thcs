@@ -75,12 +75,12 @@ def bt_dang11_p4_b2_c1_ds7(self):
         )
         
         loigiai = (
-            "Gọi phân số cần tìm có dạng $\\dfrac{%d}{x}$ với $x \\in \\mathbb{Z}, x \\neq 0$.\\*\n"
-            "Theo đề bài, ta có: $-\\dfrac{%d}{%d} < \\dfrac{%d}{x} < -\\dfrac{%d}{%d}$.\\*\n"
-            "Quy đồng tử số các phân số về $%d$, ta được:\\*\n"
-            "$\\dfrac{%d}{%d} < \\dfrac{%d}{x} < \\dfrac{%d}{%d}$.\\*\n"
-            "Vì tử số là số nguyên âm nên phân số nào có mẫu dương lớn hơn thì phân số đó lớn hơn, suy ra: $%d < x < %d$.\\*\n"
-            "Do $x \\in \\mathbb{Z}$ nên $x \\in \\{%s\\}$.\\*\n"
+            "Gọi phân số cần tìm có dạng $\\dfrac{%d}{x}$ với $x \\in \\mathbb{Z}, x \\neq 0$.\\\\\n"
+            "Theo đề bài, ta có: $-\\dfrac{%d}{%d} < \\dfrac{%d}{x} < -\\dfrac{%d}{%d}$.\\\\\n"
+            "Quy đồng tử số các phân số về $%d$, ta được:\\\\\n"
+            "$\\dfrac{%d}{%d} < \\dfrac{%d}{x} < \\dfrac{%d}{%d}$.\\\\\n"
+            "Vì tử số là số nguyên âm nên phân số nào có mẫu dương lớn hơn thì phân số đó lớn hơn, suy ra: $%d < x < %d$.\\\\\n"
+            "Do $x \\in \\mathbb{Z}$ nên $x \\in \\{%s\\}$.\\\\\n"
             "Vậy có tất cả $%d$ phân số thỏa mãn yêu cầu đề bài là: $%s$."
             % (num_target, a1, b1, num_target, a2, b2,
                num_target,

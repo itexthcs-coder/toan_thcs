@@ -161,9 +161,9 @@ def bt_dang1_p3_b2_c1_ds7(self):
         )
         
         loigiai = (
-            '''Áp dụng tính chất phân phối của phép nhân đối với phép trừ, ta có:\\*
-            $A = %s \\cdot %s - %s \\cdot %s$\\*
-            $A = %s \\cdot \\left(%s - %s\\right)$\\*
+            '''Áp dụng tính chất phân phối của phép nhân đối với phép trừ, ta có:\\\\
+            $A = %s \\cdot %s - %s \\cdot %s$\\\\
+            $A = %s \\cdot \\left(%s - %s\\right)$\\\\
             $A = %s \\cdot %s = %s$.'''
             % (str_a, str_h1, str_a, str_h2, str_a, str_h1, str_h2, str_a, k_diff, kq_str)
         )

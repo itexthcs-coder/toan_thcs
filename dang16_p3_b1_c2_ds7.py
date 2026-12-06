@@ -173,15 +173,15 @@ def bt_dang16_p3_b1_c2_ds7(self):
         ) % raw_str
 
         noidungcauhoi = (
-            'Một kĩ sư cơ khí đo đường kính $d$ của một trục thép hình trụ bằng thước kẹp điện tử như hình vẽ và thu được kết quả là $%s\\text{ mm}$.%s\\* '
+            'Một kĩ sư cơ khí đo đường kính $d$ của một trục thép hình trụ bằng thước kẹp điện tử như hình vẽ và thu được kết quả là $%s\\text{ mm}$.%s\\\\ '
             'Theo tiêu chuẩn bản vẽ kĩ thuật, kĩ sư cần ghi thông số đường kính này lên nhãn sản phẩm với độ chính xác $0,05\\text{ mm}$. Hỏi giá trị được ghi trên nhãn là bao nhiêu milimét?'
             % (raw_str, tikz_hinh)
         )
         
         loigiai = (
-            'Để kết quả làm tròn có độ chính xác là $0,05\\text{ mm}$, ta thực hiện làm tròn số đến hàng phần mười.\\* '
-            'Áp dụng quy tắc làm tròn số thập phân đến hàng phần mười cho số $%s$, ta được:\\* '
-            '$%s \\approx %s$.\\* '
+            'Để kết quả làm tròn có độ chính xác là $0,05\\text{ mm}$, ta thực hiện làm tròn số đến hàng phần mười.\\\\ '
+            'Áp dụng quy tắc làm tròn số thập phân đến hàng phần mười cho số $%s$, ta được:\\\\ '
+            '$%s \\approx %s$.\\\\ '
             'Vậy giá trị đường kính được ghi trên nhãn sản phẩm là $%s\\text{ mm}$.'
             % (raw_str, raw_str, kq_str, kq_str)
         )

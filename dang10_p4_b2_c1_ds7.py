@@ -71,21 +71,21 @@ def bt_dang10_p4_b2_c1_ds7(self):
         ans = rhs_val / lhs_c
         
         noidungcauhoi = (
-            "Tìm số hữu tỉ $x$, biết:\\*\n"
+            "Tìm số hữu tỉ $x$, biết:\\\\\n"
             "$\\dfrac{x - %s}{%d} = \\dfrac{2x + %s}{%d}$"
             % (a_dec, m, b_dec, n)
         )
         
         loigiai = (
-            "Áp dụng tính chất hai phân số bằng nhau $\\dfrac{A}{B} = \\dfrac{C}{D} \\Rightarrow A \\cdot D = B \\cdot C$, ta có:\\*\n"
+            "Áp dụng tính chất hai phân số bằng nhau $\\dfrac{A}{B} = \\dfrac{C}{D} \\Rightarrow A \\cdot D = B \\cdot C$, ta có:\\\\\n"
             "$\\begin{aligned}\n"
-            "%d \\cdot (x - %s) &= %d \\cdot (2x + %s) \\\\*\n"
-            "%dx - %s &= %dx + %s \\\\*\n"
-            "%dx - %dx &= %s + %s \\\\*\n"
-            "%dx &= %s \\\\*\n"
-            "x &= %s : (%d) \\\\*\n"
+            "%d \\cdot (x - %s) &= %d \\cdot (2x + %s) \\\\\n"
+            "%dx - %s &= %dx + %s \\\\\n"
+            "%dx - %dx &= %s + %s \\\\\n"
+            "%dx &= %s \\\\\n"
+            "x &= %s : (%d) \\\\\n"
             "x &= %s.\n"
-            "\\end{aligned}$\\*\n"
+            "\\end{aligned}$\\\\\n"
             "Vậy $x = %s$."
             % (n, a_dec, m, b_dec,
                n, fmt_dec(Decimal(n * a_num) / Decimal(2)), 2 * m, fmt_dec(Decimal(m * b_num) / Decimal(4)),

@@ -179,17 +179,17 @@ def bt_dang20_p3_b2_c1_ds7(self):
         )
         
         noidungcauhoi = (
-            '''Một thanh thép dài $%s\\text{ m}$ được cắt thành các đoạn bằng nhau, mỗi đoạn dài $%s\\text{ m}$ để làm khung cửa (như hình vẽ). Biết mỗi lần cắt bằng máy sẽ làm hao hụt (mất đi) $%s\\text{ m}$ chiều dài thanh thép. Hỏi người thợ cắt được nhiều nhất bao nhiêu đoạn thép dài $%s\\text{ m}$ từ thanh thép ban đầu?\\*
+            '''Một thanh thép dài $%s\\text{ m}$ được cắt thành các đoạn bằng nhau, mỗi đoạn dài $%s\\text{ m}$ để làm khung cửa (như hình vẽ). Biết mỗi lần cắt bằng máy sẽ làm hao hụt (mất đi) $%s\\text{ m}$ chiều dài thanh thép. Hỏi người thợ cắt được nhiều nhất bao nhiêu đoạn thép dài $%s\\text{ m}$ từ thanh thép ban đầu?\\\\
             %s'''
             % (s_lthanh, s_ldoan, s_haohut, s_ldoan, tikz_code)
         )
         
         loigiai = (
-            '''Chiều dài tiêu tốn cho mỗi đoạn thép hoàn chỉnh (tính cả phần hao hụt do vết cắt) là:\\*
-            $%s + %s = %s\\text{ (m)}$.\\*
-            Thực hiện phép chia chiều dài thanh thép ban đầu cho chiều dài tiêu tốn của mỗi đoạn, ta có:\\*
-            $%s : %s \\approx %s$.\\*
-            Kiểm tra với $%s$ đoạn thép, tổng chiều dài tiêu tốn (kể cả vết cắt) là: $%s \\cdot %s = %s\\text{ (m)} < %s\\text{ (m)}$.\\*
+            '''Chiều dài tiêu tốn cho mỗi đoạn thép hoàn chỉnh (tính cả phần hao hụt do vết cắt) là:\\\\
+            $%s + %s = %s\\text{ (m)}$.\\\\
+            Thực hiện phép chia chiều dài thanh thép ban đầu cho chiều dài tiêu tốn của mỗi đoạn, ta có:\\\\
+            $%s : %s \\approx %s$.\\\\
+            Kiểm tra với $%s$ đoạn thép, tổng chiều dài tiêu tốn (kể cả vết cắt) là: $%s \\cdot %s = %s\\text{ (m)} < %s\\text{ (m)}$.\\\\
             Vậy người thợ cắt được nhiều nhất $%s$ đoạn thép.'''
             % (s_ldoan, s_haohut, s_tong1,
                s_lthanh, s_tong1, s_thuong,

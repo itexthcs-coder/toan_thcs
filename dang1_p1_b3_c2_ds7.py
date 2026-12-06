@@ -197,10 +197,10 @@ def bt_dang1_p1_b3_c2_ds7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Ta có:\\\\*
-- $%s$ là số vô tỉ nên $%s \\notin \\mathbb{Q}$, do đó $%s$ sai.\\\\*
-- $%s$ là số thập phân vô hạn tuần hoàn nên là số hữu tỉ, do đó $%s$ sai.\\\\*
-- $%s$ là số hữu tỉ nên cũng là số thực, do đó $%s$ sai.\\\\*
+        loigiai = ('''Ta có:\\\\
+- $%s$ là số vô tỉ nên $%s \\notin \\mathbb{Q}$, do đó $%s$ sai.\\\\
+- $%s$ là số thập phân vô hạn tuần hoàn nên là số hữu tỉ, do đó $%s$ sai.\\\\
+- $%s$ là số hữu tỉ nên cũng là số thực, do đó $%s$ sai.\\\\
 - %s'''
                    % (str_irr, str_irr, kd_sai1,
                       str_dec, kd_sai2,

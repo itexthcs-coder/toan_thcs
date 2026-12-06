@@ -173,16 +173,16 @@ def bt_dang16_p3_b3_c3_hh7(self):
         noidungcauhoi = (
             'Một cầu thang bộ có các mặt bậc thang nằm ngang song song với mặt sàn. '
             'Thanh tay vịn thẳng của cầu thang tạo với mặt sàn một góc nghiêng nhọn bằng $%s^\\circ$ (như hình vẽ). '
-            'Hỏi tại vị trí tay vịn đi qua đường thẳng chứa mặt bậc thang ở điểm $B$, góc tù tạo bởi thanh tay vịn và mặt bậc thang đó bằng bao nhiêu độ?\\*'
+            'Hỏi tại vị trí tay vịn đi qua đường thẳng chứa mặt bậc thang ở điểm $B$, góc tù tạo bởi thanh tay vịn và mặt bậc thang đó bằng bao nhiêu độ?\\\\'
             '%s'
             % (g_nghieng, hinh_ve)
         )
 
         loigiai = (
-            'Mô hình hóa mặt sàn và mặt bậc thang là hai đường thẳng song song, thanh tay vịn thẳng là đường thẳng cắt hai đường thẳng song song đó lần lượt tại $A$ và $B$.\\*'
-            'Vì mặt bậc thang song song với mặt sàn nên góc nhọn tạo bởi thanh tay vịn và mặt bậc thang tại $B$ bằng góc nghiêng nhọn tạo bởi tay vịn và mặt sàn tại $A$ (hai góc đồng vị) và bằng $%s^\\circ$.\\*'
-            'Tại điểm $B$, góc tù và góc nhọn tạo bởi thanh tay vịn và mặt bậc thang là hai góc kề bù nên số đo góc tù cần tìm là:\\*'
-            '$180^\\circ - %s^\\circ = %s^\\circ$.\\*'
+            'Mô hình hóa mặt sàn và mặt bậc thang là hai đường thẳng song song, thanh tay vịn thẳng là đường thẳng cắt hai đường thẳng song song đó lần lượt tại $A$ và $B$.\\\\'
+            'Vì mặt bậc thang song song với mặt sàn nên góc nhọn tạo bởi thanh tay vịn và mặt bậc thang tại $B$ bằng góc nghiêng nhọn tạo bởi tay vịn và mặt sàn tại $A$ (hai góc đồng vị) và bằng $%s^\\circ$.\\\\'
+            'Tại điểm $B$, góc tù và góc nhọn tạo bởi thanh tay vịn và mặt bậc thang là hai góc kề bù nên số đo góc tù cần tìm là:\\\\'
+            '$180^\\circ - %s^\\circ = %s^\\circ$.\\\\'
             'Vậy góc tù tạo bởi thanh tay vịn và mặt bậc thang bằng $%s^\\circ$.'
             % (g_nghieng, g_nghieng, kq_str, kq_str)
         )

@@ -154,7 +154,7 @@ def bt_dang16_p3_b2_c1_ds7(self):
         s_sach_dec = str(tien_sach_dec.normalize()).replace('.', ',')
         
         noidungcauhoi = (
-            '''Đầu tuần, tài khoản ngân hàng của anh Minh có số dư là $%s$ triệu đồng. Trong tuần, anh thực hiện các giao dịch được thống kê trong bảng sau:\\*
+            '''Đầu tuần, tài khoản ngân hàng của anh Minh có số dư là $%s$ triệu đồng. Trong tuần, anh thực hiện các giao dịch được thống kê trong bảng sau:\\\\
             \\begin{center}
             \\begin{tabular}{|l|c|c|c|}
             \\hline
@@ -169,8 +169,8 @@ def bt_dang16_p3_b2_c1_ds7(self):
         )
         
         loigiai = (
-            '''Đổi phân số $\\dfrac{%s}{%s} = %s$.\\*
-            Số dư cuối tuần trong tài khoản của anh Minh là:\\*
+            '''Đổi phân số $\\dfrac{%s}{%s} = %s$.\\\\
+            Số dư cuối tuần trong tài khoản của anh Minh là:\\\\
             $%s - %s + %s - %s = %s$ (triệu đồng).'''
             % (tu_sach, mau_sach, s_sach_dec,
                s_dau, s_dien, s_thuong, s_sach_dec, kq_str)

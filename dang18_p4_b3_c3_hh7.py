@@ -54,21 +54,21 @@ def bt_dang18_p4_b3_c3_hh7(self):
         )
         
         noidungcauhoi = (
-            '''Trong một ống kính tiềm vọng đơn giản, hai gương phẳng được đặt song song với nhau và nghiêng một góc $%s^\\circ$ so với trục thẳng đứng $AB$. Một tia sáng chiếu theo phương nằm ngang $SA$ đi tới gương trên tại $A$, bị phản xạ vuông góc ($\\widehat{SAB} = %s^\\circ$) đi thẳng đứng xuống gương dưới tại $B$, rồi tiếp tục phản xạ vuông góc ($\\widehat{ABM} = %s^\\circ$) đi ra mắt người quan sát theo tia $BM$ (như hình vẽ). Dựa vào dấu hiệu nhận biết và tính chất của hai đường thẳng song song, hãy giải thích vì sao tia sáng đi ra $BM$ luôn song song với tia sáng đi vào $SA$.\\*
+            '''Trong một ống kính tiềm vọng đơn giản, hai gương phẳng được đặt song song với nhau và nghiêng một góc $%s^\\circ$ so với trục thẳng đứng $AB$. Một tia sáng chiếu theo phương nằm ngang $SA$ đi tới gương trên tại $A$, bị phản xạ vuông góc ($\\widehat{SAB} = %s^\\circ$) đi thẳng đứng xuống gương dưới tại $B$, rồi tiếp tục phản xạ vuông góc ($\\widehat{ABM} = %s^\\circ$) đi ra mắt người quan sát theo tia $BM$ (như hình vẽ). Dựa vào dấu hiệu nhận biết và tính chất của hai đường thẳng song song, hãy giải thích vì sao tia sáng đi ra $BM$ luôn song song với tia sáng đi vào $SA$.\\\\
 %s'''
             % (goc_nghieng, goc_vuong, goc_vuong, tikz_hinh)
         )
         
         loigiai = (
-            '''Theo đề bài, tia sáng phản xạ tại hai gương tạo thành các góc vuông:\\*
+            '''Theo đề bài, tia sáng phản xạ tại hai gương tạo thành các góc vuông:\\\\
 '
-            '$\\widehat{SAB} = %s^\\circ$ và $\\widehat{ABM} = %s^\\circ$.\\*
+            '$\\widehat{SAB} = %s^\\circ$ và $\\widehat{ABM} = %s^\\circ$.\\\\
 '
-            'Suy ra $\\widehat{SAB} = \\widehat{ABM} = %s^\\circ$.\\*
+            'Suy ra $\\widehat{SAB} = \\widehat{ABM} = %s^\\circ$.\\\\
 '
-            'Mặt khác, trên hình vẽ hai góc $\\widehat{SAB}$ và $\\widehat{ABM}$ nằm ở vị trí so le trong đối với hai đường thẳng $SA, BM$ và cát tuyến $AB$.\\*
+            'Mặt khác, trên hình vẽ hai góc $\\widehat{SAB}$ và $\\widehat{ABM}$ nằm ở vị trí so le trong đối với hai đường thẳng $SA, BM$ và cát tuyến $AB$.\\\\
 '
-            'Do đó $SA // BM$ (dấu hiệu nhận biết hai đường thẳng song song).\\*
+            'Do đó $SA // BM$ (dấu hiệu nhận biết hai đường thẳng song song).\\\\
 '
             'Vậy tia sáng đi ra khỏi gương dưới luôn song song với tia sáng đi vào gương trên.'''
             % (goc_vuong, goc_vuong, goc_vuong)

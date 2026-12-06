@@ -71,19 +71,19 @@ def bt_dang2_p4_b2_c1_ds7(self):
         ans = frac(9, 20) * frac(sum_num, 4)
         
         noidungcauhoi = (
-            "Tính một cách hợp lí giá trị của biểu thức:\\*\n"
+            "Tính một cách hợp lí giá trị của biểu thức:\\\\"
             "$B = 0,45 \\cdot %s - 4,5 \\cdot %s + \\dfrac{9}{20} \\cdot \\left(%s\\right)$"
             % (f1, dec_mid, mix_end)
         )
         
         loigiai = (
-            "Đưa các thừa số về cùng dạng số hữu tỉ $0,45 = \\dfrac{9}{20}$, ta biến đổi biểu thức như sau:\\*\n"
-            "Nhận thấy $4,5 \\cdot %s = 0,45 \\cdot %s = 0,45 \\cdot %s$ và $%s = %s$.\\*\n"
-            "Khi đó:\\*\n"
+            "Đưa các thừa số về cùng dạng số hữu tỉ $0,45 = \\dfrac{9}{20}$, ta biến đổi biểu thức như sau:\\\\"
+            "Nhận thấy $4,5 \\cdot %s = 0,45 \\cdot %s = 0,45 \\cdot %s$ và $%s = %s$.\\\\"
+            "Khi đó:\\\\"
             "$\\begin{aligned}\n"
-            "B &= 0,45 \\cdot %s - 0,45 \\cdot %s + 0,45 \\cdot \\left(%s\\right) \\\\*\n"
-            "  &= 0,45 \\cdot \\left(%s - %s + %s\\right) \\\\*\n"
-            "  &= \\dfrac{9}{20} \\cdot %s \\\\*\n"
+            "B &= 0,45 \\cdot %s - 0,45 \\cdot %s + 0,45 \\cdot \\left(%s\\right) \\\\"
+            "  &= 0,45 \\cdot \\left(%s - %s + %s\\right) \\\\"
+            "  &= \\dfrac{9}{20} \\cdot %s \\\\"
             "  &= %s.\n"
             "\\end{aligned}$"
             % (dec_mid, fmt_dec(Decimal(p2)/Decimal(4)), f2, mix_end, f3,

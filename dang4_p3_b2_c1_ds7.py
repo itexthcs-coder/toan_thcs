@@ -170,9 +170,9 @@ def bt_dang4_p3_b2_c1_ds7(self):
         )
         
         loigiai = (
-            '''Áp dụng tính chất phân phối của phép chia đối với phép cộng, ta có:\\*
-            $D = \\left(%s + %s + %s - %s\\right) : %s$\\*
-            $D = \\left(%s + %s\\right) \\cdot %s$\\*
+            '''Áp dụng tính chất phân phối của phép chia đối với phép cộng, ta có:\\\\
+            $D = \\left(%s + %s + %s - %s\\right) : %s$\\\\
+            $D = \\left(%s + %s\\right) \\cdot %s$\\\\
             $D = %s \\cdot %s = %s$.'''
             % (str_dec_a, str_frac_b, str_frac_d, str_frac_b, str_frac_c,
                str_dec_a, str_frac_d, str_frac_c_inv,

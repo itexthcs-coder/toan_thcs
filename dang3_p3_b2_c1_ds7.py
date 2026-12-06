@@ -164,10 +164,10 @@ def bt_dang3_p3_b2_c1_ds7(self):
         )
         
         loigiai = (
-            '''Áp dụng quy tắc dấu ngoặc, ta có:\\*
-            $C = %s - \\left[%s - %s + %s\\right]$\\*
-            $C = %s - %s + %s - %s$\\*
-            $C = \\left(%s + %s\\right) - \\left(%s + %s\\right)$\\*
+            '''Áp dụng quy tắc dấu ngoặc, ta có:\\\\
+            $C = %s - \\left[%s - %s + %s\\right]$\\\\
+            $C = %s - %s + %s - %s$\\\\
+            $C = \\left(%s + %s\\right) - \\left(%s + %s\\right)$\\\\
             $C = %s - %s = %s$.'''
             % (str_d1, str_f1, str_d2, str_f2,
                str_d1, str_f1, str_d2, str_f2,

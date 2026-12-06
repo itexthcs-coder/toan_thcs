@@ -165,7 +165,7 @@ def bt_dang14_p2_b4_c3_hh7(self):
         )
         noidungcauhoi = (
             'Xét bài toán chứng minh định lí: "Qua một điểm $%s$ nằm ngoài đường thẳng $d$, chỉ có một đường thẳng đi qua $%s$ và vuông góc với $d$". '
-            'Giả sử qua $%s$ có hai đường thẳng phân biệt $a$ và $b$ cùng vuông góc với $d$ (như hình vẽ).\\*\n'
+            'Giả sử qua $%s$ có hai đường thẳng phân biệt $a$ và $b$ cùng vuông góc với $d$ (như hình vẽ).\\\\\n'
             '%s' % (pt_ten, pt_ten, pt_ten, hinh_ve)
         )
 

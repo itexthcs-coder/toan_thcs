@@ -58,27 +58,27 @@ def bt_dang5_p4_b3_c3_hh7(self):
         )
         
         noidungcauhoi = (
-            '''Cho hai đường thẳng song song $d_1$ và $d_2$. Một đường thẳng $d$ cắt $d_1$ tại $P$ và cắt $d_2$ tại $Q$, tạo thành góc nhọn $\\widehat{d_1PQ} = %s^\\circ$ (ở phía bên phải đường thẳng $d$). Gọi $PH$ và $QH$ lần lượt là hai tia phân giác của cặp góc trong cùng phía nằm bên phải đường thẳng $d$. Chứng minh rằng $PH \\perp QH$.\\*
+            '''Cho hai đường thẳng song song $d_1$ và $d_2$. Một đường thẳng $d$ cắt $d_1$ tại $P$ và cắt $d_2$ tại $Q$, tạo thành góc nhọn $\\widehat{d_1PQ} = %s^\\circ$ (ở phía bên phải đường thẳng $d$). Gọi $PH$ và $QH$ lần lượt là hai tia phân giác của cặp góc trong cùng phía nằm bên phải đường thẳng $d$. Chứng minh rằng $PH \\perp QH$.
 %s'''
             % (goc_a, tikz_hinh)
         )
         
         loigiai = (
-            '''Gọi $Px, Qy$ lần lượt là hai tia của $d_1, d_2$ nằm về phía bên phải đường thẳng $d$.\\*
+            '''Gọi $Px, Qy$ lần lượt là hai tia của $d_1, d_2$ nằm về phía bên phải đường thẳng $d$.\\\\
 '
-            'Ta có $\\widehat{xPQ} = %s^\\circ$. Vì $d_1 // d_2$ nên hai góc so le trong bằng nhau, suy ra góc so le trong với $\\widehat{xPQ}$ (nằm bên trái đường thẳng $d$ tại đỉnh $Q$) cũng bằng $%s^\\circ$.\\*
+            'Ta có $\\widehat{xPQ} = %s^\\circ$. Vì $d_1 // d_2$ nên hai góc so le trong bằng nhau, suy ra góc so le trong với $\\widehat{xPQ}$ (nằm bên trái đường thẳng $d$ tại đỉnh $Q$) cũng bằng $%s^\\circ$.\\\\
 '
-            'Do tính chất hai góc kề bù tại đỉnh $Q$, ta có:\\*
+            'Do tính chất hai góc kề bù tại đỉnh $Q$, ta có:\\\\
 '
-            '$\\widehat{yQP} = 180^\\circ - %s^\\circ = %s^\\circ$.\\*
+            '$\\widehat{yQP} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\
 '
-            'Vì $PH$ là tia phân giác của $\\widehat{xPQ}$ nên $\\widehat{HPQ} = \\dfrac{%s^\\circ}{2} = %s^\\circ$.\\*
+            'Vì $PH$ là tia phân giác của $\\widehat{xPQ}$ nên $\\widehat{HPQ} = \\dfrac{%s^\\circ}{2} = %s^\\circ$.\\\\
 '
-            'Vì $QH$ là tia phân giác của $\\widehat{yQP}$ nên $\\widehat{HQP} = \\dfrac{%s^\\circ}{2} = %s^\\circ$.\\*
+            'Vì $QH$ là tia phân giác của $\\widehat{yQP}$ nên $\\widehat{HQP} = \\dfrac{%s^\\circ}{2} = %s^\\circ$.\\\\
 '
-            'Trong $\\triangle PHQ$, ta có:\\*
+            'Trong $\\triangle PHQ$, ta có:\\\\
 '
-            '$\\widehat{PHQ} = 180^\\circ - (\\widehat{HPQ} + \\widehat{HQP}) = 180^\\circ - (%s^\\circ + %s^\\circ) = 90^\\circ$.\\*
+            '$\\widehat{PHQ} = 180^\\circ - (\\widehat{HPQ} + \\widehat{HQP}) = 180^\\circ - (%s^\\circ + %s^\\circ) = 90^\\circ$.\\\\
 '
             'Vậy $PH \\perp QH$ (điều phải chứng minh).'''
             % (goc_a, goc_a, goc_a, goc_b, goc_a, nua_a, goc_b, nua_b, nua_a, nua_b)

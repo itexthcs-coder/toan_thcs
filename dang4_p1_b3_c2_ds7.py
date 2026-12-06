@@ -190,7 +190,7 @@ def bt_dang4_p1_b3_c2_ds7(self):
             '\\end{center}' % x_k
         )
         
-        noidungcauhoi = ('''Quan sát trục số dưới đây, điểm $K$ nằm chính giữa hai vạch $%s$ và $%s$ biểu diễn số thực nào?\\\\*
+        noidungcauhoi = ('''Quan sát trục số dưới đây, điểm $K$ nằm chính giữa hai vạch $%s$ và $%s$ biểu diễn số thực nào?\\\\
 %s''' % (k_val, k_val + 1, tikz_code))
         
         da_d = ('\\True ' + str(da))
@@ -201,7 +201,7 @@ def bt_dang4_p1_b3_c2_ds7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Trên trục số, mỗi đơn vị được chia thành hai phần bằng nhau bởi trung điểm của đoạn nối hai số nguyên liên tiếp.\\\\*
+        loigiai = ('''Trên trục số, mỗi đơn vị được chia thành hai phần bằng nhau bởi trung điểm của đoạn nối hai số nguyên liên tiếp.\\\\
 Vì điểm $K$ nằm chính giữa hai vạch $%s$ và $%s$ nên điểm $K$ biểu diễn số thực $%s$.'''
                    % (k_val, k_val + 1, str_xk))
 

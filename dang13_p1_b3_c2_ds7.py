@@ -189,10 +189,10 @@ def bt_dang13_p1_b3_c2_ds7(self):
         random.shuffle(list_1)
         
         p1, p2, p3, p4 = s1[1:], s2[1:], s3[1:], s4[1:]
-        loigiai = ('''Xét giá trị tuyệt đối của các số đã cho:\\\\*
-$|%s| = %s$; $|%s| = %s = %s$; $|%s| = %s$; $|%s| = %s$.\\\\*
-So sánh các số dương: $%s < %s < %s < %s$.\\\\*
-Trong hai số âm, số nào có giá trị tuyệt đối lớn hơn là số bé hơn, do đó:\\\\*
+        loigiai = ('''Xét giá trị tuyệt đối của các số đã cho:\\\\
+$|%s| = %s$; $|%s| = %s = %s$; $|%s| = %s$; $|%s| = %s$.\\\\
+So sánh các số dương: $%s < %s < %s < %s$.\\\\
+Trong hai số âm, số nào có giá trị tuyệt đối lớn hơn là số bé hơn, do đó:\\\\
 $%s < %s < %s < %s$.'''
                    % (s4, p4, s2, p2, sqrt_approx, s3, p3, s1, p1,
                       p4, p3, p2, p1,

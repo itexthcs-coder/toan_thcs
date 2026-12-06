@@ -179,18 +179,18 @@ def bt_dang6_p3_b3_c3_hh7(self):
         noidungcauhoi = (
             'Cho hai đường thẳng $xx\x27 // yy\x27$. Đoạn thẳng $AB$ nối điểm $A \\in xx\x27$ và $B \\in yy\x27$ sao cho $\\widehat{x\x27AB} = %s^\\circ$. '
             'Kẻ tia phân giác của góc $\\widehat{x\x27AB}$ và tia phân giác của góc $\\widehat{y\x27BA}$, hai tia này cắt nhau tại $I$. '
-            'Tính số đo góc $\\widehat{AIB}$ (đơn vị: độ).\\*'
+            'Tính số đo góc $\\widehat{AIB}$ (đơn vị: độ).\\\\'
             '%s'
             % (g_tu, hinh_ve)
         )
 
         loigiai = (
-            'Vì $xx\x27 // yy\x27$ nên góc đồng vị với góc kề bù của $\\widehat{x\x27AB}$ là $\\widehat{y\x27BA}$ có số đo bằng $180^\\circ - %s^\\circ = %s^\\circ$.\\*'
-            'Vì $AI$ là tia phân giác của $\\widehat{x\x27AB}$ nên $\\widehat{x\x27AI} = \\dfrac{%s^\\circ}{2} = %s^\\circ$.\\*'
-            'Vì $BI$ là tia phân giác của $\\widehat{y\x27BA}$ nên $\\widehat{y\x27BI} = \\dfrac{%s^\\circ}{2} = %s^\\circ$.\\*'
-            'Qua $I$, kẻ đường thẳng $Iz // xx\x27$ (tia $Iz$ nằm cùng phía với $Ax\x27$ bờ $AB$).\\*'
-            'Vì $Iz // xx\x27$ nên $\\widehat{zIA} = \\widehat{x\x27AI} = %s^\\circ$ (hai góc so le trong).\\*'
-            'Vì $xx\x27 // yy\x27$ và $Iz // xx\x27$ nên $Iz // yy\x27$, suy ra $\\widehat{zIB} = \\widehat{y\x27BI} = %s^\\circ$ (hai góc so le trong).\\*'
+            'Vì $xx\x27 // yy\x27$ nên góc đồng vị với góc kề bù của $\\widehat{x\x27AB}$ là $\\widehat{y\x27BA}$ có số đo bằng $180^\\circ - %s^\\circ = %s^\\circ$.\\\\'
+            'Vì $AI$ là tia phân giác của $\\widehat{x\x27AB}$ nên $\\widehat{x\x27AI} = \\dfrac{%s^\\circ}{2} = %s^\\circ$.\\\\'
+            'Vì $BI$ là tia phân giác của $\\widehat{y\x27BA}$ nên $\\widehat{y\x27BI} = \\dfrac{%s^\\circ}{2} = %s^\\circ$.\\\\'
+            'Qua $I$, kẻ đường thẳng $Iz // xx\x27$ (tia $Iz$ nằm cùng phía với $Ax\x27$ bờ $AB$).\\\\'
+            'Vì $Iz // xx\x27$ nên $\\widehat{zIA} = \\widehat{x\x27AI} = %s^\\circ$ (hai góc so le trong).\\\\'
+            'Vì $xx\x27 // yy\x27$ và $Iz // xx\x27$ nên $Iz // yy\x27$, suy ra $\\widehat{zIB} = \\widehat{y\x27BI} = %s^\\circ$ (hai góc so le trong).\\\\'
             'Do đó $\\widehat{AIB} = \\widehat{zIA} + \\widehat{zIB} = %s^\\circ + %s^\\circ = %s^\\circ$.'
             % (g_tu, g_nhon, g_tu, nua_tu, g_nhon, nua_nhon, nua_tu, nua_nhon, nua_tu, nua_nhon, kq_str)
         )

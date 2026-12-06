@@ -62,27 +62,27 @@ def bt_dang2_p4_b3_c3_hh7(self):
         )
         
         noidungcauhoi = (
-            '''Cho hai đường thẳng $xx\' // yy\'$. Lấy điểm $M \\in xx\'$, điểm $N \\in yy\'$ và điểm $K$ nằm giữa hai đường thẳng $xx\'$ và $yy\'$ sao cho $\\widehat{xMK} = %s^\\circ$ và $\\widehat{MKN} = %s^\\circ$. Tính số đo góc nhọn $\\widehat{KNy\'}$.\\*
+            '''Cho hai đường thẳng $xx\' // yy\'$. Lấy điểm $M \\in xx\'$, điểm $N \\in yy\'$ và điểm $K$ nằm giữa hai đường thẳng $xx\'$ và $yy\'$ sao cho $\\widehat{xMK} = %s^\\circ$ và $\\widehat{MKN} = %s^\\circ$. Tính số đo góc nhọn $\\widehat{KNy\'}$.\\\\
 %s'''
             % (goc_m, goc_k, tikz_hinh)
         )
         
         loigiai = (
-            '''Qua điểm $K$ kẻ đường thẳng $zz\' // xx\'$ (như hình vẽ).\\*
+            '''Qua điểm $K$ kẻ đường thẳng $zz\' // xx\'$ (như hình vẽ).\\\\
 '
-            'Ta có $\\widehat{xMK} + \\widehat{KML} = 180^\\circ$ (hai góc kề bù, với tia $ML$ là tia $Mx\'$), suy ra:\\*
+            'Ta có $\\widehat{xMK} + \\widehat{KML} = 180^\\circ$ (hai góc kề bù, với tia $ML$ là tia $Mx\'$), suy ra:\\\\
 '
-            '$\\widehat{x\'MK} = 180^\\circ - %s^\\circ = %s^\\circ$.\\*
+            '$\\widehat{x\'MK} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\
 '
-            'Vì $zz\' // xx\'$ nên $\\widehat{zKM} = \\widehat{x\'MK} = %s^\\circ$ (hai góc so le trong).\\*
+            'Vì $zz\' // xx\'$ nên $\\widehat{zKM} = \\widehat{x\'MK} = %s^\\circ$ (hai góc so le trong).\\\\
 '
-            'Do tia $Kz$ nằm giữa hai tia $KM$ và $KN$ nên:\\*
+            'Do tia $Kz$ nằm giữa hai tia $KM$ và $KN$ nên:\\\\
 '
-            '$\\widehat{zKN} = \\widehat{MKN} - \\widehat{zKM} = %s^\\circ - %s^\\circ = %s^\\circ$.\\*
+            '$\\widehat{zKN} = \\widehat{MKN} - \\widehat{zKM} = %s^\\circ - %s^\\circ = %s^\\circ$.\\\\
 '
-            'Mặt khác, vì $xx\' // yy\'$ và $zz\' // xx\'$ nên $zz\' // yy\'$ (hai đường thẳng phân biệt cùng song song với đường thẳng thứ ba).\\*
+            'Mặt khác, vì $xx\' // yy\'$ và $zz\' // xx\'$ nên $zz\' // yy\'$ (hai đường thẳng phân biệt cùng song song với đường thẳng thứ ba).\\\\
 '
-            'Suy ra $\\widehat{KNy\'} = \\widehat{zKN} = %s^\\circ$ (hai góc so le trong).\\*
+            'Suy ra $\\widehat{KNy\'} = \\widehat{zKN} = %s^\\circ$ (hai góc so le trong).\\\\
 '
             'Vậy $\\widehat{KNy\'} = %s^\\circ$.'''
             % (goc_m, goc_m_bu, goc_m_bu, goc_k, goc_m_bu, goc_n, goc_n, goc_n)

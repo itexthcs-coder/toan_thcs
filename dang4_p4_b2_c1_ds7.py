@@ -72,16 +72,16 @@ def bt_dang4_p4_b2_c1_ds7(self):
         ans = frac(1, start) - frac(1, last_v)
         
         noidungcauhoi = (
-            "Tính nhanh giá trị của tổng sau:\\*\n"
+            "Tính nhanh giá trị của tổng sau:\\\\ \n"
             "$D = %s$"
             % (" + ".join(terms_str))
         )
         
         loigiai = (
-            "Áp dụng công thức tách phân số $\\dfrac{%d}{n(n + %d)} = \\dfrac{1}{n} - \\dfrac{1}{n + %d}$, ta viết lại tổng $D$ như sau:\\*\n"
+            "Áp dụng công thức tách phân số $\\dfrac{%d}{n(n + %d)} = \\dfrac{1}{n} - \\dfrac{1}{n + %d}$, ta viết lại tổng $D$ như sau:\\\\"
             "$\\begin{aligned}\n"
-            "D &= %s \\\\*\n"
-            "  &= \\dfrac{1}{%d} - \\dfrac{1}{%d} \\\\*\n"
+            "D &= %s \\\\ \n"
+            "  &= \\dfrac{1}{%d} - \\dfrac{1}{%d} \\\\ \n"
             "  &= %s.\n"
             "\\end{aligned}$"
             % (k, k, k, " + ".join(pairs_str), start, last_v, fmt_frac(ans))

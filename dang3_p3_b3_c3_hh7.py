@@ -179,18 +179,18 @@ def bt_dang3_p3_b3_c3_hh7(self):
         noidungcauhoi = (
             'Cho hai đường thẳng $mn // pq$. Một đường thẳng $d$ cắt $mn$ tại $A$ và cắt $pq$ tại $B$ '
             'tạo thành một cặp góc đồng vị có số đo lần lượt là $(%sx + %s)^\\circ$ và $(%sx - %s)^\\circ$. '
-            'Tìm giá trị của $x$.\\*'
+            'Tìm giá trị của $x$.\\\\'
             '%s'
             % (a, b, c, d, hinh_ve)
         )
 
         loigiai = (
-            'Vì $mn // pq$ và đường thẳng $d$ cắt hai đường thẳng đó lần lượt tại $A$ và $B$ nên hai góc đồng vị bằng nhau.\\*'
-            'Do đó, ta có phương trình:\\*'
-            '$%sx + %s = %sx - %s$\\*'
-            '$%sx - %sx = %s + %s$\\*'
-            '$%sx = %s$\\*'
-            '$x = %s$ (thỏa mãn số đo góc bằng $%s^\\circ$).\\*'
+            'Vì $mn // pq$ và đường thẳng $d$ cắt hai đường thẳng đó lần lượt tại $A$ và $B$ nên hai góc đồng vị bằng nhau.\\\\'
+            'Do đó, ta có phương trình:\\\\'
+            '$%sx + %s = %sx - %s$\\\\'
+            '$%sx - %sx = %s + %s$\\\\'
+            '$%sx = %s$\\\\'
+            '$x = %s$ (thỏa mãn số đo góc bằng $%s^\\circ$).\\\\'
             'Vậy $x = %s$.'
             % (a, b, c, d, c, a, b, d, c - a, b + d, kq_str, goc_val, kq_str)
         )

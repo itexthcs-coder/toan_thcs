@@ -154,7 +154,7 @@ def bt_dang19_p1_b3_c6_ds8(self):
         
         loigiai = ('Ta có:\\\\'
                    '$$\\begin{aligned}'
-                   'X &= \\dfrac{%s}{x - %s} - \\dfrac{x}{x - %s} \\\\\\'
+                   'X &= \\dfrac{%s}{x - %s} - \\dfrac{x}{x - %s} \\\\'
                    '&= \\dfrac{%s - x}{x - %s} = \\dfrac{-(x - %s)}{x - %s} = -1.'
                    '\\end{aligned}$$\\\\'
                    'Vậy $X = -1$.'

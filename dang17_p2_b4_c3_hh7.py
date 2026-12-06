@@ -168,7 +168,7 @@ def bt_dang17_p2_b4_c3_hh7(self):
         noidungcauhoi = (
             'Một kĩ sư thiết kế đường ống dẫn nước đi vòng qua chướng ngại vật giữa hai bức tường song song $a$ và $b$. '
             'Đường ống bắt đầu từ điểm $A$ trên tường $a$ tạo với tường góc $\\widehat{xAB} = %s^\\circ$, đi tới điểm gấp khúc $B$, '
-            'sau đó chuyển hướng đi tới điểm $C$ trên tường $b$ tạo với tường góc $\\widehat{yCB} = %s^\\circ$ (hai tia $Ax, Cy$ nằm trên hai bức tường song song và hướng về cùng một phía, như hình vẽ).\\*\n'
+            'sau đó chuyển hướng đi tới điểm $C$ trên tường $b$ tạo với tường góc $\\widehat{yCB} = %s^\\circ$ (hai tia $Ax, Cy$ nằm trên hai bức tường song song và hướng về cùng một phía, như hình vẽ).\\\\\n'
             '%s' % (gA, gC, hinh_ve)
         )
 

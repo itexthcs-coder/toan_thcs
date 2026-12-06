@@ -167,7 +167,7 @@ def bt_dang5_p2_b3_c3_hh7(self):
     )
 
     noidungcauhoi = (
-        'Cho hai đường thẳng song song $ab$ và $cd$. Đường thẳng $ef$ cắt $ab$ tại $M$ và cắt $cd$ tại $N$ tạo thành hai góc trong cùng phía $\\widehat{bMN}$ và $\\widehat{dNM}$ thỏa mãn $\\widehat{bMN} - \\widehat{dNM} = %s^\\circ$ (như hình vẽ). Xét tính đúng sai của các khẳng định sau:\\*\n%s'
+        'Cho hai đường thẳng song song $ab$ và $cd$. Đường thẳng $ef$ cắt $ab$ tại $M$ và cắt $cd$ tại $N$ tạo thành hai góc trong cùng phía $\\widehat{bMN}$ và $\\widehat{dNM}$ thỏa mãn $\\widehat{bMN} - \\widehat{dNM} = %s^\\circ$ (như hình vẽ). Xét tính đúng sai của các khẳng định sau:%s'
         % (diff, tikz)
     )
 

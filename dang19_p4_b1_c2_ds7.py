@@ -109,21 +109,21 @@ def bt_dang19_p4_b1_c2_ds7(self):
         r2 = (Decimal(f2.p) / Decimal(f2.q)).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
         r3 = (Decimal(f3.p) / Decimal(f3.q)).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
         
-        noidungcauhoi = ("""Để làm một mẻ bánh quy theo công thức chuẩn, người thợ cần trộn bột mì, đường và bơ theo tỉ lệ khối lượng lần lượt là $%s : %s : %s$. Hôm nay cửa hàng chuẩn bị tổng cộng $%s\\text{ kg}$ hỗn hợp nguyên liệu theo đúng tỉ lệ trên.\\\\*
+        noidungcauhoi = ("""Để làm một mẻ bánh quy theo công thức chuẩn, người thợ cần trộn bột mì, đường và bơ theo tỉ lệ khối lượng lần lượt là $%s : %s : %s$. Hôm nay cửa hàng chuẩn bị tổng cộng $%s\\text{ kg}$ hỗn hợp nguyên liệu theo đúng tỉ lệ trên.\\\\
 \\begin{enumEX}[a)]{1}
 \\item Tính khối lượng mỗi loại nguyên liệu cần dùng dưới dạng số thập phân vô hạn tuần hoàn.
 \\item Cân điện tử của cửa hàng hiển thị kết quả với độ chính xác $0,005\\text{ kg}$. Hãy lập bảng ghi các con số hiển thị trên màn hình cân khi cân từng loại nguyên liệu.
 \\end{enumEX}""" % (p1, p2, p3, tong_kg))
         
         loigiai = ("""\\begin{enumEX}[a)]{1}
-\\item Tổng số phần bằng nhau là: $%s + %s + %s = %s$ (phần).\\\\*
+\\item Tổng số phần bằng nhau là: $%s + %s + %s = %s$ (phần).\\\\
 Khối lượng mỗi loại nguyên liệu cần dùng là:
 \\begin{itemize}
 \\item Khối lượng bột mì: $\\dfrac{%s}{%s} \\cdot %s = %s = %s\\text{ (kg)}$.
 \\item Khối lượng đường: $\\dfrac{%s}{%s} \\cdot %s = %s = %s\\text{ (kg)}$.
 \\item Khối lượng bơ: $\\dfrac{%s}{%s} \\cdot %s = %s = %s\\text{ (kg)}$.
 \\end{itemize}
-\\item Độ chính xác $0,005\\text{ kg}$ tương ứng với hàng làm tròn là hàng phần trăm. Làm tròn các số đo trên đến hàng phần trăm, ta được bảng hiển thị trên cân điện tử:\\\\*
+\\item Độ chính xác $0,005\\text{ kg}$ tương ứng với hàng làm tròn là hàng phần trăm. Làm tròn các số đo trên đến hàng phần trăm, ta được bảng hiển thị trên cân điện tử:\\\\
 \\begin{center}
 \\begin{tabular}{|l|c|c|c|}
 \\hline

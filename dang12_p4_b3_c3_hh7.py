@@ -50,23 +50,23 @@ def bt_dang12_p4_b3_c3_hh7(self):
         )
         
         noidungcauhoi = (
-            '''Cho đoạn thẳng $AB$ và điểm $O$ nằm ngoài đường thẳng $AB$ sao cho $\\widehat{OBA} = %s^\\circ$. Trên hai nửa mặt phẳng đối nhau bờ $OB$, vẽ tia $Ox$ sao cho $\\widehat{xOB} = %s^\\circ$ (tia $Ox$ và điểm $A$ nằm cùng phía đối với $OB$) và vẽ tia $Oy // AB$. Chứng minh rằng ba điểm $x, O, y$ thẳng hàng.\\*
+            '''Cho đoạn thẳng $AB$ và điểm $O$ nằm ngoài đường thẳng $AB$ sao cho $\\widehat{OBA} = %s^\\circ$. Trên hai nửa mặt phẳng đối nhau bờ $OB$, vẽ tia $Ox$ sao cho $\\widehat{xOB} = %s^\\circ$ (tia $Ox$ và điểm $A$ nằm cùng phía đối với $OB$) và vẽ tia $Oy // AB$. Chứng minh rằng ba điểm $x, O, y$ thẳng hàng.\\\\
 %s'''
             % (goc_oba, goc_oba, tikz_hinh)
         )
         
         loigiai = (
-            '''Ta có $\\widehat{xOB} = \\widehat{OBA} = %s^\\circ$.\\*
+            '''Ta có $\\widehat{xOB} = \\widehat{OBA} = %s^\\circ$.\\\\
 '
-            'Mà hai góc này nằm ở vị trí so le trong đối với hai đường thẳng $Ox, AB$ và cát tuyến $OB$.\\*
+            'Mà hai góc này nằm ở vị trí so le trong đối với hai đường thẳng $Ox, AB$ và cát tuyến $OB$.\\\\
 '
-            'Suy ra đường thẳng $Ox$ song song với đường thẳng $AB$ (1).\\*
+            'Suy ra đường thẳng $Ox$ song song với đường thẳng $AB$ (1).\\\\
 '
-            'Mặt khác, theo giả thiết đường thẳng $Oy$ cũng song song với đường thẳng $AB$ (2).\\*
+            'Mặt khác, theo giả thiết đường thẳng $Oy$ cũng song song với đường thẳng $AB$ (2).\\\\
 '
-            'Từ (1) và (2), qua điểm $O$ nằm ngoài đường thẳng $AB$ có hai đường thẳng $Ox$ và $Oy$ cùng song song với $AB$.\\*
+            'Từ (1) và (2), qua điểm $O$ nằm ngoài đường thẳng $AB$ có hai đường thẳng $Ox$ và $Oy$ cùng song song với $AB$.\\\\
 '
-            'Theo Tiên đề Euclid, qua điểm $O$ chỉ có duy nhất một đường thẳng song song với $AB$, nên đường thẳng $Ox$ và đường thẳng $Oy$ trùng nhau.\\*
+            'Theo Tiên đề Euclid, qua điểm $O$ chỉ có duy nhất một đường thẳng song song với $AB$, nên đường thẳng $Ox$ và đường thẳng $Oy$ trùng nhau.\\\\
 '
             'Vì hai tia $Ox, Oy$ nằm trên hai nửa mặt phẳng đối nhau bờ $OB$ nên $Ox$ và $Oy$ là hai tia đối nhau, hay ba điểm $x, O, y$ thẳng hàng.'''
             % (goc_oba)

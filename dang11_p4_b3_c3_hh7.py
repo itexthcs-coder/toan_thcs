@@ -53,11 +53,11 @@ def bt_dang11_p4_b3_c3_hh7(self):
         )
         
         noidungcauhoi = (
-            '''Cho hình thang $ABCD$ có hai đáy $AB // CD$, $\\widehat{DAB} = 90^\\circ$ và $\\widehat{BCD} = %s^\\circ$. Trên cạnh $BC$ lấy điểm $M$, qua $M$ kẻ đường thẳng song song với $AB$ cắt $AD$ tại $N$.\\*
+            '''Cho hình thang $ABCD$ có hai đáy $AB // CD$, $\\widehat{DAB} = 90^\\circ$ và $\\widehat{BCD} = %s^\\circ$. Trên cạnh $BC$ lấy điểm $M$, qua $M$ kẻ đường thẳng song song với $AB$ cắt $AD$ tại $N$.\\\\
 '
-            'a) Chứng minh $MN \\perp AD$.\\*
+            'a) Chứng minh $MN \\perp AD$.\\\\
 '
-            'b) Tính số đo $\\widehat{NMC}$ và $\\widehat{ABC}$.\\*
+            'b) Tính số đo $\\widehat{NMC}$ và $\\widehat{ABC}$.
 %s'''
             % (goc_c, tikz_hinh)
         )
@@ -65,17 +65,17 @@ def bt_dang11_p4_b3_c3_hh7(self):
         loigiai = (
             '''\\begin{enumEX}[a)]{1}
 '
-            '\\item Vì $\\widehat{DAB} = 90^\\circ$ nên $AD \\perp AB$.\\*
+            '\\item Vì $\\widehat{DAB} = 90^\\circ$ nên $AD \\perp AB$.\\\\
 '
-            'Mặt khác, theo giả thiết $MN // AB$.\\*
+            'Mặt khác, theo giả thiết $MN // AB$.\\\\
 '
             'Theo tính chất: một đường thẳng vuông góc với một trong hai đường thẳng song song thì nó cũng vuông góc với đường thẳng kia, suy ra $MN \\perp AD$.
 '
-            '\\item Ta có $MN // AB$ và $AB // CD$ nên $MN // CD$ (hai đường thẳng phân biệt cùng song song với đường thẳng thứ ba).\\*
+            '\\item Ta có $MN // AB$ và $AB // CD$ nên $MN // CD$ (hai đường thẳng phân biệt cùng song song với đường thẳng thứ ba).\\\\
 '
-            'Vì $MN // CD$ nên $\\widehat{NMC} + \\widehat{BCD} = 180^\\circ$ (hai góc ở vị trí bù nhau do đồng vị với góc kề bù), suy ra:\\*
+            'Vì $MN // CD$ nên $\\widehat{NMC} + \\widehat{BCD} = 180^\\circ$ (hai góc ở vị trí bù nhau do đồng vị với góc kề bù), suy ra:\\\\
 '
-            '$\\widehat{NMC} = 180^\\circ - %s^\\circ = %s^\\circ$.\\*
+            '$\\widehat{NMC} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\
 '
             'Tương tự, vì $AB // CD$ nên $\\widehat{ABC} = \\widehat{NMC} = %s^\\circ$ (hai góc đồng vị).
 '

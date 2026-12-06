@@ -53,11 +53,11 @@ def bt_dang19_p4_b3_c3_hh7(self):
         )
         
         noidungcauhoi = (
-            '''Một kỹ sư cấp nước cần lắp đặt một đường ống thẳng đi xuyên qua hai bức tường song song $a$ và $b$ của một hành lang kỹ thuật lần lượt tại $P$ và $Q$ (như hình vẽ). Đường ống tạo với mặt bức tường thứ nhất ($a$) một góc nhọn phía trên bằng $%s^\\circ$.\\*
+            '''Một kỹ sư cấp nước cần lắp đặt một đường ống thẳng đi xuyên qua hai bức tường song song $a$ và $b$ của một hành lang kỹ thuật lần lượt tại $P$ và $Q$ (như hình vẽ). Đường ống tạo với mặt bức tường thứ nhất ($a$) một góc nhọn phía trên bằng $%s^\\circ$.\\\\
 '
-            'a) Tính số đo góc nhọn và góc tù tạo bởi đường ống với mặt bức tường thứ hai ($b$) tại điểm $Q$.\\*
+            'a) Tính số đo góc nhọn và góc tù tạo bởi đường ống với mặt bức tường thứ hai ($b$) tại điểm $Q$.\\\\
 '
-            'b) Nếu kỹ sư muốn đặt một thanh đỡ vuông góc với bức tường thứ nhất ($a$) thì thanh đỡ đó có vuông góc với bức tường thứ hai ($b$) không? Vì sao?\\*
+            'b) Nếu kỹ sư muốn đặt một thanh đỡ vuông góc với bức tường thứ nhất ($a$) thì thanh đỡ đó có vuông góc với bức tường thứ hai ($b$) không? Vì sao?
 %s'''
             % (goc_tuong1, tikz_hinh)
         )
@@ -65,9 +65,9 @@ def bt_dang19_p4_b3_c3_hh7(self):
         loigiai = (
             '''\\begin{enumEX}[a)]{1}
 '
-            '\\item Vì hai bức tường $a$ và $b$ song song với nhau nên góc nhọn phía dưới tạo bởi đường ống $PQ$ và bức tường $b$ tại $Q$ bằng với góc nhọn phía trên tại $P$ (hai góc so le trong), do đó góc nhọn tại $Q$ bằng $%s^\\circ$.\\*
+            '\\item Vì hai bức tường $a$ và $b$ song song với nhau nên góc nhọn phía dưới tạo bởi đường ống $PQ$ và bức tường $b$ tại $Q$ bằng với góc nhọn phía trên tại $P$ (hai góc so le trong), do đó góc nhọn tại $Q$ bằng $%s^\\circ$.\\\\
 '
-            'Góc tù tạo bởi đường ống và bức tường $b$ tại $Q$ kề bù với góc nhọn vừa tính nên có số đo bằng:\\*
+            'Góc tù tạo bởi đường ống và bức tường $b$ tại $Q$ kề bù với góc nhọn vừa tính nên có số đo bằng:\\\\
 '
             '$180^\\circ - %s^\\circ = %s^\\circ$.
 '

@@ -144,11 +144,11 @@ def bt_dang18_p4_b3_c1_ds7(self):
             so_nam
         ))
         
-        loigiai = ("""Đổi $1$ năm $= 365$ ngày $= 365 \\cdot 24$ giờ $= 365 \\cdot 24 \\cdot 3\\,600$ giây $= 31\\,536\\,000\\text{ giây} = 3,1536 \\cdot 10^7\\text{ giây}$.\\*
-Thời gian ánh sáng truyền đi trong $%s$ năm là: $%s \\cdot 3,1536 \\cdot 10^7$ (giây).\\*
-Biểu thức tính quãng đường ánh sáng đi được trong $%s$ năm là:\\*
-$S = (3 \\cdot 10^5) \\cdot (%s \\cdot 3,1536 \\cdot 10^7) = (3 \\cdot %s \\cdot 3,1536) \\cdot (10^5 \\cdot 10^7) = %s \\cdot 10^{12}\\text{ (km)}$.\\*
-Viết dưới dạng chuẩn $a \\cdot 10^n$ ($1 \\le a < 10$) và làm tròn $a$ đến chữ số thập phân thứ hai, ta được:\\*
+        loigiai = ("""Đổi $1$ năm $= 365$ ngày $= 365 \\cdot 24$ giờ $= 365 \\cdot 24 \\cdot 3\\,600$ giây $= 31\\,536\\,000\\text{ giây} = 3,1536 \\cdot 10^7\\text{ giây}$.\\\\
+Thời gian ánh sáng truyền đi trong $%s$ năm là: $%s \\cdot 3,1536 \\cdot 10^7$ (giây).\\\\
+Biểu thức tính quãng đường ánh sáng đi được trong $%s$ năm là:\\\\
+$S = (3 \\cdot 10^5) \\cdot (%s \\cdot 3,1536 \\cdot 10^7) = (3 \\cdot %s \\cdot 3,1536) \\cdot (10^5 \\cdot 10^7) = %s \\cdot 10^{12}\\text{ (km)}$.\\\\
+Viết dưới dạng chuẩn $a \\cdot 10^n$ ($1 \\le a < 10$) và làm tròn $a$ đến chữ số thập phân thứ hai, ta được:\\\\
 $S \\approx %s \\cdot 10^{%s}\\text{ (km)}$.""" % (
             so_nam, so_nam, so_nam,
             so_nam, so_nam, str_raw,

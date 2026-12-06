@@ -172,17 +172,17 @@ def bt_dang7_p3_b3_c3_hh7(self):
         noidungcauhoi = (
             'Cho tứ giác $ABCD$ như hình vẽ, gọi $Ax$ là tia đối của tia $AD$. '
             'Biết $\\widehat{xAB} = %s^\\circ$, $\\widehat{ADC} = %s^\\circ$ và $\\widehat{ABC} = %s^\\circ$. '
-            'Tính số đo góc $\\widehat{BCD}$ (đơn vị: độ).\\*'
+            'Tính số đo góc $\\widehat{BCD}$ (đơn vị: độ).\\\\'
             '%s'
             % (gD, gD, gB, hinh_ve)
         )
 
         loigiai = (
-            'Ta có $\\widehat{xAB} = %s^\\circ$ và $\\widehat{ADC} = %s^\\circ$.\\*'
-            'Mà hai góc này nằm ở vị trí đồng vị nên suy ra $AB // CD$.\\*'
-            'Gọi $By$ là tia đối của tia $BA$. Vì $\\widehat{ABC}$ và $\\widehat{yBC}$ là hai góc kề bù nên:\\*'
-            '$\\widehat{yBC} = 180^\\circ - \\widehat{ABC} = 180^\\circ - %s^\\circ = %s^\\circ$.\\*'
-            'Vì $AB // CD$ nên $\\widehat{BCD} = \\widehat{yBC} = %s^\\circ$ (hai góc so le trong).\\*'
+            'Ta có $\\widehat{xAB} = %s^\\circ$ và $\\widehat{ADC} = %s^\\circ$.\\\\'
+            'Mà hai góc này nằm ở vị trí đồng vị nên suy ra $AB // CD$.\\\\'
+            'Gọi $By$ là tia đối của tia $BA$. Vì $\\widehat{ABC}$ và $\\widehat{yBC}$ là hai góc kề bù nên:\\\\'
+            '$\\widehat{yBC} = 180^\\circ - \\widehat{ABC} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\'
+            'Vì $AB // CD$ nên $\\widehat{BCD} = \\widehat{yBC} = %s^\\circ$ (hai góc so le trong).\\\\'
             'Vậy số đo góc $\\widehat{BCD}$ bằng $%s^\\circ$.'
             % (gD, gD, gB, kq_str, kq_str, kq_str)
         )

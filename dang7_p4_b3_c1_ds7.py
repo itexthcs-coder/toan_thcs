@@ -132,17 +132,17 @@ def bt_dang7_p4_b3_c1_ds7(self):
         q = random.choice([2, 3, 4])
         n = random.choice([8, 9, 10, 12])
         
-        noidungcauhoi = ("""Tính giá trị của tổng:\\*
+        noidungcauhoi = ("""Tính giá trị của tổng:\\\\
 $$S = 1 + \\dfrac{1}{%s} + \\left(\\dfrac{1}{%s}\\right)^2 + \\left(\\dfrac{1}{%s}\\right)^3 + \\dots + \\left(\\dfrac{1}{%s}\\right)^{%s}$$""" % (
             q, q, q, q, n
         ))
         
-        loigiai = ("""Nhân cả hai vế của biểu thức $S$ với $%s$, ta được:\\*
-$%sS = %s \\cdot \\left[1 + \\dfrac{1}{%s} + \\left(\\dfrac{1}{%s}\\right)^2 + \\dots + \\left(\\dfrac{1}{%s}\\right)^{%s}\\right]$\\*
-$%sS = %s + 1 + \\dfrac{1}{%s} + \\left(\\dfrac{1}{%s}\\right)^2 + \\dots + \\left(\\dfrac{1}{%s}\\right)^{%s}$.\\*
-Lấy $%sS - S$, ta khử được các số hạng trung gian:\\*
-$%sS - S = \\left[%s + 1 + \\dfrac{1}{%s} + \\dots + \\left(\\dfrac{1}{%s}\\right)^{%s}\\right] - \\left[1 + \\dfrac{1}{%s} + \\dots + \\left(\\dfrac{1}{%s}\\right)^{%s}\\right]$\\*
-$%sS = %s - \\left(\\dfrac{1}{%s}\\right)^{%s}$\\*
+        loigiai = ("""Nhân cả hai vế của biểu thức $S$ với $%s$, ta được:\\\\
+$%sS = %s \\cdot \\left[1 + \\dfrac{1}{%s} + \\left(\\dfrac{1}{%s}\\right)^2 + \\dots + \\left(\\dfrac{1}{%s}\\right)^{%s}\\right]$\\\\
+$%sS = %s + 1 + \\dfrac{1}{%s} + \\left(\\dfrac{1}{%s}\\right)^2 + \\dots + \\left(\\dfrac{1}{%s}\\right)^{%s}$.\\\\
+Lấy $%sS - S$, ta khử được các số hạng trung gian:\\\\
+$%sS - S = \\left[%s + 1 + \\dfrac{1}{%s} + \\dots + \\left(\\dfrac{1}{%s}\\right)^{%s}\\right] - \\left[1 + \\dfrac{1}{%s} + \\dots + \\left(\\dfrac{1}{%s}\\right)^{%s}\\right]$\\\\
+$%sS = %s - \\left(\\dfrac{1}{%s}\\right)^{%s}$\\\\
 $S = \\dfrac{%s - \\left(\\dfrac{1}{%s}\\right)^{%s}}{%s}$.""" % (
             q, q, q, q, q, q, n,
             q, q, q, q, q, n - 1,

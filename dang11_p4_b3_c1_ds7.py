@@ -135,18 +135,18 @@ def bt_dang11_p4_b3_c1_ds7(self):
         tong_he_so = a ** k + 1
         vp = tong_he_so * (a ** n_kq)
         
-        noidungcauhoi = ("""Tìm số tự nhiên $n$, biết:\\*
+        noidungcauhoi = ("""Tìm số tự nhiên $n$, biết:\\\\
 $$%s^{n + %s} + %s^n = %s$$""" % (
             a, k, a, vp
         ))
         
-        loigiai = ("""Áp dụng công thức $x^{m + n} = x^m \\cdot x^n$, ta biến đổi vế trái:\\*
-$%s^{n + %s} + %s^n = %s$\\*
-$%s^n \\cdot %s^{%s} + %s^n \\cdot 1 = %s$\\*
-$%s^n \\cdot (%s^{%s} + 1) = %s$\\*
-$%s^n \\cdot %s = %s$\\*
-$%s^n = %s : %s = %s$\\*
-Vì $%s = %s^{%s}$ nên $%s^n = %s^{%s}$, suy ra $n = %s$ (thỏa mãn $n \\in \\mathbb{N}$).\\*
+        loigiai = ("""Áp dụng công thức $x^{m + n} = x^m \\cdot x^n$, ta biến đổi vế trái:\\\\
+$%s^{n + %s} + %s^n = %s$\\\\
+$%s^n \\cdot %s^{%s} + %s^n \\cdot 1 = %s$\\\\
+$%s^n \\cdot (%s^{%s} + 1) = %s$\\\\
+$%s^n \\cdot %s = %s$\\\\
+$%s^n = %s : %s = %s$\\\\
+Vì $%s = %s^{%s}$ nên $%s^n = %s^{%s}$, suy ra $n = %s$ (thỏa mãn $n \\in \\mathbb{N}$).\\\\
 Vậy $n = %s$.""" % (
             a, k, a, vp,
             a, a, k, a, vp,

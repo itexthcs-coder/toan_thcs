@@ -162,7 +162,7 @@ def bt_dang18_p2_b4_c3_hh7(self):
         )
         noidungcauhoi = (
             'Một đoạn đường cao tốc thẳng có hai mép đường song song nhau. '
-            'Một chiếc xe ô tô chuyển làn từ điểm $M$ trên mép đường bên trái sang điểm $N$ trên mép đường bên phải theo một đường thẳng chếch một góc $%s^\\circ$ so với mép đường bên trái (như hình vẽ).\\*\n'
+            'Một chiếc xe ô tô chuyển làn từ điểm $M$ trên mép đường bên trái sang điểm $N$ trên mép đường bên phải theo một đường thẳng chếch một góc $%s^\\circ$ so với mép đường bên trái (như hình vẽ).\\\\\n'
             '%s' % (goc_chech, hinh_ve)
         )
 

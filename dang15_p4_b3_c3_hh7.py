@@ -56,27 +56,27 @@ def bt_dang15_p4_b3_c3_hh7(self):
         )
         
         noidungcauhoi = (
-            '''Cho góc tù $\\widehat{uIv} = %s^\\circ$. Lấy điểm $K$ nằm ngoài góc $\\widehat{uIv}$. Qua $K$ vẽ tia $Kp$ song song và ngược chiều với tia $Iu$, vẽ tia $Kq$ song song và ngược chiều với tia $Iv$. Kéo dài tia đối của tia $Kq$ cắt tia $Iu$ tại $E$ (như hình vẽ). Tính số đo $\\widehat{pKq}$.\\*
+            '''Cho góc tù $\\widehat{uIv} = %s^\\circ$. Lấy điểm $K$ nằm ngoài góc $\\widehat{uIv}$. Qua $K$ vẽ tia $Kp$ song song và ngược chiều với tia $Iu$, vẽ tia $Kq$ song song và ngược chiều với tia $Iv$. Kéo dài tia đối của tia $Kq$ cắt tia $Iu$ tại $E$ (như hình vẽ). Tính số đo $\\widehat{pKq}$.\\\\
 %s'''
             % (goc_i, tikz_hinh)
         )
         
         loigiai = (
-            '''Vì đường thẳng $Kq$ song song với đường thẳng $Iv$ nên $KE // Iv$.\\*
+            '''Vì đường thẳng $Kq$ song song với đường thẳng $Iv$ nên $KE // Iv$.\\\\
 '
-            'Suy ra $\\widehat{uEK} = \\widehat{uIv} = %s^\\circ$ (hai góc đồng vị).\\*
+            'Suy ra $\\widehat{uEK} = \\widehat{uIv} = %s^\\circ$ (hai góc đồng vị).\\\\
 '
-            'Mặt khác, tia $Kp$ song song và ngược chiều với tia $Iu$ nên $Kp // Eu$.\\*
+            'Mặt khác, tia $Kp$ song song và ngược chiều với tia $Iu$ nên $Kp // Eu$.\\\\
 '
-            'Suy ra $\\widehat{pKE} = \\widehat{IEK}$ (hai góc so le trong).\\*
+            'Suy ra $\\widehat{pKE} = \\widehat{IEK}$ (hai góc so le trong).\\\\
 '
-            'Mà $\\widehat{IEK} + \\widehat{uEK} = 180^\\circ$ (hai góc kề bù), do đó:\\*
+            'Mà $\\widehat{IEK} + \\widehat{uEK} = 180^\\circ$ (hai góc kề bù), do đó:\\\\
 '
-            '$\\widehat{pKE} = 180^\\circ - %s^\\circ = %s^\\circ$.\\*
+            '$\\widehat{pKE} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\
 '
-            'Lại có $\\widehat{pKE}$ và $\\widehat{pKq}$ là hai góc kề bù (vì $KE$ và $Kq$ là hai tia đối nhau), nên:\\*
+            'Lại có $\\widehat{pKE}$ và $\\widehat{pKq}$ là hai góc kề bù (vì $KE$ và $Kq$ là hai tia đối nhau), nên:\\\\
 '
-            '$\\widehat{pKq} = 180^\\circ - \\widehat{pKE} = 180^\\circ - %s^\\circ = %s^\\circ$.\\*
+            '$\\widehat{pKq} = 180^\\circ - \\widehat{pKE} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\
 '
             'Vậy $\\widehat{pKq} = %s^\\circ$.'''
             % (goc_i, goc_i, goc_bu, goc_bu, goc_i, goc_i)

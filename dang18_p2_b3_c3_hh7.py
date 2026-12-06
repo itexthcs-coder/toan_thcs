@@ -173,7 +173,7 @@ def bt_dang18_p2_b3_c3_hh7(self):
     ) % goc_str
 
     noidungcauhoi = (
-        'Trong thí nghiệm đo chu vi Trái Đất của nhà toán học Eratosthenes, người ta coi các tia nắng Mặt Trời chiếu xuống Trái Đất là các đường thẳng song song. Vào đúng trưa ngày Hạ chí, tại thành phố Syene (điểm $S$), tia nắng chiếu thẳng đứng qua tâm Trái Đất $O$. Cùng lúc đó, tại thành phố Alexandria (điểm $A$, cách $S$ một cung tròn dài $%s\\text{ km}$), một chiếc cột thẳng đứng $AC$ (có đường kéo dài đi qua tâm $O$) tạo với tia nắng Mặt Trời một góc nhọn bằng $%s^\\circ$ (như hình vẽ). Xét tính đúng sai của các khẳng định sau:\\*\n%s'
+        'Trong thí nghiệm đo chu vi Trái Đất của nhà toán học Eratosthenes, người ta coi các tia nắng Mặt Trời chiếu xuống Trái Đất là các đường thẳng song song. Vào đúng trưa ngày Hạ chí, tại thành phố Syene (điểm $S$), tia nắng chiếu thẳng đứng qua tâm Trái Đất $O$. Cùng lúc đó, tại thành phố Alexandria (điểm $A$, cách $S$ một cung tròn dài $%s\\text{ km}$), một chiếc cột thẳng đứng $AC$ (có đường kéo dài đi qua tâm $O$) tạo với tia nắng Mặt Trời một góc nhọn bằng $%s^\\circ$ (như hình vẽ). Xét tính đúng sai của các khẳng định sau:\\\\\n%s'
         % (kc, goc_str, tikz)
     )
 

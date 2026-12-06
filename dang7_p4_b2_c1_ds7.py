@@ -72,22 +72,22 @@ def bt_dang7_p4_b2_c1_ds7(self):
         ans = rhs2 + frac(d_num, 2)
         
         noidungcauhoi = (
-            "Tìm số hữu tỉ $x$, biết:\\*\n"
+            "Tìm số hữu tỉ $x$, biết:\\\\\n"
             "$%s - \\left[%s - \\left(x - %s\\right)\\right] = %s$"
             % (a_dec, b_fr, d_mix, c_dec)
         )
         
         loigiai = (
-            "Ta thực hiện tìm $x$ theo các bước sau:\\*\n"
+            "Ta thực hiện tìm $x$ theo các bước sau:\\\\\n"
             "$\\begin{aligned}\n"
-            "%s - \\left[%s - \\left(x - %s\\right)\\right] &= %s \\\\*\n"
-            "%s - \\left(x - %s\\right) &= %s - %s \\\\*\n"
-            "%s - \\left(x - %s\\right) &= %s \\\\*\n"
-            "x - %s &= %s - %s \\\\*\n"
-            "x - %s &= %s \\\\*\n"
-            "x &= %s + %s \\\\*\n"
+            "%s - \\left[%s - \\left(x - %s\\right)\\right] &= %s \\\\\n"
+            "%s - \\left(x - %s\\right) &= %s - %s \\\\\n"
+            "%s - \\left(x - %s\\right) &= %s \\\\\n"
+            "x - %s &= %s - %s \\\\\n"
+            "x - %s &= %s \\\\\n"
+            "x &= %s + %s \\\\\n"
             "x &= %s.\n"
-            "\\end{aligned}$\\*\n"
+            "\\end{aligned}$\\\\\n"
             "Vậy $x = %s$."
             % (a_dec, b_fr, d_mix, c_dec,
                b_fr, d_fr, a_dec, c_dec,

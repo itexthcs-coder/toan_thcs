@@ -174,11 +174,11 @@ def bt_dang8_p3_b1_c2_ds7(self):
         )
         
         loigiai = (
-            'Khai triển các số thập phân vô hạn tuần hoàn đã cho ta được:\\* '
-            '$a = %s = %s$;\\* '
-            '$b = %s = %s$.\\* '
-            'Làm tròn hai số đến chữ số thập phân thứ hai (hàng phần trăm) ta được:\\* '
-            '$a \\approx %s$ và $b \\approx %s$.\\* '
+            'Khai triển các số thập phân vô hạn tuần hoàn đã cho ta được:\\\\ '
+            '$a = %s = %s$;\\\\ '
+            '$b = %s = %s$.\\\\ '
+            'Làm tròn hai số đến chữ số thập phân thứ hai (hàng phần trăm) ta được:\\\\ '
+            '$a \\approx %s$ và $b \\approx %s$.\\\\ '
             'Vậy hiệu $b - a$ sau khi làm tròn là: $%s - %s = %s$.'
             % (val_a_str, exp_a, val_b_str, exp_b, dec_a_str, dec_b_str, dec_b_str, dec_a_str, kq_str)
         )

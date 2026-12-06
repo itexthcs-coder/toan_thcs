@@ -197,8 +197,8 @@ def bt_dang7_p1_b3_c3_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Ta có $xx' // yy'$ và đường thẳng $zz'$ cắt $xx', yy'$ lần lượt tại $A, B$.\\*
-        Nhận thấy $\\widehat{yBz}$ và $\\widehat{xAz}$ là hai góc đồng vị nên chúng bằng nhau.\\*
+        loigiai = ('''Ta có $xx' // yy'$ và đường thẳng $zz'$ cắt $xx', yy'$ lần lượt tại $A, B$.\\\\
+        Nhận thấy $\\widehat{yBz}$ và $\\widehat{xAz}$ là hai góc đồng vị nên chúng bằng nhau.\\\\
         Do đó $\\widehat{yBz} = \\widehat{xAz} = %s^\\circ$.''' % (goc))
 
     # Xuất câu trắc nghiệm

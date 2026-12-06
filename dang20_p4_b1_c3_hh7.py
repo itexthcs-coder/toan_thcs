@@ -127,16 +127,16 @@ def bt_dang20_p4_b1_c3_hh7(self):
 \\end{tikzpicture}
 \\end{center}"""
 
-        noidungcauhoi = ("""Tại một ngã tư, hai tuyến đường thẳng $AB$ và $CD$ giao nhau tại bùng binh trung tâm $O$, tạo thành góc nhọn $\\widehat{AOC} = %s^\\circ$. Thành phố dự định mở thêm một tuyến đường nhánh xuất phát từ bùng binh $O$ theo hướng tia $OE$ là tia phân giác của góc tù $\\widehat{AOD}$ để giảm tải giao thông. Tính góc hợp bởi tuyến đường nhánh $OE$ và tuyến đường $OC$.\\*
+        noidungcauhoi = ("""Tại một ngã tư, hai tuyến đường thẳng $AB$ và $CD$ giao nhau tại bùng binh trung tâm $O$, tạo thành góc nhọn $\\widehat{AOC} = %s^\\circ$. Thành phố dự định mở thêm một tuyến đường nhánh xuất phát từ bùng binh $O$ theo hướng tia $OE$ là tia phân giác của góc tù $\\widehat{AOD}$ để giảm tải giao thông. Tính góc hợp bởi tuyến đường nhánh $OE$ và tuyến đường $OC$.\\\\
 %s""" % (aoc, hinh_ve))
 
-        loigiai = ("""Vì hai tia $OC$ và $OD$ đối nhau nên hai góc $\\widehat{AOC}$ và $\\widehat{AOD}$ là hai góc kề bù.\\*
-Do đó: $\\widehat{AOC} + \\widehat{AOD} = 180^\\circ$\\*
-$\\widehat{AOD} = 180^\\circ - \\widehat{AOC} = 180^\\circ - %s^\\circ = %s^\\circ$.\\*
-Vì tia $OE$ là tia phân giác của góc $\\widehat{AOD}$ nên:\\*
-$\\widehat{AOE} = \\dfrac{1}{2}\\widehat{AOD} = \\dfrac{1}{2} \\cdot %s^\\circ = %s^\\circ$.\\*
-Vì tia $OA$ nằm giữa hai tia $OC$ và $OE$ nên:\\*
-$\\widehat{COE} = \\widehat{AOC} + \\widehat{AOE} = %s^\\circ + %s^\\circ = %s^\\circ$.\\*
+        loigiai = ("""Vì hai tia $OC$ và $OD$ đối nhau nên hai góc $\\widehat{AOC}$ và $\\widehat{AOD}$ là hai góc kề bù.\\\\
+Do đó: $\\widehat{AOC} + \\widehat{AOD} = 180^\\circ$\\\\
+$\\widehat{AOD} = 180^\\circ - \\widehat{AOC} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\
+Vì tia $OE$ là tia phân giác của góc $\\widehat{AOD}$ nên:\\\\
+$\\widehat{AOE} = \\dfrac{1}{2}\\widehat{AOD} = \\dfrac{1}{2} \\cdot %s^\\circ = %s^\\circ$.\\\\
+Vì tia $OA$ nằm giữa hai tia $OC$ và $OE$ nên:\\\\
+$\\widehat{COE} = \\widehat{AOC} + \\widehat{AOE} = %s^\\circ + %s^\\circ = %s^\\circ$.\\\\
 Vậy góc hợp bởi tuyến đường nhánh $OE$ và tuyến đường $OC$ bằng $%s^\\circ$.""" % (
             aoc, aod, aod, aoe, aoc, aoe, coe, coe
         ))

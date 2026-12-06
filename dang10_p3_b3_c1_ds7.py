@@ -145,9 +145,9 @@ def bt_dang10_p3_b3_c1_ds7(self):
         
         dapan = '\n\\shortans[0]{$%s$}\n' % (str(kq_str))
         
-        loigiai = ('''Ta viết từng thừa số dưới dạng phân số rút gọn theo công thức $1 - \\dfrac{1}{k^2} = \\dfrac{k^2 - 1}{k^2} = \\dfrac{(k - 1)(k + 1)}{k \\cdot k}$:\\*
-$M = \\dfrac{1 \\cdot 3}{2 \\cdot 2} \\cdot \\dfrac{2 \\cdot 4}{3 \\cdot 3} \\cdot \\dfrac{3 \\cdot 5}{4 \\cdot 4} \\cdots \\dfrac{%s \\cdot %s}{%s \\cdot %s}$\\*
-Nhóm các thừa số ở tử và mẫu theo quy luật triệt tiêu:\\*
+        loigiai = ('''Ta viết từng thừa số dưới dạng phân số rút gọn theo công thức $1 - \\dfrac{1}{k^2} = \\dfrac{k^2 - 1}{k^2} = \\dfrac{(k - 1)(k + 1)}{k \\cdot k}$:\\\\
+$M = \\dfrac{1 \\cdot 3}{2 \\cdot 2} \\cdot \\dfrac{2 \\cdot 4}{3 \\cdot 3} \\cdot \\dfrac{3 \\cdot 5}{4 \\cdot 4} \\cdots \\dfrac{%s \\cdot %s}{%s \\cdot %s}$\\\\
+Nhóm các thừa số ở tử và mẫu theo quy luật triệt tiêu:\\\\
 $M = \\dfrac{1 \\cdot 2 \\cdot 3 \\cdots %s}{2 \\cdot 3 \\cdot 4 \\cdots %s} \\cdot \\dfrac{3 \\cdot 4 \\cdot 5 \\cdots %s}{2 \\cdot 3 \\cdot 4 \\cdots %s} = \\dfrac{1}{%s} \\cdot \\dfrac{%s}{2} = \\dfrac{%s}{%s} = %s$.'''
                    % (n - 1, n + 1, n, n,
                       n - 1, n, n + 1, n, n, n + 1, n + 1, 2 * n, kq_str))

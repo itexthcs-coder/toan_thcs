@@ -64,23 +64,23 @@ def bt_dang10_p4_b3_c3_hh7(self):
         )
         
         noidungcauhoi = (
-            '''Cho ba đường thẳng $a, b, c$ đôi một song song với nhau ($b$ nằm giữa $a$ và $c$). Đường thẳng $d$ cắt $a, b, c$ lần lượt tại $A, B, C$; đường thẳng $d\'$ cắt $a, b, c$ lần lượt tại $D, E, F$ (như hình vẽ). Biết $\\widehat{DAB} = %s^\\circ$ và $\\widehat{CFE} = %s^\\circ$. Tính số đo $\\widehat{ABE}$, $\\widehat{BEF}$ và tổng $\\widehat{ABE} + \\widehat{BEF}$.\\*
+            '''Cho ba đường thẳng $a, b, c$ đôi một song song với nhau ($b$ nằm giữa $a$ và $c$). Đường thẳng $d$ cắt $a, b, c$ lần lượt tại $A, B, C$; đường thẳng $d\'$ cắt $a, b, c$ lần lượt tại $D, E, F$ (như hình vẽ). Biết $\\widehat{DAB} = %s^\\circ$ và $\\widehat{CFE} = %s^\\circ$. Tính số đo $\\widehat{ABE}$, $\\widehat{BEF}$ và tổng $\\widehat{ABE} + \\widehat{BEF}$.\\\\
 %s'''
             % (goc_dab, goc_cfe, tikz_hinh)
         )
         
         loigiai = (
-            '''Vì $a // b$ nên $\\widehat{ABE} = \\widehat{DAB} = %s^\\circ$ (hai góc so le trong).\\*
+            '''Vì $a // b$ nên $\\widehat{ABE} = \\widehat{DAB} = %s^\\circ$ (hai góc so le trong).\\\\
 '
-            'Gọi tia đối của tia $FE$ trên đường thẳng $c$ là tia $Fc\'$ (hướng về phía phải).\\*
+            'Gọi tia đối của tia $FE$ trên đường thẳng $c$ là tia $Fc\'$ (hướng về phía phải).\\\\
 '
-            'Vì $b // c$ nên $\\widehat{BEF} = \\widehat{c\'FE}$ (hai góc so le trong).\\*
+            'Vì $b // c$ nên $\\widehat{BEF} = \\widehat{c\'FE}$ (hai góc so le trong).\\\\
 '
-            'Mà $\\widehat{CFE} + \\widehat{c\'FE} = 180^\\circ$ (hai góc kề bù), suy ra:\\*
+            'Mà $\\widehat{CFE} + \\widehat{c\'FE} = 180^\\circ$ (hai góc kề bù), suy ra:\\\\
 '
-            '$\\widehat{BEF} = 180^\\circ - %s^\\circ = %s^\\circ$.\\*
+            '$\\widehat{BEF} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\
 '
-            'Vậy tổng số đo hai góc là:\\*
+            'Vậy tổng số đo hai góc là:\\\\
 '
             '$\\widehat{ABE} + \\widehat{BEF} = %s^\\circ + %s^\\circ = %s^\\circ$.'''
             % (goc_dab, goc_cfe, goc_bef, goc_dab, goc_bef, tong)

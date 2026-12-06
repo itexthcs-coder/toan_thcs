@@ -137,19 +137,19 @@ def bt_dang10_p4_b3_c1_ds7(self):
         vp_moi = Rational(-p, q) - Rational(1, c)
         x_kq = vp_moi / a
         
-        noidungcauhoi = ("""Tìm số hữu tỉ $x$, biết:\\*
+        noidungcauhoi = ("""Tìm số hữu tỉ $x$, biết:\\\\
 $$\\left(%sx + \\dfrac{1}{%s}\\right)^3 = -\\dfrac{%s}{%s}$$""" % (
             a, c, p3, q3
         ))
         
-        loigiai = ("""Ta có: $-\\dfrac{%s}{%s} = \\left(-\\dfrac{%s}{%s}\\right)^3$.\\*
-Do đó, phương trình đã cho trở thành:\\*
-$\\left(%sx + \\dfrac{1}{%s}\\right)^3 = \\left(-\\dfrac{%s}{%s}\\right)^3$\\*
-Vì số mũ $3$ là số lẻ nên ta suy ra:\\*
-$%sx + \\dfrac{1}{%s} = -\\dfrac{%s}{%s}$\\*
-$%sx = -\\dfrac{%s}{%s} - \\dfrac{1}{%s}$\\*
-$%sx = %s$\\*
-$x = %s : %s = %s$.\\*
+        loigiai = ("""Ta có: $-\\dfrac{%s}{%s} = \\left(-\\dfrac{%s}{%s}\\right)^3$.\\\\
+Do đó, phương trình đã cho trở thành:\\\\
+$\\left(%sx + \\dfrac{1}{%s}\\right)^3 = \\left(-\\dfrac{%s}{%s}\\right)^3$\\\\
+Vì số mũ $3$ là số lẻ nên ta suy ra:\\\\
+$%sx + \\dfrac{1}{%s} = -\\dfrac{%s}{%s}$\\\\
+$%sx = -\\dfrac{%s}{%s} - \\dfrac{1}{%s}$\\\\
+$%sx = %s$\\\\
+$x = %s : %s = %s$.\\\\
 Vậy $x = %s$.""" % (
             p3, q3, p, q,
             a, c, p, q,

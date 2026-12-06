@@ -171,17 +171,17 @@ def bt_dang10_p3_b3_c3_hh7(self):
         noidungcauhoi = (
             'Cho tam giác $ABC$ có $\\widehat{B} = %s^\\circ$, $\\widehat{C} = %s^\\circ$. '
             'Trên cạnh $AB$ lấy điểm $M$, trên cạnh $AC$ lấy điểm $N$ sao cho $MN // BC$. '
-            'Tính hiệu số đo $\\widehat{AMN} - \\widehat{ANM}$ (đơn vị: độ).\\*'
+            'Tính hiệu số đo $\\widehat{AMN} - \\widehat{ANM}$ (đơn vị: độ).\\\\'
             '%s'
             % (gB, gC, hinh_ve)
         )
 
         loigiai = (
-            'Vì $MN // BC$ và đường thẳng $AB$ cắt hai đường thẳng $MN, BC$ lần lượt tại $M, B$ nên:\\*'
-            '$\\widehat{AMN} = \\widehat{B} = %s^\\circ$ (hai góc đồng vị).\\*'
-            'Tương tự, đường thẳng $AC$ cắt hai đường thẳng song song $MN, BC$ lần lượt tại $N, C$ nên:\\*'
-            '$\\widehat{ANM} = \\widehat{C} = %s^\\circ$ (hai góc đồng vị).\\*'
-            'Vậy hiệu số đo hai góc là:\\*'
+            'Vì $MN // BC$ và đường thẳng $AB$ cắt hai đường thẳng $MN, BC$ lần lượt tại $M, B$ nên:\\\\'
+            '$\\widehat{AMN} = \\widehat{B} = %s^\\circ$ (hai góc đồng vị).\\\\'
+            'Tương tự, đường thẳng $AC$ cắt hai đường thẳng song song $MN, BC$ lần lượt tại $N, C$ nên:\\\\'
+            '$\\widehat{ANM} = \\widehat{C} = %s^\\circ$ (hai góc đồng vị).\\\\'
+            'Vậy hiệu số đo hai góc là:\\\\'
             '$\\widehat{AMN} - \\widehat{ANM} = %s^\\circ - %s^\\circ = %s^\\circ$.'
             % (gB, gC, gB, gC, kq_str)
         )

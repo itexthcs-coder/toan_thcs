@@ -169,7 +169,7 @@ def bt_dang10_p2_b4_c3_hh7(self):
         )
         noidungcauhoi = (
             'Cho hai tia $Ax$ và $By$ nằm trên hai đường thẳng song song và hướng về cùng một phía. '
-            'Điểm $M$ nằm giữa hai đường thẳng đó sao cho $\\widehat{xAM} = %s^\\circ$ và $\\widehat{yBM} = %s^\\circ$ (như hình vẽ).\\*\n'
+            'Điểm $M$ nằm giữa hai đường thẳng đó sao cho $\\widehat{xAM} = %s^\\circ$ và $\\widehat{yBM} = %s^\\circ$ (như hình vẽ).\\\\\n'
             '%s' % (gA, gB, hinh_ve)
         )
 
@@ -196,7 +196,7 @@ def bt_dang10_p2_b4_c3_hh7(self):
         vd_da_1_s = 'Góc $\\widehat{AMB}$ được chia thành hai góc nhỏ lần lượt có số đo bằng $%s^\\circ$ và $%s^\\circ$' % (180 - gA, 180 - gB)
         list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
         loigiai_vd_1 = (
-            'Vì $Mz // Ax$ nên $\\widehat{AMz} = \\widehat{xAM} = %s^\\circ$ (hai góc so le trong).\\* '
+            'Vì $Mz // Ax$ nên $\\widehat{AMz} = \\widehat{xAM} = %s^\\circ$ (hai góc so le trong).\\\\ '
             'Vì $Mz // By$ nên $\\widehat{BMz} = \\widehat{yBM} = %s^\\circ$ (hai góc so le trong).' % (gA, gB)
         )
         list_vd_2 = [loigiai_vd_1]

@@ -109,10 +109,10 @@ def bt_dang3_p4_b1_c2_ds7(self):
         str_3 = '0,%s(%s)' % (d3, c3)
         str_4 = '0,(%s)' % c4
         
-        noidungcauhoi = ("""Tính giá trị của biểu thức sau bằng cách đưa các số thập phân về dạng phân số tối giản:\\\\*
+        noidungcauhoi = ("""Tính giá trị của biểu thức sau bằng cách đưa các số thập phân về dạng phân số tối giản:\\\\
 $$A = \\left[%s + %s - %s\\right] : %s$$""" % (str_1, str_2, str_3, str_4))
         
-        loigiai = ("""Đổi các số thập phân vô hạn tuần hoàn ra phân số tối giản:\\\\*
+        loigiai = ("""Đổi các số thập phân vô hạn tuần hoàn ra phân số tối giản:\\\\
 \\begin{center}
 \\begin{tabular}{|c|c|c|c|}
 \\hline
@@ -120,8 +120,8 @@ $%s = %s$ & $%s = %s$ & $%s = %s$ & $%s = %s$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}
-Thay vào biểu thức $A$, ta được:\\\\*
-$A = \\left(%s + %s - %s\\right) : %s$\\\\*
+Thay vào biểu thức $A$, ta được:\\\\
+$A = \\left(%s + %s - %s\\right) : %s$\\\\
 $A = %s : %s = %s \\cdot %s = %s$.""" % (
             str_1, latex(f1), str_2, latex(f2), str_3, latex(f3), str_4, latex(f4),
             latex(f1), latex(f2), latex(f3), latex(f4),

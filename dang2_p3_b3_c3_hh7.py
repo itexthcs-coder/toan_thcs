@@ -175,16 +175,16 @@ def bt_dang2_p3_b3_c3_hh7(self):
         noidungcauhoi = (
             'Cho hai đường thẳng $a // b$ như hình vẽ. Lấy điểm $A$ thuộc $a$, điểm $B$ thuộc $b$ và điểm $C$ nằm trong khoảng giữa $a$ và $b$ '
             'sao cho góc tạo bởi tia $AC$ với tia bên trái của đường thẳng $a$ bằng $%s^\\circ$ và góc tạo bởi tia $BC$ với tia bên trái của đường thẳng $b$ bằng $%s^\\circ$. '
-            'Tính số đo góc nhọn $\\widehat{ACB}$ (đơn vị: độ).\\*'
+            'Tính số đo góc nhọn $\\widehat{ACB}$ (đơn vị: độ).'
             '%s'
             % (g1, g2, hinh_ve)
         )
 
         loigiai = (
-            'Gọi $Ax$ là tia bên trái của đường thẳng $a$, $By$ là tia bên trái của đường thẳng $b$. Ta có $\\widehat{xAC} = %s^\\circ$ và $\\widehat{yBC} = %s^\\circ$.\\*'
-            'Kẻ tia $Cz$ nằm giữa hai tia $CA, CB$ sao cho $Cz // Ax$.\\*'
-            'Do góc kề bù với $\\widehat{xAC}$ là góc tạo bởi $AC$ với tia đối của tia $Ax$ có số đo bằng $180^\\circ - %s^\\circ = %s^\\circ$, nên theo tính chất hai đường thẳng song song (hai góc so le trong bằng nhau), ta có $\\widehat{zCA} = %s^\\circ$.\\*'
-            'Vì $a // b$ và $Cz // a$ nên $Cz // b$. Tương tự, góc kề bù với $\\widehat{yBC}$ bằng $180^\\circ - %s^\\circ = %s^\\circ$, suy ra $\\widehat{zCB} = %s^\\circ$ (hai góc so le trong).\\*'
+            'Gọi $Ax$ là tia bên trái của đường thẳng $a$, $By$ là tia bên trái của đường thẳng $b$. Ta có $\\widehat{xAC} = %s^\\circ$ và $\\widehat{yBC} = %s^\\circ$.\\\\'
+            'Kẻ tia $Cz$ nằm giữa hai tia $CA, CB$ sao cho $Cz // Ax$.\\\\'
+            'Do góc kề bù với $\\widehat{xAC}$ là góc tạo bởi $AC$ với tia đối của tia $Ax$ có số đo bằng $180^\\circ - %s^\\circ = %s^\\circ$, nên theo tính chất hai đường thẳng song song (hai góc so le trong bằng nhau), ta có $\\widehat{zCA} = %s^\\circ$.\\\\'
+            'Vì $a // b$ và $Cz // a$ nên $Cz // b$. Tương tự, góc kề bù với $\\widehat{yBC}$ bằng $180^\\circ - %s^\\circ = %s^\\circ$, suy ra $\\widehat{zCB} = %s^\\circ$ (hai góc so le trong).\\\\'
             'Vậy $\\widehat{ACB} = \\widehat{zCA} + \\widehat{zCB} = %s^\\circ + %s^\\circ = %s^\\circ$.'
             % (g1, g2, g1, bu1, bu1, g2, bu2, bu2, bu1, bu2, kq_str)
         )

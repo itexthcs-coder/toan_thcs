@@ -69,7 +69,7 @@ def bt_dang17_p4_b2_c1_ds7(self):
         h_final = h0 + d_up - d_down
         
         noidungcauhoi = (
-            "Một tàu ngầm khảo sát đại dương đang ở vị trí $A$ có độ cao $%s\\text{ m}$ so với mực nước biển. Để tránh một rặng san hô ngầm, tàu cho nổi thẳng đứng lên vị trí $B$ với vận tốc $%s\\text{ m/giây}$ trong $%d\\text{ giây}$. Sau đó, tàu tiếp tục lặn thẳng đứng xuống vị trí $C$ trong $\\dfrac{%d}{5}$ phút với vận tốc $%s\\text{ m/giây}$ (minh họa như hình vẽ). Xác định độ cao của tàu ngầm tại vị trí $C$ so với mực nước biển.\\*\n"
+            "Một tàu ngầm khảo sát đại dương đang ở vị trí $A$ có độ cao $%s\\text{ m}$ so với mực nước biển. Để tránh một rặng san hô ngầm, tàu cho nổi thẳng đứng lên vị trí $B$ với vận tốc $%s\\text{ m/giây}$ trong $%d\\text{ giây}$. Sau đó, tàu tiếp tục lặn thẳng đứng xuống vị trí $C$ trong $\\dfrac{%d}{5}$ phút với vận tốc $%s\\text{ m/giây}$ (minh họa như hình vẽ). Xác định độ cao của tàu ngầm tại vị trí $C$ so với mực nước biển.\\\\\n"
             "\\begin{center}\n"
             "\\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]\n"
             "\\coordinate (O) at (0,0);\n"
@@ -92,12 +92,12 @@ def bt_dang17_p4_b2_c1_ds7(self):
         )
         
         loigiai = (
-            "- Quãng đường tàu ngầm nổi lên từ $A$ đến $B$ trong $%d\\text{ giây}$ là:\\*\n"
-            "$%s \\cdot %d = %s\\text{ (m)}$.\\*\n"
-            "- Đổi thời gian tàu lặn từ $B$ xuống $C$: $\\dfrac{%d}{5}\\text{ phút} = \\dfrac{%d}{5} \\cdot 60 = %d\\text{ giây}$.\\*\n"
-            "- Quãng đường tàu ngầm lặn sâu xuống thêm là:\\*\n"
-            "$%s \\cdot %d = %s\\text{ (m)}$.\\*\n"
-            "- Độ cao của tàu ngầm tại vị trí $C$ so với mực nước biển là:\\*\n"
+            "- Quãng đường tàu ngầm nổi lên từ $A$ đến $B$ trong $%d\\text{ giây}$ là:\\\\\n"
+            "$%s \\cdot %d = %s\\text{ (m)}$.\\\\\n"
+            "- Đổi thời gian tàu lặn từ $B$ xuống $C$: $\\dfrac{%d}{5}\\text{ phút} = \\dfrac{%d}{5} \\cdot 60 = %d\\text{ giây}$.\\\\\n"
+            "- Quãng đường tàu ngầm lặn sâu xuống thêm là:\\\\\n"
+            "$%s \\cdot %d = %s\\text{ (m)}$.\\\\\n"
+            "- Độ cao của tàu ngầm tại vị trí $C$ so với mực nước biển là:\\\\\n"
             "$%s + %s - %s = %s\\text{ (m)}$."
             % (t_up, fmt_dec(v_up), t_up, fmt_dec(d_up),
                num_min, num_min, t_down,

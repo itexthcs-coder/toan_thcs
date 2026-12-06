@@ -164,7 +164,7 @@ def bt_dang8_p2_b3_c3_hh7(self):
     ) % gB
 
     noidungcauhoi = (
-        'Cho tứ giác $ABCD$ có $\\widehat{A} = 90^\\circ$, $\\widehat{D} = 90^\\circ$ và $\\widehat{B} = %s^\\circ$ (như hình vẽ). Xét tính đúng sai của các khẳng định sau:\\*\n%s'
+        'Cho tứ giác $ABCD$ có $\\widehat{A} = 90^\\circ$, $\\widehat{D} = 90^\\circ$ và $\\widehat{B} = %s^\\circ$ (như hình vẽ). Xét tính đúng sai của các khẳng định sau:\\\\\n%s'
         % (gB, tikz)
     )
 

@@ -180,13 +180,13 @@ def bt_dang1_p3_b4_c3_hh7(self):
         )
 
         loigiai = (
-            "Vì $a // b$ nên hai góc trong cùng phía $\\widehat{IAB}$ và $\\widehat{IBA}$ (trước khi kẻ phân giác là $\\widehat{CAB}$ và $\\widehat{DBA}$) bù nhau, tức là:\\\\*"
-            "$\\widehat{CAB} + \\widehat{DBA} = %s^\\circ$.\\\\*"
-            "Vì $AI$ là tia phân giác của góc $\\widehat{CAB}$ nên $\\widehat{IAB} = \\dfrac{1}{2}\\widehat{CAB}$.\\\\*"
-            "Vì $BI$ là tia phân giác của góc $\\widehat{DBA}$ nên $\\widehat{IBA} = \\dfrac{1}{2}\\widehat{DBA}$.\\\\*"
-            "Do đó $\\widehat{IAB} + \\widehat{IBA} = \\dfrac{1}{2}(\\widehat{CAB} + \\widehat{DBA}) = \\dfrac{1}{2} \\cdot %s^\\circ = %s^\\circ$.\\\\*"
-            "Xét tam giác $AIB$ có tổng ba góc bằng $180^\\circ$ nên:\\\\*"
-            "$\\widehat{AIB} = 180^\\circ - (\\widehat{IAB} + \\widehat{IBA}) = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\*"
+            "Vì $a // b$ nên hai góc trong cùng phía $\\widehat{IAB}$ và $\\widehat{IBA}$ (trước khi kẻ phân giác là $\\widehat{CAB}$ và $\\widehat{DBA}$) bù nhau, tức là:\\\\"
+            "$\\widehat{CAB} + \\widehat{DBA} = %s^\\circ$.\\\\"
+            "Vì $AI$ là tia phân giác của góc $\\widehat{CAB}$ nên $\\widehat{IAB} = \\dfrac{1}{2}\\widehat{CAB}$.\\\\"
+            "Vì $BI$ là tia phân giác của góc $\\widehat{DBA}$ nên $\\widehat{IBA} = \\dfrac{1}{2}\\widehat{DBA}$.\\\\"
+            "Do đó $\\widehat{IAB} + \\widehat{IBA} = \\dfrac{1}{2}(\\widehat{CAB} + \\widehat{DBA}) = \\dfrac{1}{2} \\cdot %s^\\circ = %s^\\circ$.\\\\"
+            "Xét tam giác $AIB$ có tổng ba góc bằng $180^\\circ$ nên:\\\\"
+            "$\\widehat{AIB} = 180^\\circ - (\\widehat{IAB} + \\widehat{IBA}) = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\"
             "Vậy số đo góc $\\widehat{AIB}$ bằng $%s^\\circ$."
             % (g_tong, g_tong, g_aib, g_aib, g_aib, kq_str)
         )

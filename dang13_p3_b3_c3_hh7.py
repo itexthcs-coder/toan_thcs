@@ -177,18 +177,18 @@ def bt_dang13_p3_b3_c3_hh7(self):
         noidungcauhoi = (
             'Cho hai đường thẳng $a // b$. Một đường thẳng $c$ cắt $a$ tại $A$ và cắt $b$ tại $B$ '
             'tạo thành hai góc trong cùng phía có tỉ số là $%s : %s$. '
-            'Tính số đo góc lớn hơn trong hai góc đó (đơn vị: độ).\\*'
+            'Tính số đo góc lớn hơn trong hai góc đó (đơn vị: độ).\\\\'
             '%s'
             % (m, n, hinh_ve)
         )
 
         loigiai = (
-            'Gọi số đo hai góc trong cùng phía tạo bởi đường thẳng $c$ với hai đường thẳng song song $a$ và $b$ lần lượt là $\\widehat{A_1}$ và $\\widehat{B_1}$ ($\\widehat{A_1} < \\widehat{B_1}$).\\*'
-            'Vì $a // b$ nên góc đồng vị của $\\widehat{A_1}$ bằng $\\widehat{A_1}$ và kề bù với $\\widehat{B_1}$, do đó $\\widehat{A_1} + \\widehat{B_1} = 180^\\circ$.\\*'
-            'Theo đề bài, tỉ số hai góc là $%s : %s$ nên ta có $\\dfrac{\\widehat{A_1}}{%s} = \\dfrac{\\widehat{B_1}}{%s}$.\\*'
-            'Áp dụng tính chất dãy tỉ số bằng nhau, ta được:\\*'
-            '$\\dfrac{\\widehat{A_1}}{%s} = \\dfrac{\\widehat{B_1}}{%s} = \\dfrac{\\widehat{A_1} + \\widehat{B_1}}{%s + %s} = \\dfrac{180^\\circ}{%s} = %s^\\circ$.\\*'
-            'Suy ra $\\widehat{B_1} = %s \\cdot %s^\\circ = %s^\\circ$.\\*'
+            'Gọi số đo hai góc trong cùng phía tạo bởi đường thẳng $c$ với hai đường thẳng song song $a$ và $b$ lần lượt là $\\widehat{A_1}$ và $\\widehat{B_1}$ ($\\widehat{A_1} < \\widehat{B_1}$).\\\\'
+            'Vì $a // b$ nên góc đồng vị của $\\widehat{A_1}$ bằng $\\widehat{A_1}$ và kề bù với $\\widehat{B_1}$, do đó $\\widehat{A_1} + \\widehat{B_1} = 180^\\circ$.\\\\'
+            'Theo đề bài, tỉ số hai góc là $%s : %s$ nên ta có $\\dfrac{\\widehat{A_1}}{%s} = \\dfrac{\\widehat{B_1}}{%s}$.\\\\'
+            'Áp dụng tính chất dãy tỉ số bằng nhau, ta được:\\\\'
+            '$\\dfrac{\\widehat{A_1}}{%s} = \\dfrac{\\widehat{B_1}}{%s} = \\dfrac{\\widehat{A_1} + \\widehat{B_1}}{%s + %s} = \\dfrac{180^\\circ}{%s} = %s^\\circ$.\\\\'
+            'Suy ra $\\widehat{B_1} = %s \\cdot %s^\\circ = %s^\\circ$.\\\\'
             'Vậy số đo góc lớn hơn trong hai góc đó bằng $%s^\\circ$.'
             % (m, n, m, n, m, n, m, n, tong_phan, mot_phan, n, mot_phan, kq_str, kq_str)
         )

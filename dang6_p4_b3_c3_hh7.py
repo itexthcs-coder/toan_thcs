@@ -52,23 +52,23 @@ def bt_dang6_p4_b3_c3_hh7(self):
         )
         
         noidungcauhoi = (
-            '''Cho $\\triangle MNP$ có $\\widehat{MNP} = %s^\\circ$ và $\\widehat{MPN} = %s^\\circ$. Qua đỉnh $M$ vẽ tia $Ma$ (nằm trên nửa mặt phẳng bờ $MN$ không chứa điểm $P$) sao cho $\\widehat{aMN} = %s^\\circ$. Cũng qua $M$ vẽ tia $Mb$ (nằm trên nửa mặt phẳng bờ $MP$ không chứa điểm $N$) sao cho $\\widehat{bMP} = %s^\\circ$. Sử dụng Tiên đề Euclid, hãy chứng minh rằng hai đường thẳng $Ma$ và $Mb$ trùng nhau (tức ba điểm $a, M, b$ thẳng hàng).\\*
+            '''Cho $\\triangle MNP$ có $\\widehat{MNP} = %s^\\circ$ và $\\widehat{MPN} = %s^\\circ$. Qua đỉnh $M$ vẽ tia $Ma$ (nằm trên nửa mặt phẳng bờ $MN$ không chứa điểm $P$) sao cho $\\widehat{aMN} = %s^\\circ$. Cũng qua $M$ vẽ tia $Mb$ (nằm trên nửa mặt phẳng bờ $MP$ không chứa điểm $N$) sao cho $\\widehat{bMP} = %s^\\circ$. Sử dụng Tiên đề Euclid, hãy chứng minh rằng hai đường thẳng $Ma$ và $Mb$ trùng nhau (tức ba điểm $a, M, b$ thẳng hàng).\\\\
 %s'''
             % (goc_n, goc_p, goc_n, goc_p, tikz_hinh)
         )
         
         loigiai = (
-            '''Ta có $\\widehat{aMN} = \\widehat{MNP} = %s^\\circ$.\\*
+            '''Ta có $\\widehat{aMN} = \\widehat{MNP} = %s^\\circ$.\\\\
 '
-            'Mà hai góc này nằm ở vị trí so le trong đối với hai đường thẳng $Ma, NP$ và cát tuyến $MN$, nên $Ma // NP$ (1).\\*
+            'Mà hai góc này nằm ở vị trí so le trong đối với hai đường thẳng $Ma, NP$ và cát tuyến $MN$, nên $Ma // NP$ (1).\\\\
 '
-            'Tương tự, ta có $\\widehat{bMP} = \\widehat{MPN} = %s^\\circ$.\\*
+            'Tương tự, ta có $\\widehat{bMP} = \\widehat{MPN} = %s^\\circ$.\\\\
 '
-            'Hai góc này cũng nằm ở vị trí so le trong đối với hai đường thẳng $Mb, NP$ và cát tuyến $MP$, nên $Mb // NP$ (2).\\*
+            'Hai góc này cũng nằm ở vị trí so le trong đối với hai đường thẳng $Mb, NP$ và cát tuyến $MP$, nên $Mb // NP$ (2).\\\\
 '
-            'Từ (1) và (2) suy ra qua điểm $M$ nằm ngoài đường thẳng $NP$ có hai đường thẳng $Ma$ và $Mb$ cùng song song với đường thẳng $NP$.\\*
+            'Từ (1) và (2) suy ra qua điểm $M$ nằm ngoài đường thẳng $NP$ có hai đường thẳng $Ma$ và $Mb$ cùng song song với đường thẳng $NP$.\\\\
 '
-            'Theo Tiên đề Euclid, qua một điểm ở ngoài một đường thẳng chỉ có một đường thẳng song song với đường thẳng đó.\\*
+            'Theo Tiên đề Euclid, qua một điểm ở ngoài một đường thẳng chỉ có một đường thẳng song song với đường thẳng đó.\\\\
 '
             'Do vậy, hai đường thẳng $Ma$ và $Mb$ phải trùng nhau, hay ba điểm $a, M, b$ thẳng hàng.'''
             % (goc_n, goc_p)

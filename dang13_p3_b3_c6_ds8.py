@@ -150,7 +150,7 @@ def bt_dang13_p3_b3_c6_ds8(self):
         loigiai = ('Điều kiện xác định: $x \\neq \\pm %s$.\\\\'
                    'Rút gọn phân thức thứ nhất và đổi dấu phân thức thứ hai, ta có:\\\\'
                    '$$\\begin{aligned}'
-                   'S &= \\dfrac{(x - %s)^2}{(x - %s)(x + %s)} - \\dfrac{x + %s}{x - %s} = \\dfrac{x - %s}{x + %s} - \\dfrac{x + %s}{x - %s} \\\\\\'
+                   'S &= \\dfrac{(x - %s)^2}{(x - %s)(x + %s)} - \\dfrac{x + %s}{x - %s} = \\dfrac{x - %s}{x + %s} - \\dfrac{x + %s}{x - %s} \\\\'
                    '&= \\dfrac{(x - %s)^2 - (x + %s)^2}{x^2 - %s} = \\dfrac{-%sx}{x^2 - %s}.'
                    '\\end{aligned}$$\\\\'
                    'Thay $x = %s$ vào biểu thức rút gọn, ta được $S = \\dfrac{-%s \\cdot %s}{%s - %s} = \\dfrac{%s}{%s} = %s$.'

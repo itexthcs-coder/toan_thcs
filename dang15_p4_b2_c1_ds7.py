@@ -63,17 +63,17 @@ def bt_dang15_p4_b2_c1_ds7(self):
         val2 = 16 - 6 * k
         
         noidungcauhoi = (
-            "Cho bốn số hữu tỉ: $%d$; $%s$; $-0,25$; $%s$. Hãy dùng mỗi số đúng một lần cùng với các dấu phép tính ($+, -, \\cdot, :$) và dấu ngoặc để lập thành:\\*\n"
-            "a) Một biểu thức có giá trị bằng $12$.\\*\n"
+            "Cho bốn số hữu tỉ: $%d$; $%s$; $-0,25$; $%s$. Hãy dùng mỗi số đúng một lần cùng với các dấu phép tính ($+, -, \\cdot, :$) và dấu ngoặc để lập thành:\\\\\n"
+            "a) Một biểu thức có giá trị bằng $12$.\\\\\n"
             "b) Một biểu thức có giá trị bằng $%d$."
             % (n1, fmt_frac(n2), fmt_dec(n4), val2)
         )
         
         loigiai = (
-            "Ta có thể thiết lập các biểu thức thỏa mãn yêu cầu đề bài như sau:\\*\n"
-            "a) Biểu thức có giá trị bằng $12$:\\*\n"
-            "$\\left[(%d) + %s\\right] : \\left(-0,25 \\cdot %s\\right) = (%s) : (%s) = 12$.\\*\n"
-            "b) Biểu thức có giá trị bằng $%d$:\\*\n"
+            "Ta có thể thiết lập các biểu thức thỏa mãn yêu cầu đề bài như sau:\\\\\n"
+            "a) Biểu thức có giá trị bằng $12$:\\\\\n"
+            "$\\left[(%d) + %s\\right] : \\left(-0,25 \\cdot %s\\right) = (%s) : (%s) = 12$.\\\\\n"
+            "b) Biểu thức có giá trị bằng $%d$:\\\\\n"
             "$\\left[(%d) : %s + %s\\right] : (-0,25) = (-4 + %s) : (-0,25) = (%s) : (-0,25) = %d$."
             % (n1, fmt_dec(n4), fmt_frac(n2), fmt_dec(Decimal(n1) + n4), fmt_dec(Decimal('-0.375') * Decimal(k)),
                val2,
