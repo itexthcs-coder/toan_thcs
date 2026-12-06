@@ -37,9 +37,9 @@ def bt_dang20_p4_b3_c3_hh7(self):
             '\\begin{tabular}{|c|l|l|}\n'
             '\\hline\n'
             '\\textbf{Chặng} & \\textbf{Đoạn đường} & \\textbf{Hướng di chuyển} \\\\ \\hline\n'
-            '1 & Từ $A$ đến $B$ & Đi thẳng về hướng Đông \\\\ \hline\n'
-            '2 & Từ $B$ đến $C$ & Rẽ tạo với hướng cũ một góc $\\widehat{ABC} = %s^\\circ$ \\\\ \hline\n'
-            '3 & Từ $C$ theo tia $CD$ & Quay về hướng Tây sao cho $CD // AB$ \\\\ \hline\n'
+            '1 & Từ $A$ đến $B$ & Đi thẳng về hướng Đông \\\\ \\hline\n'
+            '2 & Từ $B$ đến $C$ & Rẽ tạo với hướng cũ một góc $\\widehat{ABC} = %s^\\circ$ \\\\ \\hline\n'
+            '3 & Từ $C$ theo tia $CD$ & Quay về hướng Tây sao cho $CD // AB$ \\\\ \\hline\n'
             '\\end{tabular}\n'
             '\\end{center}'
         ) % goc_abc
@@ -64,24 +64,24 @@ def bt_dang20_p4_b3_c3_hh7(self):
         )
         
         noidungcauhoi = (
-            '''Một nhóm học sinh đi dã ngoại thực hiện lộ trình di chuyển được mô tả trong bảng sau:\\*
-%s\\*
+            '''Một nhóm học sinh đi dã ngoại thực hiện lộ trình di chuyển được mô tả trong bảng sau:
+%s
 '
-            'Hỏi tại đỉnh đồi $C$, nhóm học sinh phải điều chỉnh hướng đi $CD$ tạo với lối đi $BC$ một góc $\\widehat{BCD}$ bằng bao nhiêu độ? (Xem hình minh họa).\\*
+            'Hỏi tại đỉnh đồi $C$, nhóm học sinh phải điều chỉnh hướng đi $CD$ tạo với lối đi $BC$ một góc $\\widehat{BCD}$ bằng bao nhiêu độ? (Xem hình minh họa).
 %s'''
             % (bang_lo_trinh, tikz_hinh)
         )
         
         loigiai = (
-            '''Kéo dài tia đối của tia $CD$ về phía Đông được tia $CE$ (như hình vẽ).\\*
+            '''Kéo dài tia đối của tia $CD$ về phía Đông được tia $CE$ (như hình vẽ).\\\\
 '
-            'Vì $CD // AB$ nên đường thẳng $DE$ song song với đường thẳng $AB$.\\*
+            'Vì $CD // AB$ nên đường thẳng $DE$ song song với đường thẳng $AB$.\\\\
 '
-            'Suy ra $\\widehat{BCE} = \\widehat{ABC} = %s^\\circ$ (hai góc so le trong).\\*
+            'Suy ra $\\widehat{BCE} = \\widehat{ABC} = %s^\\circ$ (hai góc so le trong).\\\\
 '
-            'Mặt khác, $\\widehat{BCD}$ và $\\widehat{BCE}$ là hai góc kề bù, do đó:\\*
+            'Mặt khác, $\\widehat{BCD}$ và $\\widehat{BCE}$ là hai góc kề bù, do đó:\\\\
 '
-            '$\\widehat{BCD} = 180^\\circ - \\widehat{BCE} = 180^\\circ - %s^\\circ = %s^\\circ$.\\*
+            '$\\widehat{BCD} = 180^\\circ - \\widehat{BCE} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\
 '
             'Vậy tại đỉnh đồi $C$, nhóm học sinh phải điều chỉnh hướng đi lệch một góc $\\widehat{BCD} = %s^\\circ$.'''
             % (goc_abc, goc_abc, goc_bcd, goc_bcd)

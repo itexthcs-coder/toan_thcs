@@ -37,9 +37,9 @@ def bt_dang17_p4_b3_c3_hh7(self):
             '\\begin{tabular}{|l|c|}\n'
             '\\hline\n'
             '\\textbf{Thông số quy hoạch} & \\textbf{Ký hiệu / Giá trị} \\\\ \\hline\n'
-            'Hai tuyến đường chính song song & Đại lộ Hòa Bình ($a$) $//$ Đại lộ Thống Nhất ($b$) \\\\ \hline\n'
-            'Tuyến đường nhánh cắt ngang & Đường Hoa Sữa ($c$) \\\\ \hline\n'
-            'Góc nhọn tại nút giao phía Bắc ($A$) & $\\widehat{xAB} = %s^\\circ$ \\\\ \hline\n'
+            'Hai tuyến đường chính song song & Đại lộ Hòa Bình ($a$) $//$ Đại lộ Thống Nhất ($b$) \\\\ \\hline\n'
+            'Tuyến đường nhánh cắt ngang & Đường Hoa Sữa ($c$) \\\\ \\hline\n'
+            'Góc nhọn tại nút giao phía Bắc ($A$) & $\\widehat{xAB} = %s^\\circ$ \\\\ \\hline\n'
             '\\end{tabular}\n'
             '\\end{center}'
         ) % goc_nhon
@@ -68,22 +68,22 @@ def bt_dang17_p4_b3_c3_hh7(self):
         )
         
         noidungcauhoi = (
-            '''Trên bản đồ quy hoạch một khu đô thị, các thông số giao thông được cho trong bảng sau:\\*
-%s\\*
+            '''Trên bản đồ quy hoạch một khu đô thị, các thông số giao thông được cho trong bảng sau:
+%s
 '
-            'Tại nút giao $B$ giữa đường Hoa Sữa và đại lộ Thống Nhất, kỹ sư cần đặt biển báo góc rẽ tù $\\widehat{ABy}$ (như hình vẽ). Hãy tính số đo góc rẽ $\\widehat{ABy}$.\\*
+            'Tại nút giao $B$ giữa đường Hoa Sữa và đại lộ Thống Nhất, kỹ sư cần đặt biển báo góc rẽ tù $\\widehat{ABy}$ (như hình vẽ). Hãy tính số đo góc rẽ $\\widehat{ABy}$.
 %s'''
             % (bang_mo_ta, tikz_hinh)
         )
         
         loigiai = (
-            '''Vì đại lộ Hòa Bình ($a$) song song với đại lộ Thống Nhất ($b$) nên:\\*
+            '''Vì đại lộ Hòa Bình ($a$) song song với đại lộ Thống Nhất ($b$) nên:\\\\
 '
-            '$\\widehat{ABb} = \\widehat{xAB} = %s^\\circ$ (hai góc so le trong).\\*
+            '$\\widehat{ABb} = \\widehat{xAB} = %s^\\circ$ (hai góc so le trong).\\\\
 '
-            'Mặt khác, $\\widehat{ABb}$ và $\\widehat{ABy}$ là hai góc kề bù, do đó:\\*
+            'Mặt khác, $\\widehat{ABb}$ và $\\widehat{ABy}$ là hai góc kề bù, do đó:\\\\
 '
-            '$\\widehat{ABy} = 180^\\circ - \\widehat{ABb} = 180^\\circ - %s^\\circ = %s^\\circ$.\\*
+            '$\\widehat{ABy} = 180^\\circ - \\widehat{ABb} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\
 '
             'Vậy góc rẽ tù tại nút giao $B$ bằng $%s^\\circ$.'''
             % (goc_nhon, goc_nhon, goc_tu, goc_tu)
