@@ -203,7 +203,7 @@ def bt_dang20_p1_b4_c3_hh7(self):
         loigiai = ('''Vì $AD \\perp AB$ và $AD \\perp CD$ (giả thiết) nên hai đường thẳng phân biệt $AB$ và $CD$ cùng vuông góc với đường thẳng $AD$.\\
 Suy ra $AB // CD$.\\
 Đường thẳng $BC$ cắt hai đường thẳng song song $AB$ và $CD$ nên hai góc trong cùng phía $\\widehat{B}$ và $\\widehat{C}$ bù nhau, tức là:\\
-$\widehat{B} + \\widehat{C} = 180^\\circ$.\\
+$\\widehat{B} + \\widehat{C} = 180^\\circ$.\\
 Mà theo giả thiết, số đo góc $B$ gấp $%s$ lần số đo góc $C$ nên $\\widehat{B} = %s\\widehat{C}$.\\
 Thay $\\widehat{B} = %s\\widehat{C}$ vào đẳng thức trên, ta được:\\
 $%s\\widehat{C} + \\widehat{C} = 180^\\circ$, suy ra $%s\\widehat{C} = 180^\\circ$, do đó $\\widehat{C} = \\frac{180^\\circ}{%s} = %s^\\circ$.\\

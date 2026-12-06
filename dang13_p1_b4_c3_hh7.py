@@ -199,7 +199,7 @@ Nội dung thích hợp nhất để điền vào Bước 3 là''' % (hinh_tikz,
         
         loigiai = ('''Ở Bước 1 ta đã có $\\widehat{%s%s%s} = \\widehat{%s%s%s}$ và ở Bước 2 ta có $\\widehat{%s%s%s} + \\widehat{%s%s%s} = 180^\\circ$.\\
 Để suy ra được $\\widehat{%s%s%s} = \\widehat{%s%s%s} = 90^\\circ$ ở Bước 4, tại Bước 3 ta cần thay $\\widehat{%s%s%s} = \\widehat{%s%s%s}$ vào tổng trên để được:\\
-$\widehat{%s%s%s} + \\widehat{%s%s%s} = 180^\\circ$, hay $2\\widehat{%s%s%s} = 180^\\circ$.\\
+$\\widehat{%s%s%s} + \\widehat{%s%s%s} = 180^\\circ$, hay $2\\widehat{%s%s%s} = 180^\\circ$.\\
 Vậy nội dung thích hợp nhất điền vào Bước 3 là: "%s".''' % (x_t, o_t, y_t, y_t, o_t, z_t, x_t, o_t, y_t, y_t, o_t, z_t, x_t, o_t, y_t, y_t, o_t, z_t, y_t, o_t, z_t, x_t, o_t, y_t, x_t, o_t, y_t, x_t, o_t, y_t, x_t, o_t, y_t, da))
 
     # Xuất câu trắc nghiệm

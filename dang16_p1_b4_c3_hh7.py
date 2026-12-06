@@ -189,7 +189,7 @@ def bt_dang16_p1_b4_c3_hh7(self):
         
         loigiai = ('''Theo đề bài, góc tạo bởi đường thẳng $b$ và đường thẳng $c$ (chứa tia phân giác $Ax$) có số đo bằng $%s^\\circ$.\\
 Vì $Ax$ là tia phân giác của góc này nên theo tính chất tia phân giác, ta có:\\
-$\widehat{xAB} = \\frac{%s^\\circ}{2} = %s^\\circ$.\\
+$\\widehat{xAB} = \\frac{%s^\\circ}{2} = %s^\\circ$.\\
 Vậy số đo góc $\\widehat{xAB}$ bằng $%s^\\circ$.''' % (goc_cho, goc_cho, goc_kq, goc_kq))
 
     # Xuất câu trắc nghiệm
