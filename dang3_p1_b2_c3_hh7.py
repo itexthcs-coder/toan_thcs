@@ -161,18 +161,18 @@ def bt_dang3_p1_b2_c3_hh7(self):
         # Tại P: trên-trái (xPm), trên-phải (yPm), dưới-trái (xPQ), dưới-phải (yPQ)
         # Tại Q: trên-trái (uQP), trên-phải (vQP), dưới-trái (uQn), dưới-phải (vQn)
         cap_chon = random.choice([
-            ('\widehat{%s%s%s}' % (x_lbl, P_pt, Q_pt),
-             '\widehat{%s%s%s}' % (v_lbl, Q_pt, P_pt),
-             ['\widehat{%s%s%s}' % (u_lbl, Q_pt, P_pt),
-              '\widehat{%s%s%s}' % (v_lbl, Q_pt, n_lbl),
-              '\widehat{%s%s%s}' % (y_lbl, P_pt, m_lbl),
-              '\widehat{%s%s%s}' % (u_lbl, Q_pt, n_lbl)]),
-            ('\widehat{%s%s%s}' % (y_lbl, P_pt, Q_pt),
-             '\widehat{%s%s%s}' % (u_lbl, Q_pt, P_pt),
-             ['\widehat{%s%s%s}' % (v_lbl, Q_pt, P_pt),
-              '\widehat{%s%s%s}' % (u_lbl, Q_pt, n_lbl),
-              '\widehat{%s%s%s}' % (x_lbl, P_pt, m_lbl),
-              '\widehat{%s%s%s}' % (v_lbl, Q_pt, n_lbl)])
+            ('\\widehat{%s%s%s}' % (x_lbl, P_pt, Q_pt),
+             '\\widehat{%s%s%s}' % (v_lbl, Q_pt, P_pt),
+             ['\\widehat{%s%s%s}' % (u_lbl, Q_pt, P_pt),
+              '\\widehat{%s%s%s}' % (v_lbl, Q_pt, n_lbl),
+              '\\widehat{%s%s%s}' % (y_lbl, P_pt, m_lbl),
+              '\\widehat{%s%s%s}' % (u_lbl, Q_pt, n_lbl)]),
+            ('\\widehat{%s%s%s}' % (y_lbl, P_pt, Q_pt),
+             '\\widehat{%s%s%s}' % (u_lbl, Q_pt, P_pt),
+             ['\\widehat{%s%s%s}' % (v_lbl, Q_pt, P_pt),
+              '\\widehat{%s%s%s}' % (u_lbl, Q_pt, n_lbl),
+              '\\widehat{%s%s%s}' % (x_lbl, P_pt, m_lbl),
+              '\\widehat{%s%s%s}' % (v_lbl, Q_pt, n_lbl)])
         ])
         goc_hoi, goc_dung, ds_sai = cap_chon
         
@@ -211,9 +211,9 @@ def bt_dang3_p1_b2_c3_hh7(self):
         random.shuffle(list_1)
         
         loigiai = (
-            '''Quan sát hình vẽ, đường thẳng $%s%s$ cắt hai đường thẳng $%s%s$ và $%s%s$ lần lượt tại $%s$ và $%s$ tạo thành hai cặp góc so le trong là:\\
-- Cặp thứ nhất: $\\widehat{%s%s%s}$ và $\\widehat{%s%s%s}$.\\
-- Cặp thứ hai: $\\widehat{%s%s%s}$ và $\\widehat{%s%s%s}$.\\
+            '''Quan sát hình vẽ, đường thẳng $%s%s$ cắt hai đường thẳng $%s%s$ và $%s%s$ lần lượt tại $%s$ và $%s$ tạo thành hai cặp góc so le trong là:\\\\
+- Cặp thứ nhất: $\\widehat{%s%s%s}$ và $\\widehat{%s%s%s}$.\\\\
+- Cặp thứ hai: $\\widehat{%s%s%s}$ và $\\widehat{%s%s%s}$.\\\\
 Vậy góc ở vị trí so le trong với góc $%s$ là góc $%s$.'''
         ) % (
             m_lbl, n_lbl, x_lbl, y_lbl, u_lbl, v_lbl, P_pt, Q_pt,

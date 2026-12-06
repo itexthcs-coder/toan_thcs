@@ -171,14 +171,14 @@ def bt_dang8_p1_b2_c3_hh7(self):
         ) % (A_pt, B_pt, C_pt, M_pt, N_pt)
         
         case_hoi = random.choice([
-            ('so le trong', '\widehat{%s%s%s}' % (M_pt, N_pt, B_pt), '\widehat{%s%s%s}' % (N_pt, B_pt, C_pt),
-             ['\widehat{%s%s%s}' % (A_pt, M_pt, N_pt), '\widehat{%s%s%s}' % (A_pt, N_pt, M_pt), '\widehat{%s%s%s}' % (B_pt, M_pt, N_pt), '\widehat{%s%s%s}' % (M_pt, C_pt, B_pt)],
+            ('so le trong', '\\widehat{%s%s%s}' % (M_pt, N_pt, B_pt), '\\widehat{%s%s%s}' % (N_pt, B_pt, C_pt),
+             ['\\widehat{%s%s%s}' % (A_pt, M_pt, N_pt), '\\widehat{%s%s%s}' % (A_pt, N_pt, M_pt), '\\widehat{%s%s%s}' % (B_pt, M_pt, N_pt), '\\widehat{%s%s%s}' % (M_pt, C_pt, B_pt)],
              'Xét hai đường thẳng $%s%s$ và $%s%s$ bị cắt bởi đường thẳng $%s%s$, hai góc $\\widehat{%s%s%s}$ và $\\widehat{%s%s%s}$ nằm ở miền trong và về hai phía khác nhau của đường thẳng $%s%s$ nên chúng ở vị trí so le trong.' % (M_pt, N_pt, B_pt, C_pt, B_pt, N_pt, M_pt, N_pt, B_pt, N_pt, B_pt, C_pt, B_pt, N_pt)),
-            ('đồng vị', '\widehat{%s%s%s}' % (A_pt, C_pt, B_pt), '\widehat{%s%s%s}' % (A_pt, N_pt, M_pt),
-             ['\widehat{%s%s%s}' % (C_pt, N_pt, M_pt), '\widehat{%s%s%s}' % (A_pt, M_pt, N_pt), '\widehat{%s%s%s}' % (B_pt, M_pt, N_pt), '\widehat{%s%s%s}' % (M_pt, N_pt, B_pt)],
+            ('đồng vị', '\\widehat{%s%s%s}' % (A_pt, C_pt, B_pt), '\\widehat{%s%s%s}' % (A_pt, N_pt, M_pt),
+             ['\\widehat{%s%s%s}' % (C_pt, N_pt, M_pt), '\\widehat{%s%s%s}' % (A_pt, M_pt, N_pt), '\\widehat{%s%s%s}' % (B_pt, M_pt, N_pt), '\\widehat{%s%s%s}' % (M_pt, N_pt, B_pt)],
              'Xét hai đường thẳng $%s%s$ và $%s%s$ bị cắt bởi đường thẳng $%s%s$, hai góc $\\widehat{%s%s%s}$ và $\\widehat{%s%s%s}$ nằm cùng một phía đối với đường thẳng $%s%s$ và ở vị trí tương ứng đối với hai đường thẳng $%s%s, %s%s$ nên chúng ở vị trí đồng vị.' % (M_pt, N_pt, B_pt, C_pt, A_pt, C_pt, A_pt, C_pt, B_pt, A_pt, N_pt, M_pt, A_pt, C_pt, M_pt, N_pt, B_pt, C_pt)),
-            ('trong cùng phía', '\widehat{%s%s%s}' % (B_pt, M_pt, N_pt), '\widehat{%s%s%s}' % (M_pt, B_pt, C_pt),
-             ['\widehat{%s%s%s}' % (A_pt, M_pt, N_pt), '\widehat{%s%s%s}' % (A_pt, N_pt, M_pt), '\widehat{%s%s%s}' % (C_pt, N_pt, M_pt), '\widehat{%s%s%s}' % (A_pt, C_pt, B_pt)],
+            ('trong cùng phía', '\\widehat{%s%s%s}' % (B_pt, M_pt, N_pt), '\\widehat{%s%s%s}' % (M_pt, B_pt, C_pt),
+             ['\\widehat{%s%s%s}' % (A_pt, M_pt, N_pt), '\\widehat{%s%s%s}' % (A_pt, N_pt, M_pt), '\\widehat{%s%s%s}' % (C_pt, N_pt, M_pt), '\\widehat{%s%s%s}' % (A_pt, C_pt, B_pt)],
              'Xét hai đường thẳng $%s%s$ và $%s%s$ bị cắt bởi đường thẳng $%s%s$, hai góc $\\widehat{%s%s%s}$ và $\\widehat{%s%s%s}$ nằm ở miền trong và cùng một phía đối với đường thẳng $%s%s$ nên chúng ở vị trí trong cùng phía.' % (M_pt, N_pt, B_pt, C_pt, A_pt, B_pt, B_pt, M_pt, N_pt, M_pt, B_pt, C_pt, A_pt, B_pt))
         ])
         vi_tri_hoi, goc_hoi, goc_dung, ds_sai, giai_thich_ct = case_hoi
@@ -191,7 +191,7 @@ def bt_dang8_p1_b2_c3_hh7(self):
         das3 = random.choice(s)
         
         noidungcauhoi = (
-            '''Quan sát hình vẽ dưới đây (biết đoạn thẳng $%s%s$ nối hai điểm $%s, %s$ lần lượt trên hai cạnh $%s%s, %s%s$ của tam giác $%s%s%s$ và có thêm đoạn thẳng $%s%s$). Góc nào sau đây ở vị trí %s với góc $%s$?\\
+            '''Quan sát hình vẽ dưới đây (biết đoạn thẳng $%s%s$ nối hai điểm $%s, %s$ lần lượt trên hai cạnh $%s%s, %s%s$ của tam giác $%s%s%s$ và có thêm đoạn thẳng $%s%s$). Góc nào sau đây ở vị trí %s với góc $%s$?
 %s'''
         ) % (M_pt, N_pt, M_pt, N_pt, A_pt, B_pt, A_pt, C_pt, A_pt, B_pt, C_pt, B_pt, N_pt, vi_tri_hoi, goc_hoi, hinh_ve.replace('\draw[line width=1pt] (M)--(N);', '\draw[line width=1pt] (M)--(N) (B)--(N);'))
         
@@ -204,7 +204,7 @@ def bt_dang8_p1_b2_c3_hh7(self):
         random.shuffle(list_1)
         
         loigiai = (
-            '''%s\\
+            '''%s\\\\
 Vậy góc ở vị trí %s với góc $%s$ là góc $%s$.'''
         ) % (giai_thich_ct, vi_tri_hoi, goc_hoi, goc_dung)
 

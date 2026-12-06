@@ -186,10 +186,10 @@ def bt_dang4_p1_b2_c3_hh7(self):
         ) % (d2, d3, d1, A_pt, B_pt)
         
         cap_chon = random.choice([
-            ('\widehat{%s_1}' % A_pt, '\widehat{%s_2}' % B_pt,
-             ['\widehat{%s_1}' % B_pt, '\widehat{%s_3}' % B_pt, '\widehat{%s_4}' % B_pt, '\widehat{%s_3}' % A_pt]),
-            ('\widehat{%s_4}' % A_pt, '\widehat{%s_3}' % B_pt,
-             ['\widehat{%s_4}' % B_pt, '\widehat{%s_2}' % B_pt, '\widehat{%s_1}' % B_pt, '\widehat{%s_2}' % A_pt])
+            ('\\widehat{%s_1}' % A_pt, '\\widehat{%s_2}' % B_pt,
+             ['\\widehat{%s_1}' % B_pt, '\\widehat{%s_3}' % B_pt, '\\widehat{%s_4}' % B_pt, '\\widehat{%s_3}' % A_pt]),
+            ('\\widehat{%s_4}' % A_pt, '\\widehat{%s_3}' % B_pt,
+             ['\\widehat{%s_4}' % B_pt, '\\widehat{%s_2}' % B_pt, '\\widehat{%s_1}' % B_pt, '\\widehat{%s_2}' % A_pt])
         ])
         goc_hoi, goc_dung, ds_sai = cap_chon
         
@@ -214,10 +214,10 @@ def bt_dang4_p1_b2_c3_hh7(self):
         random.shuffle(list_1)
         
         loigiai = (
-            '''Quan sát hình vẽ, ta phân loại các cặp góc tạo bởi đường thẳng $%s$ cắt hai đường thẳng $%s$ và $%s$ như sau:\\
-- Hai cặp góc so le trong là: $\\widehat{%s_1}$ và $\\widehat{%s_3}$; $\\widehat{%s_4}$ và $\\widehat{%s_2}$.\\
-- Bốn cặp góc đồng vị là: $\\widehat{%s_1}$ và $\\widehat{%s_1}$; $\\widehat{%s_2}$ và $\\widehat{%s_2}$; $\\widehat{%s_3}$ và $\\widehat{%s_3}$; $\\widehat{%s_4}$ và $\\widehat{%s_4}$.\\
-- Hai cặp góc trong cùng phía là: $\\widehat{%s_1}$ và $\\widehat{%s_2}$; $\\widehat{%s_4}$ và $\\widehat{%s_3}$.\\
+            '''Quan sát hình vẽ, ta phân loại các cặp góc tạo bởi đường thẳng $%s$ cắt hai đường thẳng $%s$ và $%s$ như sau:\\\\
+- Hai cặp góc so le trong là: $\\widehat{%s_1}$ và $\\widehat{%s_3}$; $\\widehat{%s_4}$ và $\\widehat{%s_2}$.\\\\
+- Bốn cặp góc đồng vị là: $\\widehat{%s_1}$ và $\\widehat{%s_1}$; $\\widehat{%s_2}$ và $\\widehat{%s_2}$; $\\widehat{%s_3}$ và $\\widehat{%s_3}$; $\\widehat{%s_4}$ và $\\widehat{%s_4}$.\\\\
+- Hai cặp góc trong cùng phía là: $\\widehat{%s_1}$ và $\\widehat{%s_2}$; $\\widehat{%s_4}$ và $\\widehat{%s_3}$.\\\\
 Vậy góc ở vị trí trong cùng phía với góc $%s$ là góc $%s$.'''
         ) % (
             d1, d2, d3,
