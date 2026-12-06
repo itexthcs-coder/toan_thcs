@@ -55,28 +55,20 @@ def bt_dang13_p4_b3_c3_hh7(self):
         
         noidungcauhoi = (
             '''Cho $\\triangle ABC$ có $\\widehat{B} = %s^\\circ$ và $\\widehat{C} = %s^\\circ$. Từ điểm $D$ trên cạnh $AB$, kẻ $DE // BC$ ($E \\in AC$). Từ điểm $E$, kẻ $EF // AB$ ($F \\in BC$).\\\\
-'
-            'a) Tính số đo các góc $\\widehat{ADE}$, $\\widehat{AED}$ và $\\widehat{EFC}$.\\\\
-'
-            'b) Chứng minh rằng $\\widehat{ADE} = \\widehat{EFC}$.
+            a) Tính số đo các góc $\\widehat{ADE}$, $\\widehat{AED}$ và $\\widehat{EFC}$.\\\\
+            b) Chứng minh rằng $\\widehat{ADE} = \\widehat{EFC}$.
 %s'''
             % (goc_b, goc_c, tikz_hinh)
         )
         
         loigiai = (
             '''\\begin{enumEX}[a)]{1}
-'
-            '\\item Vì $DE // BC$ nên $\\widehat{ADE} = \\widehat{ABC} = %s^\\circ$ (hai góc đồng vị).\\\\
-'
-            'Tương tự, vì $DE // BC$ nên $\\widehat{AED} = \\widehat{ACB} = %s^\\circ$ (hai góc đồng vị).\\\\
-'
-            'Vì $EF // AB$ nên $\\widehat{EFC} = \\widehat{ABC} = %s^\\circ$ (hai góc đồng vị).
-'
-            '\\item Từ kết quả câu a, ta có $\\widehat{ADE} = %s^\\circ$ và $\\widehat{EFC} = %s^\\circ$.\\\\
-'
-            'Vậy $\\widehat{ADE} = \\widehat{EFC}$ (cùng bằng $\\widehat{ABC}$).
-'
-            '\\end{enumEX}'''
+            \\item Vì $DE // BC$ nên $\\widehat{ADE} = \\widehat{ABC} = %s^\\circ$ (hai góc đồng vị).\\\\
+            Tương tự, vì $DE // BC$ nên $\\widehat{AED} = \\widehat{ACB} = %s^\\circ$ (hai góc đồng vị).\\\\
+            Vì $EF // AB$ nên $\\widehat{EFC} = \\widehat{ABC} = %s^\\circ$ (hai góc đồng vị).
+            \\item Từ kết quả câu a, ta có $\\widehat{ADE} = %s^\\circ$ và $\\widehat{EFC} = %s^\\circ$.\\\\
+            Vậy $\\widehat{ADE} = \\widehat{EFC}$ (cùng bằng $\\widehat{ABC}$).
+            \\end{enumEX}'''
             % (goc_b, goc_c, goc_b, goc_b, goc_b)
         )
 

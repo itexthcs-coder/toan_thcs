@@ -25,7 +25,6 @@ from PyQt5.QtWidgets import QDialog, QVBoxLayout, QLabel, QLineEdit, QPushButton
 from decimal import Decimal, ROUND_HALF_UP
 
 def bt_dang16_p4_b3_c3_hh7(self):
-    # Dạng 16: Ứng dụng thực tế - Thiết kế cầu thang và lan can
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
@@ -56,35 +55,27 @@ def bt_dang16_p4_b3_c3_hh7(self):
         
         noidungcauhoi = (
             '''Một người thợ cơ khí lắp đặt một cầu thang thẳng nối từ mặt sàn tầng 1 lên mặt sàn tầng 2 (hai mặt sàn song song với nhau). Góc nghiêng của thanh tay vịn lan can $EF$ so với phương ngang của mặt sàn tầng 1 là $\\widehat{FEH} = %s^\\circ$. Để đảm bảo an toàn, các thanh song chắn thẳng đứng $HK$ được hàn vuông góc với mặt sàn tầng 1 (như hình vẽ).\\\\
-'
-            'a) Thanh song chắn $HK$ có vuông góc với mặt sàn tầng 2 không? Vì sao?\\\\
-'
-            'b) Tính số đo góc nhọn $\\widehat{EKH}$ tạo bởi thanh song chắn thẳng đứng $HK$ và thanh tay vịn lan can $EF$.
-%s'''
+            a) Thanh song chắn $HK$ có vuông góc với mặt sàn tầng 2 không? Vì sao?\\\\
+            b) Tính số đo góc nhọn $\\widehat{EKH}$ tạo bởi thanh song chắn thẳng đứng $HK$ và thanh tay vịn lan can $EF$.
+    %s'''
             % (goc_nghieng, tikz_hinh)
         )
         
         loigiai = (
             '''\\begin{enumEX}[a)]{1}
-'
-            '\\item Vì hai mặt sàn tầng 1 và tầng 2 song song với nhau, mà thanh song chắn $HK$ vuông góc với mặt sàn tầng 1 nên đường thẳng chứa thanh $HK$ cũng vuông góc với mặt sàn tầng 2 (tính chất một đường thẳng vuông góc với một trong hai đường thẳng song song thì cũng vuông góc với đường thẳng kia).
-'
-            '\\item Xét $\\triangle EHK$ có $HK$ vuông góc với mặt sàn tầng 1 nên $\\widehat{EHK} = 90^\\circ$.\\\\
-'
-            'Tổng ba góc trong $\\triangle EHK$ bằng $180^\\circ$, do đó:\\\\
-'
-            '$\\widehat{EKH} = 180^\\circ - (\\widehat{EHK} + \\widehat{KEH}) = 180^\\circ - (90^\\circ + %s^\\circ) = %s^\\circ$.\\\\
-'
-            'Vậy góc nhọn tạo bởi thanh song chắn thẳng đứng và thanh tay vịn lan can bằng $%s^\\circ$.
-'
-            '\\end{enumEX}'''
+            \\item Vì hai mặt sàn tầng 1 và tầng 2 song song với nhau, mà thanh song chắn $HK$ vuông góc với mặt sàn tầng 1 nên đường thẳng chứa thanh $HK$ cũng vuông góc với mặt sàn tầng 2 (tính chất một đường thẳng vuông góc với một trong hai đường thẳng song song thì cũng vuông góc với đường thẳng kia).
+            \\item Xét $\\triangle EHK$ có $HK$ vuông góc với mặt sàn tầng 1 nên $\\widehat{EHK} = 90^\\circ$.\\\\
+            Tổng ba góc trong $\\triangle EHK$ bằng $180^\\circ$, do đó:\\\\
+            $\\widehat{EKH} = 180^\\circ - (\\widehat{EHK} + \\widehat{KEH}) = 180^\\circ - (90^\\circ + %s^\\circ) = %s^\\circ$.\\\\
+            Vậy góc nhọn tạo bởi thanh song chắn thẳng đứng và thanh tay vịn lan can bằng $%s^\\circ$.
+            \\end{enumEX}'''
             % (goc_nghieng, goc_nhon, goc_nhon)
         )
 
     # Xuất câu hỏi tự luận
     content = ('\\begin{minipage}{\\textwidth} \n' +
-               '\\begin{ex}\n' +
-               str(noidungcauhoi) + '\n\\loigiai{\n' +
-               str(loigiai) + '\n}\n' +
-               '\\end{ex}\n\\end{minipage} \n\n')
+            '\\begin{ex}\n' +
+            str(noidungcauhoi) + '\n\\loigiai{\n' +
+            str(loigiai) + '\n}\n' +
+            '\\end{ex}\n\\end{minipage} \n\n')
     return content
