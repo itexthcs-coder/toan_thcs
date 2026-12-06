@@ -177,12 +177,12 @@ def bt_dang14_p1_b1_c3_hh7(self):
 \\end{tikzpicture}
 \\end{center}''' % (g1, g1, g1, g1/2, g1, dinh, t1, t2, t3, t4))
         
-        du = ['$\widehat{%s%s%s} = %s^{\\circ}$' % (t2, dinh, t4, g2)]
+        du = ['$\\widehat{%s%s%s} = %s^{\\circ}$' % (t2, dinh, t4, g2)]
         da = random.choice(du)
         s = [
-            '$\widehat{%s%s%s} = %s^{\\circ}$' % (t2, dinh, t4, g1),
-            '$\widehat{%s%s%s} = %s^{\\circ}$' % (t1, dinh, t4, g2),
-            '$\widehat{%s%s%s} = %s^{\\circ}$' % (t2, dinh, t3, g2)
+            '$\\widehat{%s%s%s} = %s^{\\circ}$' % (t2, dinh, t4, g1),
+            '$\\widehat{%s%s%s} = %s^{\\circ}$' % (t1, dinh, t4, g2),
+            '$\\widehat{%s%s%s} = %s^{\\circ}$' % (t2, dinh, t3, g2)
         ]
         das1 = random.choice(s)
         s.remove(das1)
@@ -190,7 +190,7 @@ def bt_dang14_p1_b1_c3_hh7(self):
         s.remove(das2)
         das3 = random.choice(s)
         
-        noidungcauhoi = ('''Hai đường thẳng $%s$ và $%s$ cắt nhau tại $%s$ sao cho $\\widehat{%s%s%s} = %s^{\\circ}$ (như hình vẽ). Khẳng định nào sau đây \\textbf{sai}?\\
+        noidungcauhoi = ('''Hai đường thẳng $%s$ và $%s$ cắt nhau tại $%s$ sao cho $\\widehat{%s%s%s} = %s^{\\circ}$ (như hình vẽ). Khẳng định nào sau đây \\textbf{sai}?
 %s''' % (d1, d2, dinh, t1, dinh, t3, g1, tikz_hinh))
         
         da_d = ('\\True ' + str(da))
@@ -202,8 +202,8 @@ def bt_dang14_p1_b1_c3_hh7(self):
         random.shuffle(list_1)
         
         loigiai = ('''Ta có:\\
-- $\\widehat{%s%s%s} = \\widehat{%s%s%s} = %s^{\\circ}$ (hai góc đối đỉnh).\\
-- $\\widehat{%s%s%s} + \\widehat{%s%s%s} = 180^{\\circ}$ (hai góc kề bù) $\\Rightarrow \\widehat{%s%s%s} = 180^{\\circ} - %s^{\\circ} = %s^{\\circ}$.\\
+- $\\widehat{%s%s%s} = \\widehat{%s%s%s} = %s^{\\circ}$ (hai góc đối đỉnh).\\\\
+- $\\widehat{%s%s%s} + \\widehat{%s%s%s} = 180^{\\circ}$ (hai góc kề bù) $\\Rightarrow \\widehat{%s%s%s} = 180^{\\circ} - %s^{\\circ} = %s^{\\circ}$.\\\\
 - $\\widehat{%s%s%s} = \\widehat{%s%s%s} = %s^{\\circ}$ (hai góc đối đỉnh).\\
 Vậy khẳng định sai là $\\widehat{%s%s%s} = %s^{\\circ}$.'''
                    % (t2, dinh, t4, t1, dinh, t3, g1,

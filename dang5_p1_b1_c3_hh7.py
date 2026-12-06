@@ -161,13 +161,13 @@ def bt_dang5_p1_b1_c3_hh7(self):
         ])
         g1, g2 = ten
         
-        du = ['$%s^{\circ}$' % g_so]
+        du = ['$%s^{\\circ}$' % g_so]
         da = random.choice(du)
         s = [
-            '$%s^{\circ}$' % (180 - g_so),
-            '$%s^{\circ}$' % abs(90 - g_so),
-            '$%s^{\circ}$' % (g_so + 10),
-            '$%s^{\circ}$' % (g_so - 10)
+            '$%s^{\\circ}$' % (180 - g_so),
+            '$%s^{\\circ}$' % abs(90 - g_so),
+            '$%s^{\\circ}$' % (g_so + 10),
+            '$%s^{\\circ}$' % (g_so - 10)
         ]
         das1 = random.choice(s)
         s.remove(das1)
@@ -186,7 +186,7 @@ def bt_dang5_p1_b1_c3_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Theo tính chất của hai góc đối đỉnh: Hai góc đối đỉnh thì bằng nhau.\\
+        loigiai = ('''Theo tính chất của hai góc đối đỉnh: Hai góc đối đỉnh thì bằng nhau.\\\\
 Vì $\\widehat{%s}$ và $\\widehat{%s}$ là hai góc đối đỉnh nên $\\widehat{%s} = \\widehat{%s} = %s^{\\circ}$.'''
                    % (g1, g2, g2, g1, g_so))
 

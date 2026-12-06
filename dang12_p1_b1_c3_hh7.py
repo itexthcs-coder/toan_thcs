@@ -176,13 +176,13 @@ def bt_dang12_p1_b1_c3_hh7(self):
 \\end{tikzpicture}
 \\end{center}''' % (goc_lon, nua_goc, nua_goc, nua_goc, nua_goc, goc_lon, dinh, l1, l2, l3))
         
-        du = ['$%s^{\circ}$' % nua_goc]
+        du = ['$%s^{\\circ}$' % nua_goc]
         da = random.choice(du)
         s = [
-            '$%s^{\circ}$' % (goc_lon * 2),
-            '$%s^{\circ}$' % (180 - goc_lon),
-            '$%s^{\circ}$' % (nua_goc + 10),
-            '$%s^{\circ}$' % (nua_goc - 5)
+            '$%s^{\\circ}$' % (goc_lon * 2),
+            '$%s^{\\circ}$' % (180 - goc_lon),
+            '$%s^{\\circ}$' % (nua_goc + 10),
+            '$%s^{\\circ}$' % (nua_goc - 5)
         ]
         das1 = random.choice(s)
         s.remove(das1)
@@ -190,7 +190,7 @@ def bt_dang12_p1_b1_c3_hh7(self):
         s.remove(das2)
         das3 = random.choice(s)
         
-        noidungcauhoi = ('''Cho $\\widehat{%s%s%s} = %s^{\\circ}$. Vẽ tia $%s%s$ là tia phân giác của $\\widehat{%s%s%s}$ (như hình vẽ). Số đo của $\\widehat{%s%s%s}$ là\\
+        noidungcauhoi = ('''Cho $\\widehat{%s%s%s} = %s^{\\circ}$. Vẽ tia $%s%s$ là tia phân giác của $\\widehat{%s%s%s}$ (như hình vẽ). Số đo của $\\widehat{%s%s%s}$ là
 %s''' % (l1, dinh, l2, goc_lon, dinh, l3, l1, dinh, l2, l1, dinh, l3, tikz_hinh))
         
         da_d = ('\\True ' + str(da))
@@ -201,7 +201,7 @@ def bt_dang12_p1_b1_c3_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Vì tia $%s%s$ là tia phân giác của $\\widehat{%s%s%s}$ nên theo tính chất tia phân giác, ta có:\\
+        loigiai = ('''Vì tia $%s%s$ là tia phân giác của $\\widehat{%s%s%s}$ nên theo tính chất tia phân giác, ta có:\\\\
 $$\\widehat{%s%s%s} = \\widehat{%s%s%s} = \\frac{1}{2}\\widehat{%s%s%s} = \\frac{1}{2} \\cdot %s^{\\circ} = %s^{\\circ}.$$'''
                    % (dinh, l3, l1, dinh, l2, l1, dinh, l3, l3, dinh, l2, l1, dinh, l2, goc_lon, nua_goc))
 

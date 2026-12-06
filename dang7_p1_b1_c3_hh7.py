@@ -175,11 +175,11 @@ def bt_dang7_p1_b1_c3_hh7(self):
 \\end{tikzpicture}
 \\end{center}''' % (dinh, t1, t2, t3, t4))
         
-        du = ['$%s \perp %s$' % (d1, d2)]
+        du = ['$%s \\perp %s$' % (d1, d2)]
         da = random.choice(du)
         s = [
             '$%s // %s$' % (d1, d2),
-            '$%s \equiv %s$' % (d1, d2),
+            '$%s \\equiv %s$' % (d1, d2),
             '$%s = %s$' % (d1, d2),
             '$%s > %s$' % (d1, d2)
         ]
@@ -189,7 +189,7 @@ def bt_dang7_p1_b1_c3_hh7(self):
         s.remove(das2)
         das3 = random.choice(s)
         
-        noidungcauhoi = ('''Hai đường thẳng $%s$ và $%s$ cắt nhau tại $%s$ và trong các góc tạo thành có $\\widehat{%s} = 90^{\\circ}$ (như hình vẽ). Kí hiệu nào sau đây diễn đạt đúng mối quan hệ giữa hai đường thẳng này?\\
+        noidungcauhoi = ('''Hai đường thẳng $%s$ và $%s$ cắt nhau tại $%s$ và trong các góc tạo thành có $\\widehat{%s} = 90^{\\circ}$ (như hình vẽ). Kí hiệu nào sau đây diễn đạt đúng mối quan hệ giữa hai đường thẳng này?
 %s''' % (d1, d2, dinh, g_vuong, tikz_hinh))
         
         da_d = ('\\True ' + str(da))
@@ -200,7 +200,7 @@ def bt_dang7_p1_b1_c3_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Hai đường thẳng $%s$ và $%s$ cắt nhau và trong các góc tạo thành có một góc vuông ($\\widehat{%s} = 90^{\\circ}$) được gọi là hai đường thẳng vuông góc.\\
+        loigiai = ('''Hai đường thẳng $%s$ và $%s$ cắt nhau và trong các góc tạo thành có một góc vuông ($\\widehat{%s} = 90^{\\circ}$) được gọi là hai đường thẳng vuông góc.\\\\
 Kí hiệu hai đường thẳng vuông góc là $%s \\perp %s$.'''
                    % (d1, d2, g_vuong, d1, d2))
 

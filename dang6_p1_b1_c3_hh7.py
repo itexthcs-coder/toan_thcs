@@ -158,13 +158,13 @@ def bt_dang6_p1_b1_c3_hh7(self):
         ])
         duong, tia, goc = bo
         
-        du = ['Đường phân giác của $\widehat{%s}$' % goc]
+        du = ['Đường phân giác của $\\widehat{%s}$' % goc]
         da = random.choice(du)
         s = [
-            'Đường trung trực của $\widehat{%s}$' % goc,
-            'Đường vuông góc của $\widehat{%s}$' % goc,
-            'Tia đối của $\widehat{%s}$' % goc,
-            'Cạnh chung của $\widehat{%s}$' % goc
+            'Đường trung trực của $\\widehat{%s}$' % goc,
+            'Đường vuông góc của $\\widehat{%s}$' % goc,
+            'Tia đối của $\\widehat{%s}$' % goc,
+            'Cạnh chung của $\\widehat{%s}$' % goc
         ]
         das1 = random.choice(s)
         s.remove(das1)
@@ -183,7 +183,7 @@ def bt_dang6_p1_b1_c3_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Theo kiến thức bài học: Đường thẳng chứa tia phân giác của một góc gọi là đường phân giác của góc đó.\\
+        loigiai = ('''Theo kiến thức bài học: Đường thẳng chứa tia phân giác của một góc gọi là đường phân giác của góc đó.\\\\
 Do đó, đường thẳng $%s$ chứa tia phân giác $%s$ của $\\widehat{%s}$ được gọi là đường phân giác của $\\widehat{%s}$.'''
                    % (duong, tia, goc, goc))
 

@@ -178,13 +178,13 @@ def bt_dang16_p1_b1_c3_hh7(self):
 \\end{tikzpicture}
 \\end{center}''' % (tong, g1, g1, g1, g1, tong, dinh, diem, l1, l2))
         
-        du = ['$%s^{\circ}$' % tong]
+        du = ['$%s^{\\circ}$' % tong]
         da = random.choice(du)
         s = [
-            '$%s^{\circ}$' % abs(g2 - g1),
-            '$%s^{\circ}$' % (180 - tong),
-            '$%s^{\circ}$' % (tong + 10),
-            '$%s^{\circ}$' % (tong - 10)
+            '$%s^{\\circ}$' % abs(g2 - g1),
+            '$%s^{\\circ}$' % (180 - tong),
+            '$%s^{\\circ}$' % (tong + 10),
+            '$%s^{\\circ}$' % (tong - 10)
         ]
         das1 = random.choice(s)
         s.remove(das1)
@@ -192,7 +192,7 @@ def bt_dang16_p1_b1_c3_hh7(self):
         s.remove(das2)
         das3 = random.choice(s)
         
-        noidungcauhoi = ('''Cho điểm $%s$ nằm trong $\\widehat{%s%s%s}$ (như hình vẽ). Biết $\\widehat{%s%s%s} = %s^{\\circ}$ và $\\widehat{%s%s%s} = %s^{\\circ}$. Số đo của $\\widehat{%s%s%s}$ bằng\\
+        noidungcauhoi = ('''Cho điểm $%s$ nằm trong $\\widehat{%s%s%s}$ (như hình vẽ). Biết $\\widehat{%s%s%s} = %s^{\\circ}$ và $\\widehat{%s%s%s} = %s^{\\circ}$. Số đo của $\\widehat{%s%s%s}$ bằng
 %s''' % (diem, l1, dinh, l2, l1, dinh, diem, g1, diem, dinh, l2, g2, l1, dinh, l2, tikz_hinh))
         
         da_d = ('\\True ' + str(da))
@@ -203,8 +203,8 @@ def bt_dang16_p1_b1_c3_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Vì điểm $%s$ nằm trong $\\widehat{%s%s%s}$ nên tia $%s%s$ nằm giữa hai tia $%s%s$ và $%s%s$.\\
-Khi đó ta có:\\
+        loigiai = ('''Vì điểm $%s$ nằm trong $\\widehat{%s%s%s}$ nên tia $%s%s$ nằm giữa hai tia $%s%s$ và $%s%s$.\\\\
+Khi đó ta có:
 $$\\widehat{%s%s%s} = \\widehat{%s%s%s} + \\widehat{%s%s%s} = %s^{\\circ} + %s^{\\circ} = %s^{\\circ}.$$'''
                    % (diem, l1, dinh, l2, dinh, diem, dinh, l1, dinh, l2, l1, dinh, l2, l1, dinh, diem, diem, dinh, l2, g1, g2, tong))
 

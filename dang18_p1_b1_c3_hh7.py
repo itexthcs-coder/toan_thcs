@@ -180,13 +180,13 @@ def bt_dang18_p1_b1_c3_hh7(self):
 \\end{tikzpicture}
 \\end{center}''' % (g1, g1 + nua_g2, g1, g1/2, g1, g1, g1, g1 + nua_g2, g1 + nua_g2, g1 + nua_g2, dinh, l1, l3, l2, l4))
         
-        du = ['$%s^{\circ}$' % nua_g2]
+        du = ['$%s^{\\circ}$' % nua_g2]
         da = random.choice(du)
         s = [
-            '$%s^{\circ}$' % g2,
-            '$%s^{\circ}$' % (g1 // 2),
-            '$%s^{\circ}$' % (g1 + nua_g2),
-            '$%s^{\circ}$' % (nua_g2 + 10)
+            '$%s^{\\circ}$' % g2,
+            '$%s^{\\circ}$' % (g1 // 2),
+            '$%s^{\\circ}$' % (g1 + nua_g2),
+            '$%s^{\\circ}$' % (nua_g2 + 10)
         ]
         das1 = random.choice(s)
         s.remove(das1)
@@ -194,7 +194,7 @@ def bt_dang18_p1_b1_c3_hh7(self):
         s.remove(das2)
         das3 = random.choice(s)
         
-        noidungcauhoi = ('''Cho hai góc kề bù $\\widehat{%s%s%s}$ và $\\widehat{%s%s%s}$, biết $\\widehat{%s%s%s} = %s^{\\circ}$. Vẽ tia phân giác $%s%s$ của $\\widehat{%s%s%s}$ (như hình vẽ). Số đo của $\\widehat{%s%s%s}$ bằng\\
+        noidungcauhoi = ('''Cho hai góc kề bù $\\widehat{%s%s%s}$ và $\\widehat{%s%s%s}$, biết $\\widehat{%s%s%s} = %s^{\\circ}$. Vẽ tia phân giác $%s%s$ của $\\widehat{%s%s%s}$ (như hình vẽ). Số đo của $\\widehat{%s%s%s}$ bằng
 %s''' % (l1, dinh, l2, l2, dinh, l3, l1, dinh, l2, g1, dinh, l4, l2, dinh, l3, l2, dinh, l4, tikz_hinh))
         
         da_d = ('\\True ' + str(da))
@@ -205,9 +205,9 @@ def bt_dang18_p1_b1_c3_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Vì $\\widehat{%s%s%s}$ và $\\widehat{%s%s%s}$ là hai góc kề bù nên:\\
-$$\\widehat{%s%s%s} + \\widehat{%s%s%s} = 180^{\\circ} \\Rightarrow \\widehat{%s%s%s} = 180^{\\circ} - %s^{\\circ} = %s^{\\circ}.$$\\
-Vì tia $%s%s$ là tia phân giác của $\\widehat{%s%s%s}$ nên:\\
+        loigiai = ('''Vì $\\widehat{%s%s%s}$ và $\\widehat{%s%s%s}$ là hai góc kề bù nên:\\\\
+$$\\widehat{%s%s%s} + \\widehat{%s%s%s} = 180^{\\circ} \\Rightarrow \\widehat{%s%s%s} = 180^{\\circ} - %s^{\\circ} = %s^{\\circ}.$$\\\\
+Vì tia $%s%s$ là tia phân giác của $\\widehat{%s%s%s}$ nên:\\\\
 $$\\widehat{%s%s%s} = \\frac{1}{2}\\widehat{%s%s%s} = \\frac{1}{2} \\cdot %s^{\\circ} = %s^{\\circ}.$$'''
                    % (l1, dinh, l2, l2, dinh, l3, l1, dinh, l2, l2, dinh, l3, l2, dinh, l3, g1, g2,
                       dinh, l4, l2, dinh, l3, l2, dinh, l4, l2, dinh, l3, g2, nua_g2))

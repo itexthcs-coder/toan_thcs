@@ -160,13 +160,13 @@ def bt_dang10_p1_b1_c3_hh7(self):
         ])
         dinh, l1, l2, l3 = bo
         
-        du = ['$%s^{\circ}$' % nua_goc]
+        du = ['$%s^{\\circ}$' % nua_goc]
         da = random.choice(du)
         s = [
-            '$%s^{\circ}$' % goc_lon,
-            '$%s^{\circ}$' % (180 - goc_lon),
-            '$%s^{\circ}$' % (goc_lon + 10),
-            '$%s^{\circ}$' % (nua_goc + 10)
+            '$%s^{\\circ}$' % goc_lon,
+            '$%s^{\\circ}$' % (180 - goc_lon),
+            '$%s^{\\circ}$' % (goc_lon + 10),
+            '$%s^{\\circ}$' % (nua_goc + 10)
         ]
         das1 = random.choice(s)
         s.remove(das1)
@@ -185,8 +185,8 @@ def bt_dang10_p1_b1_c3_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Nếu $%s%s$ là tia phân giác của $\\widehat{%s%s%s}$ thì số đo góc tạo bởi tia phân giác và cạnh $%s%s$ là:\\
-$$\\widehat{%s%s%s} = \\frac{1}{2} \\widehat{%s%s%s} = \\frac{1}{2} \\cdot %s^{\\circ} = %s^{\\circ}.$$\\
+        loigiai = ('''Nếu $%s%s$ là tia phân giác của $\\widehat{%s%s%s}$ thì số đo góc tạo bởi tia phân giác và cạnh $%s%s$ là:\\\\
+$$\\widehat{%s%s%s} = \\frac{1}{2} \\widehat{%s%s%s} = \\frac{1}{2} \\cdot %s^{\\circ} = %s^{\\circ}.$$\\\\
 Do đó, ta cần đánh dấu điểm ứng với vạch $%s^{\\circ}$ của thước đo góc.'''
                    % (dinh, l3, l1, dinh, l2, dinh, l1, l1, dinh, l3, l1, dinh, l2, goc_lon, nua_goc, nua_goc))
 

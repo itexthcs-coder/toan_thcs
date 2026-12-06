@@ -160,13 +160,13 @@ def bt_dang2_p1_b1_c3_hh7(self):
         ])
         ten1, ten2 = bo_goc
         
-        du = ['$\widehat{%s}$ và $\widehat{%s}$ là hai góc bù nhau' % (ten1, ten2)]
+        du = ['$\\widehat{%s}$ và $\\widehat{%s}$ là hai góc bù nhau' % (ten1, ten2)]
         da = random.choice(du)
         s = [
-            '$\widehat{%s}$ và $\widehat{%s}$ là hai góc kề bù' % (ten1, ten2),
-            '$\widehat{%s}$ và $\widehat{%s}$ là hai góc đối đỉnh' % (ten1, ten2),
-            '$\widehat{%s}$ và $\widehat{%s}$ là hai góc kề nhau' % (ten1, ten2),
-            '$\widehat{%s}$ và $\widehat{%s}$ là hai góc phụ nhau' % (ten1, ten2)
+            '$\\widehat{%s}$ và $\\widehat{%s}$ là hai góc kề bù' % (ten1, ten2),
+            '$\\widehat{%s}$ và $\\widehat{%s}$ là hai góc đối đỉnh' % (ten1, ten2),
+            '$\\widehat{%s}$ và $\\widehat{%s}$ là hai góc kề nhau' % (ten1, ten2),
+            '$\\widehat{%s}$ và $\\widehat{%s}$ là hai góc phụ nhau' % (ten1, ten2)
         ]
         das1 = random.choice(s)
         s.remove(das1)

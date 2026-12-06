@@ -177,12 +177,12 @@ def bt_dang3_p1_b1_c3_hh7(self):
 \\end{tikzpicture}
 \\end{center}''' % (goc_ve, goc_ve, goc_ve, 180 + goc_ve, dinh, t1, t2, t3, t4))
         
-        du = ['$\widehat{%s}$' % g_dung]
+        du = ['$\\widehat{%s}$' % g_dung]
         da = random.choice(du)
         s = [
-            '$\widehat{%s}$' % g_s1,
-            '$\widehat{%s}$' % g_s2,
-            '$\widehat{%s}$' % g_s3
+            '$\\widehat{%s}$' % g_s1,
+            '$\\widehat{%s}$' % g_s2,
+            '$\\widehat{%s}$' % g_s3
         ]
         das1 = random.choice(s)
         s.remove(das1)

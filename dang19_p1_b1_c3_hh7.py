@@ -176,13 +176,13 @@ def bt_dang19_p1_b1_c3_hh7(self):
 \\end{tikzpicture}
 \\end{center}''' % (goc_ve, goc_ve/2, (goc_ve + 180)/2, dinh, l1, l3, l2, p1, p2))
         
-        du = ['$90^{\circ}$']
+        du = ['$90^{\\circ}$']
         da = random.choice(du)
         s = [
-            '$60^{\circ}$',
-            '$120^{\circ}$',
-            '$180^{\circ}$',
-            '$45^{\circ}$'
+            '$60^{\\circ}$',
+            '$120^{\\circ}$',
+            '$180^{\\circ}$',
+            '$45^{\\circ}$'
         ]
         das1 = random.choice(s)
         s.remove(das1)
@@ -190,7 +190,7 @@ def bt_dang19_p1_b1_c3_hh7(self):
         s.remove(das2)
         das3 = random.choice(s)
         
-        noidungcauhoi = ('''Cho hai góc kề bù $\\widehat{%s%s%s}$ và $\\widehat{%s%s%s}$. Gọi $%s%s$ và $%s%s$ lần lượt là tia phân giác của $\\widehat{%s%s%s}$ và $\\widehat{%s%s%s}$ (như hình vẽ). Số đo của $\\widehat{%s%s%s}$ luôn bằng\\
+        noidungcauhoi = ('''Cho hai góc kề bù $\\widehat{%s%s%s}$ và $\\widehat{%s%s%s}$. Gọi $%s%s$ và $%s%s$ lần lượt là tia phân giác của $\\widehat{%s%s%s}$ và $\\widehat{%s%s%s}$ (như hình vẽ). Số đo của $\\widehat{%s%s%s}$ luôn bằng
 %s''' % (l1, dinh, l2, l2, dinh, l3, dinh, p1, dinh, p2, l1, dinh, l2, l2, dinh, l3, p1, dinh, p2, tikz_hinh))
         
         da_d = ('\\True ' + str(da))
@@ -201,9 +201,9 @@ def bt_dang19_p1_b1_c3_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Vì $%s%s$ là tia phân giác của $\\widehat{%s%s%s}$ nên $\\widehat{%s%s%s} = \\frac{1}{2}\\widehat{%s%s%s}$.\\
-Vì $%s%s$ là tia phân giác của $\\widehat{%s%s%s}$ nên $\\widehat{%s%s%s} = \\frac{1}{2}\\widehat{%s%s%s}$.\\
-Vì tia $%s%s$ nằm giữa hai tia $%s%s$ và $%s%s$ nên ta có:\\
+        loigiai = ('''Vì $%s%s$ là tia phân giác của $\\widehat{%s%s%s}$ nên $\\widehat{%s%s%s} = \\frac{1}{2}\\widehat{%s%s%s}$.\\\\
+Vì $%s%s$ là tia phân giác của $\\widehat{%s%s%s}$ nên $\\widehat{%s%s%s} = \\frac{1}{2}\\widehat{%s%s%s}$.\\\\
+Vì tia $%s%s$ nằm giữa hai tia $%s%s$ và $%s%s$ nên ta có:
 $$\\widehat{%s%s%s} = \\widehat{%s%s%s} + \\widehat{%s%s%s} = \\frac{1}{2}(\\widehat{%s%s%s} + \\widehat{%s%s%s}) = \\frac{1}{2} \\cdot 180^{\\circ} = 90^{\\circ}.$$'''
                    % (dinh, p1, l1, dinh, l2, p1, dinh, l2, l1, dinh, l2,
                       dinh, p2, l2, dinh, l3, l2, dinh, p2, l2, dinh, l3,

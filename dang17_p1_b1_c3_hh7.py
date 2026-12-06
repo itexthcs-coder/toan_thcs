@@ -160,13 +160,13 @@ def bt_dang17_p1_b1_c3_hh7(self):
         ])
         dinh, l1, l2, l3 = bo
         
-        du = ['$%s^{\circ}$' % g1]
+        du = ['$%s^{\\circ}$' % g1]
         da = random.choice(du)
         s = [
-            '$%s^{\circ}$' % g2,
-            '$%s^{\circ}$' % (g1 + 10),
-            '$%s^{\circ}$' % (g2 + 10),
-            '$%s^{\circ}$' % (180 - hieu)
+            '$%s^{\\circ}$' % g2,
+            '$%s^{\\circ}$' % (g1 + 10),
+            '$%s^{\\circ}$' % (g2 + 10),
+            '$%s^{\\circ}$' % (180 - hieu)
         ]
         das1 = random.choice(s)
         s.remove(das1)
@@ -185,8 +185,8 @@ def bt_dang17_p1_b1_c3_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Vì $\\widehat{%s%s%s}$ và $\\widehat{%s%s%s}$ là hai góc kề bù nên tổng số đo của chúng bằng $180^{\\circ}$.\\
-Ta tóm tắt bài toán tìm hai góc biết tổng và hiệu như sau:\\
+        loigiai = ('''Vì $\\widehat{%s%s%s}$ và $\\widehat{%s%s%s}$ là hai góc kề bù nên tổng số đo của chúng bằng $180^{\\circ}$.
+Ta tóm tắt bài toán tìm hai góc biết tổng và hiệu như sau:\\\\
 \\begin{center}
 \\begin{tabular}{|l|c|}
 \\hline
@@ -195,8 +195,8 @@ Tổng hai góc ($\\widehat{%s%s%s} + \\widehat{%s%s%s}$) & $180^{\\circ}$ \\\\
 Hiệu hai góc ($\\widehat{%s%s%s} - \\widehat{%s%s%s}$) & $%s^{\\circ}$ \\\\
 \\hline
 \\end{tabular}
-\\end{center}\\
-Số đo góc lớn $\\widehat{%s%s%s}$ là:\\
+\\end{center}
+Số đo góc lớn $\\widehat{%s%s%s}$ là:\\\\
 $$\\widehat{%s%s%s} = \\frac{180^{\\circ} + %s^{\\circ}}{2} = %s^{\\circ}.$$'''
                    % (l1, dinh, l2, l2, dinh, l3,
                       l1, dinh, l2, l2, dinh, l3,

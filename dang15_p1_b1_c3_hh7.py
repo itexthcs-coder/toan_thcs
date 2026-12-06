@@ -177,10 +177,10 @@ def bt_dang15_p1_b1_c3_hh7(self):
         du = ['Cả ba góc đều là góc vuông']
         da = random.choice(du)
         s = [
-            'Chỉ có $\widehat{%s} = 90^{\circ}$' % g2,
+            'Chỉ có $\\widehat{%s} = 90^{\\circ}$' % g2,
             'Có hai góc nhọn và một góc tù',
-            'Tổng ba góc bằng $180^{\circ}$',
-            'Chỉ có $\widehat{%s} = 90^{\circ}$' % g1
+            'Tổng ba góc bằng $180^{\\circ}$',
+            'Chỉ có $\\widehat{%s} = 90^{\\circ}$' % g1
         ]
         das1 = random.choice(s)
         s.remove(das1)
@@ -200,9 +200,9 @@ def bt_dang15_p1_b1_c3_hh7(self):
         random.shuffle(list_1)
         
         loigiai = ('''Ta có:\\
-- $\\widehat{%s} = \\widehat{%s} = 90^{\\circ}$ (hai góc đối đỉnh).\\
-- $\\widehat{%s} + \\widehat{%s} = 180^{\\circ}$ (hai góc kề bù) $\\Rightarrow \\widehat{%s} = 180^{\\circ} - 90^{\\circ} = 90^{\\circ}$.\\
-- $\\widehat{%s} = \\widehat{%s} = 90^{\\circ}$ (hai góc đối đỉnh).\\
+- $\\widehat{%s} = \\widehat{%s} = 90^{\\circ}$ (hai góc đối đỉnh).\\\\
+- $\\widehat{%s} + \\widehat{%s} = 180^{\\circ}$ (hai góc kề bù) $\\Rightarrow \\widehat{%s} = 180^{\\circ} - 90^{\\circ} = 90^{\\circ}$.\\\\
+- $\\widehat{%s} = \\widehat{%s} = 90^{\\circ}$ (hai góc đối đỉnh).\\\\
 Vậy cả ba góc $\\widehat{%s}$, $\\widehat{%s}$, $\\widehat{%s}$ đều là góc vuông.'''
                    % (g2, g_v, g1, g_v, g1, g3, g1, g1, g2, g3))
 

@@ -161,13 +161,13 @@ def bt_dang20_p1_b1_c3_hh7(self):
         ])
         g1, g2 = ten
         
-        du = ['$%s^{\circ}$' % g_kb]
+        du = ['$%s^{\\circ}$' % g_kb]
         da = random.choice(du)
         s = [
-            '$%s^{\circ}$' % g_mot,
-            '$%s^{\circ}$' % (180 - tong_dd),
-            '$%s^{\circ}$' % (g_kb + 10),
-            '$%s^{\circ}$' % (g_kb - 10)
+            '$%s^{\\circ}$' % g_mot,
+            '$%s^{\\circ}$' % (180 - tong_dd),
+            '$%s^{\\circ}$' % (g_kb + 10),
+            '$%s^{\\circ}$' % (g_kb - 10)
         ]
         das1 = random.choice(s)
         s.remove(das1)
@@ -186,10 +186,10 @@ def bt_dang20_p1_b1_c3_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Vì $\\widehat{%s}$ và $\\widehat{%s}$ là hai góc đối đỉnh nên $\\widehat{%s} = \\widehat{%s}$.\\
-Mà $\\widehat{%s} + \\widehat{%s} = %s^{\\circ}$ nên:\\
-$$\\widehat{%s} = \\widehat{%s} = \\frac{%s^{\\circ}}{2} = %s^{\\circ}.$$\\
-Số đo của góc kề bù với $\\widehat{%s}$ là:\\
+        loigiai = ('''Vì $\\widehat{%s}$ và $\\widehat{%s}$ là hai góc đối đỉnh nên $\\widehat{%s} = \\widehat{%s}$.\\\\
+Mà $\\widehat{%s} + \\widehat{%s} = %s^{\\circ}$ nên:
+$$\\widehat{%s} = \\widehat{%s} = \\frac{%s^{\\circ}}{2} = %s^{\\circ}.$$
+Số đo của góc kề bù với $\\widehat{%s}$ là:\\\\
 $$180^{\\circ} - %s^{\\circ} = %s^{\\circ}.$$'''
                    % (g1, g2, g1, g2, g1, g2, tong_dd, g1, g2, tong_dd, g_mot, g1, g_mot, g_kb))
 

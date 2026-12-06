@@ -176,13 +176,13 @@ def bt_dang4_p1_b1_c3_hh7(self):
 \\end{tikzpicture}
 \\end{center}''' % (goc_ve, nua_goc, nua_goc, nua_goc, nua_goc, goc_ve, dinh, l1, l2, l3))
         
-        du = ['$\widehat{%s} = \widehat{%s}$' % (g1, g2)]
+        du = ['$\\widehat{%s} = \\widehat{%s}$' % (g1, g2)]
         da = random.choice(du)
         s = [
-            '$\widehat{%s} + \widehat{%s} = \widehat{%s}$' % (g1, g2, g_lon),
-            '$\widehat{%s} + \widehat{%s} = 180^{\circ}$' % (g1, g2),
-            '$\widehat{%s} = 2\widehat{%s}$' % (g1, g2),
-            '$\widehat{%s} + \widehat{%s} = 90^{\circ}$' % (g1, g2)
+            '$\\widehat{%s} + \\widehat{%s} = \\widehat{%s}$' % (g1, g2, g_lon),
+            '$\\widehat{%s} + \\widehat{%s} = 180^{\\circ}$' % (g1, g2),
+            '$\\widehat{%s} = 2\\widehat{%s}$' % (g1, g2),
+            '$\\widehat{%s} + \\widehat{%s} = 90^{\\circ}$' % (g1, g2)
         ]
         das1 = random.choice(s)
         s.remove(das1)
@@ -190,7 +190,7 @@ def bt_dang4_p1_b1_c3_hh7(self):
         s.remove(das2)
         das3 = random.choice(s)
         
-        noidungcauhoi = ('''Cho tia $%s$ nằm giữa hai tia $%s$ và $%s$ (như hình vẽ). Tia $%s$ là tia phân giác của $\\widehat{%s}$ khi nào?\\
+        noidungcauhoi = ('''Cho tia $%s$ nằm giữa hai tia $%s$ và $%s$ (như hình vẽ). Tia $%s$ là tia phân giác của $\\widehat{%s}$ khi nào?
 %s''' % (t3, t1, t2, t3, g_lon, tikz_hinh))
         
         da_d = ('\\True ' + str(da))
@@ -201,7 +201,7 @@ def bt_dang4_p1_b1_c3_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Theo định nghĩa tia phân giác của một góc: Tia nằm giữa hai cạnh của một góc và tạo với hai cạnh ấy hai góc bằng nhau được gọi là tia phân giác của góc đó.\\
+        loigiai = ('''Theo định nghĩa tia phân giác của một góc: Tia nằm giữa hai cạnh của một góc và tạo với hai cạnh ấy hai góc bằng nhau được gọi là tia phân giác của góc đó.\\\\
 Vì tia $%s$ đã nằm giữa hai tia $%s$ và $%s$ nên điều kiện để $%s$ là tia phân giác của $\\widehat{%s}$ là $\\widehat{%s} = \\widehat{%s}$.'''
                    % (t3, t1, t2, t3, g_lon, g1, g2))
 

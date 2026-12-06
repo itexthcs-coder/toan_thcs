@@ -178,13 +178,13 @@ def bt_dang11_p1_b1_c3_hh7(self):
 \\end{tikzpicture}
 \\end{center}''' % (g1, g1, g1/2, g1, dinh, l1, l2, l3))
         
-        du = ['$%s^{\circ}$' % g2]
+        du = ['$%s^{\\circ}$' % g2]
         da = random.choice(du)
         s = [
-            '$%s^{\circ}$' % g1,
-            '$%s^{\circ}$' % abs(90 - g1),
-            '$%s^{\circ}$' % (g2 + 10),
-            '$%s^{\circ}$' % abs(g2 - 10)
+            '$%s^{\\circ}$' % g1,
+            '$%s^{\\circ}$' % abs(90 - g1),
+            '$%s^{\\circ}$' % (g2 + 10),
+            '$%s^{\\circ}$' % abs(g2 - 10)
         ]
         das1 = random.choice(s)
         s.remove(das1)
@@ -192,7 +192,7 @@ def bt_dang11_p1_b1_c3_hh7(self):
         s.remove(das2)
         das3 = random.choice(s)
         
-        noidungcauhoi = ('''Cho hai góc kề bù $\\widehat{%s%s%s}$ và $\\widehat{%s%s%s}$ như hình vẽ. Biết $\\widehat{%s%s%s} = %s^{\\circ}$, số đo của $\\widehat{%s%s%s}$ bằng\\
+        noidungcauhoi = ('''Cho hai góc kề bù $\\widehat{%s%s%s}$ và $\\widehat{%s%s%s}$ như hình vẽ. Biết $\\widehat{%s%s%s} = %s^{\\circ}$, số đo của $\\widehat{%s%s%s}$ bằng
 %s''' % (l1, dinh, l2, l2, dinh, l3, l1, dinh, l2, g1, l2, dinh, l3, tikz_hinh))
         
         da_d = ('\\True ' + str(da))
@@ -203,9 +203,9 @@ def bt_dang11_p1_b1_c3_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         
-        loigiai = ('''Vì $\\widehat{%s%s%s}$ và $\\widehat{%s%s%s}$ là hai góc kề bù nên tổng số đo của chúng bằng $180^{\\circ}$:\\
-$$\\widehat{%s%s%s} + \\widehat{%s%s%s} = 180^{\\circ}$$\\
-Suy ra:\\
+        loigiai = ('''Vì $\\widehat{%s%s%s}$ và $\\widehat{%s%s%s}$ là hai góc kề bù nên tổng số đo của chúng bằng $180^{\\circ}$:
+$$\\widehat{%s%s%s} + \\widehat{%s%s%s} = 180^{\\circ}$$
+Suy ra:\\\\
 $$\\widehat{%s%s%s} = 180^{\\circ} - \\widehat{%s%s%s} = 180^{\\circ} - %s^{\\circ} = %s^{\\circ}.$$'''
                    % (l1, dinh, l2, l2, dinh, l3, l1, dinh, l2, l2, dinh, l3, l2, dinh, l3, l1, dinh, l2, g1, g2))
 
