@@ -172,11 +172,11 @@ def bt_dang18_p1_b4_c4_hh7(self):
         bang_so_lieu = ('''\\begin{center}
         \\begin{tabular}{|c|c|c|c|}
         \\hline
-        Tam giác vuông & Cạnh góc vuông 1 & Cạnh góc vuông 2 & Cạnh huyền \\
+        Tam giác vuông & Cạnh góc vuông 1 & Cạnh góc vuông 2 & Cạnh huyền \\\\
         \\hline
-        $\\Delta MNP$ (vuông tại $M$) & $MN = %s\\text{ cm}$ & $MP = %s\\text{ cm}$ & $NP = %s\\text{ cm}$ \\
+        $\\Delta MNP$ (vuông tại $M$) & $MN = %s\\text{ cm}$ & $MP = %s\\text{ cm}$ & $NP = %s\\text{ cm}$ \\\\
         \\hline
-        $\\Delta QRS$ (vuông tại $Q$) & $QR = %s\\text{ cm}$ & $QS = ?$ & $RS = %s\\text{ cm}$ \\
+        $\\Delta QRS$ (vuông tại $Q$) & $QR = %s\\text{ cm}$ & $QS = ?$ & $RS = %s\\text{ cm}$ \\\\
         \\hline
         \\end{tabular}
         \\end{center}''' % (c1, c2, ch, c1, ch))
