@@ -188,25 +188,25 @@ def bt_dang11_p1_b3_c4_hh7(self):
         random.shuffle(list_1)
         
         loigiai = (
-            'Chu vi $\\triangle ABC$ bằng $%s\\text{ cm}$ nên $AB + AC + BC = %s$.\\'
-            'Suy ra $BC = %s - (AB + AC) = %s - (%s + %s) = %s\\text{ (cm)}$.\\'
-            'Xét $\\triangle ABC$ và $\\triangle MNP$ có:\\'
-            '$AB = MN = %s\\text{ cm}$ (giả thiết)\\'
-            '$\\widehat{A} = \\widehat{M} = %s^\\circ$ (giả thiết)\\'
-            '$AC = MP = %s\\text{ cm}$ (giả thiết)\\'
-            'Suy ra $\\triangle ABC = \\triangle MNP$ (c.g.c).\\'
+            'Chu vi $\\triangle ABC$ bằng $%s\\text{ cm}$ nên $AB + AC + BC = %s$.\\\\ '
+            'Suy ra $BC = %s - (AB + AC) = %s - (%s + %s) = %s\\text{ (cm)}$.\\\\ '
+            'Xét $\\triangle ABC$ và $\\triangle MNP$ có:\\\\ '
+            '$AB = MN = %s\\text{ cm}$ (giả thiết)\\\\ '
+            '$\\widehat{A} = \\widehat{M} = %s^\\circ$ (giả thiết)\\\\ '
+            '$AC = MP = %s\\text{ cm}$ (giả thiết)\\\\ '
+            'Suy ra $\\triangle ABC = \\triangle MNP$ (c.g.c).\\\\ '
             'Do đó $NP = BC = %s\\text{ cm}$ (hai cạnh tương ứng).'
             % (chu_vi, chu_vi, chu_vi, chu_vi, ab, ac, bc, ab, goc, ac, bc)
         )
 
     # Xuất câu trắc nghiệm
-    content = ('\\begin{minipage}{\\textwidth} \\n' +
-               '\\begin{ex}\\n' +
-               str(noidungcauhoi) + '\\n\\choice \\n' +
-               '{' + str(list_1[1]) + '}\\n' +
-               '{' + str(list_1[2]) + '}\\n' +
-               '{' + str(list_1[3]) + '}\\n' +
-               '{' + str(list_1[0]) + '}\\n' +
-               '\\loigiai{' + str(loigiai) + '}\\n' +
-               '\\end{ex}\\n \\end{minipage} \\n\\n')
+    content = ('\\begin{minipage}{\\textwidth} \n' +
+               '\\begin{ex}\n' +
+               str(noidungcauhoi) + '\n\\choice \n' +
+               '{' + str(list_1[1]) + '}\n' +
+               '{' + str(list_1[2]) + '}\n' +
+               '{' + str(list_1[3]) + '}\n' +
+               '{' + str(list_1[0]) + '}\n' +
+               '\\loigiai{' + str(loigiai) + '}\n' +
+               '\\end{ex}\n \\end{minipage} \n\n')
     return content

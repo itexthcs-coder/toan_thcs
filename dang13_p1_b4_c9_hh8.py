@@ -146,21 +146,21 @@ def bt_dang13_p1_b4_c9_hh8(self):
         
         hinh_tikz = '''\\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
-\coordinate (B) at (0,0);
-\coordinate (C) at (4.5,0);
-\coordinate (H) at (1.3,0);
-\coordinate (A) at (1.3,2.04);
-\draw[line width=1pt] (A)--(B)--(C)--cycle;
-\draw[line width=1pt] (A)--(H);
-\draw[line width=1pt] (1.3,0.22)--(1.52,0.22)--(1.52,0);
-\draw[line width=1pt] ($(A)!0.22cm!(B)$)--($(A)!0.22cm!(B)+(A)!0.22cm!(C)-(A)$)--($(A)!0.22cm!(C)$);
-\fill (A) circle (1pt) node[above] {$A$};
-\fill (B) circle (1pt) node[below left] {$B$};
-\fill (C) circle (1pt) node[below right] {$C$};
-\fill (H) circle (1pt) node[below] {$H$};
-\path (B)--(H) node[midway, below] {$%s$};
-\path (H)--(C) node[midway, below] {$%s$};
-\end{tikzpicture}
+\\coordinate (B) at (0,0);
+\\coordinate (C) at (4.5,0);
+\\coordinate (H) at (1.3,0);
+\\coordinate (A) at (1.3,2.04);
+\\draw[line width=1pt] (A)--(B)--(C)--cycle;
+\\draw[line width=1pt] (A)--(H);
+\\draw[line width=1pt] (1.3,0.22)--(1.52,0.22)--(1.52,0);
+\\draw[line width=1pt] ($(A)!0.22cm!(B)$)--($(A)!0.22cm!(B)+(A)!0.22cm!(C)-(A)$)--($(A)!0.22cm!(C)$);
+\\fill (A) circle (1pt) node[above] {$A$};
+\\fill (B) circle (1pt) node[below left] {$B$};
+\\fill (C) circle (1pt) node[below right] {$C$};
+\\fill (H) circle (1pt) node[below] {$H$};
+\\path (B)--(H) node[midway, below] {$%s$};
+\\path (H)--(C) node[midway, below] {$%s$};
+\\end{tikzpicture}
 \\end{center}''' % (hb, hc)
         
         noidungcauhoi = ('''Cho $\\triangle ABC$ vuông tại $A$, đường cao $AH$ ($H \\in BC$). Biết $HB = %s\\text{ cm}$ và $HC = %s\\text{ cm}$. Độ dài đường cao $AH$ bằng

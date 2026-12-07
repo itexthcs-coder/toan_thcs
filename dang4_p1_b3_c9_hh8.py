@@ -165,12 +165,12 @@ def bt_dang4_p1_b3_c9_hh8(self):
                 
         l12, l13, l23 = get_len(canh_12), get_len(canh_13), get_len(canh_23)
         
-        du = ['$\Delta %s$ vuông tại $%s$' % (tamgiac, v)]
+        du = ['$\\Delta %s$ vuông tại $%s$' % (tamgiac, v)]
         da = random.choice(du)
         s = [
-            '$\Delta %s$ vuông tại $%s$' % (tamgiac, k1),
-            '$\Delta %s$ vuông tại $%s$' % (tamgiac, k2),
-            '$\Delta %s$ không phải là tam giác vuông' % tamgiac
+            '$\\Delta %s$ vuông tại $%s$' % (tamgiac, k1),
+            '$\\Delta %s$ vuông tại $%s$' % (tamgiac, k2),
+            '$\\Delta %s$ không phải là tam giác vuông' % tamgiac
         ]
         
         das1 = random.choice(s)

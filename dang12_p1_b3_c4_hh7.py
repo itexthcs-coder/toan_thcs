@@ -186,25 +186,25 @@ def bt_dang12_p1_b3_c4_hh7(self):
         random.shuffle(list_1)
         
         loigiai = (
-            'Trong $\\triangle ABC$, ta có: $\\widehat{A} + \\widehat{B} + \\widehat{C} = 180^\\circ$ (định lí tổng ba góc trong một tam giác).\\'
-            'Suy ra $\\widehat{A} = 180^\\circ - (%s^\\circ + %s^\\circ) = %s^\\circ$.\\'
-            'Xét $\\triangle ABC$ và $\\triangle DEF$ có:\\'
-            '$\\widehat{B} = \\widehat{E} = %s^\\circ$ (giả thiết)\\'
-            '$BC = EF$ (giả thiết)\\'
-            '$\\widehat{C} = \\widehat{F} = %s^\\circ$ (giả thiết)\\'
-            'Suy ra $\\triangle ABC = \\triangle DEF$ (g.c.g).\\'
+            'Trong $\\triangle ABC$, ta có: $\\widehat{A} + \\widehat{B} + \\widehat{C} = 180^\\circ$ (định lí tổng ba góc trong một tam giác).\\\\ '
+            'Suy ra $\\widehat{A} = 180^\\circ - (%s^\\circ + %s^\\circ) = %s^\\circ$.\\\\ '
+            'Xét $\\triangle ABC$ và $\\triangle DEF$ có:\\\\ '
+            '$\\widehat{B} = \\widehat{E} = %s^\\circ$ (giả thiết)\\\\ '
+            '$BC = EF$ (giả thiết)\\\\ '
+            '$\\widehat{C} = \\widehat{F} = %s^\\circ$ (giả thiết)\\\\ '
+            'Suy ra $\\triangle ABC = \\triangle DEF$ (g.c.g).\\\\ '
             'Do đó $\\widehat{D} = \\widehat{A} = %s^\\circ$ (hai góc tương ứng).'
             % (goc_b, goc_c, goc_a, goc_b, goc_c, goc_a)
         )
 
     # Xuất câu trắc nghiệm
-    content = ('\\begin{minipage}{\\textwidth} \\n' +
-               '\\begin{ex}\\n' +
-               str(noidungcauhoi) + '\\n\\choice \\n' +
-               '{' + str(list_1[1]) + '}\\n' +
-               '{' + str(list_1[2]) + '}\\n' +
-               '{' + str(list_1[3]) + '}\\n' +
-               '{' + str(list_1[0]) + '}\\n' +
-               '\\loigiai{' + str(loigiai) + '}\\n' +
-               '\\end{ex}\\n \\end{minipage} \\n\\n')
+    content = ('\\begin{minipage}{\\textwidth} \n' +
+               '\\begin{ex}\n' +
+               str(noidungcauhoi) + '\n\\choice \n' +
+               '{' + str(list_1[1]) + '}\n' +
+               '{' + str(list_1[2]) + '}\n' +
+               '{' + str(list_1[3]) + '}\n' +
+               '{' + str(list_1[0]) + '}\n' +
+               '\\loigiai{' + str(loigiai) + '}\n' +
+               '\\end{ex}\n \\end{minipage} \n\n')
     return content

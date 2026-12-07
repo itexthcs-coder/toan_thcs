@@ -214,19 +214,19 @@ def bt_dang1_p1_b3_c4_hh7(self):
         random.shuffle(list_1)
         
         loigiai = (
-            'Trong $\\triangle %s%s%s$, hai cạnh $%s$ và $%s$ cùng xuất phát từ đỉnh $%s$.\\'
+            'Trong $\\triangle %s%s%s$, hai cạnh $%s$ và $%s$ cùng xuất phát từ đỉnh $%s$.\\\\ '
             'Do đó góc $%s$ (hay góc $%s$) được gọi là góc xen giữa hai cạnh $%s$ và $%s$.'
             % (A, B, C, c1, c2, dinh_chung, g_dung, dinh_chung, c1, c2)
         )
 
     # Xuất câu trắc nghiệm
-    content = ('\\begin{minipage}{\\textwidth} \\n' +
-               '\\begin{ex}\\n' +
-               str(noidungcauhoi) + '\\n\\choice \\n' +
-               '{' + str(list_1[1]) + '}\\n' +
-               '{' + str(list_1[2]) + '}\\n' +
-               '{' + str(list_1[3]) + '}\\n' +
-               '{' + str(list_1[0]) + '}\\n' +
-               '\\loigiai{' + str(loigiai) + '}\\n' +
-               '\\end{ex}\\n \\end{minipage} \\n\\n')
+    content = ('\\begin{minipage}{\\textwidth} \n' +
+               '\\begin{ex}\n' +
+               str(noidungcauhoi) + '\n\\choice \n' +
+               '{' + str(list_1[1]) + '}\n' +
+               '{' + str(list_1[2]) + '}\n' +
+               '{' + str(list_1[3]) + '}\n' +
+               '{' + str(list_1[0]) + '}\n' +
+               '\\loigiai{' + str(loigiai) + '}\n' +
+               '\\end{ex}\n \\end{minipage} \n\n')
     return content

@@ -154,23 +154,23 @@ def bt_dang1_p1_b4_c9_hh8(self):
         
         hinh_tikz = '''\\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
-\coordinate (A1) at (0,0);
-\coordinate (B1) at (0,2.2);
-\coordinate (C1) at (3.2,0);
-\draw[line width=1pt] (A1)--(B1)--(C1)--cycle;
-\draw[line width=1pt] (0,0.25)--(0.25,0.25)--(0.25,0);
-\fill (A1) circle (1pt) node[below left] {$%s$};
-\fill (B1) circle (1pt) node[above left] {$%s$};
-\fill (C1) circle (1pt) node[below right] {$%s$};
-\coordinate (A2) at (4.5,0);
-\coordinate (B2) at (4.5,1.65);
-\coordinate (C2) at (6.9,0);
-\draw[line width=1pt] (A2)--(B2)--(C2)--cycle;
-\draw[line width=1pt] (4.5,0.25)--(4.75,0.25)--(4.75,0);
-\fill (A2) circle (1pt) node[below left] {$%s$};
-\fill (B2) circle (1pt) node[above left] {$%s$};
-\fill (C2) circle (1pt) node[below right] {$%s$};
-\end{tikzpicture}
+\\coordinate (A1) at (0,0);
+\\coordinate (B1) at (0,2.2);
+\\coordinate (C1) at (3.2,0);
+\\draw[line width=1pt] (A1)--(B1)--(C1)--cycle;
+\\draw[line width=1pt] (0,0.25)--(0.25,0.25)--(0.25,0);
+\\fill (A1) circle (1pt) node[below left] {$%s$};
+\\fill (B1) circle (1pt) node[above left] {$%s$};
+\\fill (C1) circle (1pt) node[below right] {$%s$};
+\\coordinate (A2) at (4.5,0);
+\\coordinate (B2) at (4.5,1.65);
+\\coordinate (C2) at (6.9,0);
+\\draw[line width=1pt] (A2)--(B2)--(C2)--cycle;
+\\draw[line width=1pt] (4.5,0.25)--(4.75,0.25)--(4.75,0);
+\\fill (A2) circle (1pt) node[below left] {$%s$};
+\\fill (B2) circle (1pt) node[above left] {$%s$};
+\\fill (C2) circle (1pt) node[below right] {$%s$};
+\\end{tikzpicture}
 \\end{center}''' % (v1, g1a, g1b, v2, g2a, g2b)
         
         noidungcauhoi = ('''Cho $\\triangle %s$ vuông tại $%s$ và $\\triangle %s$ vuông tại $%s$. Điều kiện nào sau đây giúp ta kết luận ngay $\\triangle %s \\backsim \\triangle %s$?

@@ -153,20 +153,20 @@ def bt_dang8_p1_b4_c9_hh8(self):
         
         hinh_tikz = '''\\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
-\coordinate (A) at (0,0);
-\coordinate (B) at (0,2.8);
-\coordinate (C) at (3.8,0);
-\coordinate (M) at (0,1.4);
-\coordinate (N) at (1.9,0);
-\draw[line width=1pt] (A)--(B)--(C)--cycle;
-\draw[line width=1pt] (M)--(N);
-\draw[line width=1pt] (0,0.25)--(0.25,0.25)--(0.25,0);
-\fill (A) circle (1pt) node[below left] {$%s$};
-\fill (B) circle (1pt) node[above left] {$%s$};
-\fill (C) circle (1pt) node[below right] {$%s$};
-\fill (M) circle (1pt) node[left] {$%s$};
-\fill (N) circle (1pt) node[below] {$%s$};
-\end{tikzpicture}
+\\coordinate (A) at (0,0);
+\\coordinate (B) at (0,2.8);
+\\coordinate (C) at (3.8,0);
+\\coordinate (M) at (0,1.4);
+\\coordinate (N) at (1.9,0);
+\\draw[line width=1pt] (A)--(B)--(C)--cycle;
+\\draw[line width=1pt] (M)--(N);
+\\draw[line width=1pt] (0,0.25)--(0.25,0.25)--(0.25,0);
+\\fill (A) circle (1pt) node[below left] {$%s$};
+\\fill (B) circle (1pt) node[above left] {$%s$};
+\\fill (C) circle (1pt) node[below right] {$%s$};
+\\fill (M) circle (1pt) node[left] {$%s$};
+\\fill (N) circle (1pt) node[below] {$%s$};
+\\end{tikzpicture}
 \\end{center}''' % (a, b, c, m, n)
         
         noidungcauhoi = ('''Cho $\\triangle %s$ vuông tại $%s$. Lấy điểm $%s \\in %s%s$ và điểm $%s \\in %s%s$ sao cho $%s%s // %s%s$. Cặp tam giác vuông nào sau đây đồng dạng với nhau?

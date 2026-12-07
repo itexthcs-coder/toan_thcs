@@ -200,9 +200,9 @@ def bt_dang17_p1_b3_c4_hh7(self):
         random.shuffle(list_1)
         
         loigiai = (
-            'Ta có $\\widehat{%s%s%s} + \\widehat{%s%s%s} = 180^\\circ$ (hai góc kề bù) và $\\widehat{%s%s%s} + \\widehat{%s%s%s} = 180^\\circ$ (hai góc kề bù).\\'
-            'Mà $\\widehat{%s%s%s} = \\widehat{%s%s%s}$ nên $\\widehat{%s%s%s} = \\widehat{%s%s%s}$.\\'
-            'Xét $\\triangle %s%s%s$ và $\\triangle %s%s%s$ có: $%s%s = %s%s$, $\\widehat{%s%s%s} = \\widehat{%s%s%s}$, $%s%s = %s%s$. Suy ra $\\triangle %s%s%s = \\triangle %s%s%s$ (c.g.c).\\'
+            'Ta có $\\widehat{%s%s%s} + \\widehat{%s%s%s} = 180^\\circ$ (hai góc kề bù) và $\\widehat{%s%s%s} + \\widehat{%s%s%s} = 180^\\circ$ (hai góc kề bù).\\\\ '
+            'Mà $\\widehat{%s%s%s} = \\widehat{%s%s%s}$ nên $\\widehat{%s%s%s} = \\widehat{%s%s%s}$.\\\\ '
+            'Xét $\\triangle %s%s%s$ và $\\triangle %s%s%s$ có: $%s%s = %s%s$, $\\widehat{%s%s%s} = \\widehat{%s%s%s}$, $%s%s = %s%s$. Suy ra $\\triangle %s%s%s = \\triangle %s%s%s$ (c.g.c).\\\\ '
             'Mặt khác, $%s%s = %s%s + %s%s = %s%s + %s%s = %s%s$, nên xét $\\triangle %s%s%s$ và $\\triangle %s%s%s$ có: $%s%s = %s%s$, $\\widehat{%s%s%s} = \\widehat{%s%s%s}$, $%s%s = %s%s$. Suy ra $\\triangle %s%s%s = \\triangle %s%s%s$ (c.g.c).'
             % (A, B, C, A, B, D, A, C, B, A, C, E, A, B, C, A, C, B, A, B, D, A, C, E,
                A, B, D, A, C, E, A, B, A, C, A, B, D, A, C, E, B, D, C, E, A, B, D, A, C, E,
@@ -210,13 +210,13 @@ def bt_dang17_p1_b3_c4_hh7(self):
         )
 
     # Xuất câu trắc nghiệm
-    content = ('\\begin{minipage}{\\textwidth} \\n' +
-               '\\begin{ex}\\n' +
-               str(noidungcauhoi) + '\\n\\choice \\n' +
-               '{' + str(list_1[1]) + '}\\n' +
-               '{' + str(list_1[2]) + '}\\n' +
-               '{' + str(list_1[3]) + '}\\n' +
-               '{' + str(list_1[0]) + '}\\n' +
-               '\\loigiai{' + str(loigiai) + '}\\n' +
-               '\\end{ex}\\n \\end{minipage} \\n\\n')
+    content = ('\\begin{minipage}{\\textwidth} \n' +
+               '\\begin{ex}\n' +
+               str(noidungcauhoi) + '\n\\choice \n' +
+               '{' + str(list_1[1]) + '}\n' +
+               '{' + str(list_1[2]) + '}\n' +
+               '{' + str(list_1[3]) + '}\n' +
+               '{' + str(list_1[0]) + '}\n' +
+               '\\loigiai{' + str(loigiai) + '}\n' +
+               '\\end{ex}\n \\end{minipage} \n\n')
     return content

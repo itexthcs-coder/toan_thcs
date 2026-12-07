@@ -149,23 +149,23 @@ def bt_dang6_p1_b4_c9_hh8(self):
         
         hinh_tikz = '''\\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
-\coordinate (A) at (0,0);
-\coordinate (B) at (0,2.2);
-\coordinate (C) at (2.8,0);
-\draw[line width=1pt] (A)--(B)--(C)--cycle;
-\draw[line width=1pt] (0,0.25)--(0.25,0.25)--(0.25,0);
-\fill (A) circle (1pt) node[below left] {$A$};
-\fill (B) circle (1pt) node[above left] {$B$} node[below right, xshift=1pt, yshift=-6pt] {$%s^\\circ$};
-\fill (C) circle (1pt) node[below right] {$C$};
-\coordinate (D) at (4.5,0);
-\coordinate (E) at (4.5,1.8);
-\coordinate (F) at (6.8,0);
-\draw[line width=1pt] (D)--(E)--(F)--cycle;
-\draw[line width=1pt] (4.5,0.25)--(4.75,0.25)--(4.75,0);
-\fill (D) circle (1pt) node[below left] {$D$};
-\fill (E) circle (1pt) node[above left] {$E$};
-\fill (F) circle (1pt) node[below right] {$F$} node[above left, xshift=-8pt, yshift=0pt] {$%s^\\circ$};
-\end{tikzpicture}
+\\coordinate (A) at (0,0);
+\\coordinate (B) at (0,2.2);
+\\coordinate (C) at (2.8,0);
+\\draw[line width=1pt] (A)--(B)--(C)--cycle;
+\\draw[line width=1pt] (0,0.25)--(0.25,0.25)--(0.25,0);
+\\fill (A) circle (1pt) node[below left] {$A$};
+\\fill (B) circle (1pt) node[above left] {$B$} node[below right, xshift=1pt, yshift=-6pt] {$%s^\\circ$};
+\\fill (C) circle (1pt) node[below right] {$C$};
+\\coordinate (D) at (4.5,0);
+\\coordinate (E) at (4.5,1.8);
+\\coordinate (F) at (6.8,0);
+\\draw[line width=1pt] (D)--(E)--(F)--cycle;
+\\draw[line width=1pt] (4.5,0.25)--(4.75,0.25)--(4.75,0);
+\\fill (D) circle (1pt) node[below left] {$D$};
+\\fill (E) circle (1pt) node[above left] {$E$};
+\\fill (F) circle (1pt) node[below right] {$F$} node[above left, xshift=-8pt, yshift=0pt] {$%s^\\circ$};
+\\end{tikzpicture}
 \\end{center}''' % (goc_b, goc_c)
         
         noidungcauhoi = ('''Cho $\\triangle ABC$ vuông tại $A$ có $\\widehat{B} = %s^\\circ$ và $\\triangle DEF$ vuông tại $D$ có $\\widehat{F} = %s^\\circ$. Phát biểu nào sau đây đúng?

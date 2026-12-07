@@ -151,20 +151,20 @@ def bt_dang14_p1_b4_c9_hh8(self):
         
         hinh_tikz = '''\\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
-\coordinate (O) at (2,1.5);
-\coordinate (C) at (0.5,1.5);
-\coordinate (A) at (0.5,2.7);
-\coordinate (D) at (4.5,1.5);
-\coordinate (B) at (4.5,-0.5);
-\draw[line width=1pt] (A)--(B) (C)--(D) (A)--(C) (B)--(D);
-\draw[line width=1pt] (0.5,1.72)--(0.72,1.72)--(0.72,1.5);
-\draw[line width=1pt] (4.5,1.28)--(4.28,1.28)--(4.28,1.5);
-\fill (O) circle (1pt) node[above right] {$O$};
-\fill (A) circle (1pt) node[above left] {$A$};
-\fill (C) circle (1pt) node[below left] {$C$};
-\fill (D) circle (1pt) node[above right] {$D$};
-\fill (B) circle (1pt) node[below right] {$B$};
-\end{tikzpicture}
+\\coordinate (O) at (2,1.5);
+\\coordinate (C) at (0.5,1.5);
+\\coordinate (A) at (0.5,2.7);
+\\coordinate (D) at (4.5,1.5);
+\\coordinate (B) at (4.5,-0.5);
+\\draw[line width=1pt] (A)--(B) (C)--(D) (A)--(C) (B)--(D);
+\\draw[line width=1pt] (0.5,1.72)--(0.72,1.72)--(0.72,1.5);
+\\draw[line width=1pt] (4.5,1.28)--(4.28,1.28)--(4.28,1.5);
+\\fill (O) circle (1pt) node[above right] {$O$};
+\\fill (A) circle (1pt) node[above left] {$A$};
+\\fill (C) circle (1pt) node[below left] {$C$};
+\\fill (D) circle (1pt) node[above right] {$D$};
+\\fill (B) circle (1pt) node[below right] {$B$};
+\\end{tikzpicture}
 \\end{center}'''
         
         noidungcauhoi = ('''Cho hai đoạn thẳng $AB$ và $CD$ cắt nhau tại $O$ sao cho $\\widehat{ACO} = \\widehat{BDO} = 90^\\circ$. Biết $OA = %s\\text{ cm}, OB = %s\\text{ cm}, OC = %s\\text{ cm}$. Độ dài đoạn thẳng $OD$ bằng

@@ -229,20 +229,20 @@ def bt_dang3_p1_b3_c4_hh7(self):
         random.shuffle(list_1)
         
         loigiai = (
-            'Trong $\\triangle %s%s%s$, góc xen giữa hai cạnh $%s$ và $%s$ là $\\widehat{%s}$.\\'
-            'Trong $\\triangle %s%s%s$, góc xen giữa hai cạnh $%s$ và $%s$ là $\\widehat{%s}$.\\'
+            'Trong $\\triangle %s%s%s$, góc xen giữa hai cạnh $%s$ và $%s$ là $\\widehat{%s}$.\\\\ '
+            'Trong $\\triangle %s%s%s$, góc xen giữa hai cạnh $%s$ và $%s$ là $\\widehat{%s}$.\\\\ '
             'Theo trường hợp bằng nhau cạnh - góc - cạnh (c.g.c), điều kiện cần thêm là $%s$.'
             % (A, B, C, c1_a, c2_a, g1, H, I, K, c1_b, c2_b, g2, dk_dung)
         )
 
     # Xuất câu trắc nghiệm
-    content = ('\\begin{minipage}{\\textwidth} \\n' +
-               '\\begin{ex}\\n' +
-               str(noidungcauhoi) + '\\n\\choice \\n' +
-               '{' + str(list_1[1]) + '}\\n' +
-               '{' + str(list_1[2]) + '}\\n' +
-               '{' + str(list_1[3]) + '}\\n' +
-               '{' + str(list_1[0]) + '}\\n' +
-               '\\loigiai{' + str(loigiai) + '}\\n' +
-               '\\end{ex}\\n \\end{minipage} \\n\\n')
+    content = ('\\begin{minipage}{\\textwidth} \n' +
+               '\\begin{ex}\n' +
+               str(noidungcauhoi) + '\n\\choice \n' +
+               '{' + str(list_1[1]) + '}\n' +
+               '{' + str(list_1[2]) + '}\n' +
+               '{' + str(list_1[3]) + '}\n' +
+               '{' + str(list_1[0]) + '}\n' +
+               '\\loigiai{' + str(loigiai) + '}\n' +
+               '\\end{ex}\n \\end{minipage} \n\n')
     return content

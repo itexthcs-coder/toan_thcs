@@ -156,23 +156,23 @@ def bt_dang3_p1_b4_c9_hh8(self):
         
         hinh_tikz = '''\\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
-\coordinate (V1) at (0,0);
-\coordinate (G1) at (0,2);
-\coordinate (C1) at (3,0);
-\draw[line width=1pt] (V1)--(G1)--(C1)--cycle;
-\draw[line width=1pt] (0,0.25)--(0.25,0.25)--(0.25,0);
-\fill (V1) circle (1pt) node[below left] {$%s$};
-\fill (G1) circle (1pt) node[above left] {$%s$};
-\fill (C1) circle (1pt) node[below right] {$%s$};
-\coordinate (V2) at (4.5,0);
-\coordinate (G2) at (4.5,1.5);
-\coordinate (C2) at (6.75,0);
-\draw[line width=1pt] (V2)--(G2)--(C2)--cycle;
-\draw[line width=1pt] (4.5,0.25)--(4.75,0.25)--(4.75,0);
-\fill (V2) circle (1pt) node[below left] {$%s$};
-\fill (G2) circle (1pt) node[above left] {$%s$};
-\fill (C2) circle (1pt) node[below right] {$%s$};
-\end{tikzpicture}
+\\coordinate (V1) at (0,0);
+\\coordinate (G1) at (0,2);
+\\coordinate (C1) at (3,0);
+\\draw[line width=1pt] (V1)--(G1)--(C1)--cycle;
+\\draw[line width=1pt] (0,0.25)--(0.25,0.25)--(0.25,0);
+\\fill (V1) circle (1pt) node[below left] {$%s$};
+\\fill (G1) circle (1pt) node[above left] {$%s$};
+\\fill (C1) circle (1pt) node[below right] {$%s$};
+\\coordinate (V2) at (4.5,0);
+\\coordinate (G2) at (4.5,1.5);
+\\coordinate (C2) at (6.75,0);
+\\draw[line width=1pt] (V2)--(G2)--(C2)--cycle;
+\\draw[line width=1pt] (4.5,0.25)--(4.75,0.25)--(4.75,0);
+\\fill (V2) circle (1pt) node[below left] {$%s$};
+\\fill (G2) circle (1pt) node[above left] {$%s$};
+\\fill (C2) circle (1pt) node[below right] {$%s$};
+\\end{tikzpicture}
 \\end{center}''' % (v1, g1, c1, v2, g2, c2)
         
         noidungcauhoi = ('''Cho $\\triangle %s$ vuông tại $%s$ và $\\triangle %s$ vuông tại $%s$ có $\\widehat{%s} = \\widehat{%s}$. Cách viết kí hiệu đồng dạng nào sau đây là đúng?

@@ -153,13 +153,13 @@ def bt_dang19_p1_b3_c4_hh7(self):
         bang_tom_tat = (
             '\\begin{center}'
             '\\begin{tabular}{|c|l|}'
-            '\\hline'
+            '\\hline '
             '\\textbf{Trường hợp} & \\textbf{Điều kiện yếu tố bằng nhau} \\\\ '
-            '\\hline'
+            '\\hline '
             'c.g.c & Hai cạnh và góc xen giữa \\\\ '
-            '\\hline'
+            '\\hline '
             'g.c.g & Một cạnh và hai góc kề \\\\ '
-            '\\hline'
+            '\\hline '
             '\\end{tabular}'
             '\\end{center}'
         )
@@ -193,19 +193,19 @@ def bt_dang19_p1_b3_c4_hh7(self):
         random.shuffle(list_1)
         
         loigiai = (
-            'Theo định lí trường hợp bằng nhau cạnh - góc - cạnh (c.g.c), cặp góc bằng nhau bắt buộc phải là \\textbf{góc xen giữa} hai cặp cạnh bằng nhau.\\'
-            'Nếu cặp góc bằng nhau không xen giữa hai cạnh thì hai tam giác chưa chắc đã bằng nhau.\\'
+            'Theo định lí trường hợp bằng nhau cạnh - góc - cạnh (c.g.c), cặp góc bằng nhau bắt buộc phải là \\textbf{góc xen giữa} hai cặp cạnh bằng nhau.\\\\ '
+            'Nếu cặp góc bằng nhau không xen giữa hai cạnh thì hai tam giác chưa chắc đã bằng nhau.\\\\ '
             'Vậy phát biểu sai là: ``Nếu hai tam giác có hai cạnh bằng nhau và một cặp góc bằng nhau thì hai tam giác đó bằng nhau".'
         )
 
     # Xuất câu trắc nghiệm
-    content = ('\\begin{minipage}{\\textwidth} \\n' +
-               '\\begin{ex}\\n' +
-               str(noidungcauhoi) + '\\n\\choice \\n' +
-               '{' + str(list_1[1]) + '}\\n' +
-               '{' + str(list_1[2]) + '}\\n' +
-               '{' + str(list_1[3]) + '}\\n' +
-               '{' + str(list_1[0]) + '}\\n' +
-               '\\loigiai{' + str(loigiai) + '}\\n' +
-               '\\end{ex}\\n \\end{minipage} \\n\\n')
+    content = ('\\begin{minipage}{\\textwidth} \n' +
+               '\\begin{ex}\n' +
+               str(noidungcauhoi) + '\n\\choice \n' +
+               '{' + str(list_1[1]) + '}\n' +
+               '{' + str(list_1[2]) + '}\n' +
+               '{' + str(list_1[3]) + '}\n' +
+               '{' + str(list_1[0]) + '}\n' +
+               '\\loigiai{' + str(loigiai) + '}\n' +
+               '\\end{ex}\n \\end{minipage} \n\n')
     return content

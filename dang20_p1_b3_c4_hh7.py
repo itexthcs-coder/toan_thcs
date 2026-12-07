@@ -185,22 +185,22 @@ def bt_dang20_p1_b3_c4_hh7(self):
         random.shuffle(list_1)
         
         loigiai = (
-            'Xét $\\triangle ABC$ và $\\triangle MNP$ có:\\'
-            '$AB = MN = %s\\text{ cm}$ (giả thiết)\\'
-            '$\\widehat{B} = \\widehat{N} = %s^\\circ$ (giả thiết)\\'
-            'Để $\\triangle ABC = \\triangle MNP$ theo trường hợp cạnh - góc - cạnh (c.g.c) thì hai cạnh kề còn lại của góc $B$ và góc $N$ phải bằng nhau, tức là $BC = NP$.\\'
+            'Xét $\\triangle ABC$ và $\\triangle MNP$ có:\\\\ '
+            '$AB = MN = %s\\text{ cm}$ (giả thiết)\\\\ '
+            '$\\widehat{B} = \\widehat{N} = %s^\\circ$ (giả thiết)\\\\ '
+            'Để $\\triangle ABC = \\triangle MNP$ theo trường hợp cạnh - góc - cạnh (c.g.c) thì hai cạnh kề còn lại của góc $B$ và góc $N$ phải bằng nhau, tức là $BC = NP$.\\\\ '
             'Do đó: $%sx + %s = %s \\Rightarrow %sx = %s - %s = %s \\Rightarrow x = %s$.'
             % (ab_val, goc, a, b, np_val, a, np_val, b, np_val - b, x_val)
         )
 
     # Xuất câu trắc nghiệm
-    content = ('\\begin{minipage}{\\textwidth} \\n' +
-               '\\begin{ex}\\n' +
-               str(noidungcauhoi) + '\\n\\choice \\n' +
-               '{' + str(list_1[1]) + '}\\n' +
-               '{' + str(list_1[2]) + '}\\n' +
-               '{' + str(list_1[3]) + '}\\n' +
-               '{' + str(list_1[0]) + '}\\n' +
-               '\\loigiai{' + str(loigiai) + '}\\n' +
-               '\\end{ex}\\n \\end{minipage} \\n\\n')
+    content = ('\\begin{minipage}{\\textwidth} \n' +
+               '\\begin{ex}\n' +
+               str(noidungcauhoi) + '\n\\choice \n' +
+               '{' + str(list_1[1]) + '}\n' +
+               '{' + str(list_1[2]) + '}\n' +
+               '{' + str(list_1[3]) + '}\n' +
+               '{' + str(list_1[0]) + '}\n' +
+               '\\loigiai{' + str(loigiai) + '}\n' +
+               '\\end{ex}\n \\end{minipage} \n\n')
     return content

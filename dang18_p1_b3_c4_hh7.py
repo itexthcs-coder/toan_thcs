@@ -197,12 +197,12 @@ def bt_dang18_p1_b3_c4_hh7(self):
         random.shuffle(list_1)
         
         loigiai = (
-            'Vì $%s$ là trung điểm của mỗi đoạn thẳng $%s%s$ và $%s%s$ nên $%s%s = %s%s$ và $%s%s = %s%s$.\\'
-            'Các cặp tam giác bằng nhau trong hình gồm:\\'
-            '1) $\\triangle %s%s%s = \\triangle %s%s%s$ (c.g.c, vì $%s%s = %s%s$, $\\widehat{%s%s%s} = \\widehat{%s%s%s}$ đối đỉnh, $%s%s = %s%s$).\\'
-            '2) $\\triangle %s%s%s = \\triangle %s%s%s$ (c.g.c, vì $%s%s = %s%s$, $\\widehat{%s%s%s} = \\widehat{%s%s%s}$ đối đỉnh, $%s%s = %s%s$).\\'
-            '3) $\\triangle %s%s%s = \\triangle %s%s%s$ (c.c.c, vì $%s%s = %s%s$, $%s%s = %s%s$, $%s%s$ chung).\\'
-            '4) $\\triangle %s%s%s = \\triangle %s%s%s$ (c.c.c, vì $%s%s = %s%s$, $%s%s = %s%s$, $%s%s$ chung).\\'
+            'Vì $%s$ là trung điểm của mỗi đoạn thẳng $%s%s$ và $%s%s$ nên $%s%s = %s%s$ và $%s%s = %s%s$.\\\\ '
+            'Các cặp tam giác bằng nhau trong hình gồm:\\\\ '
+            '1) $\\triangle %s%s%s = \\triangle %s%s%s$ (c.g.c, vì $%s%s = %s%s$, $\\widehat{%s%s%s} = \\widehat{%s%s%s}$ đối đỉnh, $%s%s = %s%s$).\\\\ '
+            '2) $\\triangle %s%s%s = \\triangle %s%s%s$ (c.g.c, vì $%s%s = %s%s$, $\\widehat{%s%s%s} = \\widehat{%s%s%s}$ đối đỉnh, $%s%s = %s%s$).\\\\ '
+            '3) $\\triangle %s%s%s = \\triangle %s%s%s$ (c.c.c, vì $%s%s = %s%s$, $%s%s = %s%s$, $%s%s$ chung).\\\\ '
+            '4) $\\triangle %s%s%s = \\triangle %s%s%s$ (c.c.c, vì $%s%s = %s%s$, $%s%s = %s%s$, $%s%s$ chung).\\\\ '
             'Vậy có tất cả $4$ cặp tam giác bằng nhau.'
             % (O, A, C, B, D, O, A, O, C, O, B, O, D,
                O, A, B, O, C, D, O, A, O, C, A, O, B, C, O, D, O, B, O, D,
@@ -212,13 +212,13 @@ def bt_dang18_p1_b3_c4_hh7(self):
         )
 
     # Xuất câu trắc nghiệm
-    content = ('\\begin{minipage}{\\textwidth} \\n' +
-               '\\begin{ex}\\n' +
-               str(noidungcauhoi) + '\\n\\choice \\n' +
-               '{' + str(list_1[1]) + '}\\n' +
-               '{' + str(list_1[2]) + '}\\n' +
-               '{' + str(list_1[3]) + '}\\n' +
-               '{' + str(list_1[0]) + '}\\n' +
-               '\\loigiai{' + str(loigiai) + '}\\n' +
-               '\\end{ex}\\n \\end{minipage} \\n\\n')
+    content = ('\\begin{minipage}{\\textwidth} \n' +
+               '\\begin{ex}\n' +
+               str(noidungcauhoi) + '\n\\choice \n' +
+               '{' + str(list_1[1]) + '}\n' +
+               '{' + str(list_1[2]) + '}\n' +
+               '{' + str(list_1[3]) + '}\n' +
+               '{' + str(list_1[0]) + '}\n' +
+               '\\loigiai{' + str(loigiai) + '}\n' +
+               '\\end{ex}\n \\end{minipage} \n\n')
     return content

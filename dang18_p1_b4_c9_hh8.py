@@ -146,21 +146,21 @@ def bt_dang18_p1_b4_c9_hh8(self):
         
         hinh_tikz = '''\\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
-\coordinate (D) at (0,0);
-\coordinate (C) at (4.5,0);
-\coordinate (A) at (0,2.5);
-\coordinate (B) at (2.0,2.5);
-\draw[line width=1pt] (A)--(B)--(C)--(D)--cycle;
-\draw[line width=1pt] (A)--(C) (B)--(D);
-\draw[line width=1pt] (0,0.22)--(0.22,0.22)--(0.22,0);
-\draw[line width=1pt] (0,2.28)--(0.22,2.28)--(0.22,2.5);
-\fill (A) circle (1pt) node[above left] {$A$};
-\fill (B) circle (1pt) node[above right] {$B$};
-\fill (C) circle (1pt) node[below right] {$C$};
-\fill (D) circle (1pt) node[below left] {$D$};
-\path (A)--(B) node[midway, above] {$%s$};
-\path (D)--(C) node[midway, below] {$%s$};
-\end{tikzpicture}
+\\coordinate (D) at (0,0);
+\\coordinate (C) at (4.5,0);
+\\coordinate (A) at (0,2.5);
+\\coordinate (B) at (2.0,2.5);
+\\draw[line width=1pt] (A)--(B)--(C)--(D)--cycle;
+\\draw[line width=1pt] (A)--(C) (B)--(D);
+\\draw[line width=1pt] (0,0.22)--(0.22,0.22)--(0.22,0);
+\\draw[line width=1pt] (0,2.28)--(0.22,2.28)--(0.22,2.5);
+\\fill (A) circle (1pt) node[above left] {$A$};
+\\fill (B) circle (1pt) node[above right] {$B$};
+\\fill (C) circle (1pt) node[below right] {$C$};
+\\fill (D) circle (1pt) node[below left] {$D$};
+\\path (A)--(B) node[midway, above] {$%s$};
+\\path (D)--(C) node[midway, below] {$%s$};
+\\end{tikzpicture}
 \\end{center}''' % (ab, cd)
         
         noidungcauhoi = ('''Cho hình thang vuông $ABCD$ ($\\widehat{A} = \\widehat{D} = 90^\\circ$) có hai đường chéo $AC$ và $BD$ vuông góc với nhau. Biết đáy nhỏ $AB = %s\\text{ cm}$ và đáy lớn $CD = %s\\text{ cm}$. Độ dài cạnh bên $AD$ bằng

@@ -159,27 +159,27 @@ def bt_dang11_p1_b4_c9_hh8(self):
         
         hinh_tikz = '''\\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
-\coordinate (A) at (0,0);
-\coordinate (B) at (0,2);
-\coordinate (C) at (2.8,0);
-\draw[line width=1pt] (A)--(B)--(C)--cycle;
-\draw[line width=1pt] (0,0.25)--(0.25,0.25)--(0.25,0);
-\fill (A) circle (1pt) node[below left] {$A$};
-\fill (B) circle (1pt) node[above left] {$B$};
-\fill (C) circle (1pt) node[below right] {$C$};
-\path (A)--(B) node[midway, left] {$%s$};
-\path (A)--(C) node[midway, below] {$%s$};
-\coordinate (M) at (4.5,0);
-\coordinate (N) at (4.5,2.6);
-\coordinate (P) at (8.1,0);
-\draw[line width=1pt] (M)--(N)--(P)--cycle;
-\draw[line width=1pt] (4.5,0.25)--(4.75,0.25)--(4.75,0);
-\fill (M) circle (1pt) node[below left] {$M$};
-\fill (N) circle (1pt) node[above left] {$N$};
-\fill (P) circle (1pt) node[below right] {$P$};
-\path (M)--(N) node[midway, left] {$%s$};
-\path (M)--(P) node[midway, below] {$?$};
-\end{tikzpicture}
+\\coordinate (A) at (0,0);
+\\coordinate (B) at (0,2);
+\\coordinate (C) at (2.8,0);
+\\draw[line width=1pt] (A)--(B)--(C)--cycle;
+\\draw[line width=1pt] (0,0.25)--(0.25,0.25)--(0.25,0);
+\\fill (A) circle (1pt) node[below left] {$A$};
+\\fill (B) circle (1pt) node[above left] {$B$};
+\\fill (C) circle (1pt) node[below right] {$C$};
+\\path (A)--(B) node[midway, left] {$%s$};
+\\path (A)--(C) node[midway, below] {$%s$};
+\\coordinate (M) at (4.5,0);
+\\coordinate (N) at (4.5,2.6);
+\\coordinate (P) at (8.1,0);
+\\draw[line width=1pt] (M)--(N)--(P)--cycle;
+\\draw[line width=1pt] (4.5,0.25)--(4.75,0.25)--(4.75,0);
+\\fill (M) circle (1pt) node[below left] {$M$};
+\\fill (N) circle (1pt) node[above left] {$N$};
+\\fill (P) circle (1pt) node[below right] {$P$};
+\\path (M)--(N) node[midway, left] {$%s$};
+\\path (M)--(P) node[midway, below] {$?$};
+\\end{tikzpicture}
 \\end{center}''' % (ab, ac, mn)
         
         noidungcauhoi = ('''Cho $\\triangle ABC$ vuông tại $A$ và $\\triangle MNP$ vuông tại $M$ có $\\widehat{C} = \\widehat{P}$. Biết $AB = %s\\text{ cm}, AC = %s\\text{ cm}, MN = %s\\text{ cm}$. Độ dài cạnh $MP$ là

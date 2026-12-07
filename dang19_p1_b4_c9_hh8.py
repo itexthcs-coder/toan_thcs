@@ -147,23 +147,23 @@ def bt_dang19_p1_b4_c9_hh8(self):
         
         hinh_tikz = '''\\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
-\coordinate (A) at (0,2.2);
-\coordinate (B) at (2.2,2.2);
-\coordinate (C) at (2.2,0);
-\coordinate (D) at (0,0);
-\coordinate (E) at (0.6,2.2);
-\coordinate (F) at (2.2,5.87);
-\draw[line width=1pt] (A)--(B)--(C)--(D)--cycle;
-\draw[line width=1pt] (D)--(F) (B)--(F);
-\draw[line width=1pt] (0,1.98)--(0.22,1.98)--(0.22,2.2);
-\draw[line width=1pt] (1.98,2.2)--(1.98,2.42)--(2.2,2.42);
-\fill (A) circle (1pt) node[above left] {$A$};
-\fill (B) circle (1pt) node[below left] {$B$};
-\fill (C) circle (1pt) node[below right] {$C$};
-\fill (D) circle (1pt) node[below left] {$D$};
-\fill (E) circle (1pt) node[above left] {$E$};
-\fill (F) circle (1pt) node[right] {$F$};
-\end{tikzpicture}
+\\coordinate (A) at (0,2.2);
+\\coordinate (B) at (2.2,2.2);
+\\coordinate (C) at (2.2,0);
+\\coordinate (D) at (0,0);
+\\coordinate (E) at (0.6,2.2);
+\\coordinate (F) at (2.2,5.87);
+\\draw[line width=1pt] (A)--(B)--(C)--(D)--cycle;
+\\draw[line width=1pt] (D)--(F) (B)--(F);
+\\draw[line width=1pt] (0,1.98)--(0.22,1.98)--(0.22,2.2);
+\\draw[line width=1pt] (1.98,2.2)--(1.98,2.42)--(2.2,2.42);
+\\fill (A) circle (1pt) node[above left] {$A$};
+\\fill (B) circle (1pt) node[below left] {$B$};
+\\fill (C) circle (1pt) node[below right] {$C$};
+\\fill (D) circle (1pt) node[below left] {$D$};
+\\fill (E) circle (1pt) node[above left] {$E$};
+\\fill (F) circle (1pt) node[right] {$F$};
+\\end{tikzpicture}
 \\end{center}'''
         
         noidungcauhoi = ('''Cho hình vuông $ABCD$ cạnh $%s\\text{ cm}$. Lấy điểm $E$ trên cạnh $AB$ sao cho $AE = %s\\text{ cm}$. Tia $DE$ cắt tia $CB$ tại $F$. Độ dài đoạn thẳng $BF$ bằng

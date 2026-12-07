@@ -148,19 +148,19 @@ def bt_dang16_p1_b4_c9_hh8(self):
         
         hinh_tikz = '''\\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
-\coordinate (B) at (0,0);
-\coordinate (C) at (4.5,0);
-\coordinate (H) at (1.4,0);
-\coordinate (A) at (1.4,2.08);
-\draw[line width=1pt] (A)--(B)--(C)--cycle;
-\draw[line width=1pt] (A)--(H);
-\draw[line width=1pt] (1.4,0.22)--(1.62,0.22)--(1.62,0);
-\draw[line width=1pt] ($(A)!0.22cm!(B)$)--($(A)!0.22cm!(B)+(A)!0.22cm!(C)-(A)$)--($(A)!0.22cm!(C)$);
-\fill (A) circle (1pt) node[above] {$%s$};
-\fill (B) circle (1pt) node[below left] {$%s$};
-\fill (C) circle (1pt) node[below right] {$%s$};
-\fill (H) circle (1pt) node[below] {$%s$};
-\end{tikzpicture}
+\\coordinate (B) at (0,0);
+\\coordinate (C) at (4.5,0);
+\\coordinate (H) at (1.4,0);
+\\coordinate (A) at (1.4,2.08);
+\\draw[line width=1pt] (A)--(B)--(C)--cycle;
+\\draw[line width=1pt] (A)--(H);
+\\draw[line width=1pt] (1.4,0.22)--(1.62,0.22)--(1.62,0);
+\\draw[line width=1pt] ($(A)!0.22cm!(B)$)--($(A)!0.22cm!(B)+(A)!0.22cm!(C)-(A)$)--($(A)!0.22cm!(C)$);
+\\fill (A) circle (1pt) node[above] {$%s$};
+\\fill (B) circle (1pt) node[below left] {$%s$};
+\\fill (C) circle (1pt) node[below right] {$%s$};
+\\fill (H) circle (1pt) node[below] {$%s$};
+\\end{tikzpicture}
 \\end{center}''' % (a, b, c, h)
         
         noidungcauhoi = ('''Cho $\\triangle %s$ vuông tại $%s$, kẻ đường cao $%s%s$ ($%s \\in %s%s$). Trong hình vẽ có tất cả bao nhiêu cặp tam giác vuông đồng dạng với nhau?

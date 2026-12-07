@@ -202,23 +202,23 @@ def bt_dang13_p1_b3_c4_hh7(self):
         random.shuffle(list_1)
         
         loigiai = (
-            'Vì $%s$ thuộc tia đối của tia $%s%s$ nên điểm $%s$ nằm giữa hai điểm $%s$ và $%s$, do đó $%s%s = %s%s + %s%s$.\\'
-            'Tương tự, $%s%s = %s%s + %s%s$. Mà $%s%s = %s%s$ và $%s%s = %s%s$ nên $%s%s = %s%s$.\\'
-            'Xét $\\triangle %s%s%s$ và $\\triangle %s%s%s$ có: $%s%s = %s%s$, $\\widehat{%s}$ chung, $%s%s = %s%s$.\\'
-            'Suy ra $\\triangle %s%s%s = \\triangle %s%s%s$ (c.g.c), từ đó $\\widehat{%s%s%s} = \\widehat{%s%s%s}$ (hai góc tương ứng).\\'
-            'Vậy khẳng định sai là $%s$.'
+            'Vì $%s$ thuộc tia đối của tia $%s%s$ nên điểm $%s$ nằm giữa hai điểm $%s$ và $%s$, do đó $%s%s = %s%s + %s%s$.\\\\ '
+            'Tương tự, $%s%s = %s%s + %s%s$. Mà $%s%s = %s%s$ và $%s%s = %s%s$ nên $%s%s = %s%s$.\\\\ '
+            'Xét $\\triangle %s%s%s$ và $\\triangle %s%s%s$ có: $%s%s = %s%s$, $\\widehat{%s}$ chung, $%s%s = %s%s$.\\\\ '
+            'Suy ra $\\triangle %s%s%s = \\triangle %s%s%s$ (c.g.c), từ đó $\\widehat{%s%s%s} = \\widehat{%s%s%s}$ (hai góc tương ứng).\\\\ '
+            'Vậy khẳng định sai là %s.'
             % (C, A, O, A, O, C, O, C, O, A, A, C, O, D, O, B, B, D, O, A, O, B, A, C, B, D, O, C, O, D,
                O, A, D, O, B, C, O, A, O, B, O, O, D, O, C, O, A, D, O, B, C, O, A, D, O, B, C, da_dung)
         )
 
     # Xuất câu trắc nghiệm
-    content = ('\\begin{minipage}{\\textwidth} \\n' +
-               '\\begin{ex}\\n' +
-               str(noidungcauhoi) + '\\n\\choice \\n' +
-               '{' + str(list_1[1]) + '}\\n' +
-               '{' + str(list_1[2]) + '}\\n' +
-               '{' + str(list_1[3]) + '}\\n' +
-               '{' + str(list_1[0]) + '}\\n' +
-               '\\loigiai{' + str(loigiai) + '}\\n' +
-               '\\end{ex}\\n \\end{minipage} \\n\\n')
+    content = ('\\begin{minipage}{\\textwidth} \n' +
+               '\\begin{ex}\n' +
+               str(noidungcauhoi) + '\n\\choice \n' +
+               '{' + str(list_1[1]) + '}\n' +
+               '{' + str(list_1[2]) + '}\n' +
+               '{' + str(list_1[3]) + '}\n' +
+               '{' + str(list_1[0]) + '}\n' +
+               '\\loigiai{' + str(loigiai) + '}\n' +
+               '\\end{ex}\n \\end{minipage} \n\n')
     return content

@@ -200,23 +200,23 @@ def bt_dang9_p1_b3_c4_hh7(self):
         random.shuffle(list_1)
         
         loigiai = (
-            'Vì $%s$ là trung điểm của đoạn thẳng $%s%s$ nên $%s%s = %s%s$.\\'
-            'Xét $\\triangle %s%s%s$ và $\\triangle %s%s%s$ có:\\'
-            '$\\widehat{%s%s%s} = \\widehat{%s%s%s}$ (giả thiết)\\'
-            '$%s%s = %s%s$ (chứng minh trên)\\'
-            '$\\widehat{%s%s%s} = \\widehat{%s%s%s}$ (hai góc đối đỉnh)\\'
+            'Vì $%s$ là trung điểm của đoạn thẳng $%s%s$ nên $%s%s = %s%s$.\\\\ '
+            'Xét $\\triangle %s%s%s$ và $\\triangle %s%s%s$ có:\\\\ '
+            '$\\widehat{%s%s%s} = \\widehat{%s%s%s}$ (giả thiết)\\\\ '
+            '$%s%s = %s%s$ (chứng minh trên)\\\\ '
+            '$\\widehat{%s%s%s} = \\widehat{%s%s%s}$ (hai góc đối đỉnh)\\\\ '
             'Vậy $\\triangle %s%s%s = \\triangle %s%s%s$ theo trường hợp góc - cạnh - góc (g.c.g).'
             % (O, A, B, O, A, O, B, O, A, C, O, B, D, O, A, C, O, B, D, O, A, O, B, A, O, C, B, O, D, O, A, C, O, B, D)
         )
 
     # Xuất câu trắc nghiệm
-    content = ('\\begin{minipage}{\\textwidth} \\n' +
-               '\\begin{ex}\\n' +
-               str(noidungcauhoi) + '\\n\\choice \\n' +
-               '{' + str(list_1[1]) + '}\\n' +
-               '{' + str(list_1[2]) + '}\\n' +
-               '{' + str(list_1[3]) + '}\\n' +
-               '{' + str(list_1[0]) + '}\\n' +
-               '\\loigiai{' + str(loigiai) + '}\\n' +
-               '\\end{ex}\\n \\end{minipage} \\n\\n')
+    content = ('\\begin{minipage}{\\textwidth} \n' +
+               '\\begin{ex}\n' +
+               str(noidungcauhoi) + '\n\\choice \n' +
+               '{' + str(list_1[1]) + '}\n' +
+               '{' + str(list_1[2]) + '}\n' +
+               '{' + str(list_1[3]) + '}\n' +
+               '{' + str(list_1[0]) + '}\n' +
+               '\\loigiai{' + str(loigiai) + '}\n' +
+               '\\end{ex}\n \\end{minipage} \n\n')
     return content

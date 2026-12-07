@@ -200,24 +200,24 @@ def bt_dang16_p1_b3_c4_hh7(self):
         random.shuffle(list_1)
         
         loigiai = (
-            'Vì $%s%s // %s%s$ nên $\\widehat{%s%s%s} = \\widehat{%s%s%s}$ (hai góc so le trong) và $\\widehat{%s%s%s} = \\widehat{%s%s%s}$ (hai góc so le trong).\\'
-            'Xét $\\triangle %s%s%s$ và $\\triangle %s%s%s$ có:\\'
-            '$\\widehat{%s%s%s} = \\widehat{%s%s%s}$ (chứng minh trên)\\'
-            '$%s%s = %s%s$ (giả thiết)\\'
-            '$\\widehat{%s%s%s} = \\widehat{%s%s%s}$ (chứng minh trên)\\'
+            'Vì $%s%s // %s%s$ nên $\\widehat{%s%s%s} = \\widehat{%s%s%s}$ (hai góc so le trong) và $\\widehat{%s%s%s} = \\widehat{%s%s%s}$ (hai góc so le trong).\\\\ '
+            'Xét $\\triangle %s%s%s$ và $\\triangle %s%s%s$ có:\\\\ '
+            '$\\widehat{%s%s%s} = \\widehat{%s%s%s}$ (chứng minh trên)\\\\ '
+            '$%s%s = %s%s$ (giả thiết)\\\\ '
+            '$\\widehat{%s%s%s} = \\widehat{%s%s%s}$ (chứng minh trên)\\\\ '
             'Vậy $\\triangle %s%s%s = \\triangle %s%s%s$ (g.c.g).'
             % (A, B, C, D, I, A, B, I, D, C, I, B, A, I, C, D,
                I, A, B, I, D, C, I, A, B, I, D, C, A, B, C, D, I, B, A, I, C, D, I, A, B, I, D, C)
         )
 
     # Xuất câu trắc nghiệm
-    content = ('\\begin{minipage}{\\textwidth} \\n' +
-               '\\begin{ex}\\n' +
-               str(noidungcauhoi) + '\\n\\choice \\n' +
-               '{' + str(list_1[1]) + '}\\n' +
-               '{' + str(list_1[2]) + '}\\n' +
-               '{' + str(list_1[3]) + '}\\n' +
-               '{' + str(list_1[0]) + '}\\n' +
-               '\\loigiai{' + str(loigiai) + '}\\n' +
-               '\\end{ex}\\n \\end{minipage} \\n\\n')
+    content = ('\\begin{minipage}{\\textwidth} \n' +
+               '\\begin{ex}\n' +
+               str(noidungcauhoi) + '\n\\choice \n' +
+               '{' + str(list_1[1]) + '}\n' +
+               '{' + str(list_1[2]) + '}\n' +
+               '{' + str(list_1[3]) + '}\n' +
+               '{' + str(list_1[0]) + '}\n' +
+               '\\loigiai{' + str(loigiai) + '}\n' +
+               '\\end{ex}\n \\end{minipage} \n\n')
     return content

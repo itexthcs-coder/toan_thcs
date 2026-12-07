@@ -153,24 +153,24 @@ def bt_dang15_p1_b4_c9_hh8(self):
         
         hinh_tikz = '''\\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
-\coordinate (B) at (0,0);
-\coordinate (C) at (4.5,0);
-\coordinate (A) at (1.5,3.2);
-\coordinate (D) at (1.5,0);
-\coordinate (E) at (2.82,1.79);
-\coordinate (F) at (0.81,1.73);
-\coordinate (H) at (1.5,1.41);
-\draw[line width=1pt] (A)--(B)--(C)--cycle;
-\draw[line width=1pt] (A)--(D) (B)--(E) (C)--(F);
-\draw[line width=1pt] (1.5,0.22)--(1.72,0.22)--(1.72,0);
-\fill (A) circle (1pt) node[above] {$%s$};
-\fill (B) circle (1pt) node[below left] {$%s$};
-\fill (C) circle (1pt) node[below right] {$%s$};
-\fill (D) circle (1pt) node[below] {$%s$};
-\fill (E) circle (1pt) node[above right] {$%s$};
-\fill (F) circle (1pt) node[above left] {$%s$};
-\fill (H) circle (1pt) node[below left] {$%s$};
-\end{tikzpicture}
+\\coordinate (B) at (0,0);
+\\coordinate (C) at (4.5,0);
+\\coordinate (A) at (1.5,3.2);
+\\coordinate (D) at (1.5,0);
+\\coordinate (E) at (2.82,1.79);
+\\coordinate (F) at (0.81,1.73);
+\\coordinate (H) at (1.5,1.41);
+\\draw[line width=1pt] (A)--(B)--(C)--cycle;
+\\draw[line width=1pt] (A)--(D) (B)--(E) (C)--(F);
+\\draw[line width=1pt] (1.5,0.22)--(1.72,0.22)--(1.72,0);
+\\fill (A) circle (1pt) node[above] {$%s$};
+\\fill (B) circle (1pt) node[below left] {$%s$};
+\\fill (C) circle (1pt) node[below right] {$%s$};
+\\fill (D) circle (1pt) node[below] {$%s$};
+\\fill (E) circle (1pt) node[above right] {$%s$};
+\\fill (F) circle (1pt) node[above left] {$%s$};
+\\fill (H) circle (1pt) node[below left] {$%s$};
+\\end{tikzpicture}
 \\end{center}''' % (a, b, c, d, e, f, h)
         
         noidungcauhoi = ('''Cho tam giác nhọn $%s$ có các đường cao $%s%s, %s%s, %s%s$ đồng quy tại trực tâm $%s$. Đẳng thức nào sau đây đúng?

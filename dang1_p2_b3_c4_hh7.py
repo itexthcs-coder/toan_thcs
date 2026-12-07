@@ -179,13 +179,13 @@ def bt_dang1_p2_b3_c4_hh7(self):
     bang_tom_tat = (
         '\\begin{center}'
         '\\begin{tabular}{|c|c|c|}'
-        '\\hline'
+        '\\hline '
         'Yếu tố & $\\triangle ABC$ & $\\triangle MNP$ \\\\ '
-        '\\hline'
+        '\\hline '
         'Cạnh $1$ & $AB = %s\\text{ cm}$ & $MN = %s\\text{ cm}$ \\\\ '
-        '\\hline'
+        '\\hline '
         'Cạnh $2$ & $BC = %s\\text{ cm}$ & $NP = %s\\text{ cm}$ \\\\ '
-        '\\hline'
+        '\\hline '
         '\\end{tabular}'
         '\\end{center}'
     ) % (ab, ab, bc, bc)

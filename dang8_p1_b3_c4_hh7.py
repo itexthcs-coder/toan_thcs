@@ -199,23 +199,23 @@ def bt_dang8_p1_b3_c4_hh7(self):
         random.shuffle(list_1)
         
         loigiai = (
-            'Vì tia $%s%s$ là tia phân giác của $\\widehat{%s%s%s}$ nên $\\widehat{%s%s%s} = \\widehat{%s%s%s}$.\\'
-            'Xét $\\triangle %s%s%s$ và $\\triangle %s%s%s$ có:\\'
-            '$%s%s = %s%s$ (giả thiết)\\'
-            '$\\widehat{%s%s%s} = \\widehat{%s%s%s}$ (chứng minh trên)\\'
-            '$%s%s$ là cạnh chung\\'
+            'Vì tia $%s%s$ là tia phân giác của $\\widehat{%s%s%s}$ nên $\\widehat{%s%s%s} = \\widehat{%s%s%s}$.\\\\ '
+            'Xét $\\triangle %s%s%s$ và $\\triangle %s%s%s$ có:\\\\ '
+            '$%s%s = %s%s$ (giả thiết)\\\\ '
+            '$\\widehat{%s%s%s} = \\widehat{%s%s%s}$ (chứng minh trên)\\\\ '
+            '$%s%s$ là cạnh chung\\\\ '
             'Vậy $\\triangle %s%s%s = \\triangle %s%s%s$ theo trường hợp cạnh - góc - cạnh (c.g.c).'
             % (A, C, B, A, D, B, A, C, D, A, C, A, B, C, A, D, C, A, B, A, D, B, A, C, D, A, C, A, C, A, B, C, A, D, C)
         )
 
     # Xuất câu trắc nghiệm
-    content = ('\\begin{minipage}{\\textwidth} \\n' +
-               '\\begin{ex}\\n' +
-               str(noidungcauhoi) + '\\n\\choice \\n' +
-               '{' + str(list_1[1]) + '}\\n' +
-               '{' + str(list_1[2]) + '}\\n' +
-               '{' + str(list_1[3]) + '}\\n' +
-               '{' + str(list_1[0]) + '}\\n' +
-               '\\loigiai{' + str(loigiai) + '}\\n' +
-               '\\end{ex}\\n \\end{minipage} \\n\\n')
+    content = ('\\begin{minipage}{\\textwidth} \n' +
+               '\\begin{ex}\n' +
+               str(noidungcauhoi) + '\n\\choice \n' +
+               '{' + str(list_1[1]) + '}\n' +
+               '{' + str(list_1[2]) + '}\n' +
+               '{' + str(list_1[3]) + '}\n' +
+               '{' + str(list_1[0]) + '}\n' +
+               '\\loigiai{' + str(loigiai) + '}\n' +
+               '\\end{ex}\n \\end{minipage} \n\n')
     return content

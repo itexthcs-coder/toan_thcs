@@ -157,26 +157,26 @@ def bt_dang4_p1_b4_c9_hh8(self):
         
         hinh_tikz = '''\\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
-\coordinate (A) at (0,0);
-\coordinate (B) at (0,2);
-\coordinate (C) at (2.8,0);
-\draw[line width=1pt] (A)--(B)--(C)--cycle;
-\draw[line width=1pt] (0,0.25)--(0.25,0.25)--(0.25,0);
-\fill (A) circle (1pt) node[below left] {$A$};
-\fill (B) circle (1pt) node[above left] {$B$} node[midway, left] {$%s$};
-\fill (C) circle (1pt) node[below right] {$C$};
-\path (A)--(C) node[midway, below] {$%s$};
-\coordinate (A1) at (4.2,0);
-\coordinate (B1) at (4.2,2.6);
-\coordinate (C1) at (7.8,0);
-\draw[line width=1pt] (A1)--(B1)--(C1)--cycle;
-\draw[line width=1pt] (4.2,0.25)--(4.45,0.25)--(4.45,0);
-\fill (A1) circle (1pt) node[below left] {$A'$};
-\fill (B1) circle (1pt) node[above left] {$B'$};
-\fill (C1) circle (1pt) node[below right] {$C'$};
-\path (A1)--(B1) node[midway, left] {$%s$};
-\path (A1)--(C1) node[midway, below] {$?$};
-\end{tikzpicture}
+\\coordinate (A) at (0,0);
+\\coordinate (B) at (0,2);
+\\coordinate (C) at (2.8,0);
+\\draw[line width=1pt] (A)--(B)--(C)--cycle;
+\\draw[line width=1pt] (0,0.25)--(0.25,0.25)--(0.25,0);
+\\fill (A) circle (1pt) node[below left] {$A$};
+\\fill (B) circle (1pt) node[above left] {$B$} node[midway, left] {$%s$};
+\\fill (C) circle (1pt) node[below right] {$C$};
+\\path (A)--(C) node[midway, below] {$%s$};
+\\coordinate (A1) at (4.2,0);
+\\coordinate (B1) at (4.2,2.6);
+\\coordinate (C1) at (7.8,0);
+\\draw[line width=1pt] (A1)--(B1)--(C1)--cycle;
+\\draw[line width=1pt] (4.2,0.25)--(4.45,0.25)--(4.45,0);
+\\fill (A1) circle (1pt) node[below left] {$A'$};
+\\fill (B1) circle (1pt) node[above left] {$B'$};
+\\fill (C1) circle (1pt) node[below right] {$C'$};
+\\path (A1)--(B1) node[midway, left] {$%s$};
+\\path (A1)--(C1) node[midway, below] {$?$};
+\\end{tikzpicture}
 \\end{center}''' % (ab, ac, a1b1)
         
         noidungcauhoi = ('''Cho $\\triangle ABC$ vuông tại $A$ có $AB = %s\\text{ cm}, AC = %s\\text{ cm}$ và $\\triangle A'B'C'$ vuông tại $A'$ có $A'B' = %s\\text{ cm}$. Để $\\triangle A'B'C' \\backsim \\triangle ABC$ theo trường hợp hai cạnh góc vuông tỉ lệ thì độ dài cạnh $A'C'$ phải bằng bao nhiêu?
