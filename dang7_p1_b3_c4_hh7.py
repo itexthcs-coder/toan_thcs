@@ -168,18 +168,18 @@ def bt_dang7_p1_b3_c4_hh7(self):
             '\\fill (A) circle (1pt) node[below left] {$A$};'
             '\\fill (B) circle (1pt) node[below right] {$B$};'
             '\\fill (C) circle (1pt) node[above] {$C$};'
-            '\\fill (A1) circle (1pt) node[below left] {$A^{\prime}$};'
-            '\\fill (B1) circle (1pt) node[below right] {$B^{\prime}$};'
-            '\\fill (C1) circle (1pt) node[above] {$C^{\prime}$};'
+            '\\fill (A1) circle (1pt) node[below left] {$A^{\\prime}$};'
+            '\\fill (B1) circle (1pt) node[below right] {$B^{\\prime}$};'
+            '\\fill (C1) circle (1pt) node[above] {$C^{\\prime}$};'
             '\\end{tikzpicture}'
             '\\end{center}'
         )
 
-        da_dung = 'Chưa đủ điều kiện để kết luận $\\triangle ABC = \\triangle A^{\prime}B^{\prime}C^{\prime}$'
+        da_dung = 'Chưa đủ điều kiện để kết luận $\\triangle ABC = \\triangle A^{\\prime}B^{\\prime}C^{\\prime}$'
         s = [
-            '$\\triangle ABC = \\triangle A^{\prime}B^{\prime}C^{\prime}$ (c.g.c)',
-            '$\\triangle ABC = \\triangle A^{\prime}C^{\prime}B^{\prime}$ (c.g.c)',
-            '$\\triangle ABC = \\triangle A^{\prime}B^{\prime}C^{\prime}$ (g.c.g)'
+            '$\\triangle ABC = \\triangle A^{\\prime}B^{\\prime}C^{\\prime}$ (c.g.c)',
+            '$\\triangle ABC = \\triangle A^{\\prime}C^{\\prime}B^{\\prime}$ (c.g.c)',
+            '$\\triangle ABC = \\triangle A^{\\prime}B^{\\prime}C^{\\prime}$ (g.c.g)'
         ]
         
         du = [da_dung]
@@ -191,7 +191,7 @@ def bt_dang7_p1_b3_c4_hh7(self):
         das3 = random.choice(s)
         
         noidungcauhoi = (
-            'Cho $\\triangle ABC$ và $\\triangle A^{\prime}B^{\prime}C^{\prime}$ có $AB = A^{\prime}B^{\prime} = %s\\text{ cm}$, $BC = B^{\prime}C^{\prime} = %s\\text{ cm}$ và $\\widehat{A} = \\widehat{A^{\prime}} = %s^\\circ$. Phát biểu nào sau đây đúng?%s'
+            'Cho $\\triangle ABC$ và $\\triangle A^{\\prime}B^{\\prime}C^{\\prime}$ có $AB = A^{\\prime}B^{\\prime} = %s\\text{ cm}$, $BC = B^{\\prime}C^{\\prime} = %s\\text{ cm}$ và $\\widehat{A} = \\widehat{A^{\\prime}} = %s^\\circ$. Phát biểu nào sau đây đúng?%s'
             % (c1, c2, goc, hinh_ve)
         )
         
@@ -204,19 +204,19 @@ def bt_dang7_p1_b3_c4_hh7(self):
         random.shuffle(list_1)
         
         loigiai = (
-            'Trong $\\triangle ABC$, góc xen giữa hai cạnh $AB$ và $BC$ là $\\widehat{B}$ (không phải $\\widehat{A}$).\\'
-            'Trong $\\triangle A^{\prime}B^{\prime}C^{\prime}$, góc xen giữa hai cạnh $A^{\prime}B^{\prime}$ và $B^{\prime}C^{\prime}$ là $\\widehat{B^{\prime}}$ (không phải $\\widehat{A^{\prime}}$).\\'
-            'Vì cặp góc bằng nhau đã cho không xen giữa hai cặp cạnh bằng nhau nên chưa đủ điều kiện để kết luận $\\triangle ABC = \\triangle A^{\prime}B^{\prime}C^{\prime}$.'
+            'Trong $\\triangle ABC$, góc xen giữa hai cạnh $AB$ và $BC$ là $\\widehat{B}$ (không phải $\\widehat{A}$).\\\\ '
+            'Trong $\\triangle A^{\\prime}B^{\\prime}C^{\\prime}$, góc xen giữa hai cạnh $A^{\\prime}B^{\\prime}$ và $B^{\\prime}C^{\\prime}$ là $\\widehat{B^{\\prime}}$ (không phải $\\widehat{A^{\\prime}}$).\\\\ '
+            'Vì cặp góc bằng nhau đã cho không xen giữa hai cặp cạnh bằng nhau nên chưa đủ điều kiện để kết luận $\\triangle ABC = \\triangle A^{\\prime}B^{\\prime}C^{\\prime}$.'
         )
 
     # Xuất câu trắc nghiệm
-    content = ('\\begin{minipage}{\\textwidth} \\n' +
-               '\\begin{ex}\\n' +
-               str(noidungcauhoi) + '\\n\\choice \\n' +
-               '{' + str(list_1[1]) + '}\\n' +
-               '{' + str(list_1[2]) + '}\\n' +
-               '{' + str(list_1[3]) + '}\\n' +
-               '{' + str(list_1[0]) + '}\\n' +
-               '\\loigiai{' + str(loigiai) + '}\\n' +
-               '\\end{ex}\\n \\end{minipage} \\n\\n')
+    content = ('\\begin{minipage}{\\textwidth} \n' +
+               '\\begin{ex}\n' +
+               str(noidungcauhoi) + '\n\\choice \n' +
+               '{' + str(list_1[1]) + '}\n' +
+               '{' + str(list_1[2]) + '}\n' +
+               '{' + str(list_1[3]) + '}\n' +
+               '{' + str(list_1[0]) + '}\n' +
+               '\\loigiai{' + str(loigiai) + '}\n' +
+               '\\end{ex}\n \\end{minipage} \n\n')
     return content
