@@ -160,9 +160,10 @@ def round_vn(val, digits=1):
     d = Decimal(str(val)).quantize(q, rounding=ROUND_HALF_UP)
     return fmt_vn(d)
 
-def draw_pie_tikz(sectors, radius=2.2, show_ticks=0):
+def draw_pie_tikz(sectors, radius=2.2, show_ticks=0, wrap_center=True):
     lines = []
-    lines.append('\\begin{center}')
+    if wrap_center:
+        lines.append('\\begin{center}')
     lines.append('\\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]')
     lines.append('\\coordinate (O) at (0,0);')
     lines.append('\\draw[line width=1pt, color=black] (O) circle (%scm);' % radius)
@@ -184,7 +185,8 @@ def draw_pie_tikz(sectors, radius=2.2, show_ticks=0):
             lines.append('\\node[color=black] at (%s:%scm) {%s};' % (round(mid_angle, 2), round(r_lbl, 2), label))
         curr_angle = end_angle
     lines.append('\\end{tikzpicture}')
-    lines.append('\\end{center}')
+    if wrap_center:
+        lines.append('\\end{center}')
     return '\n'.join(lines)
 
 def count_true_answers(answers):
@@ -205,8 +207,8 @@ def bt_dang15_p2_b2_c5_ds7(self):
         nu_all = nu_A + nu_B
         p_all = round_vn(nu_all * 100 / tot_all, 1)
 
-        tikz_1 = draw_pie_tikz([(45, 'Nữ: $45\\%$'), (55, 'Nam: $55\\%$')], radius=1.7)
-        tikz_2 = draw_pie_tikz([(60, 'Nữ: $60\\%$'), (40, 'Nam: $40\\%$')], radius=1.7)
+        tikz_1 = draw_pie_tikz([(45, 'Nữ: $45\\%$'), (55, 'Nam: $55\\%$')], radius=1.7, wrap_center=False)
+        tikz_2 = draw_pie_tikz([(60, 'Nữ: $60\\%$'), (40, 'Nam: $40\\%$')], radius=1.7, wrap_center=False)
 
         noidungcauhoi = ('''Biểu đồ 1 biểu diễn tỉ lệ học sinh nữ của trường $A$ (tổng $%s$ học sinh) là $45\\%%$. Biểu đồ 2 biểu diễn tỉ lệ học sinh nữ của trường $B$ (tổng $%s$ học sinh) là $60\\%%$.
 \\begin{center}
