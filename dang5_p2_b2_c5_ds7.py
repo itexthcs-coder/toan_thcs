@@ -185,7 +185,7 @@ def draw_pie_tikz(sectors, radius=2.2, show_ticks=0):
         curr_angle = end_angle
     lines.append('\\end{tikzpicture}')
     lines.append('\\end{center}')
-    return '\\n'.join(lines)
+    return '\n'.join(lines)
 
 def count_true_answers(answers):
     return sum('\\True' in ans for ans in answers)
@@ -206,10 +206,10 @@ def bt_dang5_p2_b2_c5_ds7(self):
         new_p_do = int((n_do + add_do) * 100 / (n_tot + add_do))
 
         sectors = [
-            (20, 'Đỏ: $20\\%%$'),
-            (30, 'Xanh: $30\\%%$'),
-            (40, 'Vàng: $40\\%%$'),
-            (10, 'Tím: $10\\%%$')
+            (20, 'Đỏ: $20\\%$'),
+            (30, 'Xanh: $30\\%$'),
+            (40, 'Vàng: $40\\%$'),
+            (10, 'Tím: $10\\%$')
         ]
         tikz_code = draw_pie_tikz(sectors, radius=2.1)
 
@@ -224,7 +224,7 @@ def bt_dang5_p2_b2_c5_ds7(self):
         da_2_d = '\\True Tỉ số giữa số bi Xanh và số bi Tím là $3$'
         da_2_s = 'Tỉ số giữa số bi Xanh và số bi Tím là $4$'
         list_da_2 = [da_2_d, da_2_s]
-        lg_2 = ('''Tỉ số giữa số bi Xanh và số bi Tím bằng tỉ số phần trăm của chúng là $\\dfrac{30\\%%}{10\\%%} = 3$.''')
+        lg_2 = ('''Tỉ số giữa số bi Xanh và số bi Tím bằng tỉ số phần trăm của chúng là $\\dfrac{30\\%}{10\\%} = 3$.''')
 
         da_3_d = '\\True Nếu lấy bớt ra $%s$ viên bi Tím thì trong hộp vẫn còn lại $%s$ viên bi Tím' % (remove_tim, n_tim - remove_tim)
         da_3_s = 'Nếu lấy bớt ra $%s$ viên bi Tím thì trên biểu đồ mới, hình quạt biểu diễn bi Tím sẽ biến mất hoàn toàn' % remove_tim

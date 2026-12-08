@@ -185,7 +185,7 @@ def draw_pie_tikz(sectors, radius=2.2, show_ticks=0):
         curr_angle = end_angle
     lines.append('\\end{tikzpicture}')
     lines.append('\\end{center}')
-    return '\\n'.join(lines)
+    return '\n'.join(lines)
 
 def count_true_answers(answers):
     return sum('\\True' in ans for ans in answers)
@@ -202,9 +202,9 @@ def bt_dang14_p2_b2_c5_ds7(self):
         n_new = n_init + move_n
 
         sectors = [
-            (25, 'Cờ vua: $25\\%%$'),
-            (45, 'Bóng đá: $45\\%%$'),
-            (30, 'Cầu lông: $30\\%%$')
+            (25, 'Cờ vua: $25\\%$'),
+            (45, 'Bóng đá: $45\\%$'),
+            (30, 'Cầu lông: $30\\%$')
         ]
         tikz_code = draw_pie_tikz(sectors, radius=2.1)
 
@@ -221,15 +221,15 @@ def bt_dang14_p2_b2_c5_ds7(self):
         list_da_2 = [da_2_d, da_2_s]
         lg_2 = ('''Sau khi có thêm $%s$ bạn chuyển sang, số học sinh môn Cờ vua là $%s + %s = %s$ (học sinh).''' % (move_n, n_init, move_n, n_new))
 
-        da_3_d = '\\True Trên biểu đồ mới, hình quạt môn Cờ vua chiếm $35\\%%$'
-        da_3_s = 'Trên biểu đồ mới, hình quạt môn Cờ vua chiếm $30\\%%$'
+        da_3_d = '\\True Trên biểu đồ mới, hình quạt môn Cờ vua chiếm $35\\%$'
+        da_3_s = 'Trên biểu đồ mới, hình quạt môn Cờ vua chiếm $30\\%$'
         list_da_3 = [da_3_d, da_3_s]
         lg_3 = ('''Vì các bạn chuyển nội bộ trong lớp nên tổng số học sinh vẫn là $%s$ em. Tỉ lệ môn Cờ vua mới là $\\dfrac{%s}{%s} \\cdot 100\\%% = 35\\%%$.''' % (n_tot, n_new, n_tot))
 
-        da_4_d = '\\True Diện tích hình quạt môn Cờ vua đã tăng thêm $10\\%%$ so với cả hình tròn'
-        da_4_s = 'Diện tích hình quạt môn Cờ vua đã tăng thêm $15\\%%$ so với cả hình tròn'
+        da_4_d = '\\True Diện tích hình quạt môn Cờ vua đã tăng thêm $10\\%$ so với cả hình tròn'
+        da_4_s = 'Diện tích hình quạt môn Cờ vua đã tăng thêm $15\\%$ so với cả hình tròn'
         list_da_4 = [da_4_d, da_4_s]
-        lg_4 = ('''Diện tích hình quạt môn Cờ vua tăng thêm $35\\%% - 25\\%% = 10\\%%$ so với cả hình tròn.''')
+        lg_4 = ('''Diện tích hình quạt môn Cờ vua tăng thêm $35\\% - 25\\% = 10\\%$ so với cả hình tròn.''')
 
         while True:
             a1 = random.choice(list_da_1)

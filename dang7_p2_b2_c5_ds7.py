@@ -185,7 +185,7 @@ def draw_pie_tikz(sectors, radius=2.2, show_ticks=0):
         curr_angle = end_angle
     lines.append('\\end{tikzpicture}')
     lines.append('\\end{center}')
-    return '\\n'.join(lines)
+    return '\n'.join(lines)
 
 def count_true_answers(answers):
     return sum('\\True' in ans for ans in answers)
@@ -203,20 +203,20 @@ def bt_dang7_p2_b2_c5_ds7(self):
         diff_13 = int(tot_val * (p1 - p3) / 100)
 
         sectors = [
-            (p1, 'I: $42,5\\%%$'),
-            (p2, 'II: $27,5\\%%$'),
-            (p3, 'III: $18,5\\%%$'),
-            (p4, 'IV: $11,5\\%%$')
+            (p1, 'I: $42,5\\%$'),
+            (p2, 'II: $27,5\\%$'),
+            (p3, 'III: $18,5\\%$'),
+            (p4, 'IV: $11,5\\%$')
         ]
         tikz_code = draw_pie_tikz(sectors, radius=2.1)
 
         noidungcauhoi = ('''Cho biểu đồ hình quạt tròn biểu diễn cơ cấu giá trị của một đơn hàng có tổng giá trị $%s \\cdot 10^7$ đồng gồm $4$ khoản mục: Mục I ($42,5\\%%$), Mục II ($27,5\\%%$), Mục III ($18,5\\%%$), Mục IV ($11,5\\%%$).
 %s''' % (coef, tikz_code))
 
-        da_1_d = '\\True Tổng tỉ lệ của Mục I và Mục II bằng $70\\%%$'
-        da_1_s = 'Tổng tỉ lệ của Mục I và Mục II bằng $69\\%%$'
+        da_1_d = '\\True Tổng tỉ lệ của Mục I và Mục II bằng $70\\%$'
+        da_1_s = 'Tổng tỉ lệ của Mục I và Mục II bằng $69\\%$'
         list_da_1 = [da_1_d, da_1_s]
-        lg_1 = ('''Tổng tỉ lệ của Mục I và Mục II là $42,5\\%% + 27,5\\%% = 70\\%%$.''')
+        lg_1 = ('''Tổng tỉ lệ của Mục I và Mục II là $42,5\\% + 27,5\\% = 70\\%$.''')
 
         da_2_d = '\\True Giá trị của Mục IV là $%s$ đồng' % ('{:,}'.format(val4).replace(',', '\\,'))
         da_2_s = 'Giá trị của Mục IV là $%s$ đồng' % ('{:,}'.format(val4 * 10).replace(',', '\\,'))
@@ -231,7 +231,7 @@ def bt_dang7_p2_b2_c5_ds7(self):
         da_4_d = '\\True Hình quạt biểu diễn Mục II có kích thước lớn hơn $\\dfrac{1}{4}$ hình tròn'
         da_4_s = 'Hình quạt biểu diễn Mục II có kích thước nhỏ hơn $\\dfrac{1}{4}$ hình tròn'
         list_da_4 = [da_4_d, da_4_s]
-        lg_4 = ('''Một phần tư hình tròn ứng với tỉ lệ $25\\%%$. Vì $27,5\\%% > 25\\%%$ nên hình quạt biểu diễn Mục II lớn hơn $\\dfrac{1}{4}$ hình tròn.''')
+        lg_4 = ('''Một phần tư hình tròn ứng với tỉ lệ $25\\%$. Vì $27,5\\% > 25\\%$ nên hình quạt biểu diễn Mục II lớn hơn $\\dfrac{1}{4}$ hình tròn.''')
 
         while True:
             a1 = random.choice(list_da_1)

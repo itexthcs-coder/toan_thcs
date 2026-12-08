@@ -185,7 +185,7 @@ def draw_pie_tikz(sectors, radius=2.2, show_ticks=0):
         curr_angle = end_angle
     lines.append('\\end{tikzpicture}')
     lines.append('\\end{center}')
-    return '\\n'.join(lines)
+    return '\n'.join(lines)
 
 def count_true_answers(answers):
     return sum('\\True' in ans for ans in answers)
@@ -202,10 +202,10 @@ def bt_dang18_p2_b2_c5_ds7(self):
         n_pred_50 = int(n_pred_tot * 26 / 100)
 
         sectors = [
-            (18, '$100\\%%$ đường: $18\\%%$'),
-            (46, '$70\\%%$ đường: $46\\%%$'),
-            (26, '$50\\%%$ đường: $26\\%%$'),
-            (10, '$30\\%%$ đường: $10\\%%$')
+            (18, '$100\\%$ đường: $18\\%$'),
+            (46, '$70\\%$ đường: $46\\%$'),
+            (26, '$50\\%$ đường: $26\\%$'),
+            (10, '$30\\%$ đường: $10\\%$')
         ]
         tikz_code = draw_pie_tikz(sectors, radius=2.1)
 
@@ -217,20 +217,20 @@ def bt_dang18_p2_b2_c5_ds7(self):
         list_da_1 = [da_1_d, da_1_s]
         lg_1 = ('''Số khách hàng chọn mức $70\\%%$ đường trong mẫu khảo sát là $%s \\cdot 46\\%% = %s$ (người).''' % (n_sample, n_70))
 
-        da_2_d = '\\True Nhóm khách hàng thích uống ngọt vừa phải ($50\\%%$ đường hoặc $70\\%%$ đường) chiếm tới $72\\%%$ tổng số khách khảo sát'
-        da_2_s = 'Nhóm khách hàng thích uống ngọt vừa phải ($50\\%%$ đường hoặc $70\\%%$ đường) chiếm $64\\%%$ tổng số khách khảo sát'
+        da_2_d = '\\True Nhóm khách hàng thích uống ngọt vừa phải ($50\\%$ đường hoặc $70\\%$ đường) chiếm tới $72\\%$ tổng số khách khảo sát'
+        da_2_s = 'Nhóm khách hàng thích uống ngọt vừa phải ($50\\%$ đường hoặc $70\\%$ đường) chiếm $64\\%$ tổng số khách khảo sát'
         list_da_2 = [da_2_d, da_2_s]
-        lg_2 = ('''Tổng tỉ lệ khách hàng chọn mức $70\\%%$ đường và $50\\%%$ đường là $46\\%% + 26\\%% = 72\\%%$.''')
+        lg_2 = ('''Tổng tỉ lệ khách hàng chọn mức $70\\%$ đường và $50\\%$ đường là $46\\% + 26\\% = 72\\%$.''')
 
         da_3_d = '\\True Nếu ngày mai cửa hàng dự kiến bán được $%s$ ly trà sữa thì có khoảng $%s$ ly được đặt ở mức $50\\%%$ đường' % ('{:,}'.format(n_pred_tot).replace(',', '\\,'), n_pred_50)
         da_3_s = 'Nếu ngày mai cửa hàng dự kiến bán được $%s$ ly trà sữa thì chắc chắn sẽ có đúng $%s$ ly được đặt ở mức $50\\%%$ đường' % ('{:,}'.format(n_pred_tot).replace(',', '\\,'), n_pred_50)
         list_da_3 = [da_3_d, da_3_s]
         lg_3 = ('''Ta ước lượng số ly ở mức $50\\%%$ đường là khoảng $%s \\cdot 26\\%% = %s$ (ly). Lưu ý đây chỉ là con số ước lượng thống kê, không thể khẳng định chắc chắn chính xác tuyệt đối.''' % ('{:,}'.format(n_pred_tot).replace(',', '\\,'), n_pred_50))
 
-        da_4_d = '\\True Dựa vào kết quả khảo sát, hai mức đường được ít khách lựa chọn nhất là $30\\%%$ đường và $100\\%%$ đường'
-        da_4_s = 'Dựa vào kết quả khảo sát, mức $100\\%%$ đường là mức được nhiều khách lựa chọn thứ hai'
+        da_4_d = '\\True Dựa vào kết quả khảo sát, hai mức đường được ít khách lựa chọn nhất là $30\\%$ đường và $100\\%$ đường'
+        da_4_s = 'Dựa vào kết quả khảo sát, mức $100\\%$ đường là mức được nhiều khách lựa chọn thứ hai'
         list_da_4 = [da_4_d, da_4_s]
-        lg_4 = ('''Hai mức đường có tỉ lệ thấp nhất là $30\\%%$ đường ($10\\%%$) và $100\\%%$ đường ($18\\%%$).''')
+        lg_4 = ('''Hai mức đường có tỉ lệ thấp nhất là $30\\%$ đường ($10\\%$) và $100\\%$ đường ($18\\%$).''')
 
         while True:
             a1 = random.choice(list_da_1)

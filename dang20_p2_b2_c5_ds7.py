@@ -185,7 +185,7 @@ def draw_pie_tikz(sectors, radius=2.2, show_ticks=0):
         curr_angle = end_angle
     lines.append('\\end{tikzpicture}')
     lines.append('\\end{center}')
-    return '\\n'.join(lines)
+    return '\n'.join(lines)
 
 def count_true_answers(answers):
     return sum('\\True' in ans for ans in answers)
@@ -200,11 +200,11 @@ def bt_dang20_p2_b2_c5_ds7(self):
         student = random.choice(names)
 
         sectors = [
-            (37.5, 'Ngủ: $37,5\\%%$'),
-            (25.0, 'Ở trường: $25\\%%$'),
-            (12.5, 'Tự học: $12,5\\%%$'),
-            (12.5, 'Ăn uống: $12,5\\%%$'),
-            (12.5, 'Giải trí: $12,5\\%%$')
+            (37.5, 'Ngủ: $37,5\\%$'),
+            (25.0, 'Ở trường: $25\\%$'),
+            (12.5, 'Tự học: $12,5\\%$'),
+            (12.5, 'Ăn uống: $12,5\\%$'),
+            (12.5, 'Giải trí: $12,5\\%$')
         ]
         tikz_code = draw_pie_tikz(sectors, radius=2.1)
 
@@ -219,12 +219,12 @@ def bt_dang20_p2_b2_c5_ds7(self):
         da_2_d = '\\True Hình quạt biểu diễn thời gian học ở trường bằng $\\dfrac{1}{4}$ hình tròn, tương ứng với $6$ giờ'
         da_2_s = 'Hình quạt biểu diễn thời gian học ở trường bằng $\\dfrac{1}{3}$ hình tròn, tương ứng với $8$ giờ'
         list_da_2 = [da_2_d, da_2_s]
-        lg_2 = ('''Tỉ lệ $25\\%% = \\dfrac{1}{4}$ hình tròn, tương ứng với thời gian là $24 \\cdot 25\\%% = 6$ (giờ).''')
+        lg_2 = ('''Tỉ lệ $25\\% = \\dfrac{1}{4}$ hình tròn, tương ứng với thời gian là $24 \\cdot 25\\% = 6$ (giờ).''')
 
         da_3_d = '\\True Ba hoạt động tự học, ăn uống và giải trí được biểu diễn bởi ba hình quạt bằng nhau, mỗi hoạt động kéo dài $3$ giờ'
         da_3_s = 'Ba hoạt động tự học, ăn uống và giải trí được biểu diễn bởi ba hình quạt bằng nhau, mỗi hoạt động kéo dài $4$ giờ'
         list_da_3 = [da_3_d, da_3_s]
-        lg_3 = ('''Cả ba hoạt động đều chiếm $12,5\\%%$ nên được biểu diễn bởi ba hình quạt bằng nhau, mỗi hoạt động kéo dài $24 \\cdot 12,5\\%% = 3$ (giờ).''')
+        lg_3 = ('''Cả ba hoạt động đều chiếm $12,5\\%$ nên được biểu diễn bởi ba hình quạt bằng nhau, mỗi hoạt động kéo dài $24 \\cdot 12,5\\% = 3$ (giờ).''')
 
         da_4_d = '\\True Tổng thời gian dành cho việc học tập (cả ở trường và ở nhà) của %s chiếm $37,5\\%%$ thời gian trong ngày' % student
         da_4_s = 'Tổng thời gian dành cho việc học tập (cả ở trường và ở nhà) của %s chiếm $40\\%%$ thời gian trong ngày' % student

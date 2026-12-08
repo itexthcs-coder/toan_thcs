@@ -185,7 +185,7 @@ def draw_pie_tikz(sectors, radius=2.2, show_ticks=0):
         curr_angle = end_angle
     lines.append('\\end{tikzpicture}')
     lines.append('\\end{center}')
-    return '\\n'.join(lines)
+    return '\n'.join(lines)
 
 def count_true_answers(answers):
     return sum('\\True' in ans for ans in answers)
@@ -205,8 +205,8 @@ def bt_dang15_p2_b2_c5_ds7(self):
         nu_all = nu_A + nu_B
         p_all = round_vn(nu_all * 100 / tot_all, 1)
 
-        tikz_1 = draw_pie_tikz([(45, 'Nữ: $45\\%%$'), (55, 'Nam: $55\\%%$')], radius=1.7)
-        tikz_2 = draw_pie_tikz([(60, 'Nữ: $60\\%%$'), (40, 'Nam: $40\\%%$')], radius=1.7)
+        tikz_1 = draw_pie_tikz([(45, 'Nữ: $45\\%$'), (55, 'Nam: $55\\%$')], radius=1.7)
+        tikz_2 = draw_pie_tikz([(60, 'Nữ: $60\\%$'), (40, 'Nam: $40\\%$')], radius=1.7)
 
         noidungcauhoi = ('''Biểu đồ 1 biểu diễn tỉ lệ học sinh nữ của trường $A$ (tổng $%s$ học sinh) là $45\\%%$. Biểu đồ 2 biểu diễn tỉ lệ học sinh nữ của trường $B$ (tổng $%s$ học sinh) là $60\\%%$.
 \\begin{center}
@@ -219,7 +219,7 @@ Biểu đồ 1 (Trường $A$) & Biểu đồ 2 (Trường $B$) \\\\
         da_1_d = '\\True Hình quạt biểu diễn học sinh nữ ở Biểu đồ 2 lớn hơn ở Biểu đồ 1'
         da_1_s = 'Hình quạt biểu diễn học sinh nữ ở Biểu đồ 1 lớn hơn ở Biểu đồ 2'
         list_da_1 = [da_1_d, da_1_s]
-        lg_1 = ('''Trên hai hình tròn cùng kích thước, tỉ lệ $60\\%% > 45\\%%$ nên hình quạt biểu diễn học sinh nữ ở Biểu đồ 2 lớn hơn ở Biểu đồ 1.''')
+        lg_1 = ('''Trên hai hình tròn cùng kích thước, tỉ lệ $60\\% > 45\\%$ nên hình quạt biểu diễn học sinh nữ ở Biểu đồ 2 lớn hơn ở Biểu đồ 1.''')
 
         da_2_d = '\\True Số học sinh nữ của trường $A$ bằng số học sinh nữ của trường $B$'
         da_2_s = 'Số học sinh nữ của trường $A$ nhiều hơn số học sinh nữ của trường $B$'
@@ -232,7 +232,7 @@ Biểu đồ 1 (Trường $A$) & Biểu đồ 2 (Trường $B$) \\\\
         lg_3 = ('''Theo tính toán ở trên, mỗi trường đều có $%s$ học sinh nữ.''' % nu_A)
 
         da_4_d = '\\True Khi gộp chung học sinh cả hai trường, tỉ lệ học sinh nữ chung xấp xỉ $%s\\%%$' % p_all
-        da_4_s = 'Khi gộp chung học sinh cả hai trường, tỉ lệ học sinh nữ chung là $\\dfrac{45\\%% + 60\\%%}{2} = 52,5\\%%$'
+        da_4_s = 'Khi gộp chung học sinh cả hai trường, tỉ lệ học sinh nữ chung là $\\dfrac{45\\% + 60\\%}{2} = 52,5\\%$'
         list_da_4 = [da_4_d, da_4_s]
         lg_4 = ('''Vì quy mô học sinh hai trường khác nhau nên không thể lấy trung bình cộng hai tỉ lệ phần trăm. Tổng số học sinh hai trường là $%s + %s = %s$, tổng số nữ là $%s + %s = %s$, nên tỉ lệ nữ chung là $\\dfrac{%s}{%s} \\cdot 100\\%% \\approx %s\\%%$.''' % (tot_A, tot_B, tot_all, nu_A, nu_B, nu_all, nu_all, tot_all, p_all))
 

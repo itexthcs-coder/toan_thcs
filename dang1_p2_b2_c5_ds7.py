@@ -185,7 +185,7 @@ def draw_pie_tikz(sectors, radius=2.2, show_ticks=0):
         curr_angle = end_angle
     lines.append('\\end{tikzpicture}')
     lines.append('\\end{center}')
-    return '\\n'.join(lines)
+    return '\n'.join(lines)
 
 def count_true_answers(answers):
     return sum('\\True' in ans for ans in answers)
@@ -209,7 +209,7 @@ def bt_dang1_p2_b2_c5_ds7(self):
         sectors = [(100.0 / n_parts, '') for _ in range(n_parts)]
         tikz_code = draw_pie_tikz(sectors, radius=2.1, show_ticks=n_parts)
 
-        noidungcauhoi = ('''Một hình tròn biểu diễn dữ liệu được chia sẵn thành $%s$ hình quạt nhỏ bằng nhau như hình vẽ dưới đây. Xét tính đúng sai của các khẳng định sau:\\
+        noidungcauhoi = ('''Một hình tròn biểu diễn dữ liệu được chia sẵn thành $%s$ hình quạt nhỏ bằng nhau như hình vẽ dưới đây. Xét tính đúng sai của các khẳng định sau:
 %s''' % (n_parts, tikz_code))
 
         # a) Nhận biết - Thông hiểu: Tỉ lệ mỗi hình quạt nhỏ

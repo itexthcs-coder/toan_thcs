@@ -185,7 +185,7 @@ def draw_pie_tikz(sectors, radius=2.2, show_ticks=0):
         curr_angle = end_angle
     lines.append('\\end{tikzpicture}')
     lines.append('\\end{center}')
-    return '\\n'.join(lines)
+    return '\n'.join(lines)
 
 def count_true_answers(answers):
     return sum('\\True' in ans for ans in answers)
@@ -215,10 +215,10 @@ def bt_dang4_p2_b2_c5_ds7(self):
         noidungcauhoi = ('''Trong một biểu đồ hình quạt tròn biểu diễn số lượng các loại sách trong kho, hình quạt biểu diễn Sách Khoa học ứng với $\\dfrac{1}{4}$ hình tròn và có số lượng là $%s$ cuốn.
 %s''' % (n_kh, tikz_code))
 
-        da_1_d = '\\True Sách Khoa học chiếm $25\\%%$ tổng số sách trong kho'
-        da_1_s = 'Sách Khoa học chiếm $20\\%%$ tổng số sách trong kho'
+        da_1_d = '\\True Sách Khoa học chiếm $25\\%$ tổng số sách trong kho'
+        da_1_s = 'Sách Khoa học chiếm $20\\%$ tổng số sách trong kho'
         list_da_1 = [da_1_d, da_1_s]
-        lg_1 = ('''Hình quạt ứng với $\\dfrac{1}{4}$ hình tròn biểu diễn tỉ lệ $\\dfrac{1}{4} \\cdot 100\\%% = 25\\%%$.''')
+        lg_1 = ('''Hình quạt ứng với $\\dfrac{1}{4}$ hình tròn biểu diễn tỉ lệ $\\dfrac{1}{4} \\cdot 100\\% = 25\\%$.''')
 
         da_2_d = '\\True Tổng số sách trong kho là $%s$ cuốn' % n_tot
         da_2_s = 'Tổng số sách trong kho là $%s$ cuốn' % (n_tot + 100)

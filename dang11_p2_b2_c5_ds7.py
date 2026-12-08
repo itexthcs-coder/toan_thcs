@@ -185,7 +185,7 @@ def draw_pie_tikz(sectors, radius=2.2, show_ticks=0):
         curr_angle = end_angle
     lines.append('\\end{tikzpicture}')
     lines.append('\\end{center}')
-    return '\\n'.join(lines)
+    return '\n'.join(lines)
 
 def count_true_answers(answers):
     return sum('\\True' in ans for ans in answers)
@@ -214,24 +214,24 @@ def bt_dang11_p2_b2_c5_ds7(self):
 %s''' % (fmt_vn(p1), fmt_vn(p2), fmt_vn(p3), fmt_vn(p4_err), tikz_code))
 
         da_1_d = '\\True Tổng các số liệu phần trăm bạn học sinh đã ghi là $%s\\%%$' % fmt_vn(tot_err)
-        da_1_s = 'Tổng các số liệu phần trăm bạn học sinh đã ghi là $100\\%%$'
+        da_1_s = 'Tổng các số liệu phần trăm bạn học sinh đã ghi là $100\\%$'
         list_da_1 = [da_1_d, da_1_s]
         lg_1 = ('''Tổng các số liệu phần trăm bạn học sinh đã ghi là $%s\\%% + %s\\%% + %s\\%% + %s\\%% = %s\\%%$.''' % (fmt_vn(p1), fmt_vn(p2), fmt_vn(p3), fmt_vn(p4_err), fmt_vn(tot_err)))
 
-        da_2_d = '\\True Biểu đồ này ghi sai số liệu vì cả hình tròn phải ứng với đúng $100\\%%$'
+        da_2_d = '\\True Biểu đồ này ghi sai số liệu vì cả hình tròn phải ứng với đúng $100\\%$'
         da_2_s = 'Biểu đồ này biểu diễn dữ liệu chính xác và đúng quy tắc'
         list_da_2 = [da_2_d, da_2_s]
         lg_2 = ('''Trong biểu đồ hình quạt tròn, cả hình tròn biểu diễn toàn bộ dữ liệu ứng với $100\\%%$. Vì tổng số liệu ở đây bằng $%s\\%% \\neq 100\\%%$ nên biểu đồ không hợp lệ.''' % fmt_vn(tot_err))
 
-        da_3_d = '\\True Nếu số liệu thứ tư được sửa thành $17,5\\%%$ thì biểu đồ sẽ hợp lệ'
-        da_3_s = 'Nếu số liệu thứ tư được sửa thành $16,5\\%%$ thì biểu đồ sẽ hợp lệ'
+        da_3_d = '\\True Nếu số liệu thứ tư được sửa thành $17,5\\%$ thì biểu đồ sẽ hợp lệ'
+        da_3_s = 'Nếu số liệu thứ tư được sửa thành $16,5\\%$ thì biểu đồ sẽ hợp lệ'
         list_da_3 = [da_3_d, da_3_s]
-        lg_3 = ('''Ta có $100\\%% - (34,6\\%% + 28,4\\%% + 19,5\\%%) = 17,5\\%%$, do đó sửa số liệu thứ tư thành $17,5\\%%$ thì biểu đồ hợp lệ.''')
+        lg_3 = ('''Ta có $100\\% - (34,6\\% + 28,4\\% + 19,5\\%) = 17,5\\%$, do đó sửa số liệu thứ tư thành $17,5\\%$ thì biểu đồ hợp lệ.''')
 
-        da_4_d = '\\True Khi biểu đồ đã hợp lệ, hai hình quạt lớn nhất chiếm tổng cộng hơn $60\\%%$ diện tích hình tròn'
-        da_4_s = 'Khi biểu đồ đã hợp lệ, hai hình quạt nhỏ nhất chiếm tổng cộng hơn $40\\%%$ diện tích hình tròn'
+        da_4_d = '\\True Khi biểu đồ đã hợp lệ, hai hình quạt lớn nhất chiếm tổng cộng hơn $60\\%$ diện tích hình tròn'
+        da_4_s = 'Khi biểu đồ đã hợp lệ, hai hình quạt nhỏ nhất chiếm tổng cộng hơn $40\\%$ diện tích hình tròn'
         list_da_4 = [da_4_d, da_4_s]
-        lg_4 = ('''Hai hình quạt lớn nhất chiếm tổng cộng $34,6\\%% + 28,4\\%% = 63\\%% > 60\\%%$.''')
+        lg_4 = ('''Hai hình quạt lớn nhất chiếm tổng cộng $34,6\\% + 28,4\\% = 63\\% > 60\\%$.''')
 
         while True:
             a1 = random.choice(list_da_1)

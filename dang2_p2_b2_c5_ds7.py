@@ -185,7 +185,7 @@ def draw_pie_tikz(sectors, radius=2.2, show_ticks=0):
         curr_angle = end_angle
     lines.append('\\end{tikzpicture}')
     lines.append('\\end{center}')
-    return '\\n'.join(lines)
+    return '\n'.join(lines)
 
 def count_true_answers(answers):
     return sum('\\True' in ans for ans in answers)
@@ -203,7 +203,7 @@ def bt_dang2_p2_b2_c5_ds7(self):
         n_dat = 8 * k_mult
         n_cd = 4 * k_mult
 
-        sectors = [(25, '$25\\%%$'), (45, '$45\\%%$'), (20, '$20\\%%$'), (10, '$10\\%%$')]
+        sectors = [(25, '$25\\%$'), (45, '$45\\%$'), (20, '$20\\%$'), (10, '$10\\%$')]
         tikz_code = draw_pie_tikz(sectors, radius=2.1)
 
         tabular_code = ('''\\begin{center}
@@ -226,8 +226,8 @@ Khi biểu diễn dữ liệu trên bằng biểu đồ hình quạt tròn:
         list_da_1 = [da_1_d, da_1_s]
         lg_1 = ('''Tỉ lệ học sinh đạt loại Giỏi là $\\dfrac{%s}{%s} \\cdot 100\\%% = 25\\%% = \\dfrac{1}{4}$, do đó hình quạt biểu diễn loại Giỏi bằng đúng $\\dfrac{1}{4}$ hình tròn.''' % (n_gioi, n_tot))
 
-        da_2_d = '\\True Tỉ lệ học sinh đạt loại Khá là $45\\%%$'
-        da_2_s = 'Tỉ lệ học sinh đạt loại Khá là $40\\%%$'
+        da_2_d = '\\True Tỉ lệ học sinh đạt loại Khá là $45\\%$'
+        da_2_s = 'Tỉ lệ học sinh đạt loại Khá là $40\\%$'
         list_da_2 = [da_2_d, da_2_s]
         lg_2 = ('''Tỉ lệ học sinh đạt loại Khá là $\\dfrac{%s}{%s} \\cdot 100\\%% = 45\\%%$.''' % (n_kha, n_tot))
 
@@ -236,10 +236,10 @@ Khi biểu diễn dữ liệu trên bằng biểu đồ hình quạt tròn:
         list_da_3 = [da_3_d, da_3_s]
         lg_3 = ('''Tỉ lệ học sinh loại Đạt là $\\dfrac{%s}{%s} \\cdot 100\\%% = 20\\%%$ và loại Chưa đạt là $\\dfrac{%s}{%s} \\cdot 100\\%% = 10\\%%$. Vì $20\\%% = 2 \\cdot 10\\%%$ nên hình quạt loại Đạt lớn gấp đôi hình quạt loại Chưa đạt.''' % (n_dat, n_tot, n_cd, n_tot))
 
-        da_4_d = '\\True Tổng tỉ lệ của hai loại Khá và Chưa đạt chiếm $55\\%%$ diện tích hình tròn'
+        da_4_d = '\\True Tổng tỉ lệ của hai loại Khá và Chưa đạt chiếm $55\\%$ diện tích hình tròn'
         da_4_s = 'Tổng tỉ lệ của hai loại Khá và Chưa đạt chiếm đúng một nửa hình tròn'
         list_da_4 = [da_4_d, da_4_s]
-        lg_4 = ('''Tổng tỉ lệ của hai loại Khá và Chưa đạt là $45\\%% + 10\\%% = 55\\%%$ (lớn hơn một nửa hình tròn là $50\\%%$).''')
+        lg_4 = ('''Tổng tỉ lệ của hai loại Khá và Chưa đạt là $45\\% + 10\\% = 55\\%$ (lớn hơn một nửa hình tròn là $50\\%$).''')
 
         while True:
             a1 = random.choice(list_da_1)

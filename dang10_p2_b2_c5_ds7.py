@@ -185,7 +185,7 @@ def draw_pie_tikz(sectors, radius=2.2, show_ticks=0):
         curr_angle = end_angle
     lines.append('\\end{tikzpicture}')
     lines.append('\\end{center}')
-    return '\\n'.join(lines)
+    return '\n'.join(lines)
 
 def count_true_answers(answers):
     return sum('\\True' in ans for ans in answers)
@@ -203,31 +203,31 @@ def bt_dang10_p2_b2_c5_ds7(self):
         diff_BA = int(tot_n * (pB - pA) / 100)
 
         sectors = [
-            (p1, '$P_1: 12\\%%$'),
-            (p2, '$P_2: 18\\%%$'),
-            (p3, '$P_3: 25\\%%$'),
-            (p4, '$P_4: 15\\%%$'),
-            (p5, '$P_5: 30\\%%$')
+            (p1, '$P_1: 12\\%$'),
+            (p2, '$P_2: 18\\%$'),
+            (p3, '$P_3: 25\\%$'),
+            (p4, '$P_4: 15\\%$'),
+            (p5, '$P_5: 30\\%$')
         ]
         tikz_code = draw_pie_tikz(sectors, radius=2.1)
 
         noidungcauhoi = ('''Một biểu đồ hình quạt tròn gồm $5$ phần: $P_1 (12\\%%)$, $P_2 (18\\%%)$, $P_3 (25\\%%)$, $P_4 (15\\%%)$, $P_5 (30\\%%)$. Người ta gộp $P_1$ và $P_2$ thành nhóm $A$; gộp $P_4$ và $P_5$ thành nhóm $B$.
 %s''' % tikz_code)
 
-        da_1_d = '\\True Nhóm $A$ chiếm tỉ lệ $30\\%%$'
-        da_1_s = 'Nhóm $A$ chiếm tỉ lệ $28\\%%$'
+        da_1_d = '\\True Nhóm $A$ chiếm tỉ lệ $30\\%$'
+        da_1_s = 'Nhóm $A$ chiếm tỉ lệ $28\\%$'
         list_da_1 = [da_1_d, da_1_s]
-        lg_1 = ('''Nhóm $A$ gồm $P_1$ và $P_2$ nên chiếm tỉ lệ là $12\\%% + 18\\%% = 30\\%%$.''')
+        lg_1 = ('''Nhóm $A$ gồm $P_1$ và $P_2$ nên chiếm tỉ lệ là $12\\% + 18\\% = 30\\%$.''')
 
         da_2_d = '\\True Nhóm $B$ có hình quạt nhỏ hơn một nửa hình tròn'
         da_2_s = 'Nhóm $B$ có hình quạt lớn hơn một nửa hình tròn'
         list_da_2 = [da_2_d, da_2_s]
-        lg_2 = ('''Nhóm $B$ chiếm tỉ lệ là $15\\%% + 30\\%% = 45\\%% < 50\\%%$ nên hình quạt của nhóm $B$ nhỏ hơn một nửa hình tròn.''')
+        lg_2 = ('''Nhóm $B$ chiếm tỉ lệ là $15\\% + 30\\% = 45\\% < 50\\%$ nên hình quạt của nhóm $B$ nhỏ hơn một nửa hình tròn.''')
 
         da_3_d = '\\True Ba thành phần $P_3$, nhóm $A$ và nhóm $B$ tạo thành một biểu đồ mới mà trong đó $P_3$ nhỏ nhất'
         da_3_s = 'Ba thành phần $P_3$, nhóm $A$ và nhóm $B$ tạo thành một biểu đồ mới mà trong đó nhóm $A$ nhỏ nhất'
         list_da_3 = [da_3_d, da_3_s]
-        lg_3 = ('''Trong biểu đồ mới gồm $P_3 (25\\%%)$, nhóm $A (30\\%%)$ và nhóm $B (45\\%%)$, thành phần $P_3$ chiếm $25\\%%$ nên nhỏ nhất.''')
+        lg_3 = ('''Trong biểu đồ mới gồm $P_3 (25\\%)$, nhóm $A (30\\%)$ và nhóm $B (45\\%)$, thành phần $P_3$ chiếm $25\\%$ nên nhỏ nhất.''')
 
         da_4_d = '\\True Nếu tổng dữ liệu là $%s$ thì hiệu giá trị giữa nhóm $B$ và nhóm $A$ là $%s$' % (tot_n, diff_BA)
         da_4_s = 'Nếu tổng dữ liệu là $%s$ thì hiệu giá trị giữa nhóm $B$ và nhóm $A$ là $%s$' % (tot_n, diff_BA + 60)

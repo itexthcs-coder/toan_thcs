@@ -185,7 +185,7 @@ def draw_pie_tikz(sectors, radius=2.2, show_ticks=0):
         curr_angle = end_angle
     lines.append('\\end{tikzpicture}')
     lines.append('\\end{center}')
-    return '\\n'.join(lines)
+    return '\n'.join(lines)
 
 def count_true_answers(answers):
     return sum('\\True' in ans for ans in answers)
@@ -202,10 +202,10 @@ def bt_dang13_p2_b2_c5_ds7(self):
         m34_1kg = int(1000 * (p3 + p4) / 100)
 
         sectors = [
-            (p1, '$E_1: 64,2\\%%$'),
-            (p2, '$E_2: 31,5\\%%$'),
-            (p3, '$E_3: 3,8\\%%$'),
-            (p4, '$E_4: 0,5\\%%$')
+            (p1, '$E_1: 64,2\\%$'),
+            (p2, '$E_2: 31,5\\%$'),
+            (p3, '$E_3: 3,8\\%$'),
+            (p4, '$E_4: 0,5\\%$')
         ]
         tikz_code = draw_pie_tikz(sectors, radius=2.1)
 
@@ -215,12 +215,12 @@ def bt_dang13_p2_b2_c5_ds7(self):
         da_1_d = '\\True Hình quạt biểu diễn nguyên tố $E_4$ rất hẹp, ứng với $\\dfrac{1}{200}$ diện tích hình tròn'
         da_1_s = 'Hình quạt biểu diễn nguyên tố $E_4$ ứng với $\\dfrac{1}{20}$ diện tích hình tròn'
         list_da_1 = [da_1_d, da_1_s]
-        lg_1 = ('''Ta có $0,5\\%% = \\dfrac{0,5}{100} = \\dfrac{5}{1000} = \\dfrac{1}{200}$ diện tích hình tròn.''')
+        lg_1 = ('''Ta có $0,5\\% = \\dfrac{0,5}{100} = \\dfrac{5}{1000} = \\dfrac{1}{200}$ diện tích hình tròn.''')
 
         da_2_d = '\\True Nguyên tố $E_1$ chiếm ít hơn $\\dfrac{2}{3}$ tổng khối lượng hợp chất'
         da_2_s = 'Nguyên tố $E_1$ chiếm hơn $\\dfrac{2}{3}$ tổng khối lượng hợp chất'
         list_da_2 = [da_2_d, da_2_s]
-        lg_2 = ('''Ta có $\\dfrac{2}{3} \\approx 66,67\\%%$. Vì $64,2\\%% < 66,67\\%%$ nên $E_1$ chiếm ít hơn $\\dfrac{2}{3}$ tổng khối lượng hợp chất.''')
+        lg_2 = ('''Ta có $\\dfrac{2}{3} \\approx 66,67\\%$. Vì $64,2\\% < 66,67\\%$ nên $E_1$ chiếm ít hơn $\\dfrac{2}{3}$ tổng khối lượng hợp chất.''')
 
         da_3_d = '\\True Nếu mẫu hợp chất nặng $%s\\text{ g}$ thì khối lượng của nguyên tố $E_4$ là $%s\\text{ g}$' % (mass_g, m4_g)
         da_3_s = 'Nếu mẫu hợp chất nặng $%s\\text{ g}$ thì khối lượng của nguyên tố $E_4$ là $%s\\text{ g}$' % (mass_g, m4_g * 10)

@@ -185,7 +185,7 @@ def draw_pie_tikz(sectors, radius=2.2, show_ticks=0):
         curr_angle = end_angle
     lines.append('\\end{tikzpicture}')
     lines.append('\\end{center}')
-    return '\\n'.join(lines)
+    return '\n'.join(lines)
 
 def count_true_answers(answers):
     return sum('\\True' in ans for ans in answers)
@@ -204,10 +204,10 @@ def bt_dang19_p2_b2_c5_ds7(self):
         money = kg_chai * price
 
         sectors = [
-            (42.5, 'Chai nhựa: $42,5\\%%$'),
-            (31.5, 'Túi ni-lông: $31,5\\%%$'),
-            (15.0, 'Kim loại: $15\\%%$'),
-            (11.0, 'Hữu cơ: $11\\%%$')
+            (42.5, 'Chai nhựa: $42,5\\%$'),
+            (31.5, 'Túi ni-lông: $31,5\\%$'),
+            (15.0, 'Kim loại: $15\\%$'),
+            (11.0, 'Hữu cơ: $11\\%$')
         ]
         tikz_code = draw_pie_tikz(sectors, radius=2.1)
 
@@ -217,7 +217,7 @@ def bt_dang19_p2_b2_c5_ds7(self):
         da_1_d = '\\True Rác thải nhựa (gồm chai nhựa và túi ni-lông) chiếm gần $\\dfrac{3}{4}$ tổng khối lượng rác thu gom được'
         da_1_s = 'Rác thải nhựa (gồm chai nhựa và túi ni-lông) chiếm chưa tới một nửa tổng khối lượng rác'
         list_da_1 = [da_1_d, da_1_s]
-        lg_1 = ('''Tổng tỉ lệ của chai nhựa và túi ni-lông là $42,5\\%% + 31,5\\%% = 74\\%%$, rất gần với $\\dfrac{3}{4} = 75\\%%$.''')
+        lg_1 = ('''Tổng tỉ lệ của chai nhựa và túi ni-lông là $42,5\\% + 31,5\\% = 74\\%$, rất gần với $\\dfrac{3}{4} = 75\\%$.''')
 
         da_2_d = '\\True Khối lượng túi ni-lông thu gom được là $%s\\text{ kg}$' % kg_tui
         da_2_s = 'Khối lượng túi ni-lông thu gom được là $%s\\text{ kg}$' % (kg_tui + 20)

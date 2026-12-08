@@ -185,7 +185,7 @@ def draw_pie_tikz(sectors, radius=2.2, show_ticks=0):
         curr_angle = end_angle
     lines.append('\\end{tikzpicture}')
     lines.append('\\end{center}')
-    return '\\n'.join(lines)
+    return '\n'.join(lines)
 
 def count_true_answers(answers):
     return sum('\\True' in ans for ans in answers)
@@ -203,8 +203,8 @@ def bt_dang12_p2_b2_c5_ds7(self):
         n_quyt = int(tot_trees * p_quyt / 100)
 
         sectors = [
-            (p_cam, 'Cam: $36\\%%$'),
-            (p_buoi, 'Bưởi: $24\\%%$'),
+            (p_cam, 'Cam: $36\\%$'),
+            (p_buoi, 'Bưởi: $24\\%$'),
             (p_chanh, 'Chanh'),
             (p_quyt, 'Quýt')
         ]
@@ -213,20 +213,20 @@ def bt_dang12_p2_b2_c5_ds7(self):
         noidungcauhoi = ('''Trong biểu đồ hình quạt tròn biểu diễn số lượng cây trồng trong vườn, cây Cam chiếm $36\\%%$, cây Bưởi chiếm $24\\%%$, còn lại là cây Chanh và cây Quýt. Biết số cây Chanh bằng $\\dfrac{3}{2}$ số cây Quýt.
 %s''' % tikz_code)
 
-        da_1_d = '\\True Tổng số cây Chanh và cây Quýt chiếm $40\\%%$ tổng số cây'
-        da_1_s = 'Tổng số cây Chanh và cây Quýt chiếm $45\\%%$ tổng số cây'
+        da_1_d = '\\True Tổng số cây Chanh và cây Quýt chiếm $40\\%$ tổng số cây'
+        da_1_s = 'Tổng số cây Chanh và cây Quýt chiếm $45\\%$ tổng số cây'
         list_da_1 = [da_1_d, da_1_s]
-        lg_1 = ('''Tổng tỉ lệ của cây Chanh và cây Quýt là $100\\%% - (36\\%% + 24\\%%) = 40\\%%$.''')
+        lg_1 = ('''Tổng tỉ lệ của cây Chanh và cây Quýt là $100\\% - (36\\% + 24\\%) = 40\\%$.''')
 
-        da_2_d = '\\True Cây Chanh chiếm $24\\%%$ tổng số cây trong vườn'
-        da_2_s = 'Cây Chanh chiếm $25\\%%$ tổng số cây trong vườn'
+        da_2_d = '\\True Cây Chanh chiếm $24\\%$ tổng số cây trong vườn'
+        da_2_s = 'Cây Chanh chiếm $25\\%$ tổng số cây trong vườn'
         list_da_2 = [da_2_d, da_2_s]
-        lg_2 = ('''Vì số cây Chanh bằng $\\dfrac{3}{2}$ số cây Quýt nên tỉ lệ cây Chanh chiếm $\\dfrac{3}{3 + 2} = \\dfrac{3}{5}$ tổng tỉ lệ của Chanh và Quýt, tức là $40\\%% \\cdot \\dfrac{3}{5} = 24\\%%$.''')
+        lg_2 = ('''Vì số cây Chanh bằng $\\dfrac{3}{2}$ số cây Quýt nên tỉ lệ cây Chanh chiếm $\\dfrac{3}{3 + 2} = \\dfrac{3}{5}$ tổng tỉ lệ của Chanh và Quýt, tức là $40\\% \\cdot \\dfrac{3}{5} = 24\\%$.''')
 
         da_3_d = '\\True Số cây Bưởi bằng số cây Chanh'
         da_3_s = 'Số cây Bưởi nhiều hơn số cây Chanh'
         list_da_3 = [da_3_d, da_3_s]
-        lg_3 = ('''Cây Bưởi và cây Chanh đều chiếm $24\\%%$ tổng số cây trong vườn nên hai hình quạt bằng nhau và số lượng hai loại cây này bằng nhau.''')
+        lg_3 = ('''Cây Bưởi và cây Chanh đều chiếm $24\\%$ tổng số cây trong vườn nên hai hình quạt bằng nhau và số lượng hai loại cây này bằng nhau.''')
 
         da_4_d = '\\True Nếu trong vườn có $%s$ cây thì số cây Quýt là $%s$ cây' % (tot_trees, n_quyt)
         da_4_s = 'Nếu trong vườn có $%s$ cây thì số cây Quýt là $%s$ cây' % (tot_trees, n_quyt + 6)

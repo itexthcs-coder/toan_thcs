@@ -185,7 +185,7 @@ def draw_pie_tikz(sectors, radius=2.2, show_ticks=0):
         curr_angle = end_angle
     lines.append('\\end{tikzpicture}')
     lines.append('\\end{center}')
-    return '\\n'.join(lines)
+    return '\n'.join(lines)
 
 def count_true_answers(answers):
     return sum('\\True' in ans for ans in answers)
@@ -202,10 +202,10 @@ def bt_dang17_p2_b2_c5_ds7(self):
         move_ha = int(tot_ha * 0.04)
 
         sectors = [
-            (52, 'Lúa: $52\\%%$'),
-            (28, 'Cây ăn quả: $28\\%%$'),
-            (12, 'Rau màu: $12\\%%$'),
-            (8, 'Công nghiệp: $8\\%%$')
+            (52, 'Lúa: $52\\%$'),
+            (28, 'Cây ăn quả: $28\\%$'),
+            (12, 'Rau màu: $12\\%$'),
+            (8, 'Công nghiệp: $8\\%$')
         ]
         tikz_code = draw_pie_tikz(sectors, radius=2.1)
 
@@ -215,7 +215,7 @@ def bt_dang17_p2_b2_c5_ds7(self):
         da_1_d = '\\True Cây lúa là cây trồng chủ lực vì hình quạt biểu diễn nó lớn hơn một nửa diện tích hình tròn'
         da_1_s = 'Cây lúa chiếm chưa tới một nửa diện tích đất canh tác của huyện'
         list_da_1 = [da_1_d, da_1_s]
-        lg_1 = ('''Cây lúa chiếm $52\\%% > 50\\%%$ nên hình quạt biểu diễn cây lúa lớn hơn một nửa diện tích hình tròn.''')
+        lg_1 = ('''Cây lúa chiếm $52\\% > 50\\%$ nên hình quạt biểu diễn cây lúa lớn hơn một nửa diện tích hình tròn.''')
 
         da_2_d = '\\True Diện tích trồng cây ăn quả của huyện là $%s\\text{ ha}$' % ('{:,}'.format(ha_aq).replace(',', '\\,'))
         da_2_s = 'Diện tích trồng cây ăn quả của huyện là $%s\\text{ ha}$' % ('{:,}'.format(ha_aq + 100).replace(',', '\\,'))

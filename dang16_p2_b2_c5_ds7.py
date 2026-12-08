@@ -185,7 +185,7 @@ def draw_pie_tikz(sectors, radius=2.2, show_ticks=0):
         curr_angle = end_angle
     lines.append('\\end{tikzpicture}')
     lines.append('\\end{center}')
-    return '\\n'.join(lines)
+    return '\n'.join(lines)
 
 def count_true_answers(answers):
     return sum('\\True' in ans for ans in answers)
@@ -204,21 +204,21 @@ def bt_dang16_p2_b2_c5_ds7(self):
         new_tk = new_tk_tr * 1000000
 
         sectors = [
-            (36, 'Ăn uống: $36\\%%$'),
-            (24, 'Học hành: $24\\%%$'),
-            (16, 'Hóa đơn: $16\\%%$'),
-            (14, 'Tiết kiệm: $14\\%%$'),
-            (10, 'Dự phòng: $10\\%%$')
+            (36, 'Ăn uống: $36\\%$'),
+            (24, 'Học hành: $24\\%$'),
+            (16, 'Hóa đơn: $16\\%$'),
+            (14, 'Tiết kiệm: $14\\%$'),
+            (10, 'Dự phòng: $10\\%$')
         ]
         tikz_code = draw_pie_tikz(sectors, radius=2.1)
 
         noidungcauhoi = ('''Một gia đình có tổng thu nhập hàng tháng là $%s$ đồng. Biểu đồ hình quạt tròn phân bổ chi tiêu hàng tháng của gia đình như sau: Tiền ăn uống ($36\\%%$), Tiền học hành cho con ($24\\%%$), Hóa đơn sinh hoạt và đi lại ($16\\%%$), Quỹ tiết kiệm ($14\\%%$), Chi tiêu dự phòng ($10\\%%$).
 %s''' % ('{:,}'.format(income).replace(',', '\\,'), tikz_code))
 
-        da_1_d = '\\True Hai khoản tiền ăn uống và học hành chiếm đúng $60\\%%$ tổng thu nhập'
-        da_1_s = 'Hai khoản tiền ăn uống và học hành chiếm đúng $58\\%%$ tổng thu nhập'
+        da_1_d = '\\True Hai khoản tiền ăn uống và học hành chiếm đúng $60\\%$ tổng thu nhập'
+        da_1_s = 'Hai khoản tiền ăn uống và học hành chiếm đúng $58\\%$ tổng thu nhập'
         list_da_1 = [da_1_d, da_1_s]
-        lg_1 = ('''Tổng tỉ lệ của hai khoản tiền ăn uống và học hành là $36\\%% + 24\\%% = 60\\%%$.''')
+        lg_1 = ('''Tổng tỉ lệ của hai khoản tiền ăn uống và học hành là $36\\% + 24\\% = 60\\%$.''')
 
         da_2_d = '\\True Số tiền gia đình dành cho quỹ tiết kiệm mỗi tháng là $%s$ đồng' % ('{:,}'.format(val_tk).replace(',', '\\,'))
         da_2_s = 'Số tiền gia đình dành cho quỹ tiết kiệm mỗi tháng là $%s$ đồng' % ('{:,}'.format(val_tk + 500000).replace(',', '\\,'))

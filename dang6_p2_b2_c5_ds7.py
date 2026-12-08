@@ -185,7 +185,7 @@ def draw_pie_tikz(sectors, radius=2.2, show_ticks=0):
         curr_angle = end_angle
     lines.append('\\end{tikzpicture}')
     lines.append('\\end{center}')
-    return '\\n'.join(lines)
+    return '\n'.join(lines)
 
 def count_true_answers(answers):
     return sum('\\True' in ans for ans in answers)
@@ -217,12 +217,12 @@ def bt_dang6_p2_b2_c5_ds7(self):
         da_1_d = '\\True Tỉ lệ của $X$ bằng $\\dfrac{1}{3}$ toàn bộ hình tròn'
         da_1_s = 'Tỉ lệ của $X$ bằng $\\dfrac{1}{4}$ toàn bộ hình tròn'
         list_da_1 = [da_1_d, da_1_s]
-        lg_1 = ('''Vì tỉ lệ của $X$ bằng trung bình cộng tỉ lệ của $Y$ và $Z$ nên tổng tỉ lệ của $Y$ và $Z$ gấp $2$ lần tỉ lệ của $X$. Do đó tổng cả hình tròn bằng $3$ lần tỉ lệ của $X$, suy ra tỉ lệ của $X$ bằng $\\dfrac{1}{3}$ toàn bộ hình tròn (tức là $\\dfrac{100}{3}\\%% \\approx 33,3\\%%$).''')
+        lg_1 = ('''Vì tỉ lệ của $X$ bằng trung bình cộng tỉ lệ của $Y$ và $Z$ nên tổng tỉ lệ của $Y$ và $Z$ gấp $2$ lần tỉ lệ của $X$. Do đó tổng cả hình tròn bằng $3$ lần tỉ lệ của $X$, suy ra tỉ lệ của $X$ bằng $\\dfrac{1}{3}$ toàn bộ hình tròn (tức là $\\dfrac{100}{3}\\% \\approx 33,3\\%$).''')
 
-        da_2_d = '\\True Tổng tỉ lệ của $Y$ và $Z$ xấp xỉ $66,7\\%%$ (làm tròn đến chữ số thập phân thứ nhất)'
-        da_2_s = 'Tổng tỉ lệ của $Y$ và $Z$ là $75\\%%$'
+        da_2_d = '\\True Tổng tỉ lệ của $Y$ và $Z$ xấp xỉ $66,7\\%$ (làm tròn đến chữ số thập phân thứ nhất)'
+        da_2_s = 'Tổng tỉ lệ của $Y$ và $Z$ là $75\\%$'
         list_da_2 = [da_2_d, da_2_s]
-        lg_2 = ('''Tổng tỉ lệ của $Y$ và $Z$ bằng $100\\%% - \\dfrac{100}{3}\\%% = \\dfrac{200}{3}\\%% \\approx 66,7\\%%$.''')
+        lg_2 = ('''Tổng tỉ lệ của $Y$ và $Z$ bằng $100\\% - \\dfrac{100}{3}\\% = \\dfrac{200}{3}\\% \\approx 66,7\\%$.''')
 
         da_3_d = '\\True Tỉ lệ của $Y$ lớn hơn $%s\\%%$' % y_bound
         da_3_s = 'Tỉ lệ của $Y$ nhỏ hơn $%s\\%%$' % y_bound
