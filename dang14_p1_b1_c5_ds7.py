@@ -151,7 +151,7 @@ def bt_dang14_p1_b1_c5_ds7(self):
     if dang == '1':
         N = random.choice([600, 900, 1200, 1500])
         m = random.choice([30, 40, 50, 60])
-        da_true = 'Mẫu không đảm bảo tính đại diện vì mọi bội của $6$ đều chia hết cho $3$, dẫn đến kết luận sai lệch là $100\\%%$'
+        da_true = 'Mẫu không đảm bảo tính đại diện vì mọi bội của $6$ đều chia hết cho $3$, dẫn đến kết luận sai lệch là $100\\%$'
         s1 = 'Mẫu đảm bảo tính đại diện vì $%s$ số là kích thước đủ lớn để kết luận' % m
         s2 = 'Mẫu đảm bảo tính đại diện vì mọi bội của $6$ đều nằm trong tập hợp $U$'
         s3 = 'Mẫu không đảm bảo tính đại diện vì cần phải chọn toàn bộ $%s$ số mới kết luận được' % N

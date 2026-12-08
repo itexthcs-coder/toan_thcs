@@ -163,11 +163,11 @@ def bt_dang8_p2_b1_c5_ds7(self):
             "Cho dãy dữ liệu gồm các phân số biểu thị tỉ lệ hoàn thành công việc của $4$ nhóm học tập: $%s; %s; %s; %s$.\\\\"
             "\\begin{center}"
             "\\begin{tabular}{|c|c|c|c|c|}"
-            "\\hline"
+            "\\hline\n"
             "\\textbf{Nhóm} & Nhóm $1$ & Nhóm $2$ & Nhóm $3$ & Nhóm $4$ \\\\"
-            "\\hline"
+            "\\hline\n"
             "\\textbf{Tỉ lệ hoàn thành} & $%s$ & $%s$ & $%s$ & $%s$ \\\\"
-            "\\hline"
+            "\\hline\n"
             "\\end{tabular}"
             "\\end{center}"
             "Các khẳng định sau đúng hay sai?"
@@ -189,8 +189,8 @@ def bt_dang8_p2_b1_c5_ds7(self):
         list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
         loigiai_vd_1 = "So sánh từng phân số ta được thứ tự tăng dần chính xác là: %s." % inc_str
 
-        vdc_da_1_d = '\\True Nếu chuyển các tỉ lệ này sang mức đánh giá: dưới $50\\%%$ là "Chậm", từ $50\\%%$ đến $75\\%%$ là "Đạt", trên $75\\%%$ là "Vượt mức" thì dữ liệu mới thu được thuộc loại không là số và có sắp thứ tự'
-        vdc_da_1_s = 'Nếu chuyển các tỉ lệ này sang mức đánh giá: dưới $50\\%%$ là "Chậm", từ $50\\%%$ đến $75\\%%$ là "Đạt", trên $75\\%%$ là "Vượt mức" thì dữ liệu mới thu được không có tính thứ tự'
+        vdc_da_1_d = '\\True Nếu chuyển các tỉ lệ này sang mức đánh giá: dưới $50\\%$ là "Chậm", từ $50\\%$ đến $75\\%$ là "Đạt", trên $75\\%$ là "Vượt mức" thì dữ liệu mới thu được thuộc loại không là số và có sắp thứ tự'
+        vdc_da_1_s = 'Nếu chuyển các tỉ lệ này sang mức đánh giá: dưới $50\\%$ là "Chậm", từ $50\\%$ đến $75\\%$ là "Đạt", trên $75\\%$ là "Vượt mức" thì dữ liệu mới thu được không có tính thứ tự'
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
         loigiai_vdc_1 = 'Các nhãn "Chậm", "Đạt", "Vượt mức" là dữ liệu bằng chữ (không là số) nhưng phân chia rõ mức độ hoàn thành từ thấp đến cao nên có sắp thứ tự.'
 

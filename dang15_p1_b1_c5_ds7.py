@@ -181,7 +181,7 @@ def bt_dang15_p1_b1_c5_ds7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
         loigiai = ('''Khoảng cách (bước nhảy) giữa hai phần tử được chọn liên tiếp là:\\\\
-    $$k = \\dfrac{%s}{%s} = %s.$$\\\\
+    $$k = \\dfrac{%s}{%s} = %s.$$
     Bắt đầu từ phần tử số $%s$, các phần tử tiếp theo có số thứ tự lần lượt tăng thêm $%s$ đơn vị:\\\\
     - Phần tử thứ $2$: $%s + %s = %s$.\\\\
     - Phần tử thứ $3$: $%s + %s = %s$.\\\\

@@ -158,13 +158,13 @@ def bt_dang16_p2_b1_c5_ds7(self):
             "Bộ phận chăm sóc khách hàng đề xuất hai phương án:\\\\"
             "\\begin{center}"
             "\\begin{tabular}{|c|p{10.5cm}|}"
-            "\\hline"
+            "\\hline\n"
             "\\textbf{Phương án} & \\textbf{Đối tượng lấy ý kiến khảo sát} \\\\"
-            "\\hline"
+            "\\hline\n"
             "Phương án $1$ & Gửi phiếu khảo sát tới ngẫu nhiên khách hàng ở tất cả các nhóm sản phẩm đã từng đến trung tâm bảo hành trong năm \\\\"
-            "\\hline"
+            "\\hline\n"
             "Phương án $2$ & Chỉ gọi điện phỏng vấn $%s$ khách hàng vừa mua tivi màn hình lớn có giá trị trên $%s$ triệu đồng trong tháng gần nhất \\\\"
-            "\\hline"
+            "\\hline\n"
             "\\end{tabular}"
             "\\end{center}"
             "Xét tính đúng sai của các nhận định sau:"
@@ -187,7 +187,7 @@ def bt_dang16_p2_b1_c5_ds7(self):
         loigiai_vd_1 = "Phương án $2$ chỉ khảo sát một nhóm nhỏ khách hàng mua tivi cao cấp (thậm chí có thể chưa từng sử dụng dịch vụ bảo hành) nên mẫu bị thiên lệch nghiêm trọng."
 
         vdc_da_1_d = "\\True Phương án $1$ hợp lý hơn vì bao quát được sự đa dạng của các nhóm khách hàng đã trực tiếp trải nghiệm dịch vụ bảo hành"
-        vdc_da_1_s = "Cả hai phương án đều không thể sử dụng vì muốn khảo sát thì bắt buộc phải hỏi $100\\%%$ khách hàng toàn quốc"
+        vdc_da_1_s = "Cả hai phương án đều không thể sử dụng vì muốn khảo sát thì bắt buộc phải hỏi $100\\%$ khách hàng toàn quốc"
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
         loigiai_vdc_1 = "Phương án $1$ hướng đúng vào tập đối tượng mục tiêu (đã dùng dịch vụ bảo hành) và lấy mẫu rải đều ở các nhóm sản phẩm nên đảm bảo tính đại diện cao."
 
