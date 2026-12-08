@@ -90,24 +90,24 @@ def bt_dang8_p4_b5_c4_hh7(self):
 
         noidungcauhoi = (
             'Cho tam giác $ABC$ có góc tù $\\widehat{BAC} = %s^\\circ$ và cạnh $BC = %s\\text{ cm}$. '
-            'Đường trung trực $d_1$ của cạnh $AB$ và đường trung trực $d_2$ của cạnh $AC$ lần lượt cắt cạnh $BC$ tại $D$ và $E$.\\\\*'
-            'a) Chứng minh rằng tam giác $ABD$ và tam giác $ACE$ là các tam giác cân, từ đó tính chu vi của tam giác $ADE$.\\\\*'
+            'Đường trung trực $d_1$ của cạnh $AB$ và đường trung trực $d_2$ của cạnh $AC$ lần lượt cắt cạnh $BC$ tại $D$ và $E$.\\\\*\n'
+            'a) Chứng minh rằng tam giác $ABD$ và tam giác $ACE$ là các tam giác cân, từ đó tính chu vi của tam giác $ADE$.\\\\*\n'
             'b) Tính số đo góc $DAE$.\n%s'
         ) % (goc_a, bc, tikz_hinh)
 
         loigiai = (
-            '%s\\\\*'
+            '%s\n'
             '\\begin{enumEX}[a)]{1}\n'
-            '\\item Vì $D$ nằm trên đường trung trực $d_1$ của đoạn thẳng $AB$ nên $DA = DB$, suy ra tam giác $ABD$ cân tại $D$.\\\\*'
-            'Vì $E$ nằm trên đường trung trực $d_2$ của đoạn thẳng $AC$ nên $EA = EC$, suy ra tam giác $ACE$ cân tại $E$.\\\\*'
-            'Chu vi của tam giác $ADE$ là: $C_{\\triangle ADE} = AD + DE + AE$.\\\\*'
-            'Thay $AD = BD$ và $AE = EC$, ta được: $C_{\\triangle ADE} = BD + DE + EC = BC = %s\\text{ cm}$.\\\\*'
-            '\\item Trong $\\triangle ABC$ có tổng ba góc bằng $180^\\circ$, suy ra:\\\\*'
-            '$\\widehat{B} + \\widehat{C} = 180^\\circ - \\widehat{BAC} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\*'
-            'Vì $\\triangle ABD$ cân tại $D$ nên $\\widehat{DAB} = \\widehat{B}$.\\\\*'
-            'Vì $\\triangle ACE$ cân tại $E$ nên $\\widehat{EAC} = \\widehat{C}$.\\\\*'
-            'Do đó $\\widehat{DAB} + \\widehat{EAC} = \\widehat{B} + \\widehat{C} = %s^\\circ$.\\\\*'
-            'Vì hai tia $AD, AE$ nằm giữa hai tia $AB, AC$ nên:\\\\*'
+            '\\item Vì $D$ nằm trên đường trung trực $d_1$ của đoạn thẳng $AB$ nên $DA = DB$, suy ra tam giác $ABD$ cân tại $D$.\\\\*\n'
+            'Vì $E$ nằm trên đường trung trực $d_2$ của đoạn thẳng $AC$ nên $EA = EC$, suy ra tam giác $ACE$ cân tại $E$.\\\\*\n'
+            'Chu vi của tam giác $ADE$ là: $C_{\\triangle ADE} = AD + DE + AE$.\\\\*\n'
+            'Thay $AD = BD$ và $AE = EC$, ta được: $C_{\\triangle ADE} = BD + DE + EC = BC = %s\\text{ cm}$.\n'
+            '\\item Trong $\\triangle ABC$ có tổng ba góc bằng $180^\\circ$, suy ra:\\\\*\n'
+            '$\\widehat{B} + \\widehat{C} = 180^\\circ - \\widehat{BAC} = 180^\\circ - %s^\\circ = %s^\\circ$.\\\\*\n'
+            'Vì $\\triangle ABD$ cân tại $D$ nên $\\widehat{DAB} = \\widehat{B}$.\\\\*\n'
+            'Vì $\\triangle ACE$ cân tại $E$ nên $\\widehat{EAC} = \\widehat{C}$.\\\\*\n'
+            'Do đó $\\widehat{DAB} + \\widehat{EAC} = \\widehat{B} + \\widehat{C} = %s^\\circ$.\\\\*\n'
+            'Vì hai tia $AD, AE$ nằm giữa hai tia $AB, AC$ nên:\\\\*\n'
             '$\\widehat{DAE} = \\widehat{BAC} - (\\widehat{DAB} + \\widehat{EAC}) = %s^\\circ - %s^\\circ = %s^\\circ$.\n'
             '\\end{enumEX}'
         ) % (

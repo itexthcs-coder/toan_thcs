@@ -80,23 +80,23 @@ def bt_dang11_p4_b5_c4_hh7(self):
         )
 
         noidungcauhoi = (
-            'Cho tam giác $ABC$ cân tại $A$ có cạnh đáy $BC = %s\\text{ cm}$. Trên cạnh $AC$ lấy điểm $D$ sao cho $AD = BD = BC$.\\\\*'
-            'a) Gọi số đo góc $BAC$ là $x$. Hãy biểu diễn số đo các góc $\\widehat{ABD}$, $\\widehat{BDC}$ và $\\widehat{ACB}$ theo $x$.\\\\*'
+            'Cho tam giác $ABC$ cân tại $A$ có cạnh đáy $BC = %s\\text{ cm}$. Trên cạnh $AC$ lấy điểm $D$ sao cho $AD = BD = BC$.\\\\*\n'
+            'a) Gọi số đo góc $BAC$ là $x$. Hãy biểu diễn số đo các góc $\\widehat{ABD}$, $\\widehat{BDC}$ và $\\widehat{ACB}$ theo $x$.\\\\*\n'
             'b) Tính số đo các góc của tam giác $ABC$ và chứng minh $BD$ là tia phân giác của góc $ABC$.\n%s'
         ) % (bc, tikz_hinh)
 
         loigiai = (
-            '%s\\\\*'
+            '%s\n'
             '\\begin{enumEX}[a)]{1}\n'
-            '\\item Vì $AD = BD$ nên tam giác $ABD$ cân tại $D$, suy ra $\\widehat{ABD} = \\widehat{BAD} = x$.\\\\*'
-            'Xét $\\triangle ABD$ có $\\widehat{BDC}$ là góc ngoài tại đỉnh $D$ nên:\\\\*'
-            '$\\widehat{BDC} = \\widehat{BAD} + \\widehat{ABD} = x + x = 2x$.\\\\*'
-            'Vì $BD = BC$ nên tam giác $BCD$ cân tại $B$, suy ra $\\widehat{BCD} = \\widehat{BDC} = 2x$.\\\\*'
-            'Vậy $\\widehat{ACB} = 2x$.\\\\*'
-            '\\item Vì tam giác $ABC$ cân tại $A$ nên $\\widehat{ABC} = \\widehat{ACB} = 2x$.\\\\*'
-            'Xét $\\triangle ABC$ có tổng ba góc bằng $180^\\circ$, ta có:\\\\*'
-            '$\\widehat{BAC} + \\widehat{ABC} + \\widehat{ACB} = 180^\\circ \\Rightarrow x + 2x + 2x = 180^\\circ \\Rightarrow 5x = 180^\\circ \\Rightarrow x = 36^\\circ$.\\\\*'
-            'Vậy các góc của tam giác $ABC$ là: $\\widehat{A} = 36^\\circ$ và $\\widehat{B} = \\widehat{C} = 2 \\cdot 36^\\circ = 72^\\circ$.\\\\*'
+            '\\item Vì $AD = BD$ nên tam giác $ABD$ cân tại $D$, suy ra $\\widehat{ABD} = \\widehat{BAD} = x$.\\\\*\n'
+            'Xét $\\triangle ABD$ có $\\widehat{BDC}$ là góc ngoài tại đỉnh $D$ nên:\\\\*\n'
+            '$\\widehat{BDC} = \\widehat{BAD} + \\widehat{ABD} = x + x = 2x$.\\\\*\n'
+            'Vì $BD = BC$ nên tam giác $BCD$ cân tại $B$, suy ra $\\widehat{BCD} = \\widehat{BDC} = 2x$.\\\\*\n'
+            'Vậy $\\widehat{ACB} = 2x$.\n'
+            '\\item Vì tam giác $ABC$ cân tại $A$ nên $\\widehat{ABC} = \\widehat{ACB} = 2x$.\\\\*\n'
+            'Xét $\\triangle ABC$ có tổng ba góc bằng $180^\\circ$, ta có:\\\\*\n'
+            '$\\widehat{BAC} + \\widehat{ABC} + \\widehat{ACB} = 180^\\circ \\Rightarrow x + 2x + 2x = 180^\\circ \\Rightarrow 5x = 180^\\circ \\Rightarrow x = 36^\\circ$.\\\\*\n'
+            'Vậy các góc của tam giác $ABC$ là: $\\widehat{A} = 36^\\circ$ và $\\widehat{B} = \\widehat{C} = 2 \\cdot 36^\\circ = 72^\\circ$.\\\\*\n'
             'Ta có $\\widehat{ABD} = 36^\\circ = \\frac{1}{2} \\cdot 72^\\circ = \\frac{1}{2}\\widehat{ABC}$, mà tia $BD$ nằm giữa hai tia $BA$ và $BC$ nên $BD$ là tia phân giác của góc $ABC$.\n'
             '\\end{enumEX}'
         ) % bang_tom_tat

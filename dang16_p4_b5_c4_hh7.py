@@ -88,23 +88,23 @@ def bt_dang16_p4_b5_c4_hh7(self):
 
         noidungcauhoi = (
             'Hai thôn $A$ và $B$ nằm cùng một phía đối với một con kênh thẳng $d$ (khoảng cách từ $A$ và $B$ đến kênh không bằng nhau). '
-            'Chính quyền địa phương muốn đặt một trạm bơm nước $M$ nằm ngay trên bờ kênh $d$ sao cho đường ống dẫn nước từ trạm bơm $M$ đến hai thôn $A$ và $B$ có độ dài bằng nhau để đảm bảo áp lực nước cân bằng.\\\\*'
-            'a) Em hãy trình bày cách xác định vị trí điểm $M$ trên bản đồ bằng thước thẳng và compa, đồng thời giải thích cơ sở hình học của cách làm này.\\\\*'
+            'Chính quyền địa phương muốn đặt một trạm bơm nước $M$ nằm ngay trên bờ kênh $d$ sao cho đường ống dẫn nước từ trạm bơm $M$ đến hai thôn $A$ và $B$ có độ dài bằng nhau để đảm bảo áp lực nước cân bằng.\\\\*\n'
+            'a) Em hãy trình bày cách xác định vị trí điểm $M$ trên bản đồ bằng thước thẳng và compa, đồng thời giải thích cơ sở hình học của cách làm này.\\\\*\n'
             'b) Biết hai thôn cách nhau $AB = %s\\text{ km}$ và tại trạm bơm $M$, đường ống $MA$ tạo với đường trung trực $\\Delta$ của đoạn thẳng $AB$ một góc $30^\\circ$. '
             'Hãy chứng minh tam giác $MAB$ đều và tính độ dài đường ống dẫn nước từ trạm bơm đến mỗi thôn.\n%s'
         ) % (ab_str, tikz_hinh)
 
         loigiai = (
-            '%s\\\\*'
+            '%s\n'
             '\\begin{enumEX}[a)]{1}\n'
             '\\item \\textbf{Cách dựng hình:} Dùng thước thẳng và compa dựng đường trung trực $\\Delta$ của đoạn thẳng $AB$ (lấy $A$ và $B$ làm tâm, vẽ hai cung tròn có cùng bán kính lớn hơn $\\frac{AB}{2}$ cắt nhau tại hai điểm; đường thẳng đi qua hai giao điểm này chính là $\\Delta$). '
-            'Giao điểm $M$ của đường thẳng $\\Delta$ với bờ kênh $d$ là vị trí cần đặt trạm bơm.\\\\*'
+            'Giao điểm $M$ của đường thẳng $\\Delta$ với bờ kênh $d$ là vị trí cần đặt trạm bơm.\\\\*\n'
             '\\textbf{Giải thích:} Vì $M$ nằm trên đường trung trực $\\Delta$ của đoạn thẳng $AB$ nên $M$ cách đều hai mút $A$ và $B$, tức là $MA = MB$. '
-            'Do đó chiều dài đường ống từ trạm bơm $M$ đến hai thôn $A$ và $B$ bằng nhau.\\\\*'
-            '\\item Gọi $O$ là giao điểm của đường trung trực $\\Delta$ và đoạn thẳng $AB$, suy ra $\\Delta \\perp AB$ tại $O$ và $O$ là trung điểm của $AB$.\\\\*'
-            'Theo giả thiết, $\\widehat{AMO} = 30^\\circ$. Trong tam giác vuông $MOA$ (vuông tại $O$), ta có:\\\\*'
-            '$\\widehat{MAO} = 90^\\circ - \\widehat{AMO} = 90^\\circ - 30^\\circ = 60^\\circ$.\\\\*'
-            'Mặt khác, tam giác $MAB$ có $MA = MB$ nên cân tại $M$, lại có $\\widehat{MAB} = 60^\\circ$ nên tam giác $MAB$ là tam giác đều.\\\\*'
+            'Do đó chiều dài đường ống từ trạm bơm $M$ đến hai thôn $A$ và $B$ bằng nhau.\n'
+            '\\item Gọi $O$ là giao điểm của đường trung trực $\\Delta$ và đoạn thẳng $AB$, suy ra $\\Delta \\perp AB$ tại $O$ và $O$ là trung điểm của $AB$.\\\\*\n'
+            'Theo giả thiết, $\\widehat{AMO} = 30^\\circ$. Trong tam giác vuông $MOA$ (vuông tại $O$), ta có:\\\\*\n'
+            '$\\widehat{MAO} = 90^\\circ - \\widehat{AMO} = 90^\\circ - 30^\\circ = 60^\\circ$.\\\\*\n'
+            'Mặt khác, tam giác $MAB$ có $MA = MB$ nên cân tại $M$, lại có $\\widehat{MAB} = 60^\\circ$ nên tam giác $MAB$ là tam giác đều.\\\\*\n'
             'Vậy khoảng cách từ trạm bơm đến mỗi thôn là: $MA = MB = AB = %s\\text{ km}$.\n'
             '\\end{enumEX}'
         ) % (bang_tom_tat, ab_str)

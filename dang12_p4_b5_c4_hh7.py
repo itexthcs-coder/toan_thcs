@@ -93,24 +93,24 @@ def bt_dang12_p4_b5_c4_hh7(self):
 
         noidungcauhoi = (
             'Cho tam giác $ABC$ cân tại $A$ có $\\widehat{A} = %s^\\circ$. Kẻ đường cao $BH$ ($H \\in AC$). '
-            'Đường trung trực $d$ của đoạn thẳng $BC$ cắt đường thẳng $BH$ tại $K$ và cắt cạnh $AC$ tại $D$.\\\\*'
-            'a) Chứng minh rằng tam giác $KBC$ cân tại $K$ và tính độ dài đoạn thẳng $KB$ biết $KC = %s\\text{ cm}$.\\\\*'
+            'Đường trung trực $d$ của đoạn thẳng $BC$ cắt đường thẳng $BH$ tại $K$ và cắt cạnh $AC$ tại $D$.\\\\*\n'
+            'a) Chứng minh rằng tam giác $KBC$ cân tại $K$ và tính độ dài đoạn thẳng $KB$ biết $KC = %s\\text{ cm}$.\\\\*\n'
             'b) Tính số đo $\\widehat{ABH}$, $\\widehat{KBC}$ và chứng minh rằng $\\widehat{KCB} = \\widehat{ABH}$.\n%s'
         ) % (goc_a, kc, tikz_hinh)
 
         loigiai = (
-            '%s\\\\*'
+            '%s\n'
             '\\begin{enumEX}[a)]{1}\n'
-            '\\item Vì điểm $K$ nằm trên đường trung trực $d$ của đoạn thẳng $BC$ nên $KB = KC$.\\\\*'
-            'Suy ra tam giác $KBC$ cân tại $K$.\\\\*'
-            'Vì $KC = %s\\text{ cm}$ nên $KB = %s\\text{ cm}$.\\\\*'
-            '\\item Trong tam giác vuông $ABH$ (vuông tại $H$), hai góc nhọn phụ nhau nên:\\\\*'
-            '$\\widehat{ABH} = 90^\\circ - \\widehat{A} = 90^\\circ - %s^\\circ = %s^\\circ$.\\\\*'
-            'Vì tam giác $ABC$ cân tại $A$ nên hai góc ở đáy bằng nhau:\\\\*'
-            '$\\widehat{ABC} = \\widehat{ACB} = \\frac{180^\\circ - \\widehat{A}}{2} = \\frac{180^\\circ - %s^\\circ}{2} = %s^\\circ$.\\\\*'
-            'Vì tia $BH$ nằm giữa hai tia $BA$ và $BC$ (do $\\widehat{A} = %s^\\circ < 90^\\circ$) nên:\\\\*'
-            '$\\widehat{KBC} = \\widehat{ABC} - \\widehat{ABH} = %s^\\circ - %s^\\circ = %s^\\circ$.\\\\*'
-            'Vì $\\triangle KBC$ cân tại $K$ nên $\\widehat{KCB} = \\widehat{KBC} = %s^\\circ$.\\\\*'
+            '\\item Vì điểm $K$ nằm trên đường trung trực $d$ của đoạn thẳng $BC$ nên $KB = KC$.\\\\*\n'
+            'Suy ra tam giác $KBC$ cân tại $K$.\\\\*\n'
+            'Vì $KC = %s\\text{ cm}$ nên $KB = %s\\text{ cm}$.\n'
+            '\\item Trong tam giác vuông $ABH$ (vuông tại $H$), hai góc nhọn phụ nhau nên:\\\\*\n'
+            '$\\widehat{ABH} = 90^\\circ - \\widehat{A} = 90^\\circ - %s^\\circ = %s^\\circ$.\\\\*\n'
+            'Vì tam giác $ABC$ cân tại $A$ nên hai góc ở đáy bằng nhau:\\\\*\n'
+            '$\\widehat{ABC} = \\widehat{ACB} = \\frac{180^\\circ - \\widehat{A}}{2} = \\frac{180^\\circ - %s^\\circ}{2} = %s^\\circ$.\\\\*\n'
+            'Vì tia $BH$ nằm giữa hai tia $BA$ và $BC$ (do $\\widehat{A} = %s^\\circ < 90^\\circ$) nên:\\\\*\n'
+            '$\\widehat{KBC} = \\widehat{ABC} - \\widehat{ABH} = %s^\\circ - %s^\\circ = %s^\\circ$.\\\\*\n'
+            'Vì $\\triangle KBC$ cân tại $K$ nên $\\widehat{KCB} = \\widehat{KBC} = %s^\\circ$.\\\\*\n'
             'So sánh kết quả, ta thấy $\\widehat{KCB} = \\widehat{ABH} = %s^\\circ$.\n'
             '\\end{enumEX}'
         ) % (
