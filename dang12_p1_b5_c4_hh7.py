@@ -179,9 +179,9 @@ def bt_dang12_p1_b5_c4_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
 
-        loigiai = ('''Vì tam giác đã cho là tam giác cân nên độ dài cạnh còn lại bằng $%s\\text{ cm}$ hoặc $%s\\text{ cm}$.\\*
-- Trường hợp 1: Cạnh còn lại bằng $%s\\text{ cm}$. Khi đó độ dài ba cạnh là $%s\\text{ cm}, %s\\text{ cm}, %s\\text{ cm}$. Vì $%s + %s = %s < %s$ nên không thỏa mãn bất đẳng thức tam giác (loại).\\*
-- Trường hợp 2: Cạnh còn lại bằng $%s\\text{ cm}$. Khi đó độ dài ba cạnh là $%s\\text{ cm}, %s\\text{ cm}, %s\\text{ cm}$. Vì $%s + %s = %s > %s$ nên thỏa mãn bất đẳng thức tam giác (nhận).\\*
+        loigiai = ('''Vì tam giác đã cho là tam giác cân nên độ dài cạnh còn lại bằng $%s\\text{ cm}$ hoặc $%s\\text{ cm}$.\\\\*
+- Trường hợp 1: Cạnh còn lại bằng $%s\\text{ cm}$. Khi đó độ dài ba cạnh là $%s\\text{ cm}, %s\\text{ cm}, %s\\text{ cm}$. Vì $%s + %s = %s < %s$ nên không thỏa mãn bất đẳng thức tam giác (loại).\\\\*
+- Trường hợp 2: Cạnh còn lại bằng $%s\\text{ cm}$. Khi đó độ dài ba cạnh là $%s\\text{ cm}, %s\\text{ cm}, %s\\text{ cm}$. Vì $%s + %s = %s > %s$ nên thỏa mãn bất đẳng thức tam giác (nhận).\\\\*
 Vậy chu vi của tam giác cân đó là: $%s + %s + %s = %s\\text{ (cm)}$.'''
                    % (a, b, a, a, a, b, a, a, 2 * a, b, b, a, b, b, a, b, a + b, b, a, b, b, cv_dung))
     # Xuất câu trắc nghiệm

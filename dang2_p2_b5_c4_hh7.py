@@ -160,14 +160,14 @@ def bt_dang2_p2_b5_c4_hh7(self):
     ) % (goc_M, goc_N, canh_MN)
 
     noidungcauhoi = (
-        "Cho tam giác $MNP$ có các số đo được cho trong bảng dưới đây:\\\n%s" % tabular
+        "Cho tam giác $MNP$ có các số đo được cho trong bảng dưới đây:\\\\\n%s" % tabular
     )
 
     nb_da_1_d = "\\True Số đo góc $\\widehat{P}$ bằng $%s^\\circ$" % goc_M
     nb_da_1_s = "Số đo góc $\\widehat{P}$ bằng $%s^\\circ$" % goc_P_sai
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        "Áp dụng định lí tổng ba góc trong tam giác $MNP$, ta có: $\\widehat{M} + \\widehat{N} + \\widehat{P} = 180^\\circ$.\\"
+        "Áp dụng định lí tổng ba góc trong tam giác $MNP$, ta có: $\\widehat{M} + \\widehat{N} + \\widehat{P} = 180^\\circ$.\\\\ "
         "Suy ra $\\widehat{P} = 180^\\circ - (%s^\\circ + %s^\\circ) = %s^\\circ$."
         % (goc_M, goc_N, goc_M)
     )

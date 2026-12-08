@@ -78,7 +78,7 @@ def bt_dang20_p4_b5_c4_hh7(self):
             '\\begin{center}\n'
             '\\begin{tabular}{|c|c|c|}\n'
             '\\hline\n'
-            '\\textbf{Bộ phận khung diều} & \textbf{Tính chất hình học} & \textbf{Kết quả đạt được} \\\\ \\hline\n'
+            '\\textbf{Bộ phận khung diều} & \\textbf{Tính chất hình học} & \\textbf{Kết quả đạt được} \\\\ \\hline\n'
             'Thanh dọc $AC$ và thanh ngang $BD$ & Vuông góc tại trung điểm $O$ của $BD$ & $AC$ là đường trung trực của $BD$ \\\\ \\hline\n'
             'Hai mép đầu diều $AB, AD$ & $A$ thuộc trung trực $BD$, $\\widehat{BAD} = %s^\\circ$ & $AB = AD$, $\\widehat{ABD} = %s^\\circ$ \\\\ \\hline\n'
             'Hai mép đuôi diều $CB, CD$ & $C$ thuộc trung trực $BD$, $\\widehat{BCD} = %s^\\circ$ & $CB = CD$, $\\widehat{CBD} = %s^\\circ$ \\\\ \\hline\n'

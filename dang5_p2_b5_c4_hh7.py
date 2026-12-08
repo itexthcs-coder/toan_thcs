@@ -167,7 +167,7 @@ def bt_dang5_p2_b5_c4_hh7(self):
     )
 
     noidungcauhoi = (
-        "Cho đoạn thẳng $AB = %s\\text{ cm}$. Đường thẳng $d$ là đường trung trực của đoạn thẳng $AB$, cắt $AB$ tại $I$. Lấy điểm $E$ nằm trên đường thẳng $d$ ($E$ khác $I$) sao cho $EA = %s\\text{ cm}$.\\\n%s"
+        "Cho đoạn thẳng $AB = %s\\text{ cm}$. Đường thẳng $d$ là đường trung trực của đoạn thẳng $AB$, cắt $AB$ tại $I$. Lấy điểm $E$ nằm trên đường thẳng $d$ ($E$ khác $I$) sao cho $EA = %s\\text{ cm}$.\\\\\n%s"
         % (ab_len, ea_len, tikz)
     )
 
@@ -175,7 +175,7 @@ def bt_dang5_p2_b5_c4_hh7(self):
     nb_da_1_s = "Độ dài đoạn thẳng $IA$ bằng $%s\\text{ cm}$" % (ia_len + 2)
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        "Vì $d$ là đường trung trực của đoạn thẳng $AB$ và cắt $AB$ tại $I$ nên $I$ là trung điểm của đoạn thẳng $AB$.\\"
+        "Vì $d$ là đường trung trực của đoạn thẳng $AB$ và cắt $AB$ tại $I$ nên $I$ là trung điểm của đoạn thẳng $AB$.\\\\ "
         "Do đó $IA = \\dfrac{AB}{2} = \\dfrac{%s}{2} = %s\\text{ cm}$."
         % (ab_len, ia_len)
     )
@@ -185,7 +185,7 @@ def bt_dang5_p2_b5_c4_hh7(self):
     th_da_1_s = "Độ dài đoạn thẳng $EB$ bằng $%s\\text{ cm}$" % (ea_len + 1)
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1 = (
-        "Vì điểm $E$ nằm trên đường trung trực $d$ của đoạn thẳng $AB$ nên $E$ cách đều hai mút $A$ và $B$.\\"
+        "Vì điểm $E$ nằm trên đường trung trực $d$ của đoạn thẳng $AB$ nên $E$ cách đều hai mút $A$ và $B$.\\\\ "
         "Suy ra $EB = EA = %s\\text{ cm}$."
         % ea_len
     )
@@ -204,7 +204,7 @@ def bt_dang5_p2_b5_c4_hh7(self):
     vdc_da_1_s = "Đường thẳng $EI$ không phải là trục đối xứng của đoạn thẳng $AB$"
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        "Xét hai tam giác vuông $EIA$ và $EIB$ có $EA = EB$ và $EI$ là cạnh chung nên $\\Delta EIA = \\Delta EIB$ (cạnh huyền - cạnh góc vuông).\\"
+        "Xét hai tam giác vuông $EIA$ và $EIB$ có $EA = EB$ và $EI$ là cạnh chung nên $\\Delta EIA = \\Delta EIB$ (cạnh huyền - cạnh góc vuông).\\\\ "
         "Suy ra $\\widehat{AEI} = \\widehat{BEI}$, mà tia $EI$ nằm giữa hai tia $EA$ và $EB$ nên $EI$ là tia phân giác của góc $\\widehat{AEB}$."
     )
     list_vdc_2 = [loigiai_vdc_1]

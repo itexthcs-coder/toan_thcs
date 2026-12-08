@@ -164,7 +164,7 @@ def bt_dang20_p2_b5_c4_hh7(self):
     )
 
     noidungcauhoi = (
-        "Hai ngọn hải đăng đặt tại hai vị trí $A$ và $B$ cách nhau $%s\\text{ km}$ trên bờ biển thẳng. Một con tàu di chuyển trên biển theo lộ trình thẳng sao cho tại mọi thời điểm, khoảng cách từ tàu đến ngọn hải đăng $A$ luôn bằng khoảng cách từ tàu đến ngọn hải đăng $B$. Tại thời điểm $t_1$, tàu ở vị trí $C$ sao cho $\\widehat{CAB} = 60^\\circ$. Tại thời điểm $t_2$, tàu tiến lại gần bờ hơn ở vị trí $D$ sao cho $\\widehat{DAB} = %s^\\circ$.\\\n%s"
+        "Hai ngọn hải đăng đặt tại hai vị trí $A$ và $B$ cách nhau $%s\\text{ km}$ trên bờ biển thẳng. Một con tàu di chuyển trên biển theo lộ trình thẳng sao cho tại mọi thời điểm, khoảng cách từ tàu đến ngọn hải đăng $A$ luôn bằng khoảng cách từ tàu đến ngọn hải đăng $B$. Tại thời điểm $t_1$, tàu ở vị trí $C$ sao cho $\\widehat{CAB} = 60^\\circ$. Tại thời điểm $t_2$, tàu tiến lại gần bờ hơn ở vị trí $D$ sao cho $\\widehat{DAB} = %s^\\circ$.\\\\\n%s"
         % (ab_len, goc_D, tikz)
     )
 
@@ -180,7 +180,7 @@ def bt_dang20_p2_b5_c4_hh7(self):
     th_da_1_s = "Tại thời điểm $t_1$, khoảng cách từ tàu $C$ đến ngọn hải đăng $A$ bằng $%s\\text{ km}$" % (ab_len + 2)
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1 = (
-        "Vì $C$ nằm trên đường trung trực của $AB$ nên $CA = CB$, do đó tam giác $CAB$ cân tại $C$.\\"
+        "Vì $C$ nằm trên đường trung trực của $AB$ nên $CA = CB$, do đó tam giác $CAB$ cân tại $C$.\\\\ "
         "Mặt khác $\\widehat{CAB} = 60^\\circ$ nên tam giác $CAB$ là tam giác đều, suy ra $CA = AB = %s\\text{ km}$."
         % ab_len
     )
@@ -190,7 +190,7 @@ def bt_dang20_p2_b5_c4_hh7(self):
     vd_da_1_s = "Tại thời điểm $t_2$, góc tạo bởi hai hướng ngắm từ tàu $D$ tới hai ngọn hải đăng ($\\widehat{ADB}$) bằng $%s^\\circ$" % (goc_ADB - 10)
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = (
-        "Vì $D$ nằm trên đường trung trực của $AB$ nên $DA = DB$, tam giác $DAB$ cân tại $D$.\\"
+        "Vì $D$ nằm trên đường trung trực của $AB$ nên $DA = DB$, tam giác $DAB$ cân tại $D$.\\\\ "
         "Suy ra $\\widehat{DBA} = \\widehat{DAB} = %s^\\circ$, do đó $\\widehat{ADB} = 180^\\circ - 2 \\cdot %s^\\circ = %s^\\circ$."
         % (goc_D, goc_D, goc_ADB)
     )

@@ -172,21 +172,21 @@ def bt_dang19_p1_b5_c4_hh7(self):
         noidungcauhoi = ('''Cho đường thẳng $d$ là đường trung trực của đoạn thẳng $%s$ cắt $%s$ tại $%s$. Lấy hai điểm phân biệt $%s, %s$ nằm trên đường thẳng $d$ sao cho $%s = %s$. Khẳng định nào sau đây là đúng?
 \\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
-\coordinate (%s) at (0,0);
-\coordinate (%s) at (4,0);
-\coordinate (%s) at (2,0);
-\coordinate (%s) at (2,1.6);
-\coordinate (%s) at (2,-1.6);
-\draw[line width=1pt] (%s)--(%s);
-\draw[line width=1pt] (2,2.1)--(2,-2.1);
-\draw[line width=1pt] (%s)--(%s)--(%s)--(%s)--cycle;
-\draw[line width=1pt] (1.9,0.8)--(2.1,0.8) (1.9,-0.8)--(2.1,-0.8);
-\fill (%s) circle (1pt) node[left] {$%s$};
-\fill (%s) circle (1pt) node[right] {$%s$};
-\fill (%s) circle (1pt) node[below left] {$%s$};
-\fill (%s) circle (1pt) node[above right] {$%s$};
-\fill (%s) circle (1pt) node[below right] {$%s$};
-\node[right] at (2,2.0) {$d$};
+\\coordinate (%s) at (0,0);
+\\coordinate (%s) at (4,0);
+\\coordinate (%s) at (2,0);
+\\coordinate (%s) at (2,1.6);
+\\coordinate (%s) at (2,-1.6);
+\\draw[line width=1pt] (%s)--(%s);
+\\draw[line width=1pt] (2,2.1)--(2,-2.1);
+\\draw[line width=1pt] (%s)--(%s)--(%s)--(%s)--cycle;
+\\draw[line width=1pt] (1.9,0.8)--(2.1,0.8) (1.9,-0.8)--(2.1,-0.8);
+\\fill (%s) circle (1pt) node[left] {$%s$};
+\\fill (%s) circle (1pt) node[right] {$%s$};
+\\fill (%s) circle (1pt) node[below left] {$%s$};
+\\fill (%s) circle (1pt) node[above right] {$%s$};
+\\fill (%s) circle (1pt) node[below right] {$%s$};
+\\node[right] at (2,2.0) {$d$};
 \\end{tikzpicture}
 \\end{center}''' % (seg, seg, I, E, F, ie, iff, A, B, I, E, F, A, B, A, E, B, F, A, A, B, B, I, I, E, E, F, F))
 
@@ -198,12 +198,12 @@ def bt_dang19_p1_b5_c4_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
 
-        loigiai = ('''Vì $d$ là đường trung trực của đoạn thẳng $%s$ cắt $%s$ tại $%s$ nên $d \\perp %s$ tại $%s$.\\*
-Xét hai tam giác vuông $%s%s%s$ và $%s%s%s$ (vuông tại $%s$) có:\\*
-- $%s = %s$ (theo giả thiết);\\*
-- $%s%s$ là cạnh chung.\\*
-Do đó $\\triangle %s%s%s = \\triangle %s%s%s$ (hai cạnh góc vuông).\\*
-Suy ra $%s%s = %s%s$ (hai cạnh tương ứng).\\*
+        loigiai = ('''Vì $d$ là đường trung trực của đoạn thẳng $%s$ cắt $%s$ tại $%s$ nên $d \\perp %s$ tại $%s$.\\\\*
+Xét hai tam giác vuông $%s%s%s$ và $%s%s%s$ (vuông tại $%s$) có:\\\\*
+- $%s = %s$ (theo giả thiết);\\\\*
+- $%s%s$ là cạnh chung.\\\\*
+Do đó $\\triangle %s%s%s = \\triangle %s%s%s$ (hai cạnh góc vuông).\\\\*
+Suy ra $%s%s = %s%s$ (hai cạnh tương ứng).\\\\*
 Vậy tam giác $%s%s%s$ cân tại $%s$.'''
                    % (seg, seg, I, seg, I, A, I, E, A, I, F, I, ie, iff, A, I, A, I, E, A, I, F, A, E, A, F, A, E, F, A))
     # Xuất câu trắc nghiệm

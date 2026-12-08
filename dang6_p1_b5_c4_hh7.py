@@ -164,7 +164,7 @@ def bt_dang6_p1_b5_c4_hh7(self):
         s.remove(das2)
         das3 = random.choice(s)
 
-        noidungcauhoi = ('''Trong các khẳng định sau đây, khẳng định nào là \textbf{sai}?''')
+        noidungcauhoi = ('''Trong các khẳng định sau đây, khẳng định nào là \\textbf{sai}?''')
 
         da_d = ('\\True ' + str(da))
         da_s1 = str(das1)
@@ -174,11 +174,11 @@ def bt_dang6_p1_b5_c4_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
 
-        loigiai = ('''Ta xét từng khẳng định:\\*
-- Tam giác có ba cạnh bằng nhau là tam giác đều (đúng theo định nghĩa tam giác đều).\\*
-- Tam giác có ba góc bằng nhau thì mỗi góc bằng $\\dfrac{180^\\circ}{3} = 60^\\circ$ và ba cạnh bằng nhau nên là tam giác đều (đúng).\\*
-- Tam giác cân có một góc bằng $60^\\circ$ thì hai góc còn lại cũng bằng $60^\\circ$ nên là tam giác đều (đúng).\\*
-- Tam giác có hai góc bằng nhau chỉ mới là tam giác cân, chưa chắc là tam giác đều (ví dụ tam giác có hai góc bằng $%s^\\circ$ và góc còn lại bằng $%s^\\circ$).\\*
+        loigiai = ('''Ta xét từng khẳng định:\\\\*
+- Tam giác có ba cạnh bằng nhau là tam giác đều (đúng theo định nghĩa tam giác đều).\\\\*
+- Tam giác có ba góc bằng nhau thì mỗi góc bằng $\\dfrac{180^\\circ}{3} = 60^\\circ$ và ba cạnh bằng nhau nên là tam giác đều (đúng).\\\\*
+- Tam giác cân có một góc bằng $60^\\circ$ thì hai góc còn lại cũng bằng $60^\\circ$ nên là tam giác đều (đúng).\\\\*
+- Tam giác có hai góc bằng nhau chỉ mới là tam giác cân, chưa chắc là tam giác đều (ví dụ tam giác có hai góc bằng $%s^\\circ$ và góc còn lại bằng $%s^\\circ$).\\\\*
 Vậy khẳng định sai là: Tam giác có hai góc bằng nhau là tam giác đều.'''
                    % (goc, 180 - 2 * goc))
     # Xuất câu trắc nghiệm

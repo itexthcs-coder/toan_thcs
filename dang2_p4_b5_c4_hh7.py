@@ -80,7 +80,7 @@ def bt_dang2_p4_b5_c4_hh7(self):
             '\\begin{center}\n'
             '\\begin{tabular}{|c|c|c|}\n'
             '\\hline\n'
-            '\\textbf{Tam giác} & \textbf{Cặp góc bằng nhau} & \textbf{Tính chất suy ra} \\\\ \\hline\n'
+            '\\textbf{Tam giác} & \\textbf{Cặp góc bằng nhau} & \\textbf{Tính chất suy ra} \\\\ \\hline\n'
             '$\\triangle BDI$ & $\\widehat{DBI} = \\widehat{DIB} = %s^\\circ$ & Cân tại $D \\Rightarrow DI = DB = %s\\text{ cm}$ \\\\ \\hline\n'
             '$\\triangle CEI$ & $\\widehat{ECI} = \\widehat{EIC} = %s^\\circ$ & Cân tại $E \\Rightarrow EI = EC = %s\\text{ cm}$ \\\\ \\hline\n'
             '\\end{tabular}\n'

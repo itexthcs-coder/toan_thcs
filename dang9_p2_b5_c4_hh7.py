@@ -161,7 +161,7 @@ def bt_dang9_p2_b5_c4_hh7(self):
     )
 
     noidungcauhoi = (
-        "Cho tam giác $ABC$ cân tại $A$ có $\\widehat{A} = 36^\\circ$ và cạnh đáy $BC = %s\\text{ cm}$. Tia phân giác của góc $\\widehat{ABC}$ cắt cạnh $AC$ tại điểm $D$.\\\n%s"
+        "Cho tam giác $ABC$ cân tại $A$ có $\\widehat{A} = 36^\\circ$ và cạnh đáy $BC = %s\\text{ cm}$. Tia phân giác của góc $\\widehat{ABC}$ cắt cạnh $AC$ tại điểm $D$.\\\\\n%s"
         % (bc_len, tikz)
     )
 
@@ -177,7 +177,7 @@ def bt_dang9_p2_b5_c4_hh7(self):
     th_da_1_s = "Tam giác $ABD$ là tam giác cân tại $A$"
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1 = (
-        "Vì $BD$ là tia phân giác của góc $\\widehat{ABC}$ nên $\\widehat{ABD} = \\widehat{DBC} = \\dfrac{72^\\circ}{2} = 36^\\circ$.\\"
+        "Vì $BD$ là tia phân giác của góc $\\widehat{ABC}$ nên $\\widehat{ABD} = \\widehat{DBC} = \\dfrac{72^\\circ}{2} = 36^\\circ$.\\\\ "
         "Xét tam giác $ABD$ có $\\widehat{DAB} = \\widehat{DBA} = 36^\\circ$ nên tam giác $ABD$ cân tại $D$."
     )
     list_th_2 = [loigiai_th_1]
@@ -186,7 +186,7 @@ def bt_dang9_p2_b5_c4_hh7(self):
     vd_da_1_s = "Số đo góc $\\widehat{BDC}$ bằng $68^\\circ$"
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = (
-        "Xét tam giác $BDC$ có $\\widehat{DBC} = 36^\\circ$ và $\\widehat{DCB} = 72^\\circ$.\\"
+        "Xét tam giác $BDC$ có $\\widehat{DBC} = 36^\\circ$ và $\\widehat{DCB} = 72^\\circ$.\\\\ "
         "Suy ra $\\widehat{BDC} = 180^\\circ - (36^\\circ + 72^\\circ) = 72^\\circ$."
     )
     list_vd_2 = [loigiai_vd_1]
@@ -195,7 +195,7 @@ def bt_dang9_p2_b5_c4_hh7(self):
     vdc_da_1_s = "Độ dài đoạn thẳng $AD$ bằng $%s\\text{ cm}$" % (bc_len + 2)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        "Vì tam giác $BDC$ có $\\widehat{BDC} = \\widehat{BCD} = 72^\\circ$ nên tam giác $BDC$ cân tại $B$, suy ra $BD = BC = %s\\text{ cm}$.\\"
+        "Vì tam giác $BDC$ có $\\widehat{BDC} = \\widehat{BCD} = 72^\\circ$ nên tam giác $BDC$ cân tại $B$, suy ra $BD = BC = %s\\text{ cm}$.\\\\ "
         "Mặt khác tam giác $ABD$ cân tại $D$ nên $AD = BD = %s\\text{ cm}$."
         % (bc_len, bc_len)
     )

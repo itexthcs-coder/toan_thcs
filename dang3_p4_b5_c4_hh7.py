@@ -75,7 +75,7 @@ def bt_dang3_p4_b5_c4_hh7(self):
             '\\begin{center}\n'
             '\\begin{tabular}{|c|c|c|}\n'
             '\\hline\n'
-            '\\textbf{Tam giác} & \textbf{Tính chất / Góc} & \textbf{Kết quả suy ra} \\\\ \\hline\n'
+            '\\textbf{Tam giác} & \\textbf{Tính chất / Góc} & \\textbf{Kết quả suy ra} \\\\ \\hline\n'
             '$\\triangle BCD$ & $BD = BC = %s\\text{ cm}$, góc ngoài $\\widehat{ABC} = %s^\\circ$ & $\\triangle BCD$ cân tại $B$, $\\widehat{BDC} = \\widehat{BCD} = %s^\\circ$ \\\\ \\hline\n'
             '$\\triangle ACD$ & $\\widehat{ADC} = \\widehat{ACD} = %s^\\circ$ & $\\triangle ACD$ cân tại $A \\Rightarrow AC = AD = %s\\text{ cm}$ \\\\ \\hline\n'
             '\\end{tabular}\n'

@@ -169,21 +169,21 @@ def bt_dang16_p1_b5_c4_hh7(self):
         s.remove(das2)
         das3 = random.choice(s)
 
-        noidungcauhoi = ('''Cho tam giác $%s%s%s$ cân tại $%s$ có $%s$ là đường trung tuyến ($%s \in %s$). Khẳng định nào sau đây là \textbf{sai}?
+        noidungcauhoi = ('''Cho tam giác $%s%s%s$ cân tại $%s$ có $%s$ là đường trung tuyến ($%s \\in %s$). Khẳng định nào sau đây là \\textbf{sai}?
 \\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
-\coordinate (%s) at (0,0);
-\coordinate (%s) at (3.6,0);
-\coordinate (%s) at (1.8,2.8);
-\coordinate (%s) at (1.8,0);
-\draw[line width=1pt] (%s)--(%s)--(%s)--cycle;
-\draw[line width=1pt] (%s)--(%s);
-\draw[line width=1pt] (0.8,1.4)--(1.0,1.3) (2.6,1.3)--(2.8,1.4);
-\draw[line width=1pt] (0.9,0.1)--(0.9,-0.1) (2.7,0.1)--(2.7,-0.1);
-\fill (%s) circle (1pt) node[left] {$%s$};
-\fill (%s) circle (1pt) node[right] {$%s$};
-\fill (%s) circle (1pt) node[above] {$%s$};
-\fill (%s) circle (1pt) node[below] {$%s$};
+\\coordinate (%s) at (0,0);
+\\coordinate (%s) at (3.6,0);
+\\coordinate (%s) at (1.8,2.8);
+\\coordinate (%s) at (1.8,0);
+\\draw[line width=1pt] (%s)--(%s)--(%s)--cycle;
+\\draw[line width=1pt] (%s)--(%s);
+\\draw[line width=1pt] (0.8,1.4)--(1.0,1.3) (2.6,1.3)--(2.8,1.4);
+\\draw[line width=1pt] (0.9,0.1)--(0.9,-0.1) (2.7,0.1)--(2.7,-0.1);
+\\fill (%s) circle (1pt) node[left] {$%s$};
+\\fill (%s) circle (1pt) node[right] {$%s$};
+\\fill (%s) circle (1pt) node[above] {$%s$};
+\\fill (%s) circle (1pt) node[below] {$%s$};
 \\end{tikzpicture}
 \\end{center}''' % (A, B, C, A, am, M, bc, B, C, A, M, B, C, A, A, M, B, B, C, C, A, A, M, M))
 
@@ -195,13 +195,13 @@ def bt_dang16_p1_b5_c4_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
 
-        loigiai = ('''Xét hai tam giác $%s%s%s$ và $%s%s%s$ có:\\*
-- $%s%s = %s%s$ (vì tam giác $%s%s%s$ cân tại $%s$);\\*
-- $%s%s = %s%s$ (vì $%s$ là trung điểm của đoạn thẳng $%s$);\\*
-- $%s$ là cạnh chung.\\*
-Suy ra $\\triangle %s%s%s = \\triangle %s%s%s$ (c.c.c).\\*
-Do đó $\\widehat{%s%s%s} = \\widehat{%s%s%s}$ (hai góc tương ứng), nên $%s$ là tia phân giác của $\\widehat{%s}$.\\*
-Lại có $\\widehat{%s%s%s} = \\widehat{%s%s%s}$ và $\\widehat{%s%s%s} + \\widehat{%s%s%s} = 180^\\circ$ nên $\\widehat{%s%s%s} = \\widehat{%s%s%s} = 90^\\circ$, suy ra $%s \\perp %s$ tại trung điểm $%s$ của $%s$. Vậy đường thẳng $%s$ là đường trung trực của $%s$.\\*
+        loigiai = ('''Xét hai tam giác $%s%s%s$ và $%s%s%s$ có:\\\\*
+- $%s%s = %s%s$ (vì tam giác $%s%s%s$ cân tại $%s$);\\\\*
+- $%s%s = %s%s$ (vì $%s$ là trung điểm của đoạn thẳng $%s$);\\\\*
+- $%s$ là cạnh chung.\\\\*
+Suy ra $\\triangle %s%s%s = \\triangle %s%s%s$ (c.c.c).\\\\*
+Do đó $\\widehat{%s%s%s} = \\widehat{%s%s%s}$ (hai góc tương ứng), nên $%s$ là tia phân giác của $\\widehat{%s}$.\\\\*
+Lại có $\\widehat{%s%s%s} = \\widehat{%s%s%s}$ và $\\widehat{%s%s%s} + \\widehat{%s%s%s} = 180^\\circ$ nên $\\widehat{%s%s%s} = \\widehat{%s%s%s} = 90^\\circ$, suy ra $%s \\perp %s$ tại trung điểm $%s$ của $%s$. Vậy đường thẳng $%s$ là đường trung trực của $%s$.\\\\*
 Chỉ có khẳng định $%s = %s$ là không luôn đúng, nên đây là khẳng định sai.'''
                    % (A, B, M, A, C, M, A, B, A, C, A, B, C, A, M, B, M, C, M, bc, am,
                       A, B, M, A, C, M, B, A, M, C, A, M, am, bac,

@@ -162,7 +162,7 @@ def bt_dang4_p2_b5_c4_hh7(self):
     )
 
     noidungcauhoi = (
-        "Cho tam giác $PQR$ vuông cân tại $Q$ có $PQ = %s\\text{ cm}$. Trên cạnh $PR$ lấy điểm $K$ sao cho $PK = PQ$.\\\n%s"
+        "Cho tam giác $PQR$ vuông cân tại $Q$ có $PQ = %s\\text{ cm}$. Trên cạnh $PR$ lấy điểm $K$ sao cho $PK = PQ$.\\\\\n%s"
         % (canh_PQ, tikz)
     )
 
@@ -187,7 +187,7 @@ def bt_dang4_p2_b5_c4_hh7(self):
     vd_da_1_s = "Tam giác $PQK$ là tam giác cân tại $P$ có góc ở đáy bằng $65^\\circ$"
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = (
-        "Xét tam giác $PQK$ có $PK = PQ$ nên tam giác $PQK$ cân tại $P$.\\"
+        "Xét tam giác $PQK$ có $PK = PQ$ nên tam giác $PQK$ cân tại $P$.\\\\ "
         "Góc ở đáy của tam giác $PQK$ là $\\widehat{PQK} = \\dfrac{180^\\circ - \\widehat{QPR}}{2} = \\dfrac{180^\\circ - 45^\\circ}{2} = 67,5^\\circ$."
     )
     list_vd_2 = [loigiai_vd_1]
@@ -196,7 +196,7 @@ def bt_dang4_p2_b5_c4_hh7(self):
     vdc_da_1_s = "Số đo góc $\\widehat{KQR}$ bằng $25^\\circ$"
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        "Vì tia $QK$ nằm giữa hai tia $QP$ và $QR$ nên $\\widehat{PQK} + \\widehat{KQR} = \\widehat{PQR} = 90^\\circ$.\\"
+        "Vì tia $QK$ nằm giữa hai tia $QP$ và $QR$ nên $\\widehat{PQK} + \\widehat{KQR} = \\widehat{PQR} = 90^\\circ$.\\\\ "
         "Suy ra $\\widehat{KQR} = 90^\\circ - 67,5^\\circ = 22,5^\\circ$."
     )
     list_vdc_2 = [loigiai_vdc_1]

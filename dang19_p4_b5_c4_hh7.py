@@ -72,7 +72,7 @@ def bt_dang19_p4_b5_c4_hh7(self):
             '\\begin{center}\n'
             '\\begin{tabular}{|c|c|c|}\n'
             '\\hline\n'
-            '\\textbf{Tam giác} & \textbf{Dữ kiện đo đạc} & \textbf{Kết luận} \\\\ \\hline\n'
+            '\\textbf{Tam giác} & \\textbf{Dữ kiện đo đạc} & \\textbf{Kết luận} \\\\ \\hline\n'
             '$\\triangle ACD$ (trên bờ) & $\\widehat{ACD} = 60^\\circ$, $\\widehat{ADC} = 60^\\circ$, $AD = %s\\text{ m}$ & $\\triangle ACD$ đều $\\Rightarrow AC = CD = %s\\text{ m}$ \\\\ \\hline\n'
             '$\\triangle ABC$ (qua hồ) & $CB = CD = %s\\text{ m} = AC$, $\\widehat{ACB} = 60^\\circ$ & $\\triangle ABC$ đều $\\Rightarrow AB = %s\\text{ m}$ \\\\ \\hline\n'
             '\\end{tabular}\n'

@@ -173,17 +173,17 @@ def bt_dang14_p1_b5_c4_hh7(self):
         noidungcauhoi = ('''Cho đoạn thẳng $%s$ và hai điểm phân biệt $%s, %s$ thỏa mãn $%s = %s$ và $%s = %s$. Đường thẳng nào sau đây là đường trung trực của đoạn thẳng $%s$?
 \\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
-\coordinate (%s) at (0,0);
-\coordinate (%s) at (4,0);
-\coordinate (%s) at (2,1.6);
-\coordinate (%s) at (2,-1.5);
-\draw[line width=1pt] (%s)--(%s);
-\draw[line width=1pt] (2,2.2)--(2,-2.1);
-\draw[line width=1pt, dashed] (%s)--(%s)--(%s)--(%s)--cycle;
-\fill (%s) circle (1pt) node[left] {$%s$};
-\fill (%s) circle (1pt) node[right] {$%s$};
-\fill (%s) circle (1pt) node[above right] {$%s$};
-\fill (%s) circle (1pt) node[below right] {$%s$};
+\\coordinate (%s) at (0,0);
+\\coordinate (%s) at (4,0);
+\\coordinate (%s) at (2,1.6);
+\\coordinate (%s) at (2,-1.5);
+\\draw[line width=1pt] (%s)--(%s);
+\\draw[line width=1pt] (2,2.2)--(2,-2.1);
+\\draw[line width=1pt, dashed] (%s)--(%s)--(%s)--(%s)--cycle;
+\\fill (%s) circle (1pt) node[left] {$%s$};
+\\fill (%s) circle (1pt) node[right] {$%s$};
+\\fill (%s) circle (1pt) node[above right] {$%s$};
+\\fill (%s) circle (1pt) node[below right] {$%s$};
 \\end{tikzpicture}
 \\end{center}''' % (seg, M, N, M + A, M + B, N + A, N + B, seg, A, B, M, N, A, B, A, M, B, N, A, A, B, B, M, M, N, N))
 
@@ -195,10 +195,10 @@ def bt_dang14_p1_b5_c4_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
 
-        loigiai = ('''Ta có:\\*
-- Vì $%s = %s$ nên điểm $%s$ cách đều hai đầu mút $%s$ và $%s$, suy ra điểm $%s$ thuộc đường trung trực của đoạn thẳng $%s$.\\*
-- Vì $%s = %s$ nên điểm $%s$ cách đều hai đầu mút $%s$ và $%s$, suy ra điểm $%s$ thuộc đường trung trực của đoạn thẳng $%s$.\\*
-Mà $%s$ và $%s$ là hai điểm phân biệt nên đường thẳng đi qua hai điểm $%s, %s$ chính là đường trung trực của đoạn thẳng $%s$.\\*
+        loigiai = ('''Ta có:\\\\*
+- Vì $%s = %s$ nên điểm $%s$ cách đều hai đầu mút $%s$ và $%s$, suy ra điểm $%s$ thuộc đường trung trực của đoạn thẳng $%s$.\\\\*
+- Vì $%s = %s$ nên điểm $%s$ cách đều hai đầu mút $%s$ và $%s$, suy ra điểm $%s$ thuộc đường trung trực của đoạn thẳng $%s$.\\\\*
+Mà $%s$ và $%s$ là hai điểm phân biệt nên đường thẳng đi qua hai điểm $%s, %s$ chính là đường trung trực của đoạn thẳng $%s$.\\\\*
 Vậy đường thẳng $%s$ là đường trung trực của đoạn thẳng $%s$.'''
                    % (M + A, M + B, M, A, B, M, seg, N + A, N + B, N, A, B, N, seg, M, N, M, N, seg, mn, seg))
     # Xuất câu trắc nghiệm

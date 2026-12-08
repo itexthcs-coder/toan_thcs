@@ -167,22 +167,22 @@ def bt_dang17_p1_b5_c4_hh7(self):
         s.remove(das2)
         das3 = random.choice(s)
 
-        noidungcauhoi = ('''Cho tam giác $PQR$ có $PH$ là đường cao ($H \in QR$) đồng thời $H$ là trung điểm của đoạn thẳng $QR$. Biết $PQ = %s\\text{ cm}$, độ dài cạnh $PR$ bằng
+        noidungcauhoi = ('''Cho tam giác $PQR$ có $PH$ là đường cao ($H \\in QR$) đồng thời $H$ là trung điểm của đoạn thẳng $QR$. Biết $PQ = %s\\text{ cm}$, độ dài cạnh $PR$ bằng
 \\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
-\coordinate (Q) at (0,0);
-\coordinate (R) at (3.6,0);
-\coordinate (H) at (1.8,0);
-\coordinate (P) at (1.8,2.6);
-\draw[line width=1pt] (Q)--(R)--(P)--cycle;
-\draw[line width=1pt] (P)--(H);
-\draw[line width=1pt] (1.8,0.22)--(2.02,0.22)--(2.02,0);
-\draw[line width=1pt] (0.9,0.1)--(0.9,-0.1) (2.7,0.1)--(2.7,-0.1);
-\fill (Q) circle (1pt) node[left] {$Q$};
-\fill (R) circle (1pt) node[right] {$R$};
-\fill (H) circle (1pt) node[below] {$H$};
-\fill (P) circle (1pt) node[above] {$P$};
-\node[left] at (0.85,1.4) {$%s\\text{ cm}$};
+\\coordinate (Q) at (0,0);
+\\coordinate (R) at (3.6,0);
+\\coordinate (H) at (1.8,0);
+\\coordinate (P) at (1.8,2.6);
+\\draw[line width=1pt] (Q)--(R)--(P)--cycle;
+\\draw[line width=1pt] (P)--(H);
+\\draw[line width=1pt] (1.8,0.22)--(2.02,0.22)--(2.02,0);
+\\draw[line width=1pt] (0.9,0.1)--(0.9,-0.1) (2.7,0.1)--(2.7,-0.1);
+\\fill (Q) circle (1pt) node[left] {$Q$};
+\\fill (R) circle (1pt) node[right] {$R$};
+\\fill (H) circle (1pt) node[below] {$H$};
+\\fill (P) circle (1pt) node[above] {$P$};
+\\node[left] at (0.85,1.4) {$%s\\text{ cm}$};
 \\end{tikzpicture}
 \\end{center}''' % (pq, pq))
 
@@ -194,10 +194,10 @@ def bt_dang17_p1_b5_c4_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
 
-        loigiai = ('''Vì $PH$ là đường cao của tam giác $PQR$ đồng thời $H$ là trung điểm của $QR$ nên đường thẳng $PH$ vuông góc với $QR$ tại trung điểm $H$ của $QR$.\\*
-Suy ra đường thẳng $PH$ là đường trung trực của đoạn thẳng $QR$.\\*
-Vì điểm $P$ nằm trên đường trung trực của đoạn thẳng $QR$ nên $P$ cách đều hai đầu mút $Q$ và $R$, tức là $PR = PQ = %s\\text{ cm}$.\\*
-(Hoặc có thể chứng minh $\\triangle PHQ = \\triangle PHR$ theo trường hợp hai cạnh góc vuông để suy ra $PR = PQ = %s\\text{ cm}$).\\*
+        loigiai = ('''Vì $PH$ là đường cao của tam giác $PQR$ đồng thời $H$ là trung điểm của $QR$ nên đường thẳng $PH$ vuông góc với $QR$ tại trung điểm $H$ của $QR$.\\\\*
+Suy ra đường thẳng $PH$ là đường trung trực của đoạn thẳng $QR$.\\\\*
+Vì điểm $P$ nằm trên đường trung trực của đoạn thẳng $QR$ nên $P$ cách đều hai đầu mút $Q$ và $R$, tức là $PR = PQ = %s\\text{ cm}$.\\\\*
+(Hoặc có thể chứng minh $\\triangle PHQ = \\triangle PHR$ theo trường hợp hai cạnh góc vuông để suy ra $PR = PQ = %s\\text{ cm}$).\\\\*
 Vậy độ dài cạnh $PR$ bằng $%s\\text{ cm}$.'''
                    % (pq, pq, pq))
     # Xuất câu trắc nghiệm

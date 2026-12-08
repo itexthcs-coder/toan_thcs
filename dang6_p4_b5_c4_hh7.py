@@ -82,7 +82,7 @@ def bt_dang6_p4_b5_c4_hh7(self):
             '\\begin{center}\n'
             '\\begin{tabular}{|c|c|c|}\n'
             '\\hline\n'
-            '\\textbf{Tam giác} & \textbf{Yếu tố bằng nhau} & \textbf{Kết luận} \\\\ \\hline\n'
+            '\\textbf{Tam giác} & \\textbf{Yếu tố bằng nhau} & \\textbf{Kết luận} \\\\ \\hline\n'
             '$\\triangle MAB$ & $MA = MB$ ($M \\in d$), $\\widehat{AMB} = 60^\\circ$ & $\\triangle MAB$ đều, $MA = MB = %s\\text{ cm}$ \\\\ \\hline\n'
             '$\\triangle MAD$ và $\\triangle MBC$ & $MA = MB$, $\\widehat{MAD} = \\widehat{MBC} = 120^\\circ$, $AD = BC = %s\\text{ cm}$ & $\\triangle MAD = \\triangle MBC$ (c.g.c) \\\\ \\hline\n'
             '$\\triangle MCD$ & $MD = MC$, $\\widehat{DMC} = %s^\\circ$ & $\\triangle MCD$ cân tại $M$, $\\widehat{MDC} = \\widehat{MCD} = %s^\\circ$ \\\\ \\hline\n'

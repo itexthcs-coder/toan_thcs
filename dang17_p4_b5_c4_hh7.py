@@ -80,7 +80,7 @@ def bt_dang17_p4_b5_c4_hh7(self):
             '\\begin{center}\n'
             '\\begin{tabular}{|c|c|c|}\n'
             '\\hline\n'
-            '\\textbf{Bộ phận vì kèo} & \textbf{Yếu tố hình học} & \textbf{Thông số kỹ thuật} \\\\ \\hline\n'
+            '\\textbf{Bộ phận vì kèo} & \\textbf{Yếu tố hình học} & \\textbf{Thông số kỹ thuật} \\\\ \\hline\n'
             'Thanh ngang $BC$ & Nhịp mái, $H$ là trung điểm $BC$ & $BC = %s\\text{ m}$, $HB = HC = %s\\text{ m}$ \\\\ \\hline\n'
             'Hai mái $AB, AC$ & $\\triangle ABC$ cân tại $A$, $\\widehat{B} = \\widehat{C} = %s^\\circ$ & $\\widehat{BAC} = %s^\\circ$ \\\\ \\hline\n'
             'Thanh giằng $HM, HN$ & $HM \\perp AB$, $HN \\perp AC$ & $HM = HN$, $\\widehat{MHN} = %s^\\circ$ \\\\ \\hline\n'

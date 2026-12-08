@@ -80,7 +80,7 @@ def bt_dang14_p4_b5_c4_hh7(self):
             '\\begin{center}\n'
             '\\begin{tabular}{|c|c|c|}\n'
             '\\hline\n'
-            '\\textbf{Cặp tam giác} & \textbf{Yếu tố bằng nhau} & \textbf{Hệ quả suy ra} \\\\ \\hline\n'
+            '\\textbf{Cặp tam giác} & \\textbf{Yếu tố bằng nhau} & \\textbf{Hệ quả suy ra} \\\\ \\hline\n'
             '$\\triangle MBD$ và $\\triangle MCE$ & $MB = MC = %s\\text{ cm}$, $\\widehat{MBD} = \\widehat{MCE} = %s^\\circ$, $BD = CE = %s\\text{ cm}$ & $\\triangle MBD = \\triangle MCE$ (c.g.c) \\\\ \\hline\n'
             'Đường trung trực $BC$ & $AB = AC$ và $MD = ME$ & $AM$ là đường trung trực của $BC$ và $DE$ \\\\ \\hline\n'
             '\\end{tabular}\n'

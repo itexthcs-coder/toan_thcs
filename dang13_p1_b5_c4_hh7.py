@@ -170,23 +170,23 @@ def bt_dang13_p1_b5_c4_hh7(self):
         s.remove(das2)
         das3 = random.choice(s)
 
-        noidungcauhoi = ('''Cho đường thẳng $xy$ là đường trung trực của đoạn thẳng $MN$ cắt $MN$ tại $O$. Lấy điểm $P \in xy$ sao cho $PM = %s\\text{ cm}$ và $OM = %s\\text{ cm}$. Tổng độ dài $PN + MN$ bằng
+        noidungcauhoi = ('''Cho đường thẳng $xy$ là đường trung trực của đoạn thẳng $MN$ cắt $MN$ tại $O$. Lấy điểm $P \\in xy$ sao cho $PM = %s\\text{ cm}$ và $OM = %s\\text{ cm}$. Tổng độ dài $PN + MN$ bằng
 \\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
-\coordinate (M) at (0,0);
-\coordinate (N) at (4,0);
-\coordinate (O) at (2,0);
-\coordinate (P) at (2,2.2);
-\draw[line width=1pt] (M)--(N);
-\draw[line width=1pt] (2,2.8)--(2,-1.0);
-\draw[line width=1pt] (M)--(P)--(N);
-\draw[line width=1pt] (2,0.22)--(2.22,0.22)--(2.22,0);
-\fill (M) circle (1pt) node[left] {$M$};
-\fill (N) circle (1pt) node[right] {$N$};
-\fill (O) circle (1pt) node[below left] {$O$};
-\fill (P) circle (1pt) node[above right] {$P$};
-\node[right] at (2,2.7) {$x$};
-\node[right] at (2,-0.9) {$y$};
+\\coordinate (M) at (0,0);
+\\coordinate (N) at (4,0);
+\\coordinate (O) at (2,0);
+\\coordinate (P) at (2,2.2);
+\\draw[line width=1pt] (M)--(N);
+\\draw[line width=1pt] (2,2.8)--(2,-1.0);
+\\draw[line width=1pt] (M)--(P)--(N);
+\\draw[line width=1pt] (2,0.22)--(2.22,0.22)--(2.22,0);
+\\fill (M) circle (1pt) node[left] {$M$};
+\\fill (N) circle (1pt) node[right] {$N$};
+\\fill (O) circle (1pt) node[below left] {$O$};
+\\fill (P) circle (1pt) node[above right] {$P$};
+\\node[right] at (2,2.7) {$x$};
+\\node[right] at (2,-0.9) {$y$};
 \\end{tikzpicture}
 \\end{center}''' % (pm, om))
 
@@ -198,9 +198,9 @@ def bt_dang13_p1_b5_c4_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
 
-        loigiai = ('''Vì đường thẳng $xy$ là đường trung trực của đoạn thẳng $MN$ cắt $MN$ tại $O$ nên:\\*
-- $O$ là trung điểm của đoạn thẳng $MN$, suy ra $MN = 2OM = 2 \\cdot %s = %s\\text{ (cm)}$.\\*
-- Điểm $P$ nằm trên đường trung trực $xy$ của đoạn thẳng $MN$ nên $P$ cách đều hai đầu mút $M$ và $N$, suy ra $PN = PM = %s\\text{ cm}$.\\*
+        loigiai = ('''Vì đường thẳng $xy$ là đường trung trực của đoạn thẳng $MN$ cắt $MN$ tại $O$ nên:\\\\*
+- $O$ là trung điểm của đoạn thẳng $MN$, suy ra $MN = 2OM = 2 \\cdot %s = %s\\text{ (cm)}$.\\\\*
+- Điểm $P$ nằm trên đường trung trực $xy$ của đoạn thẳng $MN$ nên $P$ cách đều hai đầu mút $M$ và $N$, suy ra $PN = PM = %s\\text{ cm}$.\\\\*
 Vậy tổng độ dài cần tìm là: $PN + MN = %s + %s = %s\\text{ (cm)}$.'''
                    % (om, mn, pm, pm, mn, tong))
     # Xuất câu trắc nghiệm

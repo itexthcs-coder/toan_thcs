@@ -169,15 +169,15 @@ def bt_dang7_p1_b5_c4_hh7(self):
         noidungcauhoi = ('''Cho tam giác $%s%s%s$ vuông cân tại $%s$. Số đo mỗi góc nhọn của tam giác $%s%s%s$ bằng
 \\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
-\coordinate (%s) at (0,0);
-\coordinate (%s) at (3,0);
-\coordinate (%s) at (0,3);
-\draw[line width=1pt] (%s)--(%s)--(%s)--cycle;
-\draw[line width=1pt] (0,0.28)--(0.28,0.28)--(0.28,0);
-\draw[line width=1pt] (-0.1,1.5)--(0.1,1.5) (1.5,-0.1)--(1.5,0.1);
-\fill (%s) circle (1pt) node[below left] {$%s$};
-\fill (%s) circle (1pt) node[below right] {$%s$};
-\fill (%s) circle (1pt) node[above left] {$%s$};
+\\coordinate (%s) at (0,0);
+\\coordinate (%s) at (3,0);
+\\coordinate (%s) at (0,3);
+\\draw[line width=1pt] (%s)--(%s)--(%s)--cycle;
+\\draw[line width=1pt] (0,0.28)--(0.28,0.28)--(0.28,0);
+\\draw[line width=1pt] (-0.1,1.5)--(0.1,1.5) (1.5,-0.1)--(1.5,0.1);
+\\fill (%s) circle (1pt) node[below left] {$%s$};
+\\fill (%s) circle (1pt) node[below right] {$%s$};
+\\fill (%s) circle (1pt) node[above left] {$%s$};
 \\end{tikzpicture}
 \\end{center}''' % (A, B, C, A, A, B, C, A, B, C, A, B, C, A, A, B, B, C, C))
 
@@ -189,12 +189,12 @@ def bt_dang7_p1_b5_c4_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
 
-        loigiai = ('''Vì tam giác $%s%s%s$ vuông cân tại $%s$ nên $\\widehat{%s} = 90^\\circ$ và $\\widehat{%s} = \\widehat{%s}$.\\*
+        loigiai = ('''Vì tam giác $%s%s%s$ vuông cân tại $%s$ nên $\\widehat{%s} = 90^\\circ$ và $\\widehat{%s} = \\widehat{%s}$.\\\\*
 Áp dụng định lí tổng ba góc trong một tam giác ta có:
 \\begin{align*}
-\\widehat{%s} + \\widehat{%s} + \\widehat{%s} &= 180^\\circ \\
-90^\\circ + 2\\widehat{%s} &= 180^\\circ \\
-2\\widehat{%s} &= 180^\\circ - 90^\\circ = 90^\\circ \\
+\\widehat{%s} + \\widehat{%s} + \\widehat{%s} &= 180^\\circ \\\\
+90^\\circ + 2\\widehat{%s} &= 180^\\circ \\\\
+2\\widehat{%s} &= 180^\\circ - 90^\\circ = 90^\\circ \\\\
 \\widehat{%s} &= \\dfrac{90^\\circ}{2} = 45^\\circ.
 \\end{align*}
 Vậy số đo mỗi góc nhọn của tam giác $%s%s%s$ bằng $45^\\circ$.'''

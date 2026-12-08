@@ -71,7 +71,7 @@ def bt_dang11_p4_b5_c4_hh7(self):
             '\\begin{center}\n'
             '\\begin{tabular}{|c|c|c|}\n'
             '\\hline\n'
-            '\\textbf{Tam giác cân} & \textbf{Góc ở đáy} & \textbf{Góc ngoài / Tổng góc} \\\\ \\hline\n'
+            '\\textbf{Tam giác cân} & \\textbf{Góc ở đáy} & \\textbf{Góc ngoài / Tổng góc} \\\\ \\hline\n'
             '$\\triangle ABD$ cân tại $D$ & $\\widehat{ABD} = \\widehat{A} = x$ & $\\widehat{BDC} = \\widehat{A} + \\widehat{ABD} = 2x$ \\\\ \\hline\n'
             '$\\triangle BCD$ cân tại $B$ & $\\widehat{BCD} = \\widehat{BDC} = 2x$ & $\\widehat{ABC} = \\widehat{ACB} = 2x$ \\\\ \\hline\n'
             '$\\triangle ABC$ cân tại $A$ & $x + 2x + 2x = 180^\\circ$ & $x = 36^\\circ \\Rightarrow \\widehat{B} = \\widehat{C} = 72^\\circ$ \\\\ \\hline\n'

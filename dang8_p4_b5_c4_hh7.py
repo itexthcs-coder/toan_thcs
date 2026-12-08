@@ -81,7 +81,7 @@ def bt_dang8_p4_b5_c4_hh7(self):
             '\\begin{center}\n'
             '\\begin{tabular}{|c|c|c|}\n'
             '\\hline\n'
-            '\\textbf{Đường trung trực} & \textbf{Tính chất cách đều} & \textbf{Hệ quả góc và cạnh} \\\\ \\hline\n'
+            '\\textbf{Đường trung trực} & \\textbf{Tính chất cách đều} & \\textbf{Hệ quả góc và cạnh} \\\\ \\hline\n'
             '$d_1$ của $AB$ ($D \\in d_1$) & $DA = DB$ & $\\triangle ABD$ cân tại $D \\Rightarrow \\widehat{DAB} = \\widehat{B}$ \\\\ \\hline\n'
             '$d_2$ của $AC$ ($E \\in d_2$) & $EA = EC$ & $\\triangle ACE$ cân tại $E \\Rightarrow \\widehat{EAC} = \\widehat{C}$ \\\\ \\hline\n'
             '\\end{tabular}\n'

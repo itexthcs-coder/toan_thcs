@@ -174,14 +174,14 @@ def bt_dang2_p1_b5_c4_hh7(self):
         noidungcauhoi = ('''Cho tam giác $%s%s%s$ cân tại $%s$. Cạnh đáy và góc ở đỉnh của tam giác cân này lần lượt là
 \\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
-\coordinate (%s) at (0,0);
-\coordinate (%s) at (4,0);
-\coordinate (%s) at (2,2.6);
-\draw[line width=1pt] (%s)--(%s)--(%s)--cycle;
-\draw[line width=1pt] (0.9,1.35)--(1.1,1.25) (2.9,1.25)--(3.1,1.35);
-\fill (%s) circle (1pt) node[left] {$%s$};
-\fill (%s) circle (1pt) node[right] {$%s$};
-\fill (%s) circle (1pt) node[above] {$%s$};
+\\coordinate (%s) at (0,0);
+\\coordinate (%s) at (4,0);
+\\coordinate (%s) at (2,2.6);
+\\draw[line width=1pt] (%s)--(%s)--(%s)--cycle;
+\\draw[line width=1pt] (0.9,1.35)--(1.1,1.25) (2.9,1.25)--(3.1,1.35);
+\\fill (%s) circle (1pt) node[left] {$%s$};
+\\fill (%s) circle (1pt) node[right] {$%s$};
+\\fill (%s) circle (1pt) node[above] {$%s$};
 \\end{tikzpicture}
 \\end{center}''' % (A, B, C, dinh_can, A, C, B, A, C, B, A, A, C, C, B, B))
 
@@ -193,11 +193,11 @@ def bt_dang2_p1_b5_c4_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
 
-        loigiai = ('''Trong tam giác $%s%s%s$ cân tại $%s$ ta có:\\*
-- Hai cạnh bên bằng nhau là $%s$ và $%s$.\\*
-- Cạnh còn lại là cạnh đáy $%s$.\\*
-- Góc tạo bởi hai cạnh bên là góc ở đỉnh $\\widehat{%s}$.\\*
-- Hai góc kề cạnh đáy là hai góc ở đáy $\\widehat{%s}$ và $\\widehat{%s}$.\\*
+        loigiai = ('''Trong tam giác $%s%s%s$ cân tại $%s$ ta có:\\\\*
+- Hai cạnh bên bằng nhau là $%s$ và $%s$.\\\\*
+- Cạnh còn lại là cạnh đáy $%s$.\\\\*
+- Góc tạo bởi hai cạnh bên là góc ở đỉnh $\\widehat{%s}$.\\\\*
+- Hai góc kề cạnh đáy là hai góc ở đáy $\\widehat{%s}$ và $\\widehat{%s}$.\\\\*
 Vậy cạnh đáy là $%s$ và góc ở đỉnh là $\\widehat{%s}$.'''
                    % (A, B, C, dinh_can, ben1, ben2, day, dinh_can, A, C, day, dinh_can))
     # Xuất câu trắc nghiệm

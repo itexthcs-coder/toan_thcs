@@ -163,14 +163,14 @@ def bt_dang3_p2_b5_c4_hh7(self):
     )
 
     noidungcauhoi = (
-        "Cho tam giác $DEF$ cân tại $D$. Gọi $H$ là trung điểm của cạnh $EF$.\\\n%s" % tikz
+        "Cho tam giác $DEF$ cân tại $D$. Gọi $H$ là trung điểm của cạnh $EF$.\\\\\n%s" % tikz
     )
 
     nb_da_1_d = "\\True Đường thẳng $DH$ là đường trung trực của đoạn thẳng $EF$"
     nb_da_1_s = "Đường thẳng $DH$ không vuông góc với đoạn thẳng $EF$"
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        "Vì tam giác $DEF$ cân tại $D$ nên $DE = DF$. Điểm $D$ cách đều hai mút $E$ và $F$ nên $D$ thuộc đường trung trực của $EF$.\\"
+        "Vì tam giác $DEF$ cân tại $D$ nên $DE = DF$. Điểm $D$ cách đều hai mút $E$ và $F$ nên $D$ thuộc đường trung trực của $EF$.\\\\ "
         "Mặt khác $H$ là trung điểm của $EF$ nên $H$ cũng thuộc đường trung trực của $EF$. Do đó đường thẳng $DH$ là đường trung trực của đoạn thẳng $EF$."
     )
     list_nb_2 = [loigiai_nb_1]
@@ -179,7 +179,7 @@ def bt_dang3_p2_b5_c4_hh7(self):
     th_da_1_s = "Nếu $\\widehat{E} = 60^\\circ$ thì tam giác $DEF$ là tam giác vuông cân"
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1 = (
-        "Tam giác $DEF$ cân tại $D$ có một góc ở đáy $\\widehat{E} = 60^\\circ$ nên $\\widehat{F} = \\widehat{E} = 60^\\circ$.\\"
+        "Tam giác $DEF$ cân tại $D$ có một góc ở đáy $\\widehat{E} = 60^\\circ$ nên $\\widehat{F} = \\widehat{E} = 60^\\circ$.\\\\ "
         "Suy ra $\\widehat{D} = 180^\\circ - 60^\\circ - 60^\\circ = 60^\\circ$. Tam giác có ba góc bằng nhau nên là tam giác đều."
     )
     list_th_2 = [loigiai_th_1]
@@ -188,7 +188,7 @@ def bt_dang3_p2_b5_c4_hh7(self):
     vd_da_1_s = "Nếu $\\widehat{EDH} = 30^\\circ$ thì tam giác $DEF$ là tam giác tù"
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = (
-        "Xét hai tam giác vuông $DHE$ và $DHF$ có $DE = DF$ và $DH$ là cạnh chung nên $\\Delta DHE = \\Delta DHF$ (cạnh huyền - cạnh góc vuông).\\"
+        "Xét hai tam giác vuông $DHE$ và $DHF$ có $DE = DF$ và $DH$ là cạnh chung nên $\\Delta DHE = \\Delta DHF$ (cạnh huyền - cạnh góc vuông).\\\\ "
         "Suy ra $\\widehat{FDH} = \\widehat{EDH} = 30^\\circ$, do đó $\\widehat{EDF} = 30^\\circ + 30^\\circ = 60^\\circ$. Tam giác cân $DEF$ có góc ở đỉnh bằng $60^\\circ$ nên là tam giác đều."
     )
     list_vd_2 = [loigiai_vd_1]
@@ -197,7 +197,7 @@ def bt_dang3_p2_b5_c4_hh7(self):
     vdc_da_1_s = "Nếu $DF = %s\\text{ cm}$ và $\\widehat{D} = 60^\\circ$ thì chu vi tam giác $DEF$ bằng $%s\\text{ cm}$" % (canh_DF, chu_vi_sai)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        "Tam giác $DEF$ cân tại $D$ có $\\widehat{D} = 60^\\circ$ nên là tam giác đều.\\"
+        "Tam giác $DEF$ cân tại $D$ có $\\widehat{D} = 60^\\circ$ nên là tam giác đều.\\\\ "
         "Do đó $DE = EF = DF = %s\\text{ cm}$. Chu vi tam giác $DEF$ là $%s \\cdot 3 = %s\\text{ cm}$."
         % (canh_DF, canh_DF, chu_vi)
     )

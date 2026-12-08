@@ -174,7 +174,7 @@ def bt_dang1_p2_b5_c4_hh7(self):
     )
 
     noidungcauhoi = (
-        "Cho tam giác $ABC$ cân tại $A$ có góc ở đỉnh $\\widehat{A} = %s^\\circ$. Trên tia đối của tia $CB$ lấy điểm $D$ sao cho $CD = CA$.\\\n%s"
+        "Cho tam giác $ABC$ cân tại $A$ có góc ở đỉnh $\\widehat{A} = %s^\\circ$. Trên tia đối của tia $CB$ lấy điểm $D$ sao cho $CD = CA$.\\\\\n%s"
         % (goc_A, tikz)
     )
 
@@ -182,7 +182,7 @@ def bt_dang1_p2_b5_c4_hh7(self):
     nb_da_1_s = "Số đo mỗi góc ở đáy của tam giác $ABC$ bằng $%s^\\circ$" % goc_B_sai
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        "Vì tam giác $ABC$ cân tại $A$ nên hai góc ở đáy bằng nhau: $\\widehat{ABC} = \\widehat{ACB}$.\\"
+        "Vì tam giác $ABC$ cân tại $A$ nên hai góc ở đáy bằng nhau: $\\widehat{ABC} = \\widehat{ACB}$.\\\\ "
         "Ta có $\\widehat{ABC} = \\widehat{ACB} = \\dfrac{180^\\circ - \\widehat{A}}{2} = \\dfrac{180^\\circ - %s^\\circ}{2} = %s^\\circ$."
         % (goc_A, goc_B)
     )
@@ -200,7 +200,7 @@ def bt_dang1_p2_b5_c4_hh7(self):
     vd_da_1_s = "Số đo góc $\\widehat{ACD}$ bằng $%s^\\circ$" % goc_ACD_sai
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = (
-        "Vì hai góc $\\widehat{ACB}$ và $\\widehat{ACD}$ là hai góc kề bù nên $\\widehat{ACB} + \\widehat{ACD} = 180^\\circ$.\\"
+        "Vì hai góc $\\widehat{ACB}$ và $\\widehat{ACD}$ là hai góc kề bù nên $\\widehat{ACB} + \\widehat{ACD} = 180^\\circ$.\\\\ "
         "Suy ra $\\widehat{ACD} = 180^\\circ - %s^\\circ = %s^\\circ$."
         % (goc_B, goc_ACD)
     )
@@ -210,7 +210,7 @@ def bt_dang1_p2_b5_c4_hh7(self):
     vdc_da_1_s = "Số đo góc $\\widehat{CAD}$ bằng $%s^\\circ$" % fmt(goc_CAD + Decimal(5))
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        "Vì tam giác $ACD$ cân tại $C$ nên hai góc ở đáy bằng nhau: $\\widehat{CAD} = \\widehat{CDA}$.\\"
+        "Vì tam giác $ACD$ cân tại $C$ nên hai góc ở đáy bằng nhau: $\\widehat{CAD} = \\widehat{CDA}$.\\\\ "
         "Ta có $\\widehat{CAD} = \\dfrac{180^\\circ - \\widehat{ACD}}{2} = \\dfrac{180^\\circ - %s^\\circ}{2} = %s^\\circ$."
         % (goc_ACD, goc_CAD_str)
     )

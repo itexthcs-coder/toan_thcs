@@ -79,7 +79,7 @@ def bt_dang7_p4_b5_c4_hh7(self):
             '\\begin{center}\n'
             '\\begin{tabular}{|c|c|c|}\n'
             '\\hline\n'
-            '\\textbf{Cặp yếu tố} & \textbf{Giá trị / Quan hệ} & \textbf{Lí do} \\\\ \\hline\n'
+            '\\textbf{Cặp yếu tố} & \\textbf{Giá trị / Quan hệ} & \\textbf{Lí do} \\\\ \\hline\n'
             '$\\widehat{AHB}$ và $\\widehat{CKA}$ & Cùng bằng $90^\\circ$ & $BH \\perp xy$ tại $H$, $CK \\perp xy$ tại $K$ \\\\ \\hline\n'
             '$AB$ và $CA$ & $AB = CA$ & $\\triangle ABC$ vuông cân tại $A$ \\\\ \\hline\n'
             '$\\widehat{ABH}$ và $\\widehat{CAK}$ & Cùng phụ với $\\widehat{BAH}$ & $\\widehat{BAH} + \\widehat{CAK} = 90^\\circ$ \\\\ \\hline\n'

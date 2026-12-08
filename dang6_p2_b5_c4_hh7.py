@@ -163,7 +163,7 @@ def bt_dang6_p2_b5_c4_hh7(self):
     )
 
     noidungcauhoi = (
-        "Cho đoạn thẳng $CD$ và hai điểm $M, N$ nằm về hai phía của đường thẳng $CD$ sao cho $MC = MD = %s\\text{ cm}$ và $NC = ND = %s\\text{ cm}$.\\\n%s"
+        "Cho đoạn thẳng $CD$ và hai điểm $M, N$ nằm về hai phía của đường thẳng $CD$ sao cho $MC = MD = %s\\text{ cm}$ và $NC = ND = %s\\text{ cm}$.\\\\\n%s"
         % (mc_len, nc_len, tikz)
     )
 
@@ -180,7 +180,7 @@ def bt_dang6_p2_b5_c4_hh7(self):
     th_da_1_s = "Đường thẳng $MN$ song song với đoạn thẳng $CD$"
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1 = (
-        "Tương tự điểm $M$, vì $NC = ND = %s\\text{ cm}$ nên điểm $N$ cũng nằm trên đường trung trực của đoạn thẳng $CD$.\\"
+        "Tương tự điểm $M$, vì $NC = ND = %s\\text{ cm}$ nên điểm $N$ cũng nằm trên đường trung trực của đoạn thẳng $CD$.\\\\ "
         "Vì $M$ và $N$ là hai điểm phân biệt cùng thuộc đường trung trực của $CD$ nên đường thẳng $MN$ chính là đường trung trực của $CD$, suy ra $MN \\perp CD$."
         % nc_len
     )
@@ -198,7 +198,7 @@ def bt_dang6_p2_b5_c4_hh7(self):
     vdc_da_1_s = "Tam giác $MCN$ không bằng tam giác $MDN$"
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        "Xét hai tam giác $MCN$ và $MDN$ có: $MC = MD = %s\\text{ cm}$, $NC = ND = %s\\text{ cm}$ và $MN$ là cạnh chung.\\"
+        "Xét hai tam giác $MCN$ và $MDN$ có: $MC = MD = %s\\text{ cm}$, $NC = ND = %s\\text{ cm}$ và $MN$ là cạnh chung.\\\\ "
         "Vậy $\\Delta MCN = \\Delta MDN$ (c.c.c)."
         % (mc_len, nc_len)
     )

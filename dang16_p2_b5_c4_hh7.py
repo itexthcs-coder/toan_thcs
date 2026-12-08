@@ -168,7 +168,7 @@ def bt_dang16_p2_b5_c4_hh7(self):
     )
 
     noidungcauhoi = (
-        "Trong xây dựng, người thợ dùng thước thăng bằng chữ $A$ gồm hai thanh gỗ $AB = AC$, thanh ngang $DE$ gắn cố định sao cho $AD = AE$, góc ở đỉnh $\\widehat{A} = %s^\\circ$. Tại đỉnh $A$ treo một sợi dây dọi thẳng đứng cắt thanh ngang $DE$ tại $M$.\\\n%s"
+        "Trong xây dựng, người thợ dùng thước thăng bằng chữ $A$ gồm hai thanh gỗ $AB = AC$, thanh ngang $DE$ gắn cố định sao cho $AD = AE$, góc ở đỉnh $\\widehat{A} = %s^\\circ$. Tại đỉnh $A$ treo một sợi dây dọi thẳng đứng cắt thanh ngang $DE$ tại $M$.\\\\\n%s"
         % (goc_A, tikz)
     )
 
@@ -184,7 +184,7 @@ def bt_dang16_p2_b5_c4_hh7(self):
     th_da_1_s = "Khi thanh ngang $DE$ nằm thăng bằng, dây dọi chia thanh $DE$ thành hai phần không bằng nhau"
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1 = (
-        "Khi dây dọi vuông góc với $DE$ tại $M$, xét hai tam giác vuông $AMD$ và $AME$ có $AD = AE$ và $AM$ chung nên $\\Delta AMD = \\Delta AME$ (cạnh huyền - cạnh góc vuông).\\"
+        "Khi dây dọi vuông góc với $DE$ tại $M$, xét hai tam giác vuông $AMD$ và $AME$ có $AD = AE$ và $AM$ chung nên $\\Delta AMD = \\Delta AME$ (cạnh huyền - cạnh góc vuông).\\\\ "
         "Suy ra $MD = ME$, hay $M$ là trung điểm của thanh ngang $DE$."
     )
     list_th_2 = [loigiai_th_1]

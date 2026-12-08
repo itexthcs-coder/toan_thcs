@@ -83,7 +83,7 @@ def bt_dang13_p4_b5_c4_hh7(self):
             '\\begin{center}\n'
             '\\begin{tabular}{|c|c|c|}\n'
             '\\hline\n'
-            '\\textbf{Cặp tam giác} & \textbf{Trường hợp bằng nhau} & \textbf{Kết luận} \\\\ \\hline\n'
+            '\\textbf{Cặp tam giác} & \\textbf{Trường hợp bằng nhau} & \\textbf{Kết luận} \\\\ \\hline\n'
             '$\\triangle OAM$ và $\\triangle OBM$ & c.g.c ($OA=OB$, $\\widehat{AOM}=\\widehat{BOM}$, $OM$ chung) & $\\widehat{OAM} = \\widehat{OBM}$ \\\\ \\hline\n'
             '$\\triangle OAC$ và $\\triangle OBD$ & g.c.g ($\\widehat{O}$ chung, $OA=OB$, $\\widehat{OAC}=\\widehat{OBD}$) & $OC = OD = %s\\text{ cm}$ \\\\ \\hline\n'
             '\\end{tabular}\n'

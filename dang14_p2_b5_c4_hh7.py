@@ -164,7 +164,7 @@ def bt_dang14_p2_b5_c4_hh7(self):
     )
 
     noidungcauhoi = (
-        "Cho hai tam giác cân $ABC$ và $ADE$ có chung đỉnh $A$ ($AB = AC$, $AD = AE$, $\\widehat{BAC} = \\widehat{DAE} = %s^\\circ$; tia $AD$ nằm giữa hai tia $AB$ và $AC$, tia $AC$ nằm giữa hai tia $AD$ và $AE$). Biết $BD = %s\\text{ cm}$.\\\n%s"
+        "Cho hai tam giác cân $ABC$ và $ADE$ có chung đỉnh $A$ ($AB = AC$, $AD = AE$, $\\widehat{BAC} = \\widehat{DAE} = %s^\\circ$; tia $AD$ nằm giữa hai tia $AB$ và $AC$, tia $AC$ nằm giữa hai tia $AD$ và $AE$). Biết $BD = %s\\text{ cm}$.\\\\\n%s"
         % (goc_dinh, bd_len, tikz)
     )
 
@@ -172,7 +172,7 @@ def bt_dang14_p2_b5_c4_hh7(self):
     nb_da_1_s = "$\\widehat{BAD} > \\widehat{CAE}$"
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        "Ta có $\\widehat{BAD} + \\widehat{DAC} = \\widehat{BAC} = %s^\\circ$ và $\\widehat{CAE} + \\widehat{DAC} = \\widehat{DAE} = %s^\\circ$.\\"
+        "Ta có $\\widehat{BAD} + \\widehat{DAC} = \\widehat{BAC} = %s^\\circ$ và $\\widehat{CAE} + \\widehat{DAC} = \\widehat{DAE} = %s^\\circ$.\\\\ "
         "Suy ra $\\widehat{BAD} = \\widehat{CAE}$."
         % (goc_dinh, goc_dinh)
     )
@@ -182,7 +182,7 @@ def bt_dang14_p2_b5_c4_hh7(self):
     th_da_1_s = "$\\Delta ABD = \\Delta ACE$ theo trường hợp góc - cạnh - góc"
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1 = (
-        "Xét hai tam giác $ABD$ và $ACE$ có: $AB = AC$ (giả thiết), $\\widehat{BAD} = \\widehat{CAE}$ (chứng minh trên) và $AD = AE$ (giả thiết).\\"
+        "Xét hai tam giác $ABD$ và $ACE$ có: $AB = AC$ (giả thiết), $\\widehat{BAD} = \\widehat{CAE}$ (chứng minh trên) và $AD = AE$ (giả thiết).\\\\ "
         "Vậy $\\Delta ABD = \\Delta ACE$ (c.g.c)."
     )
     list_th_2 = [loigiai_th_1]
@@ -200,7 +200,7 @@ def bt_dang14_p2_b5_c4_hh7(self):
     vdc_da_1_s = "Điểm $A$ không nằm trên đường trung trực của đoạn thẳng $BD$"
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        "Ta có $AB = AD$ (giả thiết) nên $A$ thuộc đường trung trực của $BD$.\\"
+        "Ta có $AB = AD$ (giả thiết) nên $A$ thuộc đường trung trực của $BD$.\\\\ "
         "Tương tự $AC = AE$ nên $A$ thuộc đường trung trực của $CE$. Vậy $A$ là điểm chung của hai đường trung trực của $BD$ và $CE$."
     )
     list_vdc_2 = [loigiai_vdc_1]

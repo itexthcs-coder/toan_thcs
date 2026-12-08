@@ -81,7 +81,7 @@ def bt_dang10_p4_b5_c4_hh7(self):
             '\\begin{center}\n'
             '\\begin{tabular}{|c|c|c|}\n'
             '\\hline\n'
-            '\\textbf{Cặp tam giác} & \textbf{Trường hợp bằng nhau} & \textbf{Hệ quả suy ra} \\\\ \\hline\n'
+            '\\textbf{Cặp tam giác} & \\textbf{Trường hợp bằng nhau} & \\textbf{Hệ quả suy ra} \\\\ \\hline\n'
             '$\\triangle ABM$ và $\\triangle ACN$ & c.g.c ($AB=AC$, $\\widehat{ABM}=\\widehat{ACN}$, $BM=CN$) & $AM = AN$, $\\widehat{AMB} = \\widehat{ANC}$ \\\\ \\hline\n'
             '$\\triangle BHM$ và $\\triangle CKN$ & Cạnh huyền - góc nhọn ($BM=CN$, $\\widehat{HMB}=\\widehat{KNC}$) & $\\widehat{HBM} = \\widehat{KCN}$ \\\\ \\hline\n'
             '\\end{tabular}\n'

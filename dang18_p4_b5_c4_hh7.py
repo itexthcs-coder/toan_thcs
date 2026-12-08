@@ -79,7 +79,7 @@ def bt_dang18_p4_b5_c4_hh7(self):
             '\\begin{center}\n'
             '\\begin{tabular}{|c|c|c|}\n'
             '\\hline\n'
-            '\\textbf{Thành phần quang học} & \textbf{Tính chất hình học} & \textbf{Thông số} \\\\ \\hline\n'
+            '\\textbf{Thành phần quang học} & \\textbf{Tính chất hình học} & \\textbf{Thông số} \\\\ \\hline\n'
             'Gương phẳng $d$ & Đường trung trực của $AB$ tại $O$ & $d \\perp AB$, $OA = OB$ \\\\ \\hline\n'
             'Điểm tới $I \\in d$ & Cách đều $A$ và $B$ & $IA = IB = %s\\text{ cm}$ \\\\ \\hline\n'
             'Quãng đường tia sáng & $SI + IA = SI + IB = SB$ (khi $S, I, B$ thẳng hàng) & $%s + %s = %s\\text{ cm}$ \\\\ \\hline\n'

@@ -168,7 +168,7 @@ def bt_dang18_p2_b5_c4_hh7(self):
     )
 
     noidungcauhoi = (
-        "Một nghệ nhân thiết kế chiếc gương treo tường hình tam giác $MNP$ cân tại $M$, có góc ở đỉnh $\\widehat{M} = %s^\\circ$ và cạnh đáy $NP = %s\\text{ cm}$. Nghệ nhân gắn một thanh nẹp trang trí từ đỉnh $M$ vuông góc xuống cạnh đáy $NP$ tại điểm $H$.\\\n%s"
+        "Một nghệ nhân thiết kế chiếc gương treo tường hình tam giác $MNP$ cân tại $M$, có góc ở đỉnh $\\widehat{M} = %s^\\circ$ và cạnh đáy $NP = %s\\text{ cm}$. Nghệ nhân gắn một thanh nẹp trang trí từ đỉnh $M$ vuông góc xuống cạnh đáy $NP$ tại điểm $H$.\\\\\n%s"
         % (goc_M, np_len, tikz)
     )
 
@@ -176,7 +176,7 @@ def bt_dang18_p2_b5_c4_hh7(self):
     nb_da_1_s = "Thanh nẹp $MH$ chia cạnh đáy $NP$ thành hai đoạn không bằng nhau"
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        "Vì tam giác $MNP$ cân tại $M$ có đường cao $MH$ nên $MH$ cũng là đường trung trực của $NP$.\\"
+        "Vì tam giác $MNP$ cân tại $M$ có đường cao $MH$ nên $MH$ cũng là đường trung trực của $NP$.\\\\ "
         "Do đó $H$ là trung điểm của $NP$ và $HN = HP = \\dfrac{%s}{2} = %s\\text{ cm}$."
         % (np_len, hn_len)
     )
@@ -195,7 +195,7 @@ def bt_dang18_p2_b5_c4_hh7(self):
     vd_da_1_s = "Thanh nẹp $MH$ chia góc ở đỉnh $\\widehat{M}$ thành hai góc bằng $%s^\\circ$" % (goc_NMH + 10)
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = (
-        "Xét hai tam giác vuông $MHN$ và $MHP$ có $MN = MP$ và $MH$ chung nên $\\Delta MHN = \\Delta MHP$ (cạnh huyền - cạnh góc vuông).\\"
+        "Xét hai tam giác vuông $MHN$ và $MHP$ có $MN = MP$ và $MH$ chung nên $\\Delta MHN = \\Delta MHP$ (cạnh huyền - cạnh góc vuông).\\\\ "
         "Suy ra $\\widehat{NMH} = \\widehat{PMH} = \\dfrac{%s^\\circ}{2} = %s^\\circ$."
         % (goc_M, goc_NMH)
     )

@@ -77,7 +77,7 @@ def bt_dang5_p4_b5_c4_hh7(self):
             '\\begin{center}\n'
             '\\begin{tabular}{|c|c|c|}\n'
             '\\hline\n'
-            '\\textbf{Đối tượng} & \textbf{Tính chất tam giác đều} & \textbf{Hệ quả sử dụng} \\\\ \\hline\n'
+            '\\textbf{Đối tượng} & \\textbf{Tính chất tam giác đều} & \\textbf{Hệ quả sử dụng} \\\\ \\hline\n'
             '$\\triangle ABD$ đều & $AB = AD$, $\\widehat{DAB} = 60^\\circ$ & $\\widehat{DAC} = 60^\\circ + \\widehat{BAC} = %s^\\circ$ \\\\ \\hline\n'
             '$\\triangle ACE$ đều & $AE = AC$, $\\widehat{EAC} = 60^\\circ$ & $\\widehat{BAE} = 60^\\circ + \\widehat{BAC} = %s^\\circ$ \\\\ \\hline\n'
             '\\end{tabular}\n'

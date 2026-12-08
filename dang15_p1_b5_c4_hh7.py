@@ -170,16 +170,16 @@ def bt_dang15_p1_b5_c4_hh7(self):
         noidungcauhoi = ('''Cho điểm $C$ nằm trên đường trung trực của đoạn thẳng $AB$. Biết $AC = %s\\text{ cm}$ và $\\widehat{CAB} = 60^\\circ$. Độ dài đoạn thẳng $AB$ bằng
 \\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
-\coordinate (A) at (0,0);
-\coordinate (B) at (3.4,0);
-\coordinate (C) at (1.7,2.94);
-\draw[line width=1pt] (A)--(B)--(C)--cycle;
-\draw[line width=1pt] (1.7,3.5)--(1.7,-0.7);
-\fill (A) circle (1pt) node[left] {$A$};
-\fill (B) circle (1pt) node[right] {$B$};
-\fill (C) circle (1pt) node[above right] {$C$};
-\node at (0.65,0.3) {$60^\\circ$};
-\node[left] at (0.85,1.5) {$%s\\text{ cm}$};
+\\coordinate (A) at (0,0);
+\\coordinate (B) at (3.4,0);
+\\coordinate (C) at (1.7,2.94);
+\\draw[line width=1pt] (A)--(B)--(C)--cycle;
+\\draw[line width=1pt] (1.7,3.5)--(1.7,-0.7);
+\\fill (A) circle (1pt) node[left] {$A$};
+\\fill (B) circle (1pt) node[right] {$B$};
+\\fill (C) circle (1pt) node[above right] {$C$};
+\\node at (0.65,0.3) {$60^\\circ$};
+\\node[left] at (0.85,1.5) {$%s\\text{ cm}$};
 \\end{tikzpicture}
 \\end{center}''' % (ac, ac))
 
@@ -191,10 +191,10 @@ def bt_dang15_p1_b5_c4_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
 
-        loigiai = ('''Vì điểm $C$ nằm trên đường trung trực của đoạn thẳng $AB$ nên điểm $C$ cách đều hai đầu mút $A$ và $B$, suy ra $CA = CB$.\\*
-Do đó tam giác $ABC$ cân tại $C$.\\*
-Lại có $\\widehat{CAB} = 60^\\circ$ nên tam giác $ABC$ cân có một góc bằng $60^\\circ$, suy ra tam giác $ABC$ là tam giác đều.\\*
-Vì tam giác $ABC$ đều nên ba cạnh bằng nhau: $AB = AC = BC = %s\\text{ cm}$.\\*
+        loigiai = ('''Vì điểm $C$ nằm trên đường trung trực của đoạn thẳng $AB$ nên điểm $C$ cách đều hai đầu mút $A$ và $B$, suy ra $CA = CB$.\\\\*
+Do đó tam giác $ABC$ cân tại $C$.\\\\*
+Lại có $\\widehat{CAB} = 60^\\circ$ nên tam giác $ABC$ cân có một góc bằng $60^\\circ$, suy ra tam giác $ABC$ là tam giác đều.\\\\*
+Vì tam giác $ABC$ đều nên ba cạnh bằng nhau: $AB = AC = BC = %s\\text{ cm}$.\\\\*
 Vậy độ dài đoạn thẳng $AB$ bằng $%s\\text{ cm}$.'''
                    % (ac, ac))
     # Xuất câu trắc nghiệm

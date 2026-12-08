@@ -77,7 +77,7 @@ def bt_dang9_p4_b5_c4_hh7(self):
             '\\begin{center}\n'
             '\\begin{tabular}{|c|c|c|}\n'
             '\\hline\n'
-            '\\textbf{Điểm} & \textbf{Tính chất cách đều} & \textbf{Vị trí đối với $MN$} \\\\ \\hline\n'
+            '\\textbf{Điểm} & \\textbf{Tính chất cách đều} & \\textbf{Vị trí đối với $MN$} \\\\ \\hline\n'
             'Điểm $C$ & $CM = \\frac{AC}{2} = %s\\text{ cm}$, $CN = \\frac{BC}{2} = %s\\text{ cm} \\Rightarrow CM = CN$ & $C$ thuộc đường trung trực của $MN$ \\\\ \\hline\n'
             'Điểm $D$ & $\\triangle DAM = \\triangle DBN$ (c.g.c) $\\Rightarrow DM = DN$ & $D$ thuộc đường trung trực của $MN$ \\\\ \\hline\n'
             '\\end{tabular}\n'

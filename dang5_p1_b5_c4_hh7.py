@@ -177,9 +177,9 @@ def bt_dang5_p1_b5_c4_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
 
-        loigiai = ('''Ta có:\\*
-- Mọi điểm nằm trên đường trung trực của đoạn thẳng $%s$ đều cách đều hai đầu mút $%s$ và $%s$.\\*
-- Ngược lại, mọi điểm cách đều hai đầu mút $%s$ và $%s$ đều nằm trên đường trung trực của đoạn thẳng $%s$.\\*
+        loigiai = ('''Ta có:\\\\*
+- Mọi điểm nằm trên đường trung trực của đoạn thẳng $%s$ đều cách đều hai đầu mút $%s$ và $%s$.\\\\*
+- Ngược lại, mọi điểm cách đều hai đầu mút $%s$ và $%s$ đều nằm trên đường trung trực của đoạn thẳng $%s$.\\\\*
 Vậy tập hợp tất cả các điểm cách đều hai đầu mút của đoạn thẳng $%s$ là đường trung trực của đoạn thẳng $%s$.'''
                    % (seg, P1, P2, P1, P2, seg, seg, seg))
     # Xuất câu trắc nghiệm

@@ -75,7 +75,7 @@ def bt_dang15_p4_b5_c4_hh7(self):
             '\\begin{center}\n'
             '\\begin{tabular}{|c|c|c|}\n'
             '\\hline\n'
-            '\\textbf{Tam giác} & \textbf{Tính chất chứng minh} & \textbf{Kết quả đạt được} \\\\ \\hline\n'
+            '\\textbf{Tam giác} & \\textbf{Tính chất chứng minh} & \\textbf{Kết quả đạt được} \\\\ \\hline\n'
             '$\\triangle AED$ và $\\triangle AFD$ & Cạnh huyền - góc nhọn ($AD$ chung, $\\widehat{EAD} = \\widehat{FAD} = 60^\\circ$) & $DE = DF = %s\\text{ cm}$, $AE = AF$ \\\\ \\hline\n'
             '$\\triangle DEF$ & $DE = DF$ và $\\widehat{EDF} = 60^\\circ$ & $\\triangle DEF$ là tam giác đều \\\\ \\hline\n'
             '\\end{tabular}\n'

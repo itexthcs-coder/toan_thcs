@@ -171,16 +171,16 @@ def bt_dang18_p1_b5_c4_hh7(self):
         noidungcauhoi = ('''Cho tam giác $ABC$ cân tại $A$ có $\\widehat{B} = x + %s^\\circ$ và $\\widehat{C} = 2x - %s^\\circ$. Giá trị của $x$ bằng
 \\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
-\coordinate (B) at (0,0);
-\coordinate (C) at (4.4,0);
-\coordinate (A) at (2.2,2.8);
-\draw[line width=1pt] (B)--(C)--(A)--cycle;
-\draw[line width=1pt] (1.0,1.4)--(1.2,1.3) (3.2,1.3)--(3.4,1.4);
-\fill (B) circle (1pt) node[left] {$B$};
-\fill (C) circle (1pt) node[right] {$C$};
-\fill (A) circle (1pt) node[above] {$A$};
-\node at (1.05,0.28) {$x + %s^\\circ$};
-\node at (3.3,0.28) {$2x - %s^\\circ$};
+\\coordinate (B) at (0,0);
+\\coordinate (C) at (4.4,0);
+\\coordinate (A) at (2.2,2.8);
+\\draw[line width=1pt] (B)--(C)--(A)--cycle;
+\\draw[line width=1pt] (1.0,1.4)--(1.2,1.3) (3.2,1.3)--(3.4,1.4);
+\\fill (B) circle (1pt) node[left] {$B$};
+\\fill (C) circle (1pt) node[right] {$C$};
+\\fill (A) circle (1pt) node[above] {$A$};
+\\node at (1.05,0.28) {$x + %s^\\circ$};
+\\node at (3.3,0.28) {$2x - %s^\\circ$};
 \\end{tikzpicture}
 \\end{center}''' % (a, b, a, b))
 
@@ -192,14 +192,14 @@ def bt_dang18_p1_b5_c4_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
 
-        loigiai = ('''Vì tam giác $ABC$ cân tại $A$ nên hai góc ở đáy bằng nhau: $\\widehat{B} = \\widehat{C}$.\\*
+        loigiai = ('''Vì tam giác $ABC$ cân tại $A$ nên hai góc ở đáy bằng nhau: $\\widehat{B} = \\widehat{C}$.\\\\*
 Theo giả thiết ta có:
 \\begin{align*}
-x + %s^\\circ &= 2x - %s^\\circ \\
-2x - x &= %s^\\circ + %s^\\circ \\
+x + %s^\\circ &= 2x - %s^\\circ \\\\
+2x - x &= %s^\\circ + %s^\\circ \\\\
 x &= %s^\\circ.
 \\end{align*}
-Thử lại: Khi $x = %s^\\circ$ thì $\\widehat{B} = \\widehat{C} = %s^\\circ < 90^\\circ$ (thỏa mãn).\\*
+Thử lại: Khi $x = %s^\\circ$ thì $\\widehat{B} = \\widehat{C} = %s^\\circ < 90^\\circ$ (thỏa mãn).\\\\*
 Vậy giá trị của $x$ bằng $%s^\\circ$.'''
                    % (a, b, a, b, x_val, x_val, goc_day, x_val))
     # Xuất câu trắc nghiệm

@@ -79,7 +79,7 @@ def bt_dang1_p4_b5_c4_hh7(self):
             '\\begin{center}\n'
             '\\begin{tabular}{|c|c|c|}\n'
             '\\hline\n'
-            '\\textbf{Yếu tố} & \textbf{Tam giác $ABC$} & \textbf{Tia phân giác ngoài $Ay$} \\\\ \\hline\n'
+            '\\textbf{Yếu tố} & \\textbf{Tam giác $ABC$} & \\textbf{Tia phân giác ngoài $Ay$} \\\\ \\hline\n'
             'Giả thiết & Cân tại $A$, $BC = %s\\text{ cm}$, $\\widehat{B} = %s^\\circ$ & Tia $Ay$ phân giác $\\widehat{CAx}$, $AM = %s\\text{ cm}$ \\\\ \\hline\n'
             'Kết luận & $\\widehat{A} = %s^\\circ$, $\\widehat{C} = %s^\\circ$ & $Ay // BC$ và $\\triangle AMC = \\triangle BCA$ \\\\ \\hline\n'
             '\\end{tabular}\n'

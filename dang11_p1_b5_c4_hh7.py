@@ -172,15 +172,15 @@ def bt_dang11_p1_b5_c4_hh7(self):
         noidungcauhoi = ('''Cho tam giác $%s%s%s$ có $\\widehat{%s} = %s^\\circ$ và $\\widehat{%s} = %s^\\circ$. Kết luận nào sau đây là đúng?
 \\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
-\coordinate (%s) at (0,0);
-\coordinate (%s) at (4.2,0);
-\coordinate (%s) at (2.1,1.6);
-\draw[line width=1pt] (%s)--(%s)--(%s)--cycle;
-\fill (%s) circle (1pt) node[left] {$%s$};
-\fill (%s) circle (1pt) node[right] {$%s$};
-\fill (%s) circle (1pt) node[above] {$%s$};
-\node at (0.85,0.25) {$%s^\\circ$};
-\node at (2.1,1.1) {$%s^\\circ$};
+\\coordinate (%s) at (0,0);
+\\coordinate (%s) at (4.2,0);
+\\coordinate (%s) at (2.1,1.6);
+\\draw[line width=1pt] (%s)--(%s)--(%s)--cycle;
+\\fill (%s) circle (1pt) node[left] {$%s$};
+\\fill (%s) circle (1pt) node[right] {$%s$};
+\\fill (%s) circle (1pt) node[above] {$%s$};
+\\node at (0.85,0.25) {$%s^\\circ$};
+\\node at (2.1,1.1) {$%s^\\circ$};
 \\end{tikzpicture}
 \\end{center}''' % (H, I, K, H, goc_h, I, goc_i, H, K, I, H, K, I, H, H, K, K, I, I, goc_h, goc_i))
 
@@ -194,11 +194,11 @@ def bt_dang11_p1_b5_c4_hh7(self):
 
         loigiai = ('''Áp dụng định lí tổng ba góc trong tam giác $%s%s%s$ ta có:
 \\begin{align*}
-\\widehat{%s} + \\widehat{%s} + \\widehat{%s} &= 180^\\circ \\
-%s^\\circ + %s^\\circ + \\widehat{%s} &= 180^\\circ \\
+\\widehat{%s} + \\widehat{%s} + \\widehat{%s} &= 180^\\circ \\\\
+%s^\\circ + %s^\\circ + \\widehat{%s} &= 180^\\circ \\\\
 \\widehat{%s} &= 180^\\circ - %s^\\circ - %s^\\circ = %s^\\circ.
 \\end{align*}
-Ta thấy $\\widehat{%s} = \\widehat{%s} = %s^\\circ$.\\*
+Ta thấy $\\widehat{%s} = \\widehat{%s} = %s^\\circ$.\\\\*
 Theo tính chất tam giác có hai góc bằng nhau thì tam giác đó là tam giác cân, suy ra tam giác $%s%s%s$ cân tại $%s$.'''
                    % (H, I, K, H, I, K, goc_h, goc_i, K, K, goc_h, goc_i, goc_k, H, K, goc_h, H, I, K, I))
     # Xuất câu trắc nghiệm

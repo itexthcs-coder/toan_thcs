@@ -164,7 +164,7 @@ def bt_dang13_p2_b5_c4_hh7(self):
     )
 
     noidungcauhoi = (
-        "Cho tam giác $ABC$ vuông tại $A$ có $\\widehat{C} = 30^\\circ$ và cạnh huyền $BC = %s\\text{ cm}$. Đường trung trực của đoạn thẳng $BC$ cắt cạnh $AC$ tại $D$ và cắt $BC$ tại $M$.\\\n%s"
+        "Cho tam giác $ABC$ vuông tại $A$ có $\\widehat{C} = 30^\\circ$ và cạnh huyền $BC = %s\\text{ cm}$. Đường trung trực của đoạn thẳng $BC$ cắt cạnh $AC$ tại $D$ và cắt $BC$ tại $M$.\\\\\n%s"
         % (bc_len, tikz)
     )
 
@@ -189,7 +189,7 @@ def bt_dang13_p2_b5_c4_hh7(self):
     vd_da_1_s = "Tia $BD$ không phải là tia phân giác của góc $\\widehat{ABC}$"
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = (
-        "Tam giác $ABC$ vuông tại $A$ có $\\widehat{C} = 30^\\circ$ nên $\\widehat{ABC} = 90^\\circ - 30^\\circ = 60^\\circ$.\\"
+        "Tam giác $ABC$ vuông tại $A$ có $\\widehat{C} = 30^\\circ$ nên $\\widehat{ABC} = 90^\\circ - 30^\\circ = 60^\\circ$.\\\\ "
         "Vì tia $BD$ nằm giữa hai tia $BA, BC$ và $\\widehat{DBC} = 30^\\circ$ nên $\\widehat{ABD} = 60^\\circ - 30^\\circ = 30^\\circ = \\widehat{DBC}$. Vậy $BD$ là tia phân giác của góc $\\widehat{ABC}$."
     )
     list_vd_2 = [loigiai_vd_1]
@@ -198,7 +198,7 @@ def bt_dang13_p2_b5_c4_hh7(self):
     vdc_da_1_s = "Độ dài cạnh góc vuông $AB$ bằng $%s\\text{ cm}$" % (mc_len + 2)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        "Xét hai tam giác vuông $DAB$ và $DMB$ có: cạnh huyền $BD$ chung và $\\widehat{ABD} = \\widehat{MBD} = 30^\\circ$.\\"
+        "Xét hai tam giác vuông $DAB$ và $DMB$ có: cạnh huyền $BD$ chung và $\\widehat{ABD} = \\widehat{MBD} = 30^\\circ$.\\\\ "
         "Suy ra $\\Delta DAB = \\Delta DMB$ (cạnh huyền - góc nhọn), do đó $AB = MB = %s\\text{ cm}$."
         % mc_len
     )

@@ -83,7 +83,7 @@ def bt_dang12_p4_b5_c4_hh7(self):
             '\\begin{center}\n'
             '\\begin{tabular}{|c|c|c|}\n'
             '\\hline\n'
-            '\\textbf{Đại lượng} & \textbf{Công thức tính} & \textbf{Giá trị} \\\\ \\hline\n'
+            '\\textbf{Đại lượng} & \\textbf{Công thức tính} & \\textbf{Giá trị} \\\\ \\hline\n'
             '$\\widehat{ABC} = \\widehat{ACB}$ & $\\frac{180^\\circ - %s^\\circ}{2}$ & $%s^\\circ$ \\\\ \\hline\n'
             '$\\widehat{ABH}$ & $90^\\circ - \\widehat{A}$ (trong $\\triangle ABH$ vuông tại $H$) & $%s^\\circ$ \\\\ \\hline\n'
             '$\\widehat{KBC} = \\widehat{KCB}$ & $\\widehat{ABC} - \\widehat{ABH}$ & $%s^\\circ$ \\\\ \\hline\n'

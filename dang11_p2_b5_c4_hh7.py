@@ -168,7 +168,7 @@ def bt_dang11_p2_b5_c4_hh7(self):
     )
 
     noidungcauhoi = (
-        "Cho tam giác $ABC$ có $\\widehat{A} = %s^\\circ$. Đường trung trực của cạnh $AB$ cắt $BC$ tại $M$, đường trung trực của cạnh $AC$ cắt $BC$ tại $N$.\\\n%s"
+        "Cho tam giác $ABC$ có $\\widehat{A} = %s^\\circ$. Đường trung trực của cạnh $AB$ cắt $BC$ tại $M$, đường trung trực của cạnh $AC$ cắt $BC$ tại $N$.\\\\\n%s"
         % (goc_A, tikz)
     )
 
@@ -176,7 +176,7 @@ def bt_dang11_p2_b5_c4_hh7(self):
     nb_da_1_s = "$MA = MC$ và $NA = NB$"
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        "Vì $M$ nằm trên đường trung trực của đoạn thẳng $AB$ nên $MA = MB$.\\"
+        "Vì $M$ nằm trên đường trung trực của đoạn thẳng $AB$ nên $MA = MB$.\\\\ "
         "Vì $N$ nằm trên đường trung trực của đoạn thẳng $AC$ nên $NA = NC$."
     )
     list_nb_2 = [loigiai_nb_1]
@@ -194,7 +194,7 @@ def bt_dang11_p2_b5_c4_hh7(self):
     vd_da_1_s = "Tổng số đo hai góc $\\widehat{MAB} + \\widehat{NAC}$ bằng $%s^\\circ$" % (tong_BC + 15)
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = (
-        "Vì $MA = MB$ nên tam giác $MAB$ cân tại $M$, suy ra $\\widehat{MAB} = \\widehat{B}$.\\"
+        "Vì $MA = MB$ nên tam giác $MAB$ cân tại $M$, suy ra $\\widehat{MAB} = \\widehat{B}$.\\\\ "
         "Tương tự tam giác $NAC$ cân tại $N$ nên $\\widehat{NAC} = \\widehat{C}$. Do đó $\\widehat{MAB} + \\widehat{NAC} = \\widehat{B} + \\widehat{C} = %s^\\circ$."
         % tong_BC
     )

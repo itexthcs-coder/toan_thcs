@@ -170,19 +170,19 @@ def bt_dang3_p1_b5_c4_hh7(self):
         noidungcauhoi = ('''Đường thẳng $%s$ được gọi là đường trung trực của đoạn thẳng $%s$ khi và chỉ khi
 \\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
-\coordinate (%s) at (0,0);
-\coordinate (%s) at (4,0);
-\coordinate (%s) at (2,0);
-\coordinate (T) at (2,1.6);
-\coordinate (D) at (2,-1.4);
-\draw[line width=1pt] (%s)--(%s);
-\draw[line width=1pt] (T)--(D);
-\draw[line width=1pt] (2,0.25)--(2.25,0.25)--(2.25,0);
-\draw[line width=1pt] (1,0.1)--(1,-0.1) (3,0.1)--(3,-0.1);
-\fill (%s) circle (1pt) node[left] {$%s$};
-\fill (%s) circle (1pt) node[right] {$%s$};
-\fill (%s) circle (1pt) node[below left] {$%s$};
-\node[right] at (T) {$%s$};
+\\coordinate (%s) at (0,0);
+\\coordinate (%s) at (4,0);
+\\coordinate (%s) at (2,0);
+\\coordinate (T) at (2,1.6);
+\\coordinate (D) at (2,-1.4);
+\\draw[line width=1pt] (%s)--(%s);
+\\draw[line width=1pt] (T)--(D);
+\\draw[line width=1pt] (2,0.25)--(2.25,0.25)--(2.25,0);
+\\draw[line width=1pt] (1,0.1)--(1,-0.1) (3,0.1)--(3,-0.1);
+\\fill (%s) circle (1pt) node[left] {$%s$};
+\\fill (%s) circle (1pt) node[right] {$%s$};
+\\fill (%s) circle (1pt) node[below left] {$%s$};
+\\node[right] at (T) {$%s$};
 \\end{tikzpicture}
 \\end{center}''' % (d_name, seg, P1, P2, M_pt, P1, P2, P1, P1, P2, P2, M_pt, M_pt, d_name))
 
@@ -194,8 +194,8 @@ def bt_dang3_p1_b5_c4_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
 
-        loigiai = ('''Theo định nghĩa đường trung trực của một đoạn thẳng:\\*
-Đường thẳng vuông góc với một đoạn thẳng tại trung điểm của nó được gọi là đường trung trực của đoạn thẳng đó.\\*
+        loigiai = ('''Theo định nghĩa đường trung trực của một đoạn thẳng:\\\\*
+Đường thẳng vuông góc với một đoạn thẳng tại trung điểm của nó được gọi là đường trung trực của đoạn thẳng đó.\\\\*
 Do đó đường thẳng $%s$ là đường trung trực của đoạn thẳng $%s$ khi và chỉ khi đường thẳng $%s$ vuông góc với đoạn thẳng $%s$ tại trung điểm của $%s$.'''
                    % (d_name, seg, d_name, seg, seg))
     # Xuất câu trắc nghiệm

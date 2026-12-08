@@ -165,7 +165,7 @@ def bt_dang15_p2_b5_c4_hh7(self):
     )
 
     noidungcauhoi = (
-        "Cho đoạn thẳng $AB$. Trên cùng một nửa mặt phẳng bờ $AB$, vẽ hai điểm $C$ và $D$ sao cho $CA = CB$, $DA = DB$ và $\\widehat{ACB} = %s^\\circ$, $\\widehat{ADB} = %s^\\circ$.\\\n%s"
+        "Cho đoạn thẳng $AB$. Trên cùng một nửa mặt phẳng bờ $AB$, vẽ hai điểm $C$ và $D$ sao cho $CA = CB$, $DA = DB$ và $\\widehat{ACB} = %s^\\circ$, $\\widehat{ADB} = %s^\\circ$.\\\\\n%s"
         % (goc_C, goc_D, tikz)
     )
 
@@ -181,7 +181,7 @@ def bt_dang15_p2_b5_c4_hh7(self):
     th_da_1_s = "Tia $CD$ không phải là tia phân giác của góc $\\widehat{ACB}$"
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1 = (
-        "Xét hai tam giác $ACD$ và $BCD$ có: $CA = CB$, $DA = DB$ và $CD$ chung nên $\\Delta ACD = \\Delta BCD$ (c.c.c).\\"
+        "Xét hai tam giác $ACD$ và $BCD$ có: $CA = CB$, $DA = DB$ và $CD$ chung nên $\\Delta ACD = \\Delta BCD$ (c.c.c).\\\\ "
         "Suy ra $\\widehat{ACD} = \\widehat{BCD}$, nên tia $CD$ là tia phân giác của góc $\\widehat{ACB}$."
     )
     list_th_2 = [loigiai_th_1]
@@ -190,8 +190,8 @@ def bt_dang15_p2_b5_c4_hh7(self):
     vd_da_1_s = "Số đo góc $\\widehat{CAD}$ bằng $%s^\\circ$" % (goc_CAD + 10)
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = (
-        "Tam giác $CAB$ cân tại $C$ có $\\widehat{ACB} = %s^\\circ$ nên $\\widehat{CAB} = \\dfrac{180^\\circ - %s^\\circ}{2} = %s^\\circ$.\\"
-        "Tam giác $DAB$ cân tại $D$ có $\\widehat{ADB} = %s^\\circ$ nên $\\widehat{DAB} = \\dfrac{180^\\circ - %s^\\circ}{2} = %s^\\circ$.\\"
+        "Tam giác $CAB$ cân tại $C$ có $\\widehat{ACB} = %s^\\circ$ nên $\\widehat{CAB} = \\dfrac{180^\\circ - %s^\\circ}{2} = %s^\\circ$.\\\\ "
+        "Tam giác $DAB$ cân tại $D$ có $\\widehat{ADB} = %s^\\circ$ nên $\\widehat{DAB} = \\dfrac{180^\\circ - %s^\\circ}{2} = %s^\\circ$.\\\\ "
         "Suy ra $\\widehat{CAD} = \\widehat{CAB} - \\widehat{DAB} = %s^\\circ - %s^\\circ = %s^\\circ$."
         % (goc_C, goc_C, goc_CAB, goc_D, goc_D, goc_DAB, goc_CAB, goc_DAB, goc_CAD)
     )

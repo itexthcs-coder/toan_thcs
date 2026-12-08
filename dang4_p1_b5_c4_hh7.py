@@ -169,22 +169,22 @@ def bt_dang4_p1_b5_c4_hh7(self):
         s.remove(das2)
         das3 = random.choice(s)
 
-        noidungcauhoi = ('''Cho điểm $%s$ nằm trên đường trung trực $%s$ của đoạn thẳng $%s$ ($%s \notin %s$). Khẳng định nào sau đây luôn đúng?
+        noidungcauhoi = ('''Cho điểm $%s$ nằm trên đường trung trực $%s$ của đoạn thẳng $%s$ ($%s \\notin %s$). Khẳng định nào sau đây luôn đúng?
 \\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
-\coordinate (%s) at (0,0);
-\coordinate (%s) at (4,0);
-\coordinate (O) at (2,0);
-\coordinate (%s) at (2,2.2);
-\coordinate (Btm) at (2,-1.0);
-\draw[line width=1pt] (%s)--(%s);
-\draw[line width=1pt] (2,2.8)--(Btm);
-\draw[line width=1pt, dashed] (%s)--(%s)--(%s);
-\draw[line width=1pt] (2,0.22)--(2.22,0.22)--(2.22,0);
-\fill (%s) circle (1pt) node[left] {$%s$};
-\fill (%s) circle (1pt) node[right] {$%s$};
-\fill (%s) circle (1pt) node[above right] {$%s$};
-\node[right] at (2,2.7) {$%s$};
+\\coordinate (%s) at (0,0);
+\\coordinate (%s) at (4,0);
+\\coordinate (O) at (2,0);
+\\coordinate (%s) at (2,2.2);
+\\coordinate (Btm) at (2,-1.0);
+\\draw[line width=1pt] (%s)--(%s);
+\\draw[line width=1pt] (2,2.8)--(Btm);
+\\draw[line width=1pt, dashed] (%s)--(%s)--(%s);
+\\draw[line width=1pt] (2,0.22)--(2.22,0.22)--(2.22,0);
+\\fill (%s) circle (1pt) node[left] {$%s$};
+\\fill (%s) circle (1pt) node[right] {$%s$};
+\\fill (%s) circle (1pt) node[above right] {$%s$};
+\\node[right] at (2,2.7) {$%s$};
 \\end{tikzpicture}
 \\end{center}''' % (K, d_name, seg, K, seg, A, B, K, A, B, A, K, B, A, A, B, B, K, K, d_name))
 
@@ -196,8 +196,8 @@ def bt_dang4_p1_b5_c4_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
 
-        loigiai = ('''Theo tính chất đường trung trực của một đoạn thẳng:\\*
-Điểm nằm trên đường trung trực của một đoạn thẳng thì cách đều hai mút của đoạn thẳng đó.\\*
+        loigiai = ('''Theo tính chất đường trung trực của một đoạn thẳng:\\\\*
+Điểm nằm trên đường trung trực của một đoạn thẳng thì cách đều hai mút của đoạn thẳng đó.\\\\*
 Vì điểm $%s$ nằm trên đường trung trực của đoạn thẳng $%s$ nên điểm $%s$ cách đều hai đầu mút $%s$ và $%s$, tức là $%s = %s$.'''
                    % (K, seg, K, A, B, KA, KB))
     # Xuất câu trắc nghiệm

@@ -165,14 +165,14 @@ def bt_dang7_p2_b5_c4_hh7(self):
     ) % (str_A, str_C)
 
     noidungcauhoi = (
-        "Cho tam giác $ABC$ cân tại $B$ có số đo các góc được cho trong bảng sau:\\\n%s" % tabular
+        "Cho tam giác $ABC$ cân tại $B$ có số đo các góc được cho trong bảng sau:\\\\\n%s" % tabular
     )
 
     nb_da_1_d = "\\True Giá trị của $x$ bằng $%s^\\circ$" % x_val
     nb_da_1_s = "Giá trị của $x$ bằng $%s^\\circ$" % (x_val + 5)
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        "Vì tam giác $ABC$ cân tại $B$ nên hai góc ở đáy bằng nhau: $\\widehat{A} = \\widehat{C}$.\\"
+        "Vì tam giác $ABC$ cân tại $B$ nên hai góc ở đáy bằng nhau: $\\widehat{A} = \\widehat{C}$.\\\\ "
         "Do đó $%s = %s \\Rightarrow %sx - %sx = %s^\\circ %s %s^\\circ \\Rightarrow x = %s^\\circ$."
         % (str_A, str_C, a1, a2, b2, "+" if b1 < 0 else "-", abs(b1), x_val)
     )

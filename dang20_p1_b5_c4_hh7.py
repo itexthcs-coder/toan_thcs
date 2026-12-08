@@ -169,19 +169,19 @@ def bt_dang20_p1_b5_c4_hh7(self):
         noidungcauhoi = ('''Cho góc nhọn $xOy$. Trên tia $Ox$ lấy hai điểm $A, M$ và trên tia $Oy$ lấy hai điểm $B, N$ sao cho $OA = OB = %s\\text{ cm}$ và $OM = ON = %s\\text{ cm}$. Trong các tam giác sau, tam giác nào là tam giác cân?
 \\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
-\coordinate (O) at (0,0);
-\coordinate (A) at (1.8,0.9);
-\coordinate (M) at (3.6,1.8);
-\coordinate (B) at (1.8,-0.9);
-\coordinate (N) at (3.6,-1.8);
-\draw[line width=1pt] (O)--(4.3,2.15) node[above] {$x$};
-\draw[line width=1pt] (O)--(4.3,-2.15) node[below] {$y$};
-\draw[line width=1pt] (A)--(B) (A)--(N) (B)--(M);
-\fill (O) circle (1pt) node[left] {$O$};
-\fill (A) circle (1pt) node[above left] {$A$};
-\fill (M) circle (1pt) node[above left] {$M$};
-\fill (B) circle (1pt) node[below left] {$B$};
-\fill (N) circle (1pt) node[below left] {$N$};
+\\coordinate (O) at (0,0);
+\\coordinate (A) at (1.8,0.9);
+\\coordinate (M) at (3.6,1.8);
+\\coordinate (B) at (1.8,-0.9);
+\\coordinate (N) at (3.6,-1.8);
+\\draw[line width=1pt] (O)--(4.3,2.15) node[above] {$x$};
+\\draw[line width=1pt] (O)--(4.3,-2.15) node[below] {$y$};
+\\draw[line width=1pt] (A)--(B) (A)--(N) (B)--(M);
+\\fill (O) circle (1pt) node[left] {$O$};
+\\fill (A) circle (1pt) node[above left] {$A$};
+\\fill (M) circle (1pt) node[above left] {$M$};
+\\fill (B) circle (1pt) node[below left] {$B$};
+\\fill (N) circle (1pt) node[below left] {$N$};
 \\end{tikzpicture}
 \\end{center}''' % (oa, om))
 
@@ -193,11 +193,11 @@ def bt_dang20_p1_b5_c4_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
 
-        loigiai = ('''Ta xét từng tam giác:\\*
-- Tam giác $OAB$ có $OA = OB = %s\\text{ cm}$ nên tam giác $OAB$ cân tại $O$.\\*
-- Tam giác $OAM$ có ba điểm $O, A, M$ thẳng hàng (cùng thuộc tia $Ox$) nên không tạo thành tam giác.\\*
-- Tam giác $OBN$ có ba điểm $O, B, N$ thẳng hàng (cùng thuộc tia $Oy$) nên không tạo thành tam giác.\\*
-- Tam giác $AMN$ có $AM = OM - OA = %s - %s = %s\\text{ cm}$, còn $MN$ không bằng $AM$ nên không cân tại $M$.\\*
+        loigiai = ('''Ta xét từng tam giác:\\\\*
+- Tam giác $OAB$ có $OA = OB = %s\\text{ cm}$ nên tam giác $OAB$ cân tại $O$.\\\\*
+- Tam giác $OAM$ có ba điểm $O, A, M$ thẳng hàng (cùng thuộc tia $Ox$) nên không tạo thành tam giác.\\\\*
+- Tam giác $OBN$ có ba điểm $O, B, N$ thẳng hàng (cùng thuộc tia $Oy$) nên không tạo thành tam giác.\\\\*
+- Tam giác $AMN$ có $AM = OM - OA = %s - %s = %s\\text{ cm}$, còn $MN$ không bằng $AM$ nên không cân tại $M$.\\\\*
 Vậy tam giác cân trong các phương án đã cho là tam giác $OAB$.'''
                    % (oa, om, oa, om - oa))
     # Xuất câu trắc nghiệm

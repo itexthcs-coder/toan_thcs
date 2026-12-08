@@ -163,7 +163,7 @@ def bt_dang19_p2_b5_c4_hh7(self):
     )
 
     noidungcauhoi = (
-        "Một cây cầu dây văng có trụ tháp chính $OH$ thẳng đứng vuông góc với mặt cầu ngang $AB$ tại trung điểm $O$ của $AB$. Hai dây cáp chính được căng từ đỉnh trụ tháp $H$ xuống hai đầu cầu $A$ và $B$. Biết dây cáp $HA$ dài $%s\\text{ m}$ và góc tạo bởi dây cáp $HA$ với mặt cầu $AB$ bằng $%s^\\circ$.\\\n%s"
+        "Một cây cầu dây văng có trụ tháp chính $OH$ thẳng đứng vuông góc với mặt cầu ngang $AB$ tại trung điểm $O$ của $AB$. Hai dây cáp chính được căng từ đỉnh trụ tháp $H$ xuống hai đầu cầu $A$ và $B$. Biết dây cáp $HA$ dài $%s\\text{ m}$ và góc tạo bởi dây cáp $HA$ với mặt cầu $AB$ bằng $%s^\\circ$.\\\\\n%s"
         % (ha_len, goc_A, tikz)
     )
 

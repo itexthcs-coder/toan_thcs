@@ -171,15 +171,15 @@ def bt_dang10_p1_b5_c4_hh7(self):
         noidungcauhoi = ('''Cho tam giác $%s%s%s$ cân tại $%s$ có $\\widehat{%s} = %s^\\circ$. Số đo góc $%s$ bằng
 \\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
-\coordinate (%s) at (0,0);
-\coordinate (%s) at (3.6,0);
-\coordinate (%s) at (1.8,2.8);
-\draw[line width=1pt] (%s)--(%s)--(%s)--cycle;
-\draw[line width=1pt] (0.8,1.4)--(1.0,1.3) (2.6,1.3)--(2.8,1.4);
-\fill (%s) circle (1pt) node[left] {$%s$};
-\fill (%s) circle (1pt) node[right] {$%s$};
-\fill (%s) circle (1pt) node[above] {$%s$};
-\node at (0.65,0.28) {$%s^\\circ$};
+\\coordinate (%s) at (0,0);
+\\coordinate (%s) at (3.6,0);
+\\coordinate (%s) at (1.8,2.8);
+\\draw[line width=1pt] (%s)--(%s)--(%s)--cycle;
+\\draw[line width=1pt] (0.8,1.4)--(1.0,1.3) (2.6,1.3)--(2.8,1.4);
+\\fill (%s) circle (1pt) node[left] {$%s$};
+\\fill (%s) circle (1pt) node[right] {$%s$};
+\\fill (%s) circle (1pt) node[above] {$%s$};
+\\node at (0.65,0.28) {$%s^\\circ$};
 \\end{tikzpicture}
 \\end{center}''' % (D, E, F, D, E, goc_e, D, E, F, D, E, F, D, E, E, F, F, D, D, goc_e))
 
@@ -191,11 +191,11 @@ def bt_dang10_p1_b5_c4_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
 
-        loigiai = ('''Vì tam giác $%s%s%s$ cân tại $%s$ nên hai góc ở đáy bằng nhau: $\\widehat{%s} = \\widehat{%s} = %s^\\circ$.\\*
+        loigiai = ('''Vì tam giác $%s%s%s$ cân tại $%s$ nên hai góc ở đáy bằng nhau: $\\widehat{%s} = \\widehat{%s} = %s^\\circ$.\\\\*
 Áp dụng định lí tổng ba góc trong một tam giác ta có:
 \\begin{align*}
-\\widehat{%s} + \\widehat{%s} + \\widehat{%s} &= 180^\\circ \\
-\\widehat{%s} + %s^\\circ + %s^\\circ &= 180^\\circ \\
+\\widehat{%s} + \\widehat{%s} + \\widehat{%s} &= 180^\\circ \\\\
+\\widehat{%s} + %s^\\circ + %s^\\circ &= 180^\\circ \\\\
 \\widehat{%s} &= 180^\\circ - %s^\\circ = %s^\\circ.
 \\end{align*}
 Vậy số đo góc $%s$ bằng $%s^\\circ$.'''

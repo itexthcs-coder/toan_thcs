@@ -166,7 +166,7 @@ def bt_dang10_p2_b5_c4_hh7(self):
     )
 
     noidungcauhoi = (
-        "Cho tam giác $ABC$ cân tại $A$ có $AB = %s\\text{ cm}$ và $\\widehat{ABC} = %s^\\circ$. Trên tia đối của tia $BA$ lấy điểm $D$, trên tia đối của tia $CA$ lấy điểm $E$ sao cho $BD = CE = %s\\text{ cm}$.\\\n%s"
+        "Cho tam giác $ABC$ cân tại $A$ có $AB = %s\\text{ cm}$ và $\\widehat{ABC} = %s^\\circ$. Trên tia đối của tia $BA$ lấy điểm $D$, trên tia đối của tia $CA$ lấy điểm $E$ sao cho $BD = CE = %s\\text{ cm}$.\\\\\n%s"
         % (ab_len, goc_B, bd_len, tikz)
     )
 
@@ -174,7 +174,7 @@ def bt_dang10_p2_b5_c4_hh7(self):
     nb_da_1_s = "Độ dài đoạn thẳng $AD$ bằng $%s\\text{ cm}$" % (ad_len + 2)
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        "Vì $D$ nằm trên tia đối của tia $BA$ nên điểm $B$ nằm giữa hai điểm $A$ và $D$.\\"
+        "Vì $D$ nằm trên tia đối của tia $BA$ nên điểm $B$ nằm giữa hai điểm $A$ và $D$.\\\\ "
         "Do đó $AD = AB + BD = %s + %s = %s\\text{ cm}$."
         % (ab_len, bd_len, ad_len)
     )
@@ -184,7 +184,7 @@ def bt_dang10_p2_b5_c4_hh7(self):
     th_da_1_s = "Tam giác $ADE$ là tam giác cân tại đỉnh $D$"
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1 = (
-        "Vì tam giác $ABC$ cân tại $A$ nên $AC = AB = %s\\text{ cm}$. Suy ra $AE = AC + CE = %s + %s = %s\\text{ cm}$.\\"
+        "Vì tam giác $ABC$ cân tại $A$ nên $AC = AB = %s\\text{ cm}$. Suy ra $AE = AC + CE = %s + %s = %s\\text{ cm}$.\\\\ "
         "Xét tam giác $ADE$ có $AD = AE = %s\\text{ cm}$ nên tam giác $ADE$ cân tại đỉnh $A$."
         % (ab_len, ab_len, bd_len, ad_len, ad_len)
     )
@@ -203,7 +203,7 @@ def bt_dang10_p2_b5_c4_hh7(self):
     vdc_da_1_s = "Đường thẳng qua $A$ vuông góc với $BC$ không vuông góc với $DE$"
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        "Vì $\\widehat{ABC} = \\widehat{ADE}$ ở vị trí đồng vị nên $BC // DE$. Đường thẳng qua $A$ vuông góc với $BC$ nên cũng vuông góc với $DE$.\\"
+        "Vì $\\widehat{ABC} = \\widehat{ADE}$ ở vị trí đồng vị nên $BC // DE$. Đường thẳng qua $A$ vuông góc với $BC$ nên cũng vuông góc với $DE$.\\\\ "
         "Mặt khác $AD = AE$ nên điểm $A$ thuộc đường trung trực của $DE$. Đường thẳng qua $A$ vuông góc với $DE$ chính là đường trung trực của đoạn thẳng $DE$."
     )
     list_vdc_2 = [loigiai_vdc_1]

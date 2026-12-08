@@ -173,14 +173,14 @@ def bt_dang1_p1_b5_c4_hh7(self):
         noidungcauhoi = ('''Cho tam giác $%s%s%s$ có hai cạnh $%s = %s$. Khẳng định nào sau đây là đúng?
 \\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
-\coordinate (%s) at (0,0);
-\coordinate (%s) at (3.6,0);
-\coordinate (%s) at (1.8,2.8);
-\draw[line width=1pt] (%s)--(%s)--(%s)--cycle;
-\draw[line width=1pt] (0.8,1.4)--(1.0,1.3) (2.6,1.3)--(2.8,1.4);
-\fill (%s) circle (1pt) node[left] {$%s$};
-\fill (%s) circle (1pt) node[right] {$%s$};
-\fill (%s) circle (1pt) node[above] {$%s$};
+\\coordinate (%s) at (0,0);
+\\coordinate (%s) at (3.6,0);
+\\coordinate (%s) at (1.8,2.8);
+\\draw[line width=1pt] (%s)--(%s)--(%s)--cycle;
+\\draw[line width=1pt] (0.8,1.4)--(1.0,1.3) (2.6,1.3)--(2.8,1.4);
+\\fill (%s) circle (1pt) node[left] {$%s$};
+\\fill (%s) circle (1pt) node[right] {$%s$};
+\\fill (%s) circle (1pt) node[above] {$%s$};
 \\end{tikzpicture}
 \\end{center}''' % (d1, d2, d3, c1, c2, d2, d3, d1, d2, d3, d1, d2, d2, d3, d3, d1, d1))
 
@@ -192,8 +192,8 @@ def bt_dang1_p1_b5_c4_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
 
-        loigiai = ('''Ta có tam giác cân là tam giác có hai cạnh bằng nhau, đỉnh chung của hai cạnh bằng nhau gọi là đỉnh cân.\\*
-Vì tam giác $%s%s%s$ có $%s = %s$ và hai cạnh $%s, %s$ có chung đỉnh $%s$ nên tam giác $%s%s%s$ cân tại $%s$.\\*
+        loigiai = ('''Ta có tam giác cân là tam giác có hai cạnh bằng nhau, đỉnh chung của hai cạnh bằng nhau gọi là đỉnh cân.\\\\*
+Vì tam giác $%s%s%s$ có $%s = %s$ và hai cạnh $%s, %s$ có chung đỉnh $%s$ nên tam giác $%s%s%s$ cân tại $%s$.\\\\*
 Vậy khẳng định đúng là: Tam giác $%s%s%s$ cân tại $%s$.'''
                    % (d1, d2, d3, c1, c2, c1, c2, d1, d1, d2, d3, d1, d1, d2, d3, d1))
     # Xuất câu trắc nghiệm

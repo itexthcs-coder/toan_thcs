@@ -77,7 +77,7 @@ def bt_dang4_p4_b5_c4_hh7(self):
             '\\begin{center}\n'
             '\\begin{tabular}{|c|c|c|}\n'
             '\\hline\n'
-            '\\textbf{Tam giác} & \textbf{Cơ sở suy luận} & \textbf{Các góc} \\\\ \\hline\n'
+            '\\textbf{Tam giác} & \\textbf{Cơ sở suy luận} & \\textbf{Các góc} \\\\ \\hline\n'
             '$\\triangle ABC$ & Cân tại $A$, $\\widehat{A} = 36^\\circ$ & $\\widehat{B} = \\widehat{ACB} = 72^\\circ$ \\\\ \\hline\n'
             '$\\triangle ACD$ & $D$ thuộc trung trực $AC \\Rightarrow DA = DC$ & $\\widehat{ACD} = \\widehat{A} = 36^\\circ$, $\\widehat{ADC} = 108^\\circ$ \\\\ \\hline\n'
             '$\\triangle BCD$ & $\\widehat{BDC} = 180^\\circ - 108^\\circ = 72^\\circ = \\widehat{B}$ & Cân tại $C$, $\\widehat{BCD} = 36^\\circ$ \\\\ \\hline\n'

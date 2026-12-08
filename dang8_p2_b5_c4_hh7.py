@@ -170,7 +170,7 @@ def bt_dang8_p2_b5_c4_hh7(self):
     )
 
     noidungcauhoi = (
-        "Cho góc nhọn $\\widehat{xOy}$. Trên tia $Ox$ lấy điểm $A$, trên tia $Oy$ lấy điểm $B$ sao cho $OA = OB = %s\\text{ cm}$. Đường trung trực của đoạn thẳng $OA$ cắt $Oy$ tại $C$ ($OC = %s\\text{ cm}$), đường trung trực của đoạn thẳng $OB$ cắt $Ox$ tại $D$.\\\n%s"
+        "Cho góc nhọn $\\widehat{xOy}$. Trên tia $Ox$ lấy điểm $A$, trên tia $Oy$ lấy điểm $B$ sao cho $OA = OB = %s\\text{ cm}$. Đường trung trực của đoạn thẳng $OA$ cắt $Oy$ tại $C$ ($OC = %s\\text{ cm}$), đường trung trực của đoạn thẳng $OB$ cắt $Ox$ tại $D$.\\\\\n%s"
         % (oa_len, oc_len, tikz)
     )
 
@@ -178,7 +178,7 @@ def bt_dang8_p2_b5_c4_hh7(self):
     nb_da_1_s = "$CA = OA = %s\\text{ cm}$ và $DB = OB$" % oa_len
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        "Vì $C$ nằm trên đường trung trực của đoạn thẳng $OA$ nên $CA = CO = %s\\text{ cm}$.\\"
+        "Vì $C$ nằm trên đường trung trực của đoạn thẳng $OA$ nên $CA = CO = %s\\text{ cm}$.\\\\ "
         "Tương tự, $D$ nằm trên đường trung trực của đoạn thẳng $OB$ nên $DB = DO$."
         % oc_len
     )
@@ -196,7 +196,7 @@ def bt_dang8_p2_b5_c4_hh7(self):
     vd_da_1_s = "$\\Delta OAC$ và $\\Delta OBD$ không bằng nhau"
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = (
-        "Vì tam giác $OCA$ cân tại $C$ nên $\\widehat{OAC} = \\widehat{xOy}$. Tam giác $ODB$ cân tại $D$ nên $\\widehat{OBD} = \\widehat{xOy}$.\\"
+        "Vì tam giác $OCA$ cân tại $C$ nên $\\widehat{OAC} = \\widehat{xOy}$. Tam giác $ODB$ cân tại $D$ nên $\\widehat{OBD} = \\widehat{xOy}$.\\\\ "
         "Xét hai tam giác $OAC$ và $OBD$ có: $\\widehat{OAC} = \\widehat{OBD}$, $OA = OB$ (giả thiết), góc $\\widehat{O}$ chung. Vậy $\\Delta OAC = \\Delta OBD$ (g.c.g)."
     )
     list_vd_2 = [loigiai_vd_1]

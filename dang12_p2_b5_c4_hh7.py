@@ -164,7 +164,7 @@ def bt_dang12_p2_b5_c4_hh7(self):
     )
 
     noidungcauhoi = (
-        "Cho tam giác $ABC$ đều có cạnh bằng $%s\\text{ cm}$. Trên tia đối của tia $CB$ lấy điểm $D$, trên tia đối của tia $BC$ lấy điểm $E$ sao cho $CD = BE = BC$.\\\n%s"
+        "Cho tam giác $ABC$ đều có cạnh bằng $%s\\text{ cm}$. Trên tia đối của tia $CB$ lấy điểm $D$, trên tia đối của tia $BC$ lấy điểm $E$ sao cho $CD = BE = BC$.\\\\\n%s"
         % (canh_BC, tikz)
     )
 
@@ -181,7 +181,7 @@ def bt_dang12_p2_b5_c4_hh7(self):
     th_da_1_s = "Tam giác $ACD$ cân tại $C$ có góc ở đỉnh $\\widehat{ACD} = 130^\\circ$"
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1 = (
-        "Vì tam giác $ABC$ đều nên $AC = BC = %s\\text{ cm}$ và $\\widehat{ACB} = 60^\\circ$.\\"
+        "Vì tam giác $ABC$ đều nên $AC = BC = %s\\text{ cm}$ và $\\widehat{ACB} = 60^\\circ$.\\\\ "
         "Mặt khác $CD = BC$ nên $AC = CD$, do đó tam giác $ACD$ cân tại $C$ với $\\widehat{ACD} = 180^\\circ - 60^\\circ = 120^\\circ$."
         % canh_BC
     )
@@ -191,7 +191,7 @@ def bt_dang12_p2_b5_c4_hh7(self):
     vd_da_1_s = "Tam giác $ADE$ là tam giác đều"
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = (
-        "Tam giác $ACD$ cân tại $C$ có $\\widehat{ACD} = 120^\\circ$ nên $\\widehat{CAD} = \\widehat{D} = \\dfrac{180^\\circ - 120^\\circ}{2} = 30^\\circ$.\\"
+        "Tam giác $ACD$ cân tại $C$ có $\\widehat{ACD} = 120^\\circ$ nên $\\widehat{CAD} = \\widehat{D} = \\dfrac{180^\\circ - 120^\\circ}{2} = 30^\\circ$.\\\\ "
         "Tương tự $\\widehat{BAE} = \\widehat{E} = 30^\\circ$. Suy ra tam giác $ADE$ cân tại $A$ và $\\widehat{DAE} = 30^\\circ + 60^\\circ + 30^\\circ = 120^\\circ$."
     )
     list_vd_2 = [loigiai_vd_1]
@@ -200,7 +200,7 @@ def bt_dang12_p2_b5_c4_hh7(self):
     vdc_da_1_s = "Đường thẳng đi qua $A$ và vuông góc với $BC$ không đi qua trung điểm của $DE$"
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        "Vì tam giác $ADE$ cân tại $A$ nên $AD = AE$, suy ra $A$ thuộc đường trung trực của đoạn thẳng $DE$.\\"
+        "Vì tam giác $ADE$ cân tại $A$ nên $AD = AE$, suy ra $A$ thuộc đường trung trực của đoạn thẳng $DE$.\\\\ "
         "Đường thẳng đi qua $A$ vuông góc với đường thẳng $BC$ cũng chính là đường thẳng qua $A$ vuông góc với $DE$, do đó là đường trung trực của đoạn thẳng $DE$."
     )
     list_vdc_2 = [loigiai_vdc_1]

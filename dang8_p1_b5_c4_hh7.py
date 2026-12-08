@@ -170,18 +170,18 @@ def bt_dang8_p1_b5_c4_hh7(self):
         noidungcauhoi = ('''Để vẽ đường trung trực của đoạn thẳng $%s$ bằng thước thẳng và compa, ta lấy $%s$ và $%s$ làm tâm vẽ hai cung tròn có cùng bán kính $R$ cắt nhau tại hai điểm phân biệt $%s$ và $%s$. Điều kiện của bán kính $R$ là
 \\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
-\coordinate (%s) at (0,0);
-\coordinate (%s) at (4,0);
-\coordinate (%s) at (2,1.6);
-\coordinate (%s) at (2,-1.6);
-\draw[line width=1pt] (%s)--(%s);
-\draw[line width=1pt] (2,2.2)--(2,-2.2);
-\draw[line width=1pt, dashed] (1.1,2.0) arc (52:-52:2.55);
-\draw[line width=1pt, dashed] (2.9,2.0) arc (128:232:2.55);
-\fill (%s) circle (1pt) node[left] {$%s$};
-\fill (%s) circle (1pt) node[right] {$%s$};
-\fill (%s) circle (1pt) node[above right] {$%s$};
-\fill (%s) circle (1pt) node[below right] {$%s$};
+\\coordinate (%s) at (0,0);
+\\coordinate (%s) at (4,0);
+\\coordinate (%s) at (2,1.6);
+\\coordinate (%s) at (2,-1.6);
+\\draw[line width=1pt] (%s)--(%s);
+\\draw[line width=1pt] (2,2.2)--(2,-2.2);
+\\draw[line width=1pt, dashed] (1.1,2.0) arc (52:-52:2.55);
+\\draw[line width=1pt, dashed] (2.9,2.0) arc (128:232:2.55);
+\\fill (%s) circle (1pt) node[left] {$%s$};
+\\fill (%s) circle (1pt) node[right] {$%s$};
+\\fill (%s) circle (1pt) node[above right] {$%s$};
+\\fill (%s) circle (1pt) node[below right] {$%s$};
 \\end{tikzpicture}
 \\end{center}''' % (seg, A, B, M, N, A, B, N, M, A, B, A, A, B, B, N, N, M, M))
 
@@ -193,8 +193,8 @@ def bt_dang8_p1_b5_c4_hh7(self):
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
 
-        loigiai = ('''Để hai cung tròn tâm $%s$ và tâm $%s$ có cùng bán kính $R$ cắt nhau tại hai điểm phân biệt $%s$ và $%s$, bán kính $R$ phải lớn hơn một nửa độ dài đoạn thẳng $%s$.\\*
-Tức là $R > \\dfrac{%s}{2}$.\\*
+        loigiai = ('''Để hai cung tròn tâm $%s$ và tâm $%s$ có cùng bán kính $R$ cắt nhau tại hai điểm phân biệt $%s$ và $%s$, bán kính $R$ phải lớn hơn một nửa độ dài đoạn thẳng $%s$.\\\\*
+Tức là $R > \\dfrac{%s}{2}$.\\\\*
 Khi đó $%s%s = %s%s = R$ và $%s%s = %s%s = R$ nên đường thẳng $%s%s$ chính là đường trung trực của đoạn thẳng $%s$.'''
                    % (A, B, M, N, seg, seg, M, A, M, B, N, A, N, B, M, N, seg))
     # Xuất câu trắc nghiệm

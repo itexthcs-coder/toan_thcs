@@ -166,7 +166,7 @@ def bt_dang17_p2_b5_c4_hh7(self):
     )
 
     noidungcauhoi = (
-        "Hai thôn Đông ($A$) và thôn Đoài ($B$) nằm cách nhau $%s\\text{ km}$ dọc theo một con đường thẳng. Chính quyền địa phương muốn xây dựng một trạm y tế ($M$) sao cho khoảng cách từ trạm y tế đến hai thôn là như nhau.\\\n%s"
+        "Hai thôn Đông ($A$) và thôn Đoài ($B$) nằm cách nhau $%s\\text{ km}$ dọc theo một con đường thẳng. Chính quyền địa phương muốn xây dựng một trạm y tế ($M$) sao cho khoảng cách từ trạm y tế đến hai thôn là như nhau.\\\\\n%s"
         % (ab_len, tikz)
     )
 

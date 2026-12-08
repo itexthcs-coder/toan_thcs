@@ -78,7 +78,7 @@ def bt_dang16_p4_b5_c4_hh7(self):
             '\\begin{center}\n'
             '\\begin{tabular}{|c|c|c|}\n'
             '\\hline\n'
-            '\\textbf{Bài toán thực tế} & \textbf{Mô hình hình học} & \textbf{Công cụ / Tính chất áp dụng} \\\\ \\hline\n'
+            '\\textbf{Bài toán thực tế} & \\textbf{Mô hình hình học} & \\textbf{Công cụ / Tính chất áp dụng} \\\\ \\hline\n'
             'Hai thôn $A, B$ & Hai điểm phân biệt $A, B$ & Đoạn thẳng $AB = %s\\text{ km}$ \\\\ \\hline\n'
             'Bờ kênh thẳng & Đường thẳng $d$ & Trạm bơm $M \\in d$ \\\\ \\hline\n'
             'Đường ống bằng nhau ($MA = MB$) & $M$ cách đều hai mút $A, B$ & $M$ là giao điểm của $d$ và trung trực $\\Delta$ của $AB$ \\\\ \\hline\n'
