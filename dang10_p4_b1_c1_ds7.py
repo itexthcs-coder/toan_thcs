@@ -54,6 +54,9 @@ import base64
 from datetime import datetime, timedelta
 from PyQt5.QtWidgets import (QApplication, QDialog, QVBoxLayout, QLabel, QLineEdit, QPushButton, QMessageBox)
 from sympy import symbols, solve, Lt
+#from PyQt5.QtWebEngineWidgets import QWebEngineView
+#from PyQt5.QtCore import QUrl
+#from sympy import latex
 import re
 import pyperclip
 import warnings
@@ -83,20 +86,21 @@ import subprocess
 import hashlib
 import time
 from datetime import datetime, timedelta
+# Bổ sung các widget và core cho Splash Screen
 from PyQt5.QtWidgets import (
     QApplication, QMainWindow, QWidget, QDialog, QLabel, QLineEdit, 
     QPushButton, QComboBox, QCheckBox, QTextEdit, QVBoxLayout, 
     QHBoxLayout, QGridLayout, QMessageBox, QColorDialog,
-    QSplashScreen, QProgressBar
+    QSplashScreen, QProgressBar  # <-- BỔ SUNG 2 CÁI NÀY
 )
-from PyQt5.QtCore import Qt, QSettings, QThread, pyqtSignal
+from PyQt5.QtCore import Qt, QSettings, QThread, pyqtSignal  # <-- BỔ SUNG QThread, pyqtSignal
 from PyQt5.QtGui import QIcon, QPixmap, QFont
 from PyQt5.QtGui import QFont, QBrush, QColor
 from PyQt5.QtWidgets import (
     QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
     QSplitter, QTreeWidget, QTreeWidgetItem, QTextEdit, QLabel, 
     QSpacerItem, QSizePolicy, QStackedWidget, QPushButton, QCheckBox, QSpinBox,
-    QScrollArea
+    QScrollArea  # <-- Thêm mục này vào đây
 )
 from PyQt5.QtWidgets import QCheckBox
 from PyQt5.QtGui import QPainter, QColor, QPen
@@ -109,6 +113,7 @@ from datetime import datetime
 from nacl.signing import VerifyKey
 from nacl.encoding import HexEncoder
 from nacl.exceptions import BadSignatureError
+### CÔNG CỤ
 import sys
 import numpy as np
 from PyQt5.QtWidgets import (
@@ -119,93 +124,63 @@ from PyQt5.QtWidgets import (
 from PyQt5.QtCore import Qt
 from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
-from mpl_toolkits.mplot3d import Axes3D
-
-def fmt_vn(val, dec=2):
-    d = Decimal(str(val)).quantize(Decimal('1.' + '0'*dec) if dec > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
-    s = format(d, 'f')
-    if '.' in s:
-        s = s.rstrip('0').rstrip('.')
-    return s.replace('.', ',')
-
+from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
+import sys
+from PyQt5.QtWidgets import QApplication, QMainWindow, QTreeWidget, QTreeWidgetItem, QCheckBox, QFileDialog, QVBoxLayout, QTextEdit, QPushButton, QWidget, QLabel, QLineEdit, QDialog, QAction, QMessageBox
+from sympy import *
+from sympy.abc import x
+import sympy as sp
+from sympy import symbols,sqrt,evaluate,Subs,latex, Rational
+import random
+import math
+from sympy import Rational
+from fractions import Fraction as frac
+from random import randint
+from PyQt5.QtGui import QTextCursor
+from PyQt5.QtGui import QFont
+import hashlib
+import uuid
+import os
+from PyQt5.QtWidgets import QDialog, QVBoxLayout, QLabel, QLineEdit, QPushButton, QMessageBox
+from decimal import Decimal, ROUND_HALF_UP
 
 def bt_dang10_p4_b1_c1_ds7(self):
-    # Dạng 10: Quy đổi hỗn số, thập phân về phân số tối giản và sắp xếp thứ tự
+    # Dạng 10: Sắp xếp dãy số hữu tỉ hỗn hợp
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        noidungcauhoi = (
-            'Độ nghiêng trục tự quay của bốn hành tinh trong Hệ Mặt Trời được cho xấp xỉ trong bảng sau:\\\\'
-            '\\begin{center}'
-            '\\begin{tabular}{|c|c|c|c|c|}'
-            '\\hline '
-            'Hành tinh & Sao Thủy & Sao Kim & Trái Đất & Sao Hỏa \\\\ '
-            '\\hline '
-            'Độ nghiêng trục (độ) & $\\dfrac{1}{30}$ & $177,36$ & $23\\dfrac{11}{25}$ & $25,19$ \\\\ '
-            '\\hline '
-            '\\end{tabular}'
-            '\\end{center}'
-            'Xét tính đúng sai của các khẳng định sau:'
-        )
-
-        nb_da_1_d = '\\True Độ nghiêng trục của Trái Đất viết dưới dạng phân số tối giản là $\\dfrac{586}{25}$ độ'
-        nb_da_1_s = 'Độ nghiêng trục của Trái Đất viết dưới dạng phân số tối giản là $\\dfrac{253}{25}$ độ'
-        list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-        loigiai_nb_1 = 'Ta có $23\\dfrac{11}{25} = \\dfrac{23 \\cdot 25 + 11}{25} = \\dfrac{586}{25}$.'
-
-        th_da_1_d = '\\True Độ nghiêng trục của Sao Kim viết dưới dạng phân số tối giản là $\\dfrac{4434}{25}$ độ'
-        th_da_1_s = 'Độ nghiêng trục của Sao Kim viết dưới dạng phân số tối giản là $\\dfrac{17736}{100}$ độ'
-        list_th_da_1 = [th_da_1_d, th_da_1_s]
-        loigiai_th_1 = 'Ta có $177,36 = \\dfrac{17736}{100} = \\dfrac{4434}{25}$.'
-
-        vd_da_1_d = '\\True Độ nghiêng trục của Trái Đất nhỏ hơn độ nghiêng trục của Sao Hỏa'
-        vd_da_1_s = 'Độ nghiêng trục của Trái Đất lớn hơn độ nghiêng trục của Sao Hỏa'
-        list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-        loigiai_vd_1 = 'Ta có $23\\dfrac{11}{25} = 23,44$. Vì $23,44 < 25,19$ nên độ nghiêng trục của Trái Đất nhỏ hơn Sao Hỏa.'
-
-        vdc_da_1_d = '\\True Sắp xếp các hành tinh theo thứ tự độ nghiêng trục giảm dần là: Sao Kim, Sao Hỏa, Trái Đất, Sao Thủy'
-        vdc_da_1_s = 'Sắp xếp các hành tinh theo thứ tự độ nghiêng trục giảm dần là: Sao Kim, Trái Đất, Sao Hỏa, Sao Thủy'
-        list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-        loigiai_vdc_1 = 'Ta có $\\dfrac{1}{30} < 1 < 23,44 < 25,19 < 177,36$ nên thứ tự giảm dần là: Sao Kim, Sao Hỏa, Trái Đất, Sao Thủy.'
-
-        def count_true_answers(answers):
-            return sum('\\True' in ans for ans in answers)
-
-        while True:
-            nb_da_1 = random.choice(list_nb_da_1)
-            th_da_1 = random.choice(list_th_da_1)
-            vd_da_1 = random.choice(list_vd_da_1)
-            vdc_da_1 = random.choice(list_vdc_da_1)
-            if 1 <= count_true_answers([nb_da_1, th_da_1, vd_da_1, vdc_da_1]) <= 3:
-                break
-
-        combined_nb = list(zip([nb_da_1], [loigiai_nb_1]))
-        combined_th = list(zip([th_da_1], [loigiai_th_1]))
-        combined_vd = list(zip([vd_da_1], [loigiai_vd_1]))
-        combined_vdc = list(zip([vdc_da_1], [loigiai_vdc_1]))
-        random.shuffle(combined_nb)
-        random.shuffle(combined_th)
-        random.shuffle(combined_vd)
-        random.shuffle(combined_vdc)
-
-        shuffled_answers_nb, shuffled_solutions_nb = zip(*combined_nb)
-        shuffled_answers_th, shuffled_solutions_th = zip(*combined_th)
-        shuffled_answers_vd, shuffled_solutions_vd = zip(*combined_vd)
-        shuffled_answers_vdc, shuffled_solutions_vdc = zip(*combined_vdc)
-
-    content = ('\\begin{minipage}{\\textwidth} \n'
-               '\\begin{ex}\n' + str(noidungcauhoi) + '\n'
-               '\\choiceTFn \n'
-               '{' + str(shuffled_answers_nb[0]) + '}\n'
-               '{' + str(shuffled_answers_th[0]) + '}\n'
-               '{' + str(shuffled_answers_vd[0]) + '}\n'
-               '{' + str(shuffled_answers_vdc[0]) + '}\n'
-               '\\loigiai{ \n'
-               '\\begin{enumEX}[a)]{1} \n'
-               '\\item ' + str(shuffled_solutions_nb[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_th[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_vd[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_vdc[0]) + '\n'
-               '\\end{enumEX}} \n'
-               '\\end{ex}\n \\end{minipage}\n\n')
+        bo_so = random.choice([
+            [("-1,45", -1.45), ("-\\dfrac{7}{5}", -1.4), ("0", 0.0), ("1\\dfrac{3}{8}", 1.375), ("\\dfrac{7}{4}", 1.75)],
+            [("-2,35", -2.35), ("-\\dfrac{9}{4}", -2.25), ("0", 0.0), ("2\\dfrac{1}{5}", 2.2), ("\\dfrac{12}{5}", 2.4)],
+            [("-1,8", -1.8), ("-\\dfrac{7}{4}", -1.75), ("0", 0.0), ("1\\dfrac{1}{4}", 1.25), ("\\dfrac{6}{5}", 1.2)]
+        ])
+        random.shuffle(bo_so)
+        de_str = "; \\quad ".join([item[0] for item in bo_so])
+        
+        sx_giam = sorted(bo_so, key=lambda x: x[1], reverse=True)
+        kq_str = " > ".join([item[0] for item in sx_giam])
+        
+        dong_doi = []
+        for s_tex, val in bo_so:
+            if s_tex != "0" and "," not in s_tex:
+                val_vn = str(val).replace('.', ',')
+                dong_doi.append("$%s = %s$" % (s_tex, val_vn))
+        doi_str = "; ".join(dong_doi)
+        
+        sx_tp_str = " > ".join([str(item[1]).replace('.', ',') for item in sx_giam])
+        
+        noidungcauhoi = ("""Sắp xếp các số hữu tỉ sau theo thứ tự giảm dần (từ lớn đến nhỏ):\\\\
+$$%s$$""" % de_str)
+        
+        loigiai = ("""Ta đưa các số hữu tỉ về dạng số thập phân để dễ so sánh:\\\\
+%s.\\\\
+So sánh các số thập phân thu được theo thứ tự giảm dần, ta có:\\\\
+$%s$.\\\\
+Vậy các số hữu tỉ đã cho được sắp xếp theo thứ tự giảm dần là:\\\\
+$%s$.""" % (doi_str, sx_tp_str, kq_str))
+    content = ('\\begin{minipage}{\\textwidth} \n' +
+               '\\begin{ex}\n' +
+               str(noidungcauhoi) + '\n' +
+               '\\loigiai{\n' + str(loigiai) + '\n}\n' +
+               '\\end{ex}\n\\end{minipage}\n\n')
     return content

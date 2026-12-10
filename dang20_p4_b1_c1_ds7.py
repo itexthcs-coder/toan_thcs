@@ -54,6 +54,9 @@ import base64
 from datetime import datetime, timedelta
 from PyQt5.QtWidgets import (QApplication, QDialog, QVBoxLayout, QLabel, QLineEdit, QPushButton, QMessageBox)
 from sympy import symbols, solve, Lt
+#from PyQt5.QtWebEngineWidgets import QWebEngineView
+#from PyQt5.QtCore import QUrl
+#from sympy import latex
 import re
 import pyperclip
 import warnings
@@ -83,20 +86,21 @@ import subprocess
 import hashlib
 import time
 from datetime import datetime, timedelta
+# Bổ sung các widget và core cho Splash Screen
 from PyQt5.QtWidgets import (
     QApplication, QMainWindow, QWidget, QDialog, QLabel, QLineEdit, 
     QPushButton, QComboBox, QCheckBox, QTextEdit, QVBoxLayout, 
     QHBoxLayout, QGridLayout, QMessageBox, QColorDialog,
-    QSplashScreen, QProgressBar
+    QSplashScreen, QProgressBar  # <-- BỔ SUNG 2 CÁI NÀY
 )
-from PyQt5.QtCore import Qt, QSettings, QThread, pyqtSignal
+from PyQt5.QtCore import Qt, QSettings, QThread, pyqtSignal  # <-- BỔ SUNG QThread, pyqtSignal
 from PyQt5.QtGui import QIcon, QPixmap, QFont
 from PyQt5.QtGui import QFont, QBrush, QColor
 from PyQt5.QtWidgets import (
     QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
     QSplitter, QTreeWidget, QTreeWidgetItem, QTextEdit, QLabel, 
     QSpacerItem, QSizePolicy, QStackedWidget, QPushButton, QCheckBox, QSpinBox,
-    QScrollArea
+    QScrollArea  # <-- Thêm mục này vào đây
 )
 from PyQt5.QtWidgets import QCheckBox
 from PyQt5.QtGui import QPainter, QColor, QPen
@@ -109,6 +113,7 @@ from datetime import datetime
 from nacl.signing import VerifyKey
 from nacl.encoding import HexEncoder
 from nacl.exceptions import BadSignatureError
+### CÔNG CỤ
 import sys
 import numpy as np
 from PyQt5.QtWidgets import (
@@ -119,94 +124,75 @@ from PyQt5.QtWidgets import (
 from PyQt5.QtCore import Qt
 from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
-from mpl_toolkits.mplot3d import Axes3D
-
-def fmt_vn(val, dec=2):
-    d = Decimal(str(val)).quantize(Decimal('1.' + '0'*dec) if dec > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
-    s = format(d, 'f')
-    if '.' in s:
-        s = s.rstrip('0').rstrip('.')
-    return s.replace('.', ',')
-
+from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
+import sys
+from PyQt5.QtWidgets import QApplication, QMainWindow, QTreeWidget, QTreeWidgetItem, QCheckBox, QFileDialog, QVBoxLayout, QTextEdit, QPushButton, QWidget, QLabel, QLineEdit, QDialog, QAction, QMessageBox
+from sympy import *
+from sympy.abc import x
+import sympy as sp
+from sympy import symbols,sqrt,evaluate,Subs,latex, Rational
+import random
+import math
+from sympy import Rational
+from fractions import Fraction as frac
+from random import randint
+from PyQt5.QtGui import QTextCursor
+from PyQt5.QtGui import QFont
+import hashlib
+import uuid
+import os
+from PyQt5.QtWidgets import QDialog, QVBoxLayout, QLabel, QLineEdit, QPushButton, QMessageBox
+from decimal import Decimal, ROUND_HALF_UP
 
 def bt_dang20_p4_b1_c1_ds7(self):
-    # Dạng 20: Tổng hợp sắp xếp 5 số hữu tỉ hỗn hợp và xác định thứ tự điểm trên trục số (có hình TikZ)
+    # Dạng 20: Ứng dụng thực tế - Tỉ lệ đường trong đồ uống
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        noidungcauhoi = (
-            'Cho năm số hữu tỉ: $a = -1,75$; $b = \\dfrac{9}{5}$; $c = -1\\dfrac{4}{5}$; $d = 0$; $e = 1,85$ được minh họa sơ bộ vị trí tương đối trên trục số nằm ngang dưới đây.\\\\'
-            '\\begin{center}'
-            '\\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]'
-            '\\draw[->, line width=1pt] (-4.5,0) -- (4.5,0);'
-            '\\fill (-3.6,0) circle (1pt) node[above=4pt] {$c$};'
-            '\\fill (-2.7,0) circle (1pt) node[above=4pt] {$a$};'
-            '\\fill (0,0) circle (1pt) node[above=4pt] {$d$} node[below=4pt] {$0$};'
-            '\\fill (2.8,0) circle (1pt) node[above=4pt] {$b$};'
-            '\\fill (3.7,0) circle (1pt) node[above=4pt] {$e$};'
-            '\\end{tikzpicture}'
-            '\\end{center}'
-            'Xét tính đúng sai của các khẳng định sau:'
-        )
-
-        nb_da_1_d = '\\True Số $d = 0$ không là số hữu tỉ dương, cũng không là số hữu tỉ âm'
-        nb_da_1_s = 'Số $d = 0$ là số hữu tỉ dương nhỏ nhất'
-        list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-        loigiai_nb_1 = 'Theo chú ý trong bài học, số $0$ không là số hữu tỉ dương và cũng không là số hữu tỉ âm.'
-
-        th_da_1_d = '\\True Hai số hữu tỉ $b$ và $c$ là hai số hữu tỉ đối nhau'
-        th_da_1_s = 'Hai số hữu tỉ $a$ và $b$ là hai số hữu tỉ đối nhau'
-        list_th_da_1 = [th_da_1_d, th_da_1_s]
-        loigiai_th_1 = 'Ta có $b = \\dfrac{9}{5} = 1,8$ và $c = -1\\dfrac{4}{5} = -1,8$. Hai số này có tổng bằng $0$ nên là hai số hữu tỉ đối nhau.'
-
-        vd_da_1_d = '\\True Điểm $a$ nằm ngay sát bên trái gốc $O$ trong số năm điểm đã cho'
-        vd_da_1_s = 'Điểm $c$ nằm ngay sát bên trái gốc $O$ trong số năm điểm đã cho'
-        list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-        loigiai_vd_1 = 'Vì $-1,8 < -1,75 < 0$ nên điểm $c$ nằm bên trái điểm $a$, còn điểm $a$ nằm ngay sát bên trái gốc $O$ ($d = 0$).'
-
-        vdc_da_1_d = '\\True Thứ tự sắp xếp năm số hữu tỉ trên từ nhỏ đến lớn là: $c < a < d < b < e$'
-        vdc_da_1_s = 'Thứ tự sắp xếp năm số hữu tỉ trên từ nhỏ đến lớn là: $a < c < d < b < e$'
-        list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-        loigiai_vdc_1 = 'Đưa về dạng thập phân: $c = -1,8$; $a = -1,75$; $d = 0$; $b = 1,8$; $e = 1,85$. Suy ra $c < a < d < b < e$.'
-
-        def count_true_answers(answers):
-            return sum('\\True' in ans for ans in answers)
-
-        while True:
-            nb_da_1 = random.choice(list_nb_da_1)
-            th_da_1 = random.choice(list_th_da_1)
-            vd_da_1 = random.choice(list_vd_da_1)
-            vdc_da_1 = random.choice(list_vdc_da_1)
-            if 1 <= count_true_answers([nb_da_1, th_da_1, vd_da_1, vdc_da_1]) <= 3:
-                break
-
-        combined_nb = list(zip([nb_da_1], [loigiai_nb_1]))
-        combined_th = list(zip([th_da_1], [loigiai_th_1]))
-        combined_vd = list(zip([vd_da_1], [loigiai_vd_1]))
-        combined_vdc = list(zip([vdc_da_1], [loigiai_vdc_1]))
-        random.shuffle(combined_nb)
-        random.shuffle(combined_th)
-        random.shuffle(combined_vd)
-        random.shuffle(combined_vdc)
-
-        shuffled_answers_nb, shuffled_solutions_nb = zip(*combined_nb)
-        shuffled_answers_th, shuffled_solutions_th = zip(*combined_th)
-        shuffled_answers_vd, shuffled_solutions_vd = zip(*combined_vd)
-        shuffled_answers_vdc, shuffled_solutions_vdc = zip(*combined_vdc)
-
-    content = ('\\begin{minipage}{\\textwidth} \n'
-               '\\begin{ex}\n' + str(noidungcauhoi) + '\n'
-               '\\choiceTFn \n'
-               '{' + str(shuffled_answers_nb[0]) + '}\n'
-               '{' + str(shuffled_answers_th[0]) + '}\n'
-               '{' + str(shuffled_answers_vd[0]) + '}\n'
-               '{' + str(shuffled_answers_vdc[0]) + '}\n'
-               '\\loigiai{ \n'
-               '\\begin{enumEX}[a)]{1} \n'
-               '\\item ' + str(shuffled_solutions_nb[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_th[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_vd[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_vdc[0]) + '\n'
-               '\\end{enumEX}} \n'
-               '\\end{ex}\n \\end{minipage}\n\n')
+        bo_ch = random.choice([
+            [("Cửa hàng A", 32, 200, "\\dfrac{4}{25}", "0,16", False),
+             ("Cửa hàng B", 27, 225, "\\dfrac{3}{25}", "0,12", True),
+             ("Cửa hàng C", 36, 240, "\\dfrac{3}{20}", "0,15", True),
+             ("Cửa hàng D", 42, 250, "\\dfrac{21}{125}", "0,168", False)],
+            [("Cửa hàng A", 28, 200, "\\dfrac{7}{50}", "0,14", True),
+             ("Cửa hàng B", 38, 200, "\\dfrac{19}{100}", "0,19", False),
+             ("Cửa hàng C", 33, 220, "\\dfrac{3}{20}", "0,15", True),
+             ("Cửa hàng D", 45, 250, "\\dfrac{9}{50}", "0,18", False)]
+        ])
+        dat_ch = [x[0] for x in bo_ch if x[5]]
+        
+        noidungcauhoi = ("""Để đảm bảo sức khỏe học đường, chuyên gia dinh dưỡng khuyến cáo lượng đường trong một ly trà trái cây không nên vượt quá $\\dfrac{3}{20}$ tổng khối lượng đồ uống. Bốn cửa hàng giải khát gần trường công bố thành phần một ly trà đào của họ trong bảng sau:\\\\
+\\begin{center}
+\\begin{tabular}{|l|c|c|c|c|}
+\\hline
+\\textbf{Cửa hàng} & %s & %s & %s & %s \\\\
+\\hline
+\\textbf{Khối lượng đường ($\\text{g}$)} & $%s$ & $%s$ & $%s$ & $%s$ \\\\
+\\hline
+\\textbf{Tổng khối lượng ly ($\\text{g}$)} & $%s$ & $%s$ & $%s$ & $%s$ \\\\
+\\hline
+\\end{tabular}
+\\end{center}
+Tính tỉ số hữu tỉ giữa khối lượng đường và tổng khối lượng đồ uống của mỗi cửa hàng (viết dưới dạng phân số tối giản và số thập phân), từ đó cho biết học sinh nên chọn mua trà đào ở những cửa hàng nào để tuân thủ đúng khuyến cáo dinh dưỡng."""
+                         % (bo_ch[0][0], bo_ch[1][0], bo_ch[2][0], bo_ch[3][0],
+                            bo_ch[0][1], bo_ch[1][1], bo_ch[2][1], bo_ch[3][1],
+                            bo_ch[0][2], bo_ch[1][2], bo_ch[2][2], bo_ch[3][2]))
+        
+        loigiai = ("""Mức khuyến cáo tối đa của chuyên gia dinh dưỡng là $\\dfrac{3}{20} = 0,15$.\\\\
+Ta tính tỉ số giữa khối lượng đường và tổng khối lượng đồ uống của từng cửa hàng:\\\\
+- %s: $\\dfrac{%s}{%s} = %s = %s$ (%s);\\\\
+- %s: $\\dfrac{%s}{%s} = %s = %s$ (%s);\\\\
+- %s: $\\dfrac{%s}{%s} = %s = %s$ (%s);\\\\
+- %s: $\\dfrac{%s}{%s} = %s = %s$ (%s).\\\\
+Vậy để tuân thủ đúng khuyến cáo dinh dưỡng, học sinh nên chọn mua trà đào ở \\textbf{%s}."""
+                   % (bo_ch[0][0], bo_ch[0][1], bo_ch[0][2], bo_ch[0][3], bo_ch[0][4], "đạt khuyến cáo" if bo_ch[0][5] else "vượt quá $0,15$",
+                      bo_ch[1][0], bo_ch[1][1], bo_ch[1][2], bo_ch[1][3], bo_ch[1][4], "đạt khuyến cáo" if bo_ch[1][5] else "vượt quá $0,15$",
+                      bo_ch[2][0], bo_ch[2][1], bo_ch[2][2], bo_ch[2][3], bo_ch[2][4], "đạt khuyến cáo" if bo_ch[2][5] else "vượt quá $0,15$",
+                      bo_ch[3][0], bo_ch[3][1], bo_ch[3][2], bo_ch[3][3], bo_ch[3][4], "đạt khuyến cáo" if bo_ch[3][5] else "vượt quá $0,15$",
+                      " và ".join(dat_ch)))
+    content = ('\\begin{minipage}{\\textwidth} \n' +
+               '\\begin{ex}\n' +
+               str(noidungcauhoi) + '\n' +
+               '\\loigiai{\n' + str(loigiai) + '\n}\n' +
+               '\\end{ex}\n\\end{minipage}\n\n')
     return content

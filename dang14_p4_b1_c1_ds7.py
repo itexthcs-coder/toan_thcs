@@ -54,6 +54,9 @@ import base64
 from datetime import datetime, timedelta
 from PyQt5.QtWidgets import (QApplication, QDialog, QVBoxLayout, QLabel, QLineEdit, QPushButton, QMessageBox)
 from sympy import symbols, solve, Lt
+#from PyQt5.QtWebEngineWidgets import QWebEngineView
+#from PyQt5.QtCore import QUrl
+#from sympy import latex
 import re
 import pyperclip
 import warnings
@@ -83,20 +86,21 @@ import subprocess
 import hashlib
 import time
 from datetime import datetime, timedelta
+# Bổ sung các widget và core cho Splash Screen
 from PyQt5.QtWidgets import (
     QApplication, QMainWindow, QWidget, QDialog, QLabel, QLineEdit, 
     QPushButton, QComboBox, QCheckBox, QTextEdit, QVBoxLayout, 
     QHBoxLayout, QGridLayout, QMessageBox, QColorDialog,
-    QSplashScreen, QProgressBar
+    QSplashScreen, QProgressBar  # <-- BỔ SUNG 2 CÁI NÀY
 )
-from PyQt5.QtCore import Qt, QSettings, QThread, pyqtSignal
+from PyQt5.QtCore import Qt, QSettings, QThread, pyqtSignal  # <-- BỔ SUNG QThread, pyqtSignal
 from PyQt5.QtGui import QIcon, QPixmap, QFont
 from PyQt5.QtGui import QFont, QBrush, QColor
 from PyQt5.QtWidgets import (
     QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
     QSplitter, QTreeWidget, QTreeWidgetItem, QTextEdit, QLabel, 
     QSpacerItem, QSizePolicy, QStackedWidget, QPushButton, QCheckBox, QSpinBox,
-    QScrollArea
+    QScrollArea  # <-- Thêm mục này vào đây
 )
 from PyQt5.QtWidgets import QCheckBox
 from PyQt5.QtGui import QPainter, QColor, QPen
@@ -109,6 +113,7 @@ from datetime import datetime
 from nacl.signing import VerifyKey
 from nacl.encoding import HexEncoder
 from nacl.exceptions import BadSignatureError
+### CÔNG CỤ
 import sys
 import numpy as np
 from PyQt5.QtWidgets import (
@@ -119,85 +124,50 @@ from PyQt5.QtWidgets import (
 from PyQt5.QtCore import Qt
 from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
-from mpl_toolkits.mplot3d import Axes3D
-
-def fmt_vn(val, dec=2):
-    d = Decimal(str(val)).quantize(Decimal('1.' + '0'*dec) if dec > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
-    s = format(d, 'f')
-    if '.' in s:
-        s = s.rstrip('0').rstrip('.')
-    return s.replace('.', ',')
-
+from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
+import sys
+from PyQt5.QtWidgets import QApplication, QMainWindow, QTreeWidget, QTreeWidgetItem, QCheckBox, QFileDialog, QVBoxLayout, QTextEdit, QPushButton, QWidget, QLabel, QLineEdit, QDialog, QAction, QMessageBox
+from sympy import *
+from sympy.abc import x
+import sympy as sp
+from sympy import symbols,sqrt,evaluate,Subs,latex, Rational
+import random
+import math
+from sympy import Rational
+from fractions import Fraction as frac
+from random import randint
+from PyQt5.QtGui import QTextCursor
+from PyQt5.QtGui import QFont
+import hashlib
+import uuid
+import os
+from PyQt5.QtWidgets import QDialog, QVBoxLayout, QLabel, QLineEdit, QPushButton, QMessageBox
+from decimal import Decimal, ROUND_HALF_UP
 
 def bt_dang14_p4_b1_c1_ds7(self):
-    # Dạng 14: So sánh hai số hữu tỉ âm bằng cách xét số đối và phần hơn so với 1
+    # Dạng 14: Bài toán suy luận về vị trí tương đối trên trục số
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        m = random.choice([198, 298, 398])
-        noidungcauhoi = (
-            'Cho hai số hữu tỉ âm $a = -\\dfrac{%s}{%s}$ và $b = -\\dfrac{%s}{%s}$. Xét tính đúng sai của các khẳng định sau:'
-            % (m + 1, m, m + 3, m + 2)
-        )
-
-        nb_da_1_d = '\\True Số đối của $a$ là $\\dfrac{%s}{%s}$ và số đối của $b$ là $\\dfrac{%s}{%s}$' % (m + 1, m, m + 3, m + 2)
-        nb_da_1_s = 'Số đối của $a$ là $-\\dfrac{%s}{%s}$' % (m, m + 1)
-        list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-        loigiai_nb_1 = 'Số đối của số hữu tỉ $-x$ là $x$, do đó số đối của $a$ là $\\dfrac{%s}{%s}$ và số đối của $b$ là $\\dfrac{%s}{%s}$.' % (m + 1, m, m + 3, m + 2)
-
-        th_da_1_d = '\\True Ta có $-a = 1 + \\dfrac{1}{%s}$ và $-b = 1 + \\dfrac{1}{%s}$' % (m, m + 2)
-        th_da_1_s = 'Ta có $-a = 1 - \\dfrac{1}{%s}$ và $-b = 1 - \\dfrac{1}{%s}$' % (m, m + 2)
-        list_th_da_1 = [th_da_1_d, th_da_1_s]
-        loigiai_th_1 = 'Tách phần nguyên: $-a = \\dfrac{%s}{%s} = 1 + \\dfrac{1}{%s}$ và $-b = \\dfrac{%s}{%s} = 1 + \\dfrac{1}{%s}$.' % (m + 1, m, m, m + 3, m + 2, m + 2)
-
-        vd_da_1_d = '\\True So sánh hai số hữu tỉ $a$ và $b$ ta được $a < b$'
-        vd_da_1_s = 'So sánh hai số hữu tỉ $a$ và $b$ ta được $a > b$'
-        list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-        loigiai_vd_1 = 'Vì $\\dfrac{1}{%s} > \\dfrac{1}{%s}$ nên $1 + \\dfrac{1}{%s} > 1 + \\dfrac{1}{%s}$, tức là $-a > -b$. Suy ra $a < b$.' % (m, m + 2, m, m + 2)
-
-        vdc_da_1_d = '\\True Điểm biểu diễn số $a$ nằm xa gốc $O$ hơn điểm biểu diễn số $b$ trên trục số'
-        vdc_da_1_s = 'Điểm biểu diễn số $a$ nằm giữa điểm $b$ và gốc $O$ trên trục số'
-        list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-        loigiai_vdc_1 = 'Vì $a < b < 0$ nên trên trục số nằm ngang, điểm $a$ nằm bên trái điểm $b$, do đó điểm $a$ nằm xa gốc $O$ hơn điểm $b$.'
-
-        def count_true_answers(answers):
-            return sum('\\True' in ans for ans in answers)
-
-        while True:
-            nb_da_1 = random.choice(list_nb_da_1)
-            th_da_1 = random.choice(list_th_da_1)
-            vd_da_1 = random.choice(list_vd_da_1)
-            vdc_da_1 = random.choice(list_vdc_da_1)
-            if 1 <= count_true_answers([nb_da_1, th_da_1, vd_da_1, vdc_da_1]) <= 3:
-                break
-
-        combined_nb = list(zip([nb_da_1], [loigiai_nb_1]))
-        combined_th = list(zip([th_da_1], [loigiai_th_1]))
-        combined_vd = list(zip([vd_da_1], [loigiai_vd_1]))
-        combined_vdc = list(zip([vdc_da_1], [loigiai_vdc_1]))
-        random.shuffle(combined_nb)
-        random.shuffle(combined_th)
-        random.shuffle(combined_vd)
-        random.shuffle(combined_vdc)
-
-        shuffled_answers_nb, shuffled_solutions_nb = zip(*combined_nb)
-        shuffled_answers_th, shuffled_solutions_th = zip(*combined_th)
-        shuffled_answers_vd, shuffled_solutions_vd = zip(*combined_vd)
-        shuffled_answers_vdc, shuffled_solutions_vdc = zip(*combined_vdc)
-
-    content = ('\\begin{minipage}{\\textwidth} \n'
-               '\\begin{ex}\n' + str(noidungcauhoi) + '\n'
-               '\\choiceTFn \n'
-               '{' + str(shuffled_answers_nb[0]) + '}\n'
-               '{' + str(shuffled_answers_th[0]) + '}\n'
-               '{' + str(shuffled_answers_vd[0]) + '}\n'
-               '{' + str(shuffled_answers_vdc[0]) + '}\n'
-               '\\loigiai{ \n'
-               '\\begin{enumEX}[a)]{1} \n'
-               '\\item ' + str(shuffled_solutions_nb[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_th[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_vd[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_vdc[0]) + '\n'
-               '\\end{enumEX}} \n'
-               '\\end{ex}\n \\end{minipage}\n\n')
+        vars_list = random.choice([("x", "y", "z"), ("a", "b", "c"), ("m", "n", "p")])
+        v1, v2, v3 = vars_list
+        
+        noidungcauhoi = ("""Cho ba số hữu tỉ $%s, %s, %s$ thỏa mãn: $%s$ là số hữu tỉ âm, $%s$ là số hữu tỉ dương, và trên trục số nằm ngang (chiều dương từ trái sang phải), điểm biểu diễn số đối của $%s$ nằm sau điểm $%s$. Hãy xác định dấu của $%s$ và kiểm tra vị trí của các số $%s, %s, %s$ so với số $0$ trên trục số."""
+                         % (v1, v2, v3, v1, v3, v2, v3, v2, v1, v2, v3))
+        
+        loigiai = ("""Ta phân tích các giả thiết của bài toán:\\\\
+- Vì $%s$ là số hữu tỉ âm nên $%s < 0$ (điểm $%s$ nằm trước gốc $O$).\\\\
+- Vì $%s$ là số hữu tỉ dương nên $%s > 0$ (điểm $%s$ nằm sau gốc $O$).\\\\
+- Điểm biểu diễn số đối của $%s$ (tức là điểm $-%s$) nằm sau điểm $%s$ trên trục số nên $-%s > %s$.\\\\
+Mà $%s > 0$ nên theo tính chất bắc cầu ta có $-%s > 0$.\\\\
+Vì số đối của $%s$ là số hữu tỉ dương nên bản thân $%s$ phải là số hữu tỉ âm, tức là $%s < 0$.\\\\
+Vậy cả hai điểm $%s$ và $%s$ đều nằm trước gốc $O$ (nhỏ hơn $0$), còn điểm $%s$ nằm sau gốc $O$ (lớn hơn $0$)."""
+                   % (v1, v1, v1, v3, v3, v3, v2, v2, v3, v2, v3,
+                      v3, v2, v2, v2, v2,
+                      v1, v2, v3))
+    content = ('\\begin{minipage}{\\textwidth} \n' +
+               '\\begin{ex}\n' +
+               str(noidungcauhoi) + '\n' +
+               '\\loigiai{\n' + str(loigiai) + '\n}\n' +
+               '\\end{ex}\n\\end{minipage}\n\n')
     return content

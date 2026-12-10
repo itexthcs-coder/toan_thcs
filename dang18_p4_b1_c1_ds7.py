@@ -54,6 +54,9 @@ import base64
 from datetime import datetime, timedelta
 from PyQt5.QtWidgets import (QApplication, QDialog, QVBoxLayout, QLabel, QLineEdit, QPushButton, QMessageBox)
 from sympy import symbols, solve, Lt
+#from PyQt5.QtWebEngineWidgets import QWebEngineView
+#from PyQt5.QtCore import QUrl
+#from sympy import latex
 import re
 import pyperclip
 import warnings
@@ -83,20 +86,21 @@ import subprocess
 import hashlib
 import time
 from datetime import datetime, timedelta
+# Bổ sung các widget và core cho Splash Screen
 from PyQt5.QtWidgets import (
     QApplication, QMainWindow, QWidget, QDialog, QLabel, QLineEdit, 
     QPushButton, QComboBox, QCheckBox, QTextEdit, QVBoxLayout, 
     QHBoxLayout, QGridLayout, QMessageBox, QColorDialog,
-    QSplashScreen, QProgressBar
+    QSplashScreen, QProgressBar  # <-- BỔ SUNG 2 CÁI NÀY
 )
-from PyQt5.QtCore import Qt, QSettings, QThread, pyqtSignal
+from PyQt5.QtCore import Qt, QSettings, QThread, pyqtSignal  # <-- BỔ SUNG QThread, pyqtSignal
 from PyQt5.QtGui import QIcon, QPixmap, QFont
 from PyQt5.QtGui import QFont, QBrush, QColor
 from PyQt5.QtWidgets import (
     QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
     QSplitter, QTreeWidget, QTreeWidgetItem, QTextEdit, QLabel, 
     QSpacerItem, QSizePolicy, QStackedWidget, QPushButton, QCheckBox, QSpinBox,
-    QScrollArea
+    QScrollArea  # <-- Thêm mục này vào đây
 )
 from PyQt5.QtWidgets import QCheckBox
 from PyQt5.QtGui import QPainter, QColor, QPen
@@ -109,6 +113,7 @@ from datetime import datetime
 from nacl.signing import VerifyKey
 from nacl.encoding import HexEncoder
 from nacl.exceptions import BadSignatureError
+### CÔNG CỤ
 import sys
 import numpy as np
 from PyQt5.QtWidgets import (
@@ -119,88 +124,73 @@ from PyQt5.QtWidgets import (
 from PyQt5.QtCore import Qt
 from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
-from mpl_toolkits.mplot3d import Axes3D
-
-def fmt_vn(val, dec=2):
-    d = Decimal(str(val)).quantize(Decimal('1.' + '0'*dec) if dec > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
-    s = format(d, 'f')
-    if '.' in s:
-        s = s.rstrip('0').rstrip('.')
-    return s.replace('.', ',')
-
+from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
+import sys
+from PyQt5.QtWidgets import QApplication, QMainWindow, QTreeWidget, QTreeWidgetItem, QCheckBox, QFileDialog, QVBoxLayout, QTextEdit, QPushButton, QWidget, QLabel, QLineEdit, QDialog, QAction, QMessageBox
+from sympy import *
+from sympy.abc import x
+import sympy as sp
+from sympy import symbols,sqrt,evaluate,Subs,latex, Rational
+import random
+import math
+from sympy import Rational
+from fractions import Fraction as frac
+from random import randint
+from PyQt5.QtGui import QTextCursor
+from PyQt5.QtGui import QFont
+import hashlib
+import uuid
+import os
+from PyQt5.QtWidgets import QDialog, QVBoxLayout, QLabel, QLineEdit, QPushButton, QMessageBox
+from decimal import Decimal, ROUND_HALF_UP
 
 def bt_dang18_p4_b1_c1_ds7(self):
-    # Dạng 18: Vận dụng tính chất phân số bằng nhau để tìm nhiều số hữu tỉ nằm giữa hai số cho trước
+    # Dạng 18: Ứng dụng thực tế - Quản lý chi tiêu cá nhân
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        mau = random.choice([7, 9, 11, 12])
-        tu_lon = random.choice([4, 5])
-        tu_nho = tu_lon + 1
-
-        noidungcauhoi = (
-            'Cho hai số hữu tỉ $a = -\\dfrac{%s}{%s}$ và $b = -\\dfrac{%s}{%s}$. Xét tính đúng sai của các khẳng định sau:'
-            % (tu_nho, mau, tu_lon, mau)
-        )
-
-        nb_da_1_d = '\\True Trên trục số, điểm biểu diễn số $a$ nằm bên trái điểm biểu diễn số $b$'
-        nb_da_1_s = 'Trên trục số, điểm biểu diễn số $a$ nằm bên phải điểm biểu diễn số $b$'
-        list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-        loigiai_nb_1 = 'Vì $-%s < -%s$ và $%s > 0$ nên $-\\dfrac{%s}{%s} < -\\dfrac{%s}{%s}$, tức là $a < b$. Do đó điểm $a$ nằm bên trái điểm $b$.' % (tu_nho, tu_lon, mau, tu_nho, mau, tu_lon, mau)
-
-        th_da_1_d = '\\True Viết dưới dạng phân số có mẫu bằng $%s$ thì $a = -\\dfrac{%s}{%s}$ và $b = -\\dfrac{%s}{%s}$' % (5 * mau, 5 * tu_nho, 5 * mau, 5 * tu_lon, 5 * mau)
-        th_da_1_s = 'Không thể viết $a$ và $b$ dưới dạng hai phân số có cùng mẫu là $%s$' % (5 * mau)
-        list_th_da_1 = [th_da_1_d, th_da_1_s]
-        loigiai_th_1 = 'Nhân cả tử và mẫu của mỗi phân số với $5$, ta được $a = -\\dfrac{%s}{%s}$ và $b = -\\dfrac{%s}{%s}$.' % (5 * tu_nho, 5 * mau, 5 * tu_lon, 5 * mau)
-
-        vd_da_1_d = '\\True Có ít nhất bốn số hữu tỉ khác nhau nằm giữa $a$ và $b$'
-        vd_da_1_s = 'Không có số hữu tỉ nào nằm giữa $a$ và $b$ vì $-%s$ và $-%s$ là hai số nguyên liên tiếp' % (tu_nho, tu_lon)
-        list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-        loigiai_vd_1 = 'Từ $-\\dfrac{%s}{%s} < -\\dfrac{%s}{%s}$, ta tìm được bốn số hữu tỉ nằm giữa $a$ và $b$ là: $-\\dfrac{%s}{%s}$; $-\\dfrac{%s}{%s}$; $-\\dfrac{%s}{%s}$; $-\\dfrac{%s}{%s}$.' % (5 * tu_nho, 5 * mau, 5 * tu_lon, 5 * mau, 5 * tu_nho - 1, 5 * mau, 5 * tu_nho - 2, 5 * mau, 5 * tu_nho - 3, 5 * mau, 5 * tu_nho - 4, 5 * mau)
-
-        vdc_da_1_d = '\\True Giữa hai số hữu tỉ phân biệt bất kì luôn tồn tại vô số số hữu tỉ'
-        vdc_da_1_s = 'Giữa hai số hữu tỉ phân biệt bất kì chỉ tồn tại hữu hạn số hữu tỉ'
-        list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-        loigiai_vdc_1 = 'Bằng cách nhân tử và mẫu của hai phân số cùng mẫu với một số nguyên dương $k$ lớn tùy ý, ta luôn tìm được $k - 1$ số hữu tỉ nằm giữa chúng. Vậy có vô số số hữu tỉ nằm giữa $a$ và $b$.'
-
-        def count_true_answers(answers):
-            return sum('\\True' in ans for ans in answers)
-
-        while True:
-            nb_da_1 = random.choice(list_nb_da_1)
-            th_da_1 = random.choice(list_th_da_1)
-            vd_da_1 = random.choice(list_vd_da_1)
-            vdc_da_1 = random.choice(list_vdc_da_1)
-            if 1 <= count_true_answers([nb_da_1, th_da_1, vd_da_1, vdc_da_1]) <= 3:
-                break
-
-        combined_nb = list(zip([nb_da_1], [loigiai_nb_1]))
-        combined_th = list(zip([th_da_1], [loigiai_th_1]))
-        combined_vd = list(zip([vd_da_1], [loigiai_vd_1]))
-        combined_vdc = list(zip([vdc_da_1], [loigiai_vdc_1]))
-        random.shuffle(combined_nb)
-        random.shuffle(combined_th)
-        random.shuffle(combined_vd)
-        random.shuffle(combined_vdc)
-
-        shuffled_answers_nb, shuffled_solutions_nb = zip(*combined_nb)
-        shuffled_answers_th, shuffled_solutions_th = zip(*combined_th)
-        shuffled_answers_vd, shuffled_solutions_vd = zip(*combined_vd)
-        shuffled_answers_vdc, shuffled_solutions_vdc = zip(*combined_vdc)
-
-    content = ('\\begin{minipage}{\\textwidth} \n'
-               '\\begin{ex}\n' + str(noidungcauhoi) + '\n'
-               '\\choiceTFn \n'
-               '{' + str(shuffled_answers_nb[0]) + '}\n'
-               '{' + str(shuffled_answers_th[0]) + '}\n'
-               '{' + str(shuffled_answers_vd[0]) + '}\n'
-               '{' + str(shuffled_answers_vdc[0]) + '}\n'
-               '\\loigiai{ \n'
-               '\\begin{enumEX}[a)]{1} \n'
-               '\\item ' + str(shuffled_solutions_nb[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_th[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_vd[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_vdc[0]) + '\n'
-               '\\end{enumEX}} \n'
-               '\\end{ex}\n \\end{minipage}\n\n')
+        bo_tc = random.choice([
+            [("Mai", "+\\dfrac{3}{4}", 0.75, "\\dfrac{3}{4}"), ("Nam", "-0,65", -0.65, "-\\dfrac{13}{20}"), ("Lan", "-\\dfrac{7}{10}", -0.7, "-\\dfrac{7}{10}"), ("Hùng", "+0,8", 0.8, "\\dfrac{4}{5}")],
+            [("Mai", "+\\dfrac{4}{5}", 0.8, "\\dfrac{4}{5}"), ("Nam", "-0,75", -0.75, "-\\dfrac{3}{4}"), ("Lan", "-\\dfrac{17}{20}", -0.85, "-\\dfrac{17}{20}"), ("Hùng", "+0,72", 0.72, "\\dfrac{18}{25}")]
+        ])
+        tot_nhat = max(bo_tc, key=lambda x: x[2])
+        tham_hut_nhat = min(bo_tc, key=lambda x: x[2])
+        
+        noidungcauhoi = ("""Cuối tháng, bốn bạn học sinh lớp 7 tổng kết số dư trong quỹ tiết kiệm cá nhân so với mức chi tiêu dự kiến ban đầu (số dương biểu thị số tiền tiết kiệm dư ra, số âm biểu thị số tiền thâm hụt phải vay thêm từ bố mẹ) như bảng sau:\\\\
+\\begin{center}
+\\begin{tabular}{|l|c|c|c|c|}
+\\hline
+\\textbf{Học sinh} & %s & %s & %s & %s \\\\
+\\hline
+\\textbf{Chênh lệch (triệu đồng)} & $%s$ & $%s$ & $%s$ & $%s$ \\\\
+\\hline
+\\end{tabular}
+\\end{center}
+Hỏi bạn nào quản lý tài chính tốt nhất (dư nhiều nhất) và bạn nào bị thâm hụt nhiều nhất? Viết các mức chênh lệch đó dưới dạng phân số tối giản."""
+                         % (bo_tc[0][0], bo_tc[1][0], bo_tc[2][0], bo_tc[3][0],
+                            bo_tc[0][1], bo_tc[1][1], bo_tc[2][1], bo_tc[3][1]))
+        
+        loigiai = ("""Ta đổi tất cả các mức chênh lệch sang số thập phân để so sánh:\\\\
+- Bạn %s: $%s = +%s$ (triệu đồng);\\\\
+- Bạn %s: $%s$ (triệu đồng);\\\\
+- Bạn %s: $%s = %s$ (triệu đồng);\\\\
+- Bạn %s: $%s$ (triệu đồng).\\\\
+So sánh các số hữu tỉ trên: $%s < %s < +%s < +%s$.\\\\
+- Số hữu tỉ lớn nhất là $+%s$ (triệu đồng), ứng với bạn \\textbf{%s}. Viết dưới dạng phân số tối giản là $%s$ (triệu đồng).\\\\
+- Số hữu tỉ nhỏ nhất là $%s$ (triệu đồng), ứng với bạn \\textbf{%s}. Viết dưới dạng phân số tối giản là $%s$ (triệu đồng)."""
+                   % (bo_tc[0][0], bo_tc[0][1], str(bo_tc[0][2]).replace('.', ','),
+                      bo_tc[1][0], bo_tc[1][1],
+                      bo_tc[2][0], bo_tc[2][1], str(bo_tc[2][2]).replace('.', ','),
+                      bo_tc[3][0], bo_tc[3][1],
+                      str(tham_hut_nhat[2]).replace('.', ','),
+                      str([x[2] for x in bo_tc if x[2] < 0 and x != tham_hut_nhat][0]).replace('.', ','),
+                      str([x[2] for x in bo_tc if x[2] > 0 and x != tot_nhat][0]).replace('.', ','),
+                      str(tot_nhat[2]).replace('.', ','),
+                      str(tot_nhat[2]).replace('.', ','), tot_nhat[0], tot_nhat[3],
+                      str(tham_hut_nhat[2]).replace('.', ','), tham_hut_nhat[0], tham_hut_nhat[3]))
+    content = ('\\begin{minipage}{\\textwidth} \n' +
+               '\\begin{ex}\n' +
+               str(noidungcauhoi) + '\n' +
+               '\\loigiai{\n' + str(loigiai) + '\n}\n' +
+               '\\end{ex}\n\\end{minipage}\n\n')
     return content

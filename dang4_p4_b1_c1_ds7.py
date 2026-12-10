@@ -54,6 +54,9 @@ import base64
 from datetime import datetime, timedelta
 from PyQt5.QtWidgets import (QApplication, QDialog, QVBoxLayout, QLabel, QLineEdit, QPushButton, QMessageBox)
 from sympy import symbols, solve, Lt
+#from PyQt5.QtWebEngineWidgets import QWebEngineView
+#from PyQt5.QtCore import QUrl
+#from sympy import latex
 import re
 import pyperclip
 import warnings
@@ -83,20 +86,21 @@ import subprocess
 import hashlib
 import time
 from datetime import datetime, timedelta
+# Bổ sung các widget và core cho Splash Screen
 from PyQt5.QtWidgets import (
     QApplication, QMainWindow, QWidget, QDialog, QLabel, QLineEdit, 
     QPushButton, QComboBox, QCheckBox, QTextEdit, QVBoxLayout, 
     QHBoxLayout, QGridLayout, QMessageBox, QColorDialog,
-    QSplashScreen, QProgressBar
+    QSplashScreen, QProgressBar  # <-- BỔ SUNG 2 CÁI NÀY
 )
-from PyQt5.QtCore import Qt, QSettings, QThread, pyqtSignal
+from PyQt5.QtCore import Qt, QSettings, QThread, pyqtSignal  # <-- BỔ SUNG QThread, pyqtSignal
 from PyQt5.QtGui import QIcon, QPixmap, QFont
 from PyQt5.QtGui import QFont, QBrush, QColor
 from PyQt5.QtWidgets import (
     QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
     QSplitter, QTreeWidget, QTreeWidgetItem, QTextEdit, QLabel, 
     QSpacerItem, QSizePolicy, QStackedWidget, QPushButton, QCheckBox, QSpinBox,
-    QScrollArea
+    QScrollArea  # <-- Thêm mục này vào đây
 )
 from PyQt5.QtWidgets import QCheckBox
 from PyQt5.QtGui import QPainter, QColor, QPen
@@ -109,6 +113,7 @@ from datetime import datetime
 from nacl.signing import VerifyKey
 from nacl.encoding import HexEncoder
 from nacl.exceptions import BadSignatureError
+### CÔNG CỤ
 import sys
 import numpy as np
 from PyQt5.QtWidgets import (
@@ -119,109 +124,73 @@ from PyQt5.QtWidgets import (
 from PyQt5.QtCore import Qt
 from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
-from mpl_toolkits.mplot3d import Axes3D
-
-def fmt_vn(val, dec=2):
-    d = Decimal(str(val)).quantize(Decimal('1.' + '0'*dec) if dec > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
-    s = format(d, 'f')
-    if '.' in s:
-        s = s.rstrip('0').rstrip('.')
-    return s.replace('.', ',')
-
+from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
+import sys
+from PyQt5.QtWidgets import QApplication, QMainWindow, QTreeWidget, QTreeWidgetItem, QCheckBox, QFileDialog, QVBoxLayout, QTextEdit, QPushButton, QWidget, QLabel, QLineEdit, QDialog, QAction, QMessageBox
+from sympy import *
+from sympy.abc import x
+import sympy as sp
+from sympy import symbols,sqrt,evaluate,Subs,latex, Rational
+import random
+import math
+from sympy import Rational
+from fractions import Fraction as frac
+from random import randint
+from PyQt5.QtGui import QTextCursor
+from PyQt5.QtGui import QFont
+import hashlib
+import uuid
+import os
+from PyQt5.QtWidgets import QDialog, QVBoxLayout, QLabel, QLineEdit, QPushButton, QMessageBox
+from decimal import Decimal, ROUND_HALF_UP
 
 def bt_dang4_p4_b1_c1_ds7(self):
-    # Dạng 4: Sắp xếp thành tích thi đấu thể thao (số nhỏ hơn xếp hạng cao hơn)
+    # Dạng 4: Bài toán tổng hợp về số đối và trục số
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        shift = random.choice([0, 1])
-        base = 10 + shift
-        tA = Decimal(str(base)) + Decimal('0.18')
-        tB = Decimal(str(base)) + Decimal('0.16')
-        tuC = 5 * base + 1
-        tC = Decimal(str(base)) + Decimal('0.2')
-        tD = Decimal(str(base)) + Decimal('0.155')
-
-        str_tA = fmt_vn(tA, 2)
-        str_tB_hs = '%s\\dfrac{4}{25}' % base
-        str_tB_tp = fmt_vn(tB, 2)
-        str_tC_ps = '\\dfrac{%s}{5}' % tuC
-        str_tC_tp = fmt_vn(tC, 1)
-        str_tD = fmt_vn(tD, 3)
-
-        noidungcauhoi = (
-            'Trong vòng loại chạy cự li $100\\text{ m}$ nam, thành tích của bốn vận động viên A, B, C, D được thống kê như sau (biết người có thời gian chạy ít hơn thì xếp hạng cao hơn):\\\\'
-            '\\begin{center}'
-            '\\begin{tabular}{|c|c|c|c|c|}'
-            '\\hline '
-            'Vận động viên & A & B & C & D \\\\ '
-            '\\hline '
-            'Thời gian (giây) & $%s$ & $%s$ & $%s$ & $%s$ \\\\ '
-            '\\hline '
-            '\\end{tabular}'
-            '\\end{center}'
-            'Xét tính đúng sai của các khẳng định sau:'
-            % (str_tA, str_tB_hs, str_tC_ps, str_tD)
-        )
-
-        nb_da_1_d = '\\True Thành tích của vận động viên B viết dưới dạng số thập phân là $%s$ giây' % str_tB_tp
-        nb_da_1_s = 'Thành tích của vận động viên B viết dưới dạng số thập phân là $%s$ giây' % fmt_vn(Decimal(str(base)) + Decimal('0.4'), 1)
-        list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-        loigiai_nb_1 = 'Ta có $%s = %s + \\dfrac{4}{25} = %s + 0,16 = %s$ (giây).' % (str_tB_hs, base, base, str_tB_tp)
-
-        th_da_1_d = '\\True Vận động viên C về đích chậm hơn vận động viên A'
-        th_da_1_s = 'Vận động viên C về đích nhanh hơn vận động viên A'
-        list_th_da_1 = [th_da_1_d, th_da_1_s]
-        loigiai_th_1 = 'Ta có $%s = %s$ giây. Vì $%s > %s$ nên vận động viên C mất nhiều thời gian hơn, tức về đích chậm hơn vận động viên A.' % (str_tC_ps, str_tC_tp, str_tC_tp, str_tA)
-
-        vd_da_1_d = '\\True Vận động viên D giành hạng Nhất trong vòng loại'
-        vd_da_1_s = 'Vận động viên B giành hạng Nhất trong vòng loại'
-        list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-        loigiai_vd_1 = 'So sánh thời gian chạy: $%s < %s < %s < %s$. Vận động viên D có thời gian ít nhất nên giành hạng Nhất.' % (str_tD, str_tB_tp, str_tA, str_tC_tp)
-
-        vdc_da_1_d = '\\True Thứ tự xếp hạng từ Nhất đến Tư lần lượt là: D, B, A, C'
-        vdc_da_1_s = 'Thứ tự xếp hạng từ Nhất đến Tư lần lượt là: C, A, B, D'
-        list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-        loigiai_vdc_1 = 'Vì $%s < %s < %s < %s$ nên thứ tự từ nhanh nhất đến chậm nhất (từ hạng Nhất đến hạng Tư) là: D, B, A, C.' % (str_tD, str_tB_tp, str_tA, str_tC_tp)
-
-        def count_true_answers(answers):
-            return sum('\\True' in ans for ans in answers)
-
-        while True:
-            nb_da_1 = random.choice(list_nb_da_1)
-            th_da_1 = random.choice(list_th_da_1)
-            vd_da_1 = random.choice(list_vd_da_1)
-            vdc_da_1 = random.choice(list_vdc_da_1)
-            if 1 <= count_true_answers([nb_da_1, th_da_1, vd_da_1, vdc_da_1]) <= 3:
-                break
-
-        combined_nb = list(zip([nb_da_1], [loigiai_nb_1]))
-        combined_th = list(zip([th_da_1], [loigiai_th_1]))
-        combined_vd = list(zip([vd_da_1], [loigiai_vd_1]))
-        combined_vdc = list(zip([vdc_da_1], [loigiai_vdc_1]))
-        random.shuffle(combined_nb)
-        random.shuffle(combined_th)
-        random.shuffle(combined_vd)
-        random.shuffle(combined_vdc)
-
-        shuffled_answers_nb, shuffled_solutions_nb = zip(*combined_nb)
-        shuffled_answers_th, shuffled_solutions_th = zip(*combined_th)
-        shuffled_answers_vd, shuffled_solutions_vd = zip(*combined_vd)
-        shuffled_answers_vdc, shuffled_solutions_vdc = zip(*combined_vdc)
-
-    content = ('\\begin{minipage}{\\textwidth} \n'
-               '\\begin{ex}\n' + str(noidungcauhoi) + '\n'
-               '\\choiceTFn \n'
-               '{' + str(shuffled_answers_nb[0]) + '}\n'
-               '{' + str(shuffled_answers_th[0]) + '}\n'
-               '{' + str(shuffled_answers_vd[0]) + '}\n'
-               '{' + str(shuffled_answers_vdc[0]) + '}\n'
-               '\\loigiai{ \n'
-               '\\begin{enumEX}[a)]{1} \n'
-               '\\item ' + str(shuffled_solutions_nb[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_th[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_vd[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_vdc[0]) + '\n'
-               '\\end{enumEX}} \n'
-               '\\end{ex}\n \\end{minipage}\n\n')
+        mau = random.choice([2, 3, 4])
+        tu = random.choice([i for i in range(mau + 1, 2 * mau) if math.gcd(i, mau) == 1])
+        
+        fr_pos = Fraction(tu, mau)
+        kc_fr = fr_pos * 2
+        if kc_fr.denominator == 1:
+            kc_str = str(kc_fr.numerator)
+        else:
+            kc_str = "\\dfrac{%s}{%s}" % (kc_fr.numerator, kc_fr.denominator)
+            
+        x_pt = round(float(fr_pos) * 1.8, 2)
+        
+        noidungcauhoi = ("""Trên trục số nằm ngang (chiều dương từ trái sang phải), điểm $A$ biểu diễn số hữu tỉ $-\\dfrac{%s}{%s}$. Điểm $B$ là điểm biểu diễn số đối của số hữu tỉ mà điểm $A$ biểu diễn. Tính khoảng cách từ điểm $A$ đến điểm $B$ theo đơn vị trên trục số."""
+                         % (tu, mau))
+        
+        loigiai = ("""Số đối của số hữu tỉ $-\\dfrac{%s}{%s}$ là $\\dfrac{%s}{%s}$. Do đó điểm $B$ biểu diễn số hữu tỉ $\\dfrac{%s}{%s}$.\\\\
+Trên trục số, hai điểm $A$ và $B$ biểu diễn hai số hữu tỉ đối nhau nên chúng nằm về hai phía khác nhau so với gốc $O$ và có cùng khoảng cách đến gốc $O$.\\\\
+\\begin{center}
+\\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
+\\draw[line width=1pt, ->] (-4.2,0) -- (4.2,0);
+\\coordinate (O) at (0,0);
+\\coordinate (A) at (-%s,0);
+\\coordinate (B) at (%s,0);
+\\coordinate (U1) at (1.8,0);
+\\coordinate (Um1) at (-1.8,0);
+\\fill (O) circle (1pt) node[below] {$0$};
+\\fill (U1) circle (1pt) node[below] {$1$};
+\\fill (Um1) circle (1pt) node[below] {$-1$};
+\\fill (A) circle (1pt) node[above] {$A$} node[below=4pt] {$-\\dfrac{%s}{%s}$};
+\\fill (B) circle (1pt) node[above] {$B$} node[below=4pt] {$\\dfrac{%s}{%s}$};
+\\end{tikzpicture}
+\\end{center}
+Ta có: $OA = \\dfrac{%s}{%s}$ (đơn vị) và $OB = \\dfrac{%s}{%s}$ (đơn vị).\\\\
+Vì gốc $O$ nằm giữa hai điểm $A$ và $B$ nên khoảng cách từ điểm $A$ đến điểm $B$ là:\\\\
+$AB = OA + OB = \\dfrac{%s}{%s} + \\dfrac{%s}{%s} = %s$ (đơn vị)."""
+                   % (tu, mau, tu, mau, tu, mau,
+                      x_pt, x_pt, tu, mau, tu, mau,
+                      tu, mau, tu, mau,
+                      tu, mau, tu, mau, kc_str))
+    content = ('\\begin{minipage}{\\textwidth} \n' +
+               '\\begin{ex}\n' +
+               str(noidungcauhoi) + '\n' +
+               '\\loigiai{\n' + str(loigiai) + '\n}\n' +
+               '\\end{ex}\n\\end{minipage}\n\n')
     return content

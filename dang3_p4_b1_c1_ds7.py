@@ -54,6 +54,9 @@ import base64
 from datetime import datetime, timedelta
 from PyQt5.QtWidgets import (QApplication, QDialog, QVBoxLayout, QLabel, QLineEdit, QPushButton, QMessageBox)
 from sympy import symbols, solve, Lt
+#from PyQt5.QtWebEngineWidgets import QWebEngineView
+#from PyQt5.QtCore import QUrl
+#from sympy import latex
 import re
 import pyperclip
 import warnings
@@ -83,20 +86,21 @@ import subprocess
 import hashlib
 import time
 from datetime import datetime, timedelta
+# Bổ sung các widget và core cho Splash Screen
 from PyQt5.QtWidgets import (
     QApplication, QMainWindow, QWidget, QDialog, QLabel, QLineEdit, 
     QPushButton, QComboBox, QCheckBox, QTextEdit, QVBoxLayout, 
     QHBoxLayout, QGridLayout, QMessageBox, QColorDialog,
-    QSplashScreen, QProgressBar
+    QSplashScreen, QProgressBar  # <-- BỔ SUNG 2 CÁI NÀY
 )
-from PyQt5.QtCore import Qt, QSettings, QThread, pyqtSignal
+from PyQt5.QtCore import Qt, QSettings, QThread, pyqtSignal  # <-- BỔ SUNG QThread, pyqtSignal
 from PyQt5.QtGui import QIcon, QPixmap, QFont
 from PyQt5.QtGui import QFont, QBrush, QColor
 from PyQt5.QtWidgets import (
     QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
     QSplitter, QTreeWidget, QTreeWidgetItem, QTextEdit, QLabel, 
     QSpacerItem, QSizePolicy, QStackedWidget, QPushButton, QCheckBox, QSpinBox,
-    QScrollArea
+    QScrollArea  # <-- Thêm mục này vào đây
 )
 from PyQt5.QtWidgets import QCheckBox
 from PyQt5.QtGui import QPainter, QColor, QPen
@@ -109,6 +113,7 @@ from datetime import datetime
 from nacl.signing import VerifyKey
 from nacl.encoding import HexEncoder
 from nacl.exceptions import BadSignatureError
+### CÔNG CỤ
 import sys
 import numpy as np
 from PyQt5.QtWidgets import (
@@ -119,111 +124,53 @@ from PyQt5.QtWidgets import (
 from PyQt5.QtCore import Qt
 from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
-from mpl_toolkits.mplot3d import Axes3D
-
-def fmt_vn(val, dec=2):
-    d = Decimal(str(val)).quantize(Decimal('1.' + '0'*dec) if dec > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
-    s = format(d, 'f')
-    if '.' in s:
-        s = s.rstrip('0').rstrip('.')
-    return s.replace('.', ',')
-
+from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
+import sys
+from PyQt5.QtWidgets import QApplication, QMainWindow, QTreeWidget, QTreeWidgetItem, QCheckBox, QFileDialog, QVBoxLayout, QTextEdit, QPushButton, QWidget, QLabel, QLineEdit, QDialog, QAction, QMessageBox
+from sympy import *
+from sympy.abc import x
+import sympy as sp
+from sympy import symbols,sqrt,evaluate,Subs,latex, Rational
+import random
+import math
+from sympy import Rational
+from fractions import Fraction as frac
+from random import randint
+from PyQt5.QtGui import QTextCursor
+from PyQt5.QtGui import QFont
+import hashlib
+import uuid
+import os
+from PyQt5.QtWidgets import QDialog, QVBoxLayout, QLabel, QLineEdit, QPushButton, QMessageBox
+from decimal import Decimal, ROUND_HALF_UP
 
 def bt_dang3_p4_b1_c1_ds7(self):
-    # Dạng 3: So sánh các số hữu tỉ âm qua nhiệt độ đông đặc của chất lỏng
+    # Dạng 3: Xét dấu của số hữu tỉ chứa tham số
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        t_tn = Decimal(str(-random.choice([3883, 3891, 3912]))) / Decimal('100')
-        str_tn = fmt_vn(t_tn, 2)
-
-        int_re = random.choice([114, 115, 117])
-        tu_re = random.choice([1, 3, 7, 9])
-        t_re = Decimal(str(-int_re)) - Decimal(str(tu_re)) / Decimal('10')
-        str_re_hs = '-%s\\dfrac{%s}{10}' % (int_re, tu_re)
-        str_re_tp = fmt_vn(t_re, 1)
-
-        tu_nb = random.choice([19, 21, 23])
-        t_nb = Decimal(str(-tu_nb)) / Decimal('10')
-        str_nb_ps = '-\\dfrac{%s}{10}' % tu_nb
-        str_nb_tp = fmt_vn(t_nb, 1)
-
-        t_xang = Decimal(str(-random.choice([605, 612, 598]))) / Decimal('10')
-        str_xang = fmt_vn(t_xang, 1)
-
-        noidungcauhoi = (
-            'Nhiệt độ đông đặc của bốn chất lỏng ở áp suất tiêu chuẩn được cho trong bảng dưới đây:\\\\'
-            '\\begin{center}'
-            '\\begin{tabular}{|c|c|c|c|c|}'
-            '\\hline '
-            'Chất lỏng & Thủy ngân & Rượu etylic & Nước biển & Xăng \\\\ '
-            '\\hline '
-            'Nhiệt độ đông đặc ($^\\circ\\text{C}$) & $%s$ & $%s$ & $%s$ & $%s$ \\\\ '
-            '\\hline '
-            '\\end{tabular}'
-            '\\end{center}'
-            'Xét tính đúng sai của các khẳng định sau:'
-            % (str_tn, str_re_hs, str_nb_ps, str_xang)
-        )
-
-        nb_da_1_d = '\\True Nhiệt độ đông đặc của nước biển viết dưới dạng số thập phân là $%s^\\circ\\text{C}$' % str_nb_tp
-        nb_da_1_s = 'Nhiệt độ đông đặc của nước biển viết dưới dạng số thập phân là $%s^\\circ\\text{C}$' % fmt_vn(t_nb - Decimal('1'), 1)
-        list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-        loigiai_nb_1 = 'Ta có $%s = %s$. Vậy nhiệt độ đông đặc của nước biển là $%s^\\circ\\text{C}$.' % (str_nb_ps, str_nb_tp, str_nb_tp)
-
-        th_da_1_d = '\\True Nhiệt độ đông đặc của xăng thấp hơn nhiệt độ đông đặc của thủy ngân'
-        th_da_1_s = 'Nhiệt độ đông đặc của xăng cao hơn nhiệt độ đông đặc của thủy ngân'
-        list_th_da_1 = [th_da_1_d, th_da_1_s]
-        loigiai_th_1 = 'Vì $%s < %s$ nên nhiệt độ đông đặc của xăng thấp hơn thủy ngân.' % (str_xang, str_tn)
-
-        vd_da_1_d = '\\True Rượu etylic là chất khó đông đặc nhất (có nhiệt độ đông đặc thấp nhất) trong bốn chất'
-        vd_da_1_s = 'Thủy ngân là chất khó đông đặc nhất (có nhiệt độ đông đặc thấp nhất) trong bốn chất'
-        list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-        loigiai_vd_1 = 'Ta có $%s = %s$. So sánh bốn số âm: $%s < %s < %s < %s$ nên rượu etylic có nhiệt độ đông đặc thấp nhất.' % (str_re_hs, str_re_tp, str_re_tp, str_xang, str_tn, str_nb_tp)
-
-        vdc_da_1_d = '\\True Nếu hạ nhiệt độ môi trường xuống $-50^\\circ\\text{C}$ thì chỉ có thủy ngân và nước biển bị đông đặc'
-        vdc_da_1_s = 'Nếu hạ nhiệt độ môi trường xuống $-50^\\circ\\text{C}$ thì cả bốn chất lỏng đều bị đông đặc'
-        list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-        loigiai_vdc_1 = 'Tại $-50^\\circ\\text{C}$, các chất có nhiệt độ đông đặc lớn hơn $-50^\\circ\\text{C}$ sẽ đông đặc. Vì $%s < %s < -50 < %s < %s$ nên chỉ có thủy ngân và nước biển đông đặc.' % (str_re_tp, str_xang, str_tn, str_nb_tp)
-
-        def count_true_answers(answers):
-            return sum('\\True' in ans for ans in answers)
-
-        while True:
-            nb_da_1 = random.choice(list_nb_da_1)
-            th_da_1 = random.choice(list_th_da_1)
-            vd_da_1 = random.choice(list_vd_da_1)
-            vdc_da_1 = random.choice(list_vdc_da_1)
-            if 1 <= count_true_answers([nb_da_1, th_da_1, vd_da_1, vdc_da_1]) <= 3:
-                break
-
-        combined_nb = list(zip([nb_da_1], [loigiai_nb_1]))
-        combined_th = list(zip([th_da_1], [loigiai_th_1]))
-        combined_vd = list(zip([vd_da_1], [loigiai_vd_1]))
-        combined_vdc = list(zip([vdc_da_1], [loigiai_vdc_1]))
-        random.shuffle(combined_nb)
-        random.shuffle(combined_th)
-        random.shuffle(combined_vd)
-        random.shuffle(combined_vdc)
-
-        shuffled_answers_nb, shuffled_solutions_nb = zip(*combined_nb)
-        shuffled_answers_th, shuffled_solutions_th = zip(*combined_th)
-        shuffled_answers_vd, shuffled_solutions_vd = zip(*combined_vd)
-        shuffled_answers_vdc, shuffled_solutions_vdc = zip(*combined_vdc)
-
-    content = ('\\begin{minipage}{\\textwidth} \n'
-               '\\begin{ex}\n' + str(noidungcauhoi) + '\n'
-               '\\choiceTFn \n'
-               '{' + str(shuffled_answers_nb[0]) + '}\n'
-               '{' + str(shuffled_answers_th[0]) + '}\n'
-               '{' + str(shuffled_answers_vd[0]) + '}\n'
-               '{' + str(shuffled_answers_vdc[0]) + '}\n'
-               '\\loigiai{ \n'
-               '\\begin{enumEX}[a)]{1} \n'
-               '\\item ' + str(shuffled_solutions_nb[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_th[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_vd[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_vdc[0]) + '\n'
-               '\\end{enumEX}} \n'
-               '\\end{ex}\n \\end{minipage}\n\n')
+        k = random.choice([2, 3, 4, 5, 6, 7])
+        m = random.choice([3, 5, 7, 9])
+        
+        noidungcauhoi = ("""Cho số hữu tỉ $x = \\dfrac{a - %s}{%s}$ (với $a \\in \\mathbb{Z}$). Xác định điều kiện của số nguyên $a$ để:\\\\
+a) $x$ là số hữu tỉ dương;\\\\
+b) $x$ là số hữu tỉ âm;\\\\
+c) $x$ không là số hữu tỉ dương cũng không là số hữu tỉ âm."""
+                         % (k, m))
+        
+        loigiai = ("""Vì mẫu số $%s > 0$ nên dấu của số hữu tỉ $x = \\dfrac{a - %s}{%s}$ phụ thuộc hoàn toàn vào dấu của tử số $(a - %s)$.\\\\
+\\begin{enumEX}[a)]{1}
+\\item Để $x$ là số hữu tỉ dương ($x > 0$) thì $a - %s > 0 \\Rightarrow a > %s$. Vì $a \\in \\mathbb{Z}$ nên $a \\in \\{%s; %s; %s; \\dots\\}$.
+\\item Để $x$ là số hữu tỉ âm ($x < 0$) thì $a - %s < 0 \\Rightarrow a < %s$. Vì $a \\in \\mathbb{Z}$ nên $a \\in \\{\\dots; %s; %s; %s\\}$.
+\\item Số hữu tỉ không dương cũng không âm chính là số $0$. Do đó $x = 0 \\Rightarrow a - %s = 0 \\Rightarrow a = %s$.
+\\end{enumEX}"""
+                   % (m, k, m, k,
+                      k, k, k + 1, k + 2, k + 3,
+                      k, k, k - 3, k - 2, k - 1,
+                      k, k))
+    content = ('\\begin{minipage}{\\textwidth} \n' +
+               '\\begin{ex}\n' +
+               str(noidungcauhoi) + '\n' +
+               '\\loigiai{\n' + str(loigiai) + '\n}\n' +
+               '\\end{ex}\n\\end{minipage}\n\n')
     return content

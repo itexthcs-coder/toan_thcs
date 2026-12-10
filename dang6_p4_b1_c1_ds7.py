@@ -54,6 +54,9 @@ import base64
 from datetime import datetime, timedelta
 from PyQt5.QtWidgets import (QApplication, QDialog, QVBoxLayout, QLabel, QLineEdit, QPushButton, QMessageBox)
 from sympy import symbols, solve, Lt
+#from PyQt5.QtWebEngineWidgets import QWebEngineView
+#from PyQt5.QtCore import QUrl
+#from sympy import latex
 import re
 import pyperclip
 import warnings
@@ -83,20 +86,21 @@ import subprocess
 import hashlib
 import time
 from datetime import datetime, timedelta
+# Bổ sung các widget và core cho Splash Screen
 from PyQt5.QtWidgets import (
     QApplication, QMainWindow, QWidget, QDialog, QLabel, QLineEdit, 
     QPushButton, QComboBox, QCheckBox, QTextEdit, QVBoxLayout, 
     QHBoxLayout, QGridLayout, QMessageBox, QColorDialog,
-    QSplashScreen, QProgressBar
+    QSplashScreen, QProgressBar  # <-- BỔ SUNG 2 CÁI NÀY
 )
-from PyQt5.QtCore import Qt, QSettings, QThread, pyqtSignal
+from PyQt5.QtCore import Qt, QSettings, QThread, pyqtSignal  # <-- BỔ SUNG QThread, pyqtSignal
 from PyQt5.QtGui import QIcon, QPixmap, QFont
 from PyQt5.QtGui import QFont, QBrush, QColor
 from PyQt5.QtWidgets import (
     QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
     QSplitter, QTreeWidget, QTreeWidgetItem, QTextEdit, QLabel, 
     QSpacerItem, QSizePolicy, QStackedWidget, QPushButton, QCheckBox, QSpinBox,
-    QScrollArea
+    QScrollArea  # <-- Thêm mục này vào đây
 )
 from PyQt5.QtWidgets import QCheckBox
 from PyQt5.QtGui import QPainter, QColor, QPen
@@ -109,6 +113,7 @@ from datetime import datetime
 from nacl.signing import VerifyKey
 from nacl.encoding import HexEncoder
 from nacl.exceptions import BadSignatureError
+### CÔNG CỤ
 import sys
 import numpy as np
 from PyQt5.QtWidgets import (
@@ -119,95 +124,75 @@ from PyQt5.QtWidgets import (
 from PyQt5.QtCore import Qt
 from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
-from mpl_toolkits.mplot3d import Axes3D
-
-def fmt_vn(val, dec=2):
-    d = Decimal(str(val)).quantize(Decimal('1.' + '0'*dec) if dec > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
-    s = format(d, 'f')
-    if '.' in s:
-        s = s.rstrip('0').rstrip('.')
-    return s.replace('.', ',')
-
+from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
+import sys
+from PyQt5.QtWidgets import QApplication, QMainWindow, QTreeWidget, QTreeWidgetItem, QCheckBox, QFileDialog, QVBoxLayout, QTextEdit, QPushButton, QWidget, QLabel, QLineEdit, QDialog, QAction, QMessageBox
+from sympy import *
+from sympy.abc import x
+import sympy as sp
+from sympy import symbols,sqrt,evaluate,Subs,latex, Rational
+import random
+import math
+from sympy import Rational
+from fractions import Fraction as frac
+from random import randint
+from PyQt5.QtGui import QTextCursor
+from PyQt5.QtGui import QFont
+import hashlib
+import uuid
+import os
+from PyQt5.QtWidgets import QDialog, QVBoxLayout, QLabel, QLineEdit, QPushButton, QMessageBox
+from decimal import Decimal, ROUND_HALF_UP
 
 def bt_dang6_p4_b1_c1_ds7(self):
-    # Dạng 6: Đối chiếu điều kiện khoảng giá trị số hữu tỉ qua bài toán độ pH đất trồng chè
+    # Dạng 6: Tìm số hữu tỉ có mẫu cho trước nằm trong khoảng trên trục số
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        ph3 = fmt_vn(Decimal(str(random.choice([535, 542, 545]))) / Decimal('100'), 2)
-        noidungcauhoi = (
-            'Cây chè phát triển tốt nhất trên nền đất chua nhẹ có độ $\\text{pH}$ lớn hơn $4,5$ và nhỏ hơn $5,5$. Kết quả đo độ $\\text{pH}$ đất tại bốn khu đồi được thống kê trong bảng sau:\\\\'
-            '\\begin{center}'
-            '\\begin{tabular}{|c|c|c|c|c|}'
-            '\\hline '
-            'Khu vực & Đồi $1$ & Đồi $2$ & Đồi $3$ & Đồi $4$ \\\\ '
-            '\\hline '
-            'Độ $\\text{pH}$ & $4\\dfrac{3}{5}$ & $\\dfrac{22}{5}$ & $%s$ & $\\dfrac{28}{5}$ \\\\ '
-            '\\hline '
-            '\\end{tabular}'
-            '\\end{center}'
-            'Xét tính đúng sai của các khẳng định sau:'
-            % ph3
-        )
-
-        nb_da_1_d = '\\True Độ $\\text{pH}$ của Đồi $1$ viết dưới dạng số thập phân là $4,6$'
-        nb_da_1_s = 'Độ $\\text{pH}$ của Đồi $1$ viết dưới dạng số thập phân là $4,35$'
-        list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-        loigiai_nb_1 = 'Ta có $4\\dfrac{3}{5} = 4 + \\dfrac{3}{5} = 4 + 0,6 = 4,6$.'
-
-        th_da_1_d = '\\True Đất ở Đồi $2$ có độ chua vượt mức cho phép vì $\\dfrac{22}{5} < 4,5$'
-        th_da_1_s = 'Đất ở Đồi $2$ phù hợp để trồng chè vì $\\dfrac{22}{5} > 4,5$'
-        list_th_da_1 = [th_da_1_d, th_da_1_s]
-        loigiai_th_1 = 'Ta có $\\dfrac{22}{5} = 4,4$. Vì $4,4 < 4,5$ nên độ $\\text{pH}$ ở Đồi $2$ thấp hơn ngưỡng cho phép.'
-
-        vd_da_1_d = '\\True Đồi $4$ có độ $\\text{pH}$ cao nhất trong bốn khu đồi'
-        vd_da_1_s = 'Đồi $3$ có độ $\\text{pH}$ cao nhất trong bốn khu đồi'
-        list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-        loigiai_vd_1 = 'Ta có $\\dfrac{28}{5} = 5,6$. Vì $4,4 < 4,6 < %s < 5,6$ nên Đồi $4$ có độ $\\text{pH}$ cao nhất.' % ph3
-
-        vdc_da_1_d = '\\True Có hai khu đồi không phù hợp để trồng chè là Đồi $2$ và Đồi $4$'
-        vdc_da_1_s = 'Chỉ có một khu đồi không phù hợp để trồng chè là Đồi $4$'
-        list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-        loigiai_vdc_1 = 'Đồi $1$ ($4,6$) và Đồi $3$ ($%s$) nằm trong khoảng từ $4,5$ đến $5,5$ nên phù hợp. Đồi $2$ ($4,4 < 4,5$) và Đồi $4$ ($5,6 > 5,5$) không phù hợp.' % ph3
-
-        def count_true_answers(answers):
-            return sum('\\True' in ans for ans in answers)
-
-        while True:
-            nb_da_1 = random.choice(list_nb_da_1)
-            th_da_1 = random.choice(list_th_da_1)
-            vd_da_1 = random.choice(list_vd_da_1)
-            vdc_da_1 = random.choice(list_vdc_da_1)
-            if 1 <= count_true_answers([nb_da_1, th_da_1, vd_da_1, vdc_da_1]) <= 3:
-                break
-
-        combined_nb = list(zip([nb_da_1], [loigiai_nb_1]))
-        combined_th = list(zip([th_da_1], [loigiai_th_1]))
-        combined_vd = list(zip([vd_da_1], [loigiai_vd_1]))
-        combined_vdc = list(zip([vdc_da_1], [loigiai_vdc_1]))
-        random.shuffle(combined_nb)
-        random.shuffle(combined_th)
-        random.shuffle(combined_vd)
-        random.shuffle(combined_vdc)
-
-        shuffled_answers_nb, shuffled_solutions_nb = zip(*combined_nb)
-        shuffled_answers_th, shuffled_solutions_th = zip(*combined_th)
-        shuffled_answers_vd, shuffled_solutions_vd = zip(*combined_vd)
-        shuffled_answers_vdc, shuffled_solutions_vdc = zip(*combined_vdc)
-
-    content = ('\\begin{minipage}{\\textwidth} \n'
-               '\\begin{ex}\n' + str(noidungcauhoi) + '\n'
-               '\\choiceTFn \n'
-               '{' + str(shuffled_answers_nb[0]) + '}\n'
-               '{' + str(shuffled_answers_th[0]) + '}\n'
-               '{' + str(shuffled_answers_vd[0]) + '}\n'
-               '{' + str(shuffled_answers_vdc[0]) + '}\n'
-               '\\loigiai{ \n'
-               '\\begin{enumEX}[a)]{1} \n'
-               '\\item ' + str(shuffled_solutions_nb[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_th[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_vd[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_vdc[0]) + '\n'
-               '\\end{enumEX}} \n'
-               '\\end{ex}\n \\end{minipage}\n\n')
+        cau_hinh = random.choice([
+            (12, -2, 3, -1, 4),
+            (15, -4, 5, -2, 5),
+            (20, -3, 4, -2, 5),
+            (12, 1, 6, 3, 4)
+        ])
+        mc, a, b, c, d = cau_hinh
+        tu1 = a * (mc // b)
+        tu2 = c * (mc // d)
+        
+        def fmt_fr_raw(t, m):
+            if t < 0:
+                return "-\\dfrac{%s}{%s}" % (abs(t), m)
+            return "\\dfrac{%s}{%s}" % (t, m)
+            
+        s1 = fmt_fr_raw(a, b)
+        s2 = fmt_fr_raw(c, d)
+        s1_qd = fmt_fr_raw(tu1, mc)
+        s2_qd = fmt_fr_raw(tu2, mc)
+        
+        cac_tu = list(range(tu1 + 1, tu2))
+        chon_3 = cac_tu[:3]
+        ans_str = "; ".join([fmt_fr_raw(t, mc) for t in chon_3])
+        all_str = "; ".join([fmt_fr_raw(t, mc) for t in cac_tu])
+        
+        noidungcauhoi = ("""Hãy viết ba số hữu tỉ khác nhau có mẫu số là $%s$, sao cho các điểm biểu diễn của chúng trên trục số đều nằm sau điểm $%s$ và nằm trước điểm $%s$."""
+                         % (mc, s1, s2))
+        
+        loigiai = ("""Trên trục số nằm ngang, điểm biểu diễn số hữu tỉ $x$ nằm sau điểm $%s$ và nằm trước điểm $%s$ khi và chỉ khi $%s < x < %s$.\\\\
+Quy đồng mẫu số hai phân số về mẫu số dương $%s$, ta có:\\\\
+$%s = %s$ và $%s = %s$.\\\\
+Suy ra ta cần tìm ba phân số có dạng $\\dfrac{k}{%s}$ ($k \\in \\mathbb{Z}$) thỏa mãn:\\\\
+$%s < \\dfrac{k}{%s} < %s$, hay $%s < k < %s$.\\\\
+Vì $k \\in \\mathbb{Z}$ nên $k \\in \\{%s\\}$.\\\\
+Do đó tất cả các số hữu tỉ có mẫu số $%s$ thỏa mãn đề bài là: $%s$.\\\\
+Vậy ba số hữu tỉ cần tìm có thể chọn là: $%s$."""
+                   % (s1, s2, s1, s2,
+                      mc, s1, s1_qd, s2, s2_qd,
+                      mc, s1_qd, mc, s2_qd, tu1, tu2,
+                      "; ".join([str(k) for k in cac_tu]),
+                      mc, all_str, ans_str))
+    content = ('\\begin{minipage}{\\textwidth} \n' +
+               '\\begin{ex}\n' +
+               str(noidungcauhoi) + '\n' +
+               '\\loigiai{\n' + str(loigiai) + '\n}\n' +
+               '\\end{ex}\n\\end{minipage}\n\n')
     return content

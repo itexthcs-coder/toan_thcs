@@ -54,6 +54,9 @@ import base64
 from datetime import datetime, timedelta
 from PyQt5.QtWidgets import (QApplication, QDialog, QVBoxLayout, QLabel, QLineEdit, QPushButton, QMessageBox)
 from sympy import symbols, solve, Lt
+#from PyQt5.QtWebEngineWidgets import QWebEngineView
+#from PyQt5.QtCore import QUrl
+#from sympy import latex
 import re
 import pyperclip
 import warnings
@@ -83,20 +86,21 @@ import subprocess
 import hashlib
 import time
 from datetime import datetime, timedelta
+# Bổ sung các widget và core cho Splash Screen
 from PyQt5.QtWidgets import (
     QApplication, QMainWindow, QWidget, QDialog, QLabel, QLineEdit, 
     QPushButton, QComboBox, QCheckBox, QTextEdit, QVBoxLayout, 
     QHBoxLayout, QGridLayout, QMessageBox, QColorDialog,
-    QSplashScreen, QProgressBar
+    QSplashScreen, QProgressBar  # <-- BỔ SUNG 2 CÁI NÀY
 )
-from PyQt5.QtCore import Qt, QSettings, QThread, pyqtSignal
+from PyQt5.QtCore import Qt, QSettings, QThread, pyqtSignal  # <-- BỔ SUNG QThread, pyqtSignal
 from PyQt5.QtGui import QIcon, QPixmap, QFont
 from PyQt5.QtGui import QFont, QBrush, QColor
 from PyQt5.QtWidgets import (
     QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
     QSplitter, QTreeWidget, QTreeWidgetItem, QTextEdit, QLabel, 
     QSpacerItem, QSizePolicy, QStackedWidget, QPushButton, QCheckBox, QSpinBox,
-    QScrollArea
+    QScrollArea  # <-- Thêm mục này vào đây
 )
 from PyQt5.QtWidgets import QCheckBox
 from PyQt5.QtGui import QPainter, QColor, QPen
@@ -109,6 +113,7 @@ from datetime import datetime
 from nacl.signing import VerifyKey
 from nacl.encoding import HexEncoder
 from nacl.exceptions import BadSignatureError
+### CÔNG CỤ
 import sys
 import numpy as np
 from PyQt5.QtWidgets import (
@@ -119,114 +124,74 @@ from PyQt5.QtWidgets import (
 from PyQt5.QtCore import Qt
 from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
-from mpl_toolkits.mplot3d import Axes3D
-
-def fmt_vn(val, dec=2):
-    d = Decimal(str(val)).quantize(Decimal('1.' + '0'*dec) if dec > 0 else Decimal('1'), rounding=ROUND_HALF_UP)
-    s = format(d, 'f')
-    if '.' in s:
-        s = s.rstrip('0').rstrip('.')
-    return s.replace('.', ',')
-
+from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
+import sys
+from PyQt5.QtWidgets import QApplication, QMainWindow, QTreeWidget, QTreeWidgetItem, QCheckBox, QFileDialog, QVBoxLayout, QTextEdit, QPushButton, QWidget, QLabel, QLineEdit, QDialog, QAction, QMessageBox
+from sympy import *
+from sympy.abc import x
+import sympy as sp
+from sympy import symbols,sqrt,evaluate,Subs,latex, Rational
+import random
+import math
+from sympy import Rational
+from fractions import Fraction as frac
+from random import randint
+from PyQt5.QtGui import QTextCursor
+from PyQt5.QtGui import QFont
+import hashlib
+import uuid
+import os
+from PyQt5.QtWidgets import QDialog, QVBoxLayout, QLabel, QLineEdit, QPushButton, QMessageBox
+from decimal import Decimal, ROUND_HALF_UP
 
 def bt_dang2_p4_b1_c1_ds7(self):
-    # Dạng 2: Quy đổi đơn vị và sắp xếp số hữu tỉ âm/dương qua bài toán độ cao địa hình
+    # Dạng 2: Tìm giá trị nguyên của biến để số hữu tỉ nhận giá trị nguyên
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        m_tl = random.choice([86, 92, 105, 114])
-        km_tl = Decimal(str(-m_tl)) / Decimal('1000')
-        str_km_tl = fmt_vn(km_tl, 3)
-
-        km_rm = Decimal(str(-random.choice([10994, 10850, 11022]))) / Decimal('1000')
-        str_km_rm = fmt_vn(km_rm, 3)
-
-        tu_bd = random.choice([27, 29, 31, 33])
-        km_bd = Decimal(str(-tu_bd)) / Decimal('25')
-        str_km_bd = fmt_vn(km_bd, 2)
-
-        km_pxp = Decimal(str(random.choice([3143, 3147, 3210]))) / Decimal('1000')
-        str_km_pxp = fmt_vn(km_pxp, 3)
-
-        noidungcauhoi = (
-            'Độ cao (so với mực nước biển) của bốn địa điểm địa lí được ghi nhận trong bảng sau:\\\\'
-            '\\begin{center}'
-            '\\begin{tabular}{|l|c|}'
-            '\\hline '
-            'Địa điểm & Độ cao so với mực nước biển \\\\ '
-            '\\hline '
-            'Thung lũng Chết & $-%s\\text{ m}$ \\\\ '
-            '\\hline '
-            'Rãnh Mariana & $%s\\text{ km}$ \\\\ '
-            '\\hline '
-            'Điểm khảo sát đáy Biển Đông & $-\\dfrac{%s}{25}\\text{ km}$ \\\\ '
-            '\\hline '
-            'Đỉnh núi Phan-xi-păng & $%s\\text{ km}$ \\\\ '
-            '\\hline '
-            '\\end{tabular}'
-            '\\end{center}'
-            'Xét tính đúng sai của các khẳng định sau:'
-            % (m_tl, str_km_rm, tu_bd, str_km_pxp)
-        )
-
-        nb_da_1_d = '\\True Độ cao của Thung lũng Chết tính theo đơn vị ki-lô-mét là $%s\\text{ km}$' % str_km_tl
-        nb_da_1_s = 'Độ cao của Thung lũng Chết tính theo đơn vị ki-lô-mét là $%s\\text{ km}$' % fmt_vn(km_tl * Decimal('10'), 2)
-        list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-        loigiai_nb_1 = 'Đổi $-%s\\text{ m} = -\\dfrac{%s}{1000}\\text{ km} = %s\\text{ km}$.' % (m_tl, m_tl, str_km_tl)
-
-        th_da_1_d = '\\True Điểm khảo sát đáy Biển Đông có độ cao thấp hơn Thung lũng Chết'
-        th_da_1_s = 'Điểm khảo sát đáy Biển Đông có độ cao cao hơn Thung lũng Chết'
-        list_th_da_1 = [th_da_1_d, th_da_1_s]
-        loigiai_th_1 = 'Ta có $-\\dfrac{%s}{25} = %s\\text{ km}$. Vì $%s < %s$ nên điểm khảo sát đáy Biển Đông thấp hơn Thung lũng Chết.' % (tu_bd, str_km_bd, str_km_bd, str_km_tl)
-
-        vd_da_1_d = '\\True Trong bốn địa điểm trên, có ba địa điểm nằm dưới mực nước biển'
-        vd_da_1_s = 'Trong bốn địa điểm trên, chỉ có hai địa điểm nằm dưới mực nước biển'
-        list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-        loigiai_vd_1 = 'Các số hữu tỉ âm biểu diễn độ cao dưới mực nước biển gồm: $%s$; $%s$ và $%s$. Vậy có $3$ địa điểm nằm dưới mực nước biển.' % (str_km_tl, str_km_rm, str_km_bd)
-
-        vdc_da_1_d = '\\True Thứ tự các địa điểm từ thấp nhất đến cao nhất là: Rãnh Mariana, Đáy Biển Đông, Thung lũng Chết, Đỉnh Phan-xi-păng'
-        vdc_da_1_s = 'Thứ tự các địa điểm từ thấp nhất đến cao nhất là: Thung lũng Chết, Đáy Biển Đông, Rãnh Mariana, Đỉnh Phan-xi-păng'
-        list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-        loigiai_vdc_1 = 'Vì $%s < %s < %s < %s$ nên thứ tự từ thấp nhất đến cao nhất là: Rãnh Mariana, Đáy Biển Đông, Thung lũng Chết, Đỉnh Phan-xi-păng.' % (str_km_rm, str_km_bd, str_km_tl, str_km_pxp)
-
-        def count_true_answers(answers):
-            return sum('\\True' in ans for ans in answers)
-
-        while True:
-            nb_da_1 = random.choice(list_nb_da_1)
-            th_da_1 = random.choice(list_th_da_1)
-            vd_da_1 = random.choice(list_vd_da_1)
-            vdc_da_1 = random.choice(list_vdc_da_1)
-            if 1 <= count_true_answers([nb_da_1, th_da_1, vd_da_1, vdc_da_1]) <= 3:
-                break
-
-        combined_nb = list(zip([nb_da_1], [loigiai_nb_1]))
-        combined_th = list(zip([th_da_1], [loigiai_th_1]))
-        combined_vd = list(zip([vd_da_1], [loigiai_vd_1]))
-        combined_vdc = list(zip([vdc_da_1], [loigiai_vdc_1]))
-        random.shuffle(combined_nb)
-        random.shuffle(combined_th)
-        random.shuffle(combined_vd)
-        random.shuffle(combined_vdc)
-
-        shuffled_answers_nb, shuffled_solutions_nb = zip(*combined_nb)
-        shuffled_answers_th, shuffled_solutions_th = zip(*combined_th)
-        shuffled_answers_vd, shuffled_solutions_vd = zip(*combined_vd)
-        shuffled_answers_vdc, shuffled_solutions_vdc = zip(*combined_vdc)
-
-    content = ('\\begin{minipage}{\\textwidth} \n'
-               '\\begin{ex}\n' + str(noidungcauhoi) + '\n'
-               '\\choiceTFn \n'
-               '{' + str(shuffled_answers_nb[0]) + '}\n'
-               '{' + str(shuffled_answers_th[0]) + '}\n'
-               '{' + str(shuffled_answers_vd[0]) + '}\n'
-               '{' + str(shuffled_answers_vdc[0]) + '}\n'
-               '\\loigiai{ \n'
-               '\\begin{enumEX}[a)]{1} \n'
-               '\\item ' + str(shuffled_solutions_nb[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_th[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_vd[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_vdc[0]) + '\n'
-               '\\end{enumEX}} \n'
-               '\\end{ex}\n \\end{minipage}\n\n')
+        m = random.choice([-4, -3, -2, 2, 3, 4])
+        p = random.choice([3, 5, 7])
+        tu_const = p - m
+        dau_tu = '+' if tu_const > 0 else '-'
+        abs_tu = abs(tu_const)
+        
+        dau_mau = '+' if -m > 0 else '-'
+        abs_mau = abs(m)
+        
+        uoc = [-p, -1, 1, p]
+        nghiem_list = [u + m for u in uoc]
+        nghiem_str = '; '.join([str(val) for val in nghiem_list])
+        
+        noidungcauhoi = ("""Tìm tất cả các số nguyên $n$ sao cho số hữu tỉ $M = \\dfrac{n %s %s}{n %s %s}$ ($n \\neq %s$) đồng thời là một số nguyên."""
+                         % (dau_tu, abs_tu, dau_mau, abs_mau, m))
+        
+        loigiai = ("""Ta biến đổi biểu thức $M$ như sau:\\\\
+$M = \\dfrac{n %s %s}{n %s %s} = \\dfrac{(n %s %s) + %s}{n %s %s} = 1 + \\dfrac{%s}{n %s %s}$.\\\\
+Với $n \\in \\mathbb{Z}$ và $n \\neq %s$, để $M$ nhận giá trị nguyên thì $\\dfrac{%s}{n %s %s}$ phải là một số nguyên, tức là $%s$ chia hết cho $(n %s %s)$.\\\\
+Suy ra $(n %s %s) \\in \\text{Ư}(%s) = \\{%s; %s; %s; %s\\}$.\\\\
+Ta có bảng giá trị sau:\\\\
+\\begin{center}
+\\begin{tabular}{|c|c|c|c|c|}
+\\hline
+$n %s %s$ & $%s$ & $%s$ & $%s$ & $%s$ \\\\
+\\hline
+$n$ & $%s$ & $%s$ & $%s$ & $%s$ \\\\
+\\hline
+\\end{tabular}
+\\end{center}
+Các giá trị tìm được đều thỏa mãn điều kiện $n \\in \\mathbb{Z}$ và $n \\neq %s$.\\\\
+Vậy $n \\in \\{%s\\}$."""
+                   % (dau_tu, abs_tu, dau_mau, abs_mau,
+                      dau_mau, abs_mau, p, dau_mau, abs_mau,
+                      p, dau_mau, abs_mau,
+                      m, p, dau_mau, abs_mau, p, dau_mau, abs_mau,
+                      dau_mau, abs_mau, p, -p, -1, 1, p,
+                      dau_mau, abs_mau, -p, -1, 1, p,
+                      nghiem_list[0], nghiem_list[1], nghiem_list[2], nghiem_list[3],
+                      m, nghiem_str))
+    content = ('\\begin{minipage}{\\textwidth} \n' +
+               '\\begin{ex}\n' +
+               str(noidungcauhoi) + '\n' +
+               '\\loigiai{\n' + str(loigiai) + '\n}\n' +
+               '\\end{ex}\n\\end{minipage}\n\n')
     return content
