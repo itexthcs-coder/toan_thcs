@@ -160,7 +160,7 @@ def bt_dang5_p3_b4_c6_ds7(self):
         kq_str = fmt_num(y_val)
 
         tabular_info = '''\\begin{center}
-\\begin{tabular}{|c|c|c|}
+\\begin{tabular}{|c|c|c|c|}
 \\hline
 Hệ số tỉ lệ nghịch & $%s$ & $%s$ & $%s$ \\\\
 \\hline
