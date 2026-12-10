@@ -215,11 +215,11 @@ def bt_dang16_p2_b2_c7_ds7(self):
     \\begin{center}
     \\begin{tabular}{|l|c|}
     \\hline
-    \\textbf{Mức cước} & \\textbf{Đơn giá} \\\\\\
+    \\textbf{Mức cước} & \\textbf{Đơn giá} \\\\
     \\hline
-    Giá mở cửa ($1\\text{ km}$ đầu tiên) & $%s\\,000$ đồng \\\\\\
+    Giá mở cửa ($1\\text{ km}$ đầu tiên) & $%s\\,000$ đồng \\\\
     \\hline
-    Từ kilômét tiếp theo & $%s$ đồng/km \\\\\\
+    Từ kilômét tiếp theo & $%s$ đồng/km \\\\
     \\hline
     \\end{tabular}
     \\end{center}

@@ -219,11 +219,11 @@ def bt_dang1_p2_b2_c7_ds7(self):
     \\begin{center}
     \\begin{tabular}{|c|c|c|}
     \\hline
-    \\textbf{Đơn thức} & \\textbf{Hệ số} & \\textbf{Bậc} \\\\\\
+    \\textbf{Đơn thức} & \\textbf{Hệ số} & \\textbf{Bậc} \\\\
     \\hline
-    $M$ & $%s$ & $%s$ \\\\\\
+    $M$ & $%s$ & $%s$ \\\\
     \\hline
-    $N$ & $%s$ & $%s$ \\\\\\
+    $N$ & $%s$ & $%s$ \\\\
     \\hline
     \\end{tabular}
     \\end{center}''' % (str_M, str_N, fmt_frac(a), bac, fmt_frac(b), bac))

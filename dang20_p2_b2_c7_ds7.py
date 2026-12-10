@@ -209,7 +209,7 @@ def bt_dang20_p2_b2_c7_ds7(self):
 
     str_h = '-%st^2 + %st' % (vn_num(abs(a)), vn_num(b))
 
-    noidungcauhoi = ('''Một quả bóng được đá lên từ mặt đất theo phương xiên góc. Độ cao $h$ (mét) của quả bóng so với mặt đất sau $t$ (giây) kể từ lúc đá được mô tả gần đúng bởi đa thức $h(t) = %s$.\\\\\\
+    noidungcauhoi = ('''Một quả bóng được đá lên từ mặt đất theo phương xiên góc. Độ cao $h$ (mét) của quả bóng so với mặt đất sau $t$ (giây) kể từ lúc đá được mô tả gần đúng bởi đa thức $h(t) = %s$.\\\\
     \\begin{center}
     \\begin{tikzpicture}[scale=0.8, font=\\footnotesize, line join=round, line cap=round, >=stealth]
     \\coordinate (O) at (0,0);
