@@ -240,7 +240,7 @@ def bt_dang28_p2_b1_c1_ds9(self):
     
     list_vd_1 = [vd_da_1]
     
-    loigiai_vd_1 = ('''Thay $x = %s$ và $y = %s$ vào vế trái của phương trình $%s$, ta có: \\\\ %s \\cdot %s + %s \\cdot %s = %s + %s = %s = VP$. \\\\ Do $%s, %s \\in \\mathbb{N}^*$ nên cặp số $x = %s$ và $y = %s$ hoàn toàn thoả mãn bài toán thực tế.''' % (pair1[0], pair1[1], pt_simp_str, u_val, pair1[0], v_val, pair1[1], u_val * pair1[0], v_val * pair1[1], C_simp, pair1[0], pair1[1], pair1[0], pair1[1]))
+    loigiai_vd_1 = ('''Thay $x = %s$ và $y = %s$ vào vế trái của phương trình $%s$, ta có: \\\\ $%s \\cdot %s + %s \\cdot %s = %s + %s = %s = VP$. \\\\ Do $%s, %s \\in \\mathbb{N}^*$ nên cặp số $x = %s$ và $y = %s$ hoàn toàn thoả mãn bài toán thực tế.''' % (pair1[0], pair1[1], pt_simp_str, u_val, pair1[0], v_val, pair1[1], u_val * pair1[0], v_val * pair1[1], C_simp, pair1[0], pair1[1], pair1[0], pair1[1]))
     
     list_vd_2 = [loigiai_vd_1]
     
@@ -258,7 +258,7 @@ def bt_dang28_p2_b1_c1_ds9(self):
     
     list_vdc_1 = [vdc_da_1]
     
-    loigiai_vdc_1 = ('''Thay $x = %s$ và $y = %s$ vào vế trái phương trình $%s$: \\\\ %s \\cdot %s + %s \\cdot %s = %s + %s = %s = VP$. \\\\ Vì $%s, %s \\in \\mathbb{N}^*$ nên cặp số $x = %s$ và $y = %s$ cũng là một phương án sản xuất thoả mãn bài toán thực tế.''' % (pair2[0], pair2[1], pt_simp_str, u_val, pair2[0], v_val, pair2[1], u_val * pair2[0], v_val * pair2[1], C_simp, pair2[0], pair2[1], pair2[0], pair2[1]))
+    loigiai_vdc_1 = ('''Thay $x = %s$ và $y = %s$ vào vế trái phương trình $%s$: \\\\ $%s \\cdot %s + %s \\cdot %s = %s + %s = %s = VP$. \\\\ Vì $%s, %s \\in \\mathbb{N}^*$ nên cặp số $x = %s$ và $y = %s$ cũng là một phương án sản xuất thoả mãn bài toán thực tế.''' % (pair2[0], pair2[1], pt_simp_str, u_val, pair2[0], v_val, pair2[1], u_val * pair2[0], v_val * pair2[1], C_simp, pair2[0], pair2[1], pair2[0], pair2[1]))
     
     list_vdc_2 = [loigiai_vdc_1]
     
