@@ -133,15 +133,71 @@ def bt_dang18_p3_b2_c8_ds9(self):
     dang = random.choice(lisdang)
 
     if dang == '1':
-        kq_str = '0,25'
-        noidungcauhoi = ('''Gieo đồng thời hai con xúc xắc cân đối, đồng chất I và II. Gọi $x, y$ lần lượt là số chấm xuất hiện trên con xúc xắc I và II. Tính xác suất để ba độ dài $x, y, 2$ lập thành độ dài ba cạnh của một tam giác cân.''')
+        # Chọn cấu hình (n, k) sao cho xác suất luôn là số thập phân hữu hạn <= 4 kí tự
+        configs = [
+            (6, 2, 'dice'),
+            (5, 1, 'box'),
+            (5, 2, 'box'),
+            (5, 3, 'box'),
+            (5, 4, 'box'),
+            (5, 5, 'box')
+        ]
+        n, k_side, mode = random.choice(configs)
+        total = n * n
 
-        loigiai = ('''Không gian mẫu $\\Omega$ gồm $6 \\cdot 6 = 36$ cặp số $(x, y)$ đồng khả năng với $x, y \\in \\{1; 2; 3; 4; 5; 6\\}$.\\\\
-Ba độ dài $x, y, 2$ lập thành độ dài ba cạnh của một tam giác cân trong hai trường hợp:\\\\
-- Trường hợp $1$: Hai cạnh bên bằng $2$ (tức $x = 2$ hoặc $y = 2$). Để thỏa mãn bất đẳng thức tam giác thì cạnh đáy phải nhỏ hơn $2 + 2 = 4$, suy ra cạnh đáy nhận các giá trị $1; 2; 3$. Ta có $5$ cặp là: $(2, 1); (2, 2); (2, 3); (1, 2); (3, 2)$.\\\\
-- Trường hợp $2$: Hai cạnh bên bằng nhau và khác $2$ ($x = y \\neq 2$). Điều kiện tam giác là $x + x > 2 \\Leftrightarrow x > 1$, suy ra $x \\in \\{3; 4; 5; 6\\}$. Ta có thêm $4$ cặp là: $(3, 3); (4, 4); (5, 5); (6, 6)$.\\\\
-Tổng cộng có $5 + 4 = 9$ kết quả thuận lợi.\\\\
-Vậy xác suất cần tìm là $P = \\dfrac{9}{36} = 0,25$.''')
+        # Trường hợp 1: Hai cạnh bên bằng k_side (x = k_side hoặc y = k_side), đáy b < 2 * k_side
+        bases = [b for b in range(1, n + 1) if b < 2 * k_side]
+        case1_pairs = []
+        for b in bases:
+            case1_pairs.append((k_side, b))
+        for b in bases:
+            if b != k_side:
+                case1_pairs.append((b, k_side))
+        n1 = len(case1_pairs)
+        c1_str = '; '.join('(%s, %s)' % p for p in case1_pairs)
+        bases_str = '; '.join(str(b) for b in bases)
+
+        # Trường hợp 2: Hai cạnh bên bằng nhau và khác k_side (x = y != k_side), 2x > k_side
+        side_vals = [x for x in range(1, n + 1) if x != k_side and 2 * x > k_side]
+        case2_pairs = [(x, x) for x in side_vals]
+        n2 = len(case2_pairs)
+        c2_str = '; '.join('(%s, %s)' % p for p in case2_pairs)
+        sides_str = '; '.join(str(x) for x in side_vals)
+
+        n_fav = n1 + n2
+        dec_val = (Decimal(n_fav) / Decimal(total)).normalize()
+        kq_str = format(dec_val, 'f')
+        if '.' in kq_str:
+            kq_str = kq_str.rstrip('0').rstrip('.').replace('.', ',')
+
+        if mode == 'dice':
+            prompt_intro = (
+                'Gieo đồng thời hai con xúc xắc cân đối, đồng chất I và II. Gọi $x, y$ lần lượt là số chấm xuất hiện trên con xúc xắc I và II. '
+                'Tính xác suất để ba độ dài $x, y, %s$ lập thành độ dài ba cạnh của một tam giác cân.'
+            ) % k_side
+            omega_intro = 'Không gian mẫu $\\Omega$ gồm $6 \\cdot 6 = 36$ cặp số $(x, y)$ đồng khả năng với $x, y \\in \\{1; 2; 3; 4; 5; 6\\}$.'
+        else:
+            prompt_intro = (
+                'Có hai hộp I và II, mỗi hộp chứa $5$ tấm thẻ cùng kích thước và khối lượng được đánh số $1; 2; 3; 4; 5$. '
+                'Rút ngẫu nhiên từ mỗi hộp một tấm thẻ. Gọi $x, y$ lần lượt là số ghi trên tấm thẻ rút từ hộp I và hộp II. '
+                'Tính xác suất để ba độ dài $x, y, %s$ lập thành độ dài ba cạnh của một tam giác cân.'
+            ) % k_side
+            omega_intro = 'Không gian mẫu $\\Omega$ gồm $5 \\cdot 5 = 25$ cặp số $(x, y)$ đồng khả năng với $x, y \\in \\{1; 2; 3; 4; 5\\}$.'
+
+        noidungcauhoi = prompt_intro
+
+        loigiai = (
+            '%s\\\\\n'
+            'Ba độ dài $x, y, %s$ lập thành độ dài ba cạnh của một tam giác cân trong hai trường hợp:\\\\\n'
+            '- Trường hợp $1$: Hai cạnh bên bằng $%s$ (tức $x = %s$ hoặc $y = %s$). Để thỏa mãn bất đẳng thức tam giác thì cạnh đáy phải nhỏ hơn $%s + %s = %s$, suy ra cạnh đáy nhận các giá trị $%s$. Ta có $%s$ cặp là: $%s$.\\\\\n'
+            '- Trường hợp $2$: Hai cạnh bên bằng nhau và khác $%s$ ($x = y \\neq %s$). Điều kiện tam giác là $x + x > %s$, suy ra $x \\in \\{%s\\}$. Ta có thêm $%s$ cặp là: $%s$.\\\\\n'
+            'Tổng cộng có $%s + %s = %s$ kết quả thuận lợi.\\\\\n'
+            'Vậy xác suất cần tìm là $P = \\dfrac{%s}{%s} = %s$.'
+        ) % (
+            omega_intro, k_side, k_side, k_side, k_side, k_side, k_side, 2 * k_side,
+            bases_str, n1, c1_str, k_side, k_side, k_side, sides_str, n2, c2_str,
+            n1, n2, n_fav, n_fav, total, kq_str
+        )
 
         dapan = '\\shortans[0]{$%s$}\n' % (kq_str)
 

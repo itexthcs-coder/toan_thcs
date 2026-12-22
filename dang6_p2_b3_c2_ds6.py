@@ -148,41 +148,41 @@ def fmt_int_space(n):
     return '\\,'.join(reversed(res))
 
 def bt_dang6_p2_b3_c2_ds6(self):
-    # Column factorization of 210 = 2 * 3 * 5 * 7 or 105 = 3 * 5 * 7 or 154 = 2 * 7 * 11
-    p1, p2, p3, p4 = 2, 3, 5, 7
-    n = p1 * p2 * p3 * p4  # 210
-    q1 = n // p1           # 105
-    q2 = q1 // p2          # 35
-    q3 = q2 // p3          # 7
+    p1, p2, p3, p4 = sorted(random.sample([2, 3, 5, 7, 11, 13], 4))
+    n = p1 * p2 * p3 * p4
+    q1 = n // p1
+    q2 = q1 // p2
+    prod_23 = p2 * p3
+    wrong_x = q1 + p2
 
     noidungcauhoi = (
         "Bạn An phân tích một số tự nhiên $A$ ra thừa số nguyên tố theo sơ đồ cột như sau: "
-        "$A$ chia cho $2$ được $x$; lấy $x$ chia cho $3$ được $%s$; lấy $%s$ chia cho $y$ được $z$; lấy $z$ chia cho $7$ được $1$."
-        % (q2, q2)
+        "$A$ chia cho $%s$ được $x$; lấy $x$ chia cho $%s$ được $%s$; lấy $%s$ chia cho $y$ được $z$; lấy $z$ chia cho $%s$ được $1$."
+        % (p1, p2, q2, q2, p4)
     )
     list_nb = [
-        ("\\True Số $z$ ở dòng kế cuối bằng $7$",
-         "Vì lấy $z$ chia cho $7$ được $1$ nên $z = 7 \\cdot 1 = 7$."),
-        ("Số $y$ ở cột bên phải bằng $7$",
-         "Sai vì $%s : y = 7$ nên $y = %s : 7 = 5$." % (q2, q2))
+        ("\\True Số $z$ ở dòng kế cuối bằng $%s$" % p4,
+         "Vì lấy $z$ chia cho $%s$ được $1$ nên $z = %s \\cdot 1 = %s$." % (p4, p4, p4)),
+        ("Số $y$ ở cột bên phải bằng $%s$" % p4,
+         "Sai vì $%s : y = %s$ nên $y = %s : %s = %s$." % (q2, p4, q2, p4, p3))
     ]
     list_th = [
-        ("\\True Số $y$ (là ước nguyên tố chia $%s$) bằng $5$" % (q2),
-         "Ta có $%s : y = 7 \\Rightarrow y = 5$ (là số nguyên tố)." % (q2)),
-        ("Số $x$ có giá trị bằng $70$",
-         "Sai vì $x : 3 = %s \\Rightarrow x = 3 \\cdot %s = %s$." % (q2, q2, q1))
+        ("\\True Số $y$ (là ước nguyên tố chia $%s$) bằng $%s$" % (q2, p3),
+         "Ta có $%s : y = %s \\Rightarrow y = %s$ (là số nguyên tố)." % (q2, p4, p3)),
+        ("Số $x$ có giá trị bằng $%s$" % wrong_x,
+         "Sai vì $x : %s = %s \\Rightarrow x = %s \\cdot %s = %s$." % (p2, q2, p2, q2, q1))
     ]
     list_vd = [
-        ("\\True Số $x$ bằng $%s$ và số ban đầu là $A = %s$" % (q1, n),
-         "Từ $x : 3 = %s \\Rightarrow x = %s$; sau đó $A : 2 = %s \\Rightarrow A = 2 \\cdot %s = %s$." % (q2, q1, q1, q1, n)),
-        ("Số ban đầu $A$ bằng $%s$" % (n * 2),
-         "Sai vì $A = 2 \\cdot 3 \\cdot 5 \\cdot 7 = %s$." % (n))
+        ("\\True Số $x$ bằng $%s$ và số ban đầu là $A = %s$" % (q1, fmt_int_space(n)),
+         "Từ $x : %s = %s \\Rightarrow x = %s$; sau đó $A : %s = %s \\Rightarrow A = %s \\cdot %s = %s$." % (p2, q2, q1, p1, q1, p1, q1, fmt_int_space(n))),
+        ("Số ban đầu $A$ bằng $%s$" % fmt_int_space(n * 2),
+         "Sai vì $A = %s \\cdot %s \\cdot %s \\cdot %s = %s$." % (p1, p2, p3, p4, fmt_int_space(n)))
     ]
     list_vdc = [
-        ("\\True Dạng phân tích ra thừa số nguyên tố của $A$ là $2 \\cdot 3 \\cdot 5 \\cdot 7$",
-         "Các thừa số nguyên tố ở cột bên phải lần lượt là $2; 3; 5; 7$, nên $A = 2 \\cdot 3 \\cdot 5 \\cdot 7$."),
-        ("Số $A$ không chia hết cho $15$",
-         "Sai vì $A = 2 \\cdot 3 \\cdot 5 \\cdot 7$ có tích $3 \\cdot 5 = 15$ nên $A \\vdots 15$.")
+        ("\\True Dạng phân tích ra thừa số nguyên tố của $A$ là $%s \\cdot %s \\cdot %s \\cdot %s$" % (p1, p2, p3, p4),
+         "Các thừa số nguyên tố ở cột bên phải lần lượt là $%s; %s; %s; %s$, nên $A = %s \\cdot %s \\cdot %s \\cdot %s$." % (p1, p2, p3, p4, p1, p2, p3, p4)),
+        ("Số $A$ không chia hết cho $%s$" % prod_23,
+         "Sai vì $A = %s \\cdot %s \\cdot %s \\cdot %s$ có tích $%s \\cdot %s = %s$ nên $A \\vdots %s$." % (p1, p2, p3, p4, p2, p3, prod_23, prod_23))
     ]
     def count_true_answers(answers):
         return sum('\\True' in ans for ans in answers)

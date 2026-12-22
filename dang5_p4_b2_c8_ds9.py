@@ -133,30 +133,101 @@ def bt_dang5_p4_b2_c8_ds9(self):
     dang = random.choice(lisdang)
 
     if dang == '1':
-        bang_mau = '''\\begin{center}
-\\begin{tabular}{|c|c|c|}
-\\hline
-Thỏ bố $\\backslash$ Thỏ mẹ & $(b, L)$ & $(b, l)$ \\\\
-\\hline
-$(B, l)$ & $(Bb, Ll)$ & $(Bb, ll)$ \\\\
-\\hline
-$(b, l)$ & $(bb, Ll)$ & $(bb, ll)$ \\\\
-\\hline
-\\end{tabular}
-\\end{center}'''
+        def gametes(g_b, g_l):
+            b_list = ['B', 'b'] if g_b == 'Bb' else [g_b[0]]
+            l_list = ['L', 'l'] if g_l == 'Ll' else [g_l[0]]
+            return [(x, y) for x in b_list for y in l_list]
 
-        noidungcauhoi = ('''Ở một loài thỏ, allele trội $B$ quy định lông đen, allele lặn $b$ quy định lông trắng; allele trội $L$ quy định lông ngắn, allele lặn $l$ quy định lông dài. Khi cho lai thỏ đực có kiểu gene $(Bb, ll)$ với thỏ cái có kiểu gene $(bb, Ll)$, thỏ con nhận ngẫu nhiên một giao tử từ bố và một giao tử từ mẹ. Tính xác suất để thỏ con sinh ra có kiểu hình:\\\\
-a) Lông đen và ngắn;\\\\
-b) Lông trắng và dài.''')
+        def fmt_pair(x1, x2):
+            if x1 == x2:
+                return x1 + x2
+            return x1.upper() + x2.lower() if x1.isupper() else x2.upper() + x1.lower()
 
-        loigiai = ('''Thỏ bố $(Bb, ll)$ tạo $2$ loại giao tử là $(B, l); (b, l)$; thỏ cái $(bb, Ll)$ tạo $2$ loại giao tử là $(b, L); (b, l)$. Ta lập bảng tổ hợp kiểu gene đời con:%s
-Không gian mẫu $\\Omega = \\{(Bb, Ll); (Bb, ll); (bb, Ll); (bb, ll)\\}$ gồm $4$ tổ hợp kiểu gene đồng khả năng nên $n(\\Omega) = 4$.
-\\begin{enumEX}[a)]{1}
-\\item Thỏ con có kiểu hình lông đen và ngắn (chứa cả allele trội $B$ và allele trội $L$) ứng với kiểu gene $(Bb, Ll)$, có $1$ kết quả thuận lợi.\\\\
-Vậy xác suất cần tìm là $P = \\dfrac{1}{4}$.
-\\item Thỏ con có kiểu hình lông trắng và dài ứng với kiểu gene $(bb, ll)$, có $1$ kết quả thuận lợi.\\\\
-Vậy xác suất cần tìm là $P = \\dfrac{1}{4}$.
-\\end{enumEX}''' % (bang_mau))
+        def fmt_frac(num, den):
+            f = Fraction(num, den)
+            if f.denominator == 1:
+                return str(f.numerator)
+            return '\\dfrac{%s}{%s}' % (f.numerator, f.denominator)
+
+        crosses = [
+            (('Bb', 'll'), ('bb', 'Ll')),
+            (('Bb', 'Ll'), ('bb', 'Ll')),
+            (('Bb', 'Ll'), ('Bb', 'll')),
+            (('BB', 'Ll'), ('Bb', 'll')),
+            (('Bb', 'LL'), ('bb', 'Ll')),
+        ]
+        p1, p2 = random.choice(crosses)
+        g1 = gametes(p1[0], p1[1])
+        g2 = gametes(p2[0], p2[1])
+        p1_str = '(%s, %s)' % (p1[0], p1[1])
+        p2_str = '(%s, %s)' % (p2[0], p2[1])
+        g1_str = '; '.join('(%s, %s)' % g for g in g1)
+        g2_str = '; '.join('(%s, %s)' % g for g in g2)
+
+        col_spec = '|c|' + 'c|' * len(g2)
+        header = 'Thỏ bố $\\backslash$ Thỏ mẹ & ' + ' & '.join('$(%s, %s)$' % g for g in g2) + ' \\\\'
+        rows = [header, '\\hline']
+        offspring = []
+        for ga in g1:
+            row_cells = ['$(%s, %s)$' % ga]
+            for gb in g2:
+                g_str = '(%s, %s)' % (fmt_pair(ga[0], gb[0]), fmt_pair(ga[1], gb[1]))
+                offspring.append((ga[0], gb[0], ga[1], gb[1], g_str))
+                row_cells.append('$%s$' % g_str)
+            rows.append(' & '.join(row_cells) + ' \\\\')
+            rows.append('\\hline')
+
+        bang_mau = (
+            '\\begin{center}\n'
+            '\\begin{tabular}{%s}\n'
+            '\\hline\n'
+            '%s\n'
+            '\\end{tabular}\n'
+            '\\end{center}'
+            % (col_spec, '\n'.join(rows))
+        )
+
+        total = len(offspring)
+        omega_str = '; '.join(o[4] for o in offspring)
+
+        phenos = [
+            ('Lông đen và ngắn', 'lông đen và ngắn (chứa cả allele trội $B$ và allele trội $L$)',
+             [o for o in offspring if ('B' in (o[0], o[1])) and ('L' in (o[2], o[3]))]),
+            ('Lông đen và dài', 'lông đen và dài (chứa allele trội $B$ và đồng hợp lặn $ll$)',
+             [o for o in offspring if ('B' in (o[0], o[1])) and o[2] == 'l' and o[3] == 'l']),
+            ('Lông trắng và ngắn', 'lông trắng và ngắn (đồng hợp lặn $bb$ và chứa allele trội $L$)',
+             [o for o in offspring if o[0] == 'b' and o[1] == 'b' and ('L' in (o[2], o[3]))]),
+            ('Lông trắng và dài', 'lông trắng và dài (đồng hợp lặn $bb$ và $ll$)',
+             [o for o in offspring if o[0] == 'b' and o[1] == 'b' and o[2] == 'l' and o[3] == 'l']),
+        ]
+        valid = [ph for ph in phenos if 0 < len(ph[2]) < total]
+        ph_a, ph_b = random.sample(valid, 2)
+
+        def step_prob(k):
+            p = fmt_frac(k, total)
+            return '\\dfrac{%s}{%s}' % (k, total) if p == '\\dfrac{%s}{%s}' % (k, total) else '\\dfrac{%s}{%s} = %s' % (k, total, p)
+
+        noidungcauhoi = (
+            'Ở một loài thỏ, allele trội $B$ quy định lông đen, allele lặn $b$ quy định lông trắng; allele trội $L$ quy định lông ngắn, allele lặn $l$ quy định lông dài. Khi cho lai thỏ đực có kiểu gene $%s$ với thỏ cái có kiểu gene $%s$, thỏ con nhận ngẫu nhiên một giao tử từ bố và một giao tử từ mẹ. Tính xác suất để thỏ con sinh ra có kiểu hình:\\\\\n'
+            'a) %s;\\\\\n'
+            'b) %s.'
+            % (p1_str, p2_str, ph_a[0], ph_b[0])
+        )
+
+        loigiai = (
+            'Thỏ bố $%s$ tạo $%s$ loại giao tử là $%s$; thỏ cái $%s$ tạo $%s$ loại giao tử là $%s$. Ta lập bảng tổ hợp kiểu gene đời con:%s\n'
+            'Không gian mẫu $\\Omega = \\{%s\\}$ gồm $%s$ tổ hợp kiểu gene đồng khả năng nên $n(\\Omega) = %s$.\n'
+            '\\begin{enumEX}[a)]{1}\n'
+            '\\item Thỏ con có kiểu hình %s ứng với $%s$ kết quả thuận lợi là $%s$.\\\\\n'
+            'Vậy xác suất cần tìm là $P = %s$.\n'
+            '\\item Thỏ con có kiểu hình %s ứng với $%s$ kết quả thuận lợi là $%s$.\\\\\n'
+            'Vậy xác suất cần tìm là $P = %s$.\n'
+            '\\end{enumEX}'
+            % (p1_str, len(g1), g1_str, p2_str, len(g2), g2_str, bang_mau,
+               omega_str, total, total,
+               ph_a[1], len(ph_a[2]), '; '.join(o[4] for o in ph_a[2]), step_prob(len(ph_a[2])),
+               ph_b[1], len(ph_b[2]), '; '.join(o[4] for o in ph_b[2]), step_prob(len(ph_b[2])))
+        )
 
     content = ('\\begin{minipage}{\\textwidth} \n'
                '\\begin{ex}\n' + str(noidungcauhoi) + '\n'

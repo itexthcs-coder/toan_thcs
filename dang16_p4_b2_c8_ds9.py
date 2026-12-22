@@ -132,38 +132,106 @@ def bt_dang16_p4_b2_c8_ds9(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
 
+    def fmt_frac(num, den):
+        fr = Fraction(num, den)
+        if fr.denominator == 1:
+            return str(fr.numerator)
+        return '\\dfrac{%s}{%s}' % (fr.numerator, fr.denominator)
+
     if dang == '1':
-        bang_mau = '''\\begin{center}
-\\begin{tabular}{|c|c|c|c|c|c|}
-\\hline
-Chục $\\backslash$ Đơn vị & $0$ & $1$ & $3$ & $5$ & $6$ \\\\
-\\hline
-$1$ & $10$ & $11$ & $13$ & $15$ & $16$ \\\\
-\\hline
-$3$ & $30$ & $31$ & $33$ & $35$ & $36$ \\\\
-\\hline
-$5$ & $50$ & $51$ & $53$ & $55$ & $56$ \\\\
-\\hline
-$6$ & $60$ & $61$ & $63$ & $65$ & $66$ \\\\
-\\hline
-\\end{tabular}
-\\end{center}'''
+        digit_sets = [
+            [0, 1, 3, 5, 6],
+            [0, 1, 2, 5, 6],
+            [0, 2, 3, 4, 5],
+            [0, 1, 4, 5, 8],
+            [0, 2, 4, 5, 7],
+            [0, 1, 2, 3, 5],
+            [0, 3, 4, 5, 9]
+        ]
+        digits = random.choice(digit_sets)
+        nonzero = [d for d in digits if d != 0]
+        k = len(digits)
+        k_nz = len(nonzero)
+        omega = [10 * a + b for a in nonzero for b in digits]
+        n_omega = len(omega)
 
-        noidungcauhoi = ('''Từ các chữ số $0; 1; 3; 5; 6$, lập ngẫu nhiên một số tự nhiên có hai chữ số (hai chữ số có thể giống nhau). Tính xác suất của các biến cố:\\\\
-a) $A$: ``Số lập được chia hết cho $5$'';\\\\
-b) $B$: ``Số lập được có chữ số hàng chục nhỏ hơn chữ số hàng đơn vị''.''')
+        col_spec = '|c|' + 'c|' * k
+        header_cells = ' & '.join('$%s$' % d for d in digits)
+        rows_tex = []
+        for a in nonzero:
+            cells = ' & '.join('$%s$' % (10 * a + b) for b in digits)
+            rows_tex.append('$%s$ & %s \\\\\n\\hline' % (a, cells))
 
-        loigiai = ('''Chữ số hàng chục có $4$ cách chọn ($\\in \\{1; 3; 5; 6\\}$), chữ số hàng đơn vị có $5$ cách chọn ($\\in \\{0; 1; 3; 5; 6\\}$). Ta lập bảng liệt kê không gian mẫu $\\Omega$:%s
-Không gian mẫu $\\Omega$ gồm $4 \\cdot 5 = 20$ số tự nhiên có hai chữ số đồng khả năng nên $n(\\Omega) = 20$.
-\\begin{enumEX}[a)]{1}
-\\item Số chia hết cho $5$ có tận cùng là $0$ hoặc $5$, gồm $8$ số là $10; 15; 30; 35; 50; 55; 60; 65$, suy ra $n(A) = 8$.\\\\
-Vậy xác suất của biến cố $A$ là $P(A) = \\dfrac{8}{20} = \\dfrac{2}{5}$.
-\\item Các số có chữ số hàng chục nhỏ hơn chữ số hàng đơn vị gồm:\\\\
-- Hàng chục là $1$: $13; 15; 16$ ($3$ số).\\\\
-- Hàng chục là $3$: $35; 36$ ($2$ số).\\\\
-- Hàng chục là $5$: $56$ ($1$ số).\\\\
-Suy ra $n(B) = 6$. Vậy xác suất của biến cố $B$ là $P(B) = \\dfrac{6}{20} = \\dfrac{3}{10}$.
-\\end{enumEX}''' % (bang_mau))
+        bang_mau = (
+            '\\begin{center}\n'
+            '\\begin{tabular}{%s}\n'
+            '\\hline\n'
+            'Chục $\\backslash$ Đơn vị & %s \\\\\n'
+            '\\hline\n'
+            '%s\n'
+            '\\end{tabular}\n'
+            '\\end{center}'
+        ) % (col_spec, header_cells, '\n'.join(rows_tex))
+
+        div_a = random.choice([2, 5])
+        if div_a == 5:
+            a_desc = 'chia hết cho $5$'
+            end_str = '$0$ hoặc $5$'
+        else:
+            a_desc = 'là số chẵn (chia hết cho $2$)'
+            end_digits = [str(d) for d in digits if d % 2 == 0]
+            end_str = '$' + '$; $'.join(end_digits) + '$'
+        a_nums = [x for x in omega if x % div_a == 0]
+        nA = len(a_nums)
+        a_str = '; '.join(str(x) for x in a_nums)
+        pA_raw = '\\dfrac{%s}{%s}' % (nA, n_omega)
+        pA_simp = fmt_frac(nA, n_omega)
+        pA_tex = pA_raw if pA_raw == pA_simp else '%s = %s' % (pA_raw, pA_simp)
+
+        cmp_mode = random.choice(['lt', 'gt'])
+        if cmp_mode == 'lt':
+            b_desc = 'có chữ số hàng chục nhỏ hơn chữ số hàng đơn vị'
+            b_lines = []
+            nB = 0
+            for a in nonzero:
+                bs = [10 * a + b for b in digits if a < b]
+                if bs:
+                    nB += len(bs)
+                    b_lines.append('- Hàng chục là $%s$: $%s$ ($%s$ số).' % (a, '; '.join(str(v) for v in bs), len(bs)))
+        else:
+            b_desc = 'có chữ số hàng chục lớn hơn chữ số hàng đơn vị'
+            b_lines = []
+            nB = 0
+            for a in nonzero:
+                bs = [10 * a + b for b in digits if a > b]
+                if bs:
+                    nB += len(bs)
+                    b_lines.append('- Hàng chục là $%s$: $%s$ ($%s$ số).' % (a, '; '.join(str(v) for v in bs), len(bs)))
+        b_detail = '\\\\\n'.join(b_lines)
+        pB_raw = '\\dfrac{%s}{%s}' % (nB, n_omega)
+        pB_simp = fmt_frac(nB, n_omega)
+        pB_tex = pB_raw if pB_raw == pB_simp else '%s = %s' % (pB_raw, pB_simp)
+
+        digits_str = '; '.join(str(d) for d in digits)
+        nonzero_str = '; '.join(str(d) for d in nonzero)
+
+        noidungcauhoi = (
+            'Từ các chữ số $%s$, lập ngẫu nhiên một số tự nhiên có hai chữ số (hai chữ số có thể giống nhau). Tính xác suất của các biến cố:\\\\\n'
+            'a) $A$: ``Số lập được %s\'\';\\\\\n'
+            'b) $B$: ``Số lập được %s\'\'.'
+        ) % (digits_str, a_desc, b_desc)
+
+        loigiai = (
+            'Chữ số hàng chục có $%s$ cách chọn ($\\in \\{%s\\}$), chữ số hàng đơn vị có $%s$ cách chọn ($\\in \\{%s\\}$). Ta lập bảng liệt kê không gian mẫu $\\Omega$:%s\n'
+            'Không gian mẫu $\\Omega$ gồm $%s \\cdot %s = %s$ số tự nhiên có hai chữ số đồng khả năng nên $n(\\Omega) = %s$.\n'
+            '\\begin{enumEX}[a)]{1}\n'
+            '\\item Số %s có tận cùng là %s, gồm $%s$ số là $%s$, suy ra $n(A) = %s$.\\\\\n'
+            'Vậy xác suất của biến cố $A$ là $P(A) = %s$.\n'
+            '\\item Các số %s gồm:\\\\\n'
+            '%s\\\\\n'
+            'Suy ra $n(B) = %s$. Vậy xác suất của biến cố $B$ là $P(B) = %s$.\n'
+            '\\end{enumEX}'
+        ) % (k_nz, nonzero_str, k, digits_str, bang_mau, k_nz, k, n_omega, n_omega, a_desc, end_str, nA, a_str, nA, pA_tex, b_desc, b_detail, nB, pB_tex)
 
     content = ('\\begin{minipage}{\\textwidth} \n'
                '\\begin{ex}\n' + str(noidungcauhoi) + '\n'

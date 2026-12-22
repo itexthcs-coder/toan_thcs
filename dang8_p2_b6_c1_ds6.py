@@ -153,31 +153,55 @@ def fmt_int_space(n):
     return '\\,'.join(reversed(res))
 
 def bt_dang8_p2_b6_c1_ds6(self):
-    noidungcauhoi = "Xét bảng bình phương của các số gồm toàn chữ số $1$: $1^2 = 1$; $11^2 = 121$; $111^2 = 12\\,321$. Xét tính đúng, sai của các khẳng định sau:"
+    k_a, k_b, k_c = random.sample([4, 5, 6, 7, 8, 9], 3)
+
+    def rep_str(k):
+        return fmt_int_space(int('1' * k))
+
+    def rep_sq_str(k):
+        return fmt_int_space(int('1' * k) ** 2)
+
+    def sum_expr(k):
+        seq = list(range(1, k + 1)) + list(range(k - 1, 0, -1))
+        return ' + '.join(str(d) for d in seq)
+
+    r_a, sq_a = rep_str(k_a), rep_sq_str(k_a)
+    r_b, sq_b = rep_str(k_b), rep_sq_str(k_b)
+    r_c, sq_c = rep_str(k_c), rep_sq_str(k_c)
+    wrong_sq_a = fmt_int_space(int('1' * k_a) ** 2 + 111)
+    wrong_mid_c = k_c - 1 if k_c == 9 else k_c + 1
+    dig_a = 2 * k_a - 1
+    dig_b = 2 * k_b
+
+    noidungcauhoi = random.choice([
+        "Xét bảng bình phương của các số gồm toàn chữ số $1$: $1^2 = 1$; $11^2 = 121$; $111^2 = 12\\,321$. Xét tính đúng, sai của các khẳng định sau:",
+        "Cho quy luật bình phương các số gồm toàn chữ số $1$: $11^2 = 121$; $111^2 = 12\\,321$. Xét tính đúng, sai của các khẳng định sau:",
+        "Quan sát các phép tính bình phương sau: $1^2 = 1$; $11^2 = 121$; $111^2 = 12\\,321$. Xét tính đúng, sai của các khẳng định dưới đây:"
+    ])
 
     list_nb_da_1 = [
-        "\\True Kết quả của phép tính $1\\,111^2$ là $1\\,234\\,321$",
-        "Kết quả của phép tính $1\\,111^2$ là $1\\,234\\,432$",
+        "\\True Kết quả của phép tính $%s^2$ là $%s$" % (r_a, sq_a),
+        "Kết quả của phép tính $%s^2$ là $%s$" % (r_a, wrong_sq_a),
     ]
-    loigiai_nb_1 = "Thực hiện nhân $1\\,111 \\cdot 1\\,111 = 1\\,234\\,321$ (đối xứng tăng dần từ $1$ đến $4$ rồi giảm về $1$)."
+    loigiai_nb_1 = "Thực hiện nhân $%s \\cdot %s = %s$ (đối xứng tăng dần từ $1$ đến $%s$ rồi giảm về $1$)." % (r_a, r_a, sq_a, k_a)
 
     list_th_da_1 = [
-        "\\True Số $111^2 = 12\\,321$ có $5$ chữ số và tổng các chữ số của nó bằng $3^2 = 9$",
-        "Tổng các chữ số của $111^2$ bằng $6$",
+        "\\True Số $%s^2 = %s$ có $%s$ chữ số và tổng các chữ số của nó bằng $%s^2 = %s$" % (r_b, sq_b, dig_b - 1, k_b, k_b * k_b),
+        "Tổng các chữ số của $%s^2$ bằng $%s$" % (r_b, 2 * k_b),
     ]
-    loigiai_th_1 = "Tổng các chữ số của $12\\,321$ là $1 + 2 + 3 + 2 + 1 = 9 = 3^2$."
+    loigiai_th_1 = "Tổng các chữ số của $%s$ là $%s = %s = %s^2$." % (sq_b, sum_expr(k_b), k_b * k_b, k_b)
 
     list_vd_da_1 = [
-        "\\True Dự đoán theo quy luật, bình phương của số gồm $5$ chữ số $1$ là $11\\,111^2 = 123\\,454\\,321$",
-        "Số $11\\,111^2$ có chữ số chính giữa là $6$",
+        "\\True Dự đoán theo quy luật, bình phương của số gồm $%s$ chữ số $1$ là $%s^2 = %s$" % (k_c, r_c, sq_c),
+        "Số $%s^2$ có chữ số chính giữa là $%s$" % (r_c, wrong_mid_c),
     ]
-    loigiai_vd_1 = "Số $11\\,111$ có $5$ chữ số $1$ nên $11\\,111^2 = 123\\,454\\,321$ (chữ số chính giữa là $5$)."
+    loigiai_vd_1 = "Số $%s$ có $%s$ chữ số $1$ nên $%s^2 = %s$ (chữ số chính giữa là $%s$)." % (r_c, k_c, r_c, sq_c, k_c)
 
     list_vdc_da_1 = [
-        "\\True Theo quy luật trên, tổng các chữ số của $1\\,111^2$ bằng $16 = 4^2$",
-        "Số lượng chữ số của $1\\,111^2$ là $8$ chữ số",
+        "\\True Theo quy luật trên, tổng các chữ số của $%s^2$ bằng $%s = %s^2$" % (r_a, k_a * k_a, k_a),
+        "Số lượng chữ số của $%s^2$ là $%s$ chữ số" % (r_a, 2 * k_a),
     ]
-    loigiai_vdc_1 = "Tổng các chữ số của $1\\,234\\,321$ là $1 + 2 + 3 + 4 + 3 + 2 + 1 = 16 = 4^2$; số này có $2 \\cdot 4 - 1 = 7$ chữ số."
+    loigiai_vdc_1 = "Tổng các chữ số của $%s$ là $%s = %s = %s^2$; số này có $2 \\cdot %s - 1 = %s$ chữ số." % (sq_a, sum_expr(k_a), k_a * k_a, k_a, k_a, dig_a)
 
     def count_true_answers(answers):
         return sum('\\True' in ans for ans in answers)

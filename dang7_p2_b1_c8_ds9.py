@@ -123,31 +123,54 @@ from mpl_toolkits.mplot3d import Axes3D
 
 
 def bt_dang7_p2_b1_c8_ds9(self):
-    ans = 24
-    noidungcauhoi = ("""Xếp ngẫu nhiên $4$ học sinh An, Bình, Chi, Dũng ngồi vào một hàng ngang gồm $4$ chiếc ghế được đánh số từ $1$ đến $4$.""" % ())
+    n_stu = random.choice([3, 4, 5])
+    students = ['An', 'Bình', 'Chi', 'Dũng', 'Hà'][:n_stu]
+    stu_str = ', '.join(students)
+    s1, s2 = random.sample(students, 2)
+    seat_first = random.choice([1, 2])
+    stu_d = random.choice(students)
+    seat_d = random.randint(1, n_stu)
+
+    total = factorial(n_stu)
+    wrong_total = n_stu * n_stu
+    prod_total = ' \\cdot '.join(str(i) for i in range(n_stu, 0, -1))
+    fixed_ways = factorial(n_stu - 1)
+    wrong_fixed = total // 2
+    prod_fixed = ' \\cdot '.join(str(i) for i in range(n_stu - 1, 0, -1))
+
+    noidungcauhoi = (
+        'Xếp ngẫu nhiên $%s$ học sinh %s ngồi vào một hàng ngang gồm $%s$ chiếc ghế được đánh số từ $1$ đến $%s$.'
+        % (n_stu, stu_str, n_stu, n_stu)
+    )
     # Ý 1
-    st_1_d = '\\True ' + ('Mỗi kết quả của phép thử là một cách sắp xếp thứ tự $4$ bạn vào $4$ ghế')
-    st_1_s = ('Hai cách xếp đổi chỗ An và Bình cho nhau được tính là một kết quả duy nhất')
-    sol_1_d = ('Đúng. Ghế được đánh số từ $1$ đến $4$ nên mỗi hoán vị của $4$ học sinh là một kết quả phân biệt.')
-    sol_1_s = ('Sai. Đổi chỗ hai học sinh tạo ra một cách xếp ghế mới nên là hai kết quả khác nhau.')
+    st_1_d = '\\True Mỗi kết quả của phép thử là một cách sắp xếp thứ tự $%s$ bạn vào $%s$ ghế' % (n_stu, n_stu)
+    st_1_s = 'Hai cách xếp đổi chỗ %s và %s cho nhau được tính là một kết quả duy nhất' % (s1, s2)
+    sol_1_d = 'Đúng. Ghế được đánh số từ $1$ đến $%s$ nên mỗi hoán vị của $%s$ học sinh là một kết quả phân biệt.' % (n_stu, n_stu)
+    sol_1_s = 'Sai. Đổi chỗ hai học sinh %s và %s tạo ra một cách xếp ghế mới nên là hai kết quả khác nhau.' % (s1, s2)
     pair_1 = [(st_1_d, sol_1_d), (st_1_s, sol_1_s)]
     # Ý 2
-    st_2_d = '\\True ' + ('Ghế số $1$ có $4$ cách chọn học sinh ngồi, ghế số $2$ có $3$ cách chọn học sinh ngồi')
-    st_2_s = ('Ghế số $1$ và ghế số $2$ đều có $4$ cách chọn học sinh ngồi')
-    sol_2_d = ('Đúng. Sau khi xếp $1$ bạn vào ghế số $1$ thì chỉ còn $3$ bạn để xếp vào ghế số $2$.')
-    sol_2_s = ('Sai. Mỗi ghế chỉ xếp một bạn nên sau khi chọn ghế số $1$ chỉ còn $3$ bạn cho ghế số $2$.')
+    if seat_first == 1:
+        st_2_d = '\\True Ghế số $1$ có $%s$ cách chọn học sinh ngồi, ghế số $2$ có $%s$ cách chọn học sinh ngồi' % (n_stu, n_stu - 1)
+        st_2_s = 'Ghế số $1$ và ghế số $2$ đều có $%s$ cách chọn học sinh ngồi' % n_stu
+        sol_2_d = 'Đúng. Sau khi xếp $1$ bạn vào ghế số $1$ thì chỉ còn $%s$ bạn để xếp vào ghế số $2$.' % (n_stu - 1)
+        sol_2_s = 'Sai. Mỗi ghế chỉ xếp một bạn nên sau khi chọn ghế số $1$ chỉ còn $%s$ bạn cho ghế số $2$.' % (n_stu - 1)
+    else:
+        st_2_d = '\\True Sau khi đã xếp học sinh ngồi vào ghế số $1$, ghế số $2$ có $%s$ cách chọn và ghế số $3$ có $%s$ cách chọn' % (n_stu - 1, n_stu - 2)
+        st_2_s = 'Sau khi đã xếp học sinh ngồi vào ghế số $1$, ghế số $2$ và ghế số $3$ đều có $%s$ cách chọn' % (n_stu - 1)
+        sol_2_d = 'Đúng. Sau khi xếp ghế số $1$ còn $%s$ bạn cho ghế số $2$, và sau khi xếp tiếp ghế số $2$ còn $%s$ bạn cho ghế số $3$.' % (n_stu - 1, n_stu - 2)
+        sol_2_s = 'Sai. Mỗi ghế chỉ xếp một bạn nên sau khi chọn ghế số $2$ chỉ còn $%s$ bạn cho ghế số $3$.' % (n_stu - 2)
     pair_2 = [(st_2_d, sol_2_d), (st_2_s, sol_2_s)]
     # Ý 3
-    st_3_d = '\\True ' + ('Không gian mẫu của phép thử có $24$ phần tử')
-    st_3_s = ('Không gian mẫu của phép thử có $16$ phần tử')
-    sol_3_d = ('Đúng. Số cách xếp $4$ bạn vào $4$ ghế là $4 \\cdot 3 \\cdot 2 \\cdot 1 = 24$ phần tử.')
-    sol_3_s = ('Sai. Số phần tử của không gian mẫu là $4 \\cdot 3 \\cdot 2 \\cdot 1 = 24$.')
+    st_3_d = '\\True Không gian mẫu của phép thử có $%s$ phần tử' % total
+    st_3_s = 'Không gian mẫu của phép thử có $%s$ phần tử' % wrong_total
+    sol_3_d = 'Đúng. Số cách xếp $%s$ bạn vào $%s$ ghế là $%s = %s$ phần tử.' % (n_stu, n_stu, prod_total, total)
+    sol_3_s = 'Sai. Số phần tử của không gian mẫu là $%s = %s$.' % (prod_total, total)
     pair_3 = [(st_3_d, sol_3_d), (st_3_s, sol_3_s)]
     # Ý 4
-    st_4_d = '\\True ' + ('Số kết quả mà bạn An ngồi ở ghế số $1$ là $6$')
-    st_4_s = ('Số kết quả mà bạn An ngồi ở ghế số $1$ là $12$')
-    sol_4_d = ('Đúng. Khi cố định An ở ghế số $1$, còn $3$ bạn Bình, Chi, Dũng xếp vào $3$ ghế còn lại có $3 \\cdot 2 \\cdot 1 = 6$ cách.')
-    sol_4_s = ('Sai. Khi An ngồi ghế số $1$, ba bạn còn lại xếp vào ba ghế có $3 \\cdot 2 \\cdot 1 = 6$ cách.')
+    st_4_d = '\\True Số kết quả mà bạn %s ngồi ở ghế số $%s$ là $%s$' % (stu_d, seat_d, fixed_ways)
+    st_4_s = 'Số kết quả mà bạn %s ngồi ở ghế số $%s$ là $%s$' % (stu_d, seat_d, wrong_fixed)
+    sol_4_d = 'Đúng. Khi cố định %s ở ghế số $%s$, còn $%s$ bạn còn lại xếp vào $%s$ ghế còn lại có $%s = %s$ cách.' % (stu_d, seat_d, n_stu - 1, n_stu - 1, prod_fixed, fixed_ways)
+    sol_4_s = 'Sai. Khi %s ngồi ghế số $%s$, $%s$ bạn còn lại xếp vào $%s$ ghế có $%s = %s$ cách.' % (stu_d, seat_d, n_stu - 1, n_stu - 1, prod_fixed, fixed_ways)
     pair_4 = [(st_4_d, sol_4_d), (st_4_s, sol_4_s)]
 
     def count_true_answers(answers):

@@ -132,29 +132,106 @@ def bt_dang13_p4_b1_c1_ds8(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        tu1, mau1 = 3, 4
-        tu2, mau2 = -8, 9
-        hs_c = Rational(tu1, mau1) * Rational(tu2, mau2)
-        gt_c = hs_c * ((-3) ** 3) * (Rational(1, 2) ** 5) * ((-1) ** 4)
+        pos_fracs = [Rational(2, 3), Rational(3, 4), Rational(3, 5), Rational(4, 5), Rational(5, 6), Rational(2, 5), Rational(5, 8)]
+        neg_fracs = [Rational(-8, 9), Rational(-9, 4), Rational(-10, 9), Rational(-15, 8), Rational(-6, 5), Rational(-9, 10)]
+        while True:
+            if random.choice([True, False]):
+                f1 = random.choice(pos_fracs)
+                f2 = random.choice(neg_fracs)
+            else:
+                f1 = random.choice(neg_fracs)
+                f2 = random.choice(pos_fracs)
+            hs_c = f1 * f2
+            if abs(hs_c) != 1:
+                break
 
-        noidungcauhoi = ('Cho hai đơn thức $A = \\frac{3}{4}x^{2}y^{3}z$ và $B = -\\frac{8}{9}xy^{2}z^{3}$. \\\\\n'
+        a1, b1, c1 = random.randint(1, 3), random.randint(1, 3), random.randint(1, 3)
+        a2, b2, c2 = random.randint(1, 3), random.randint(1, 3), random.randint(1, 3)
+        ax, by, cz = a1 + a2, b1 + b2, c1 + c2
+        bac_c = ax + by + cz
+
+        val_pool_int = [Rational(-3), Rational(-2), Rational(-1), Rational(1), Rational(2), Rational(3)]
+        val_pool_frac = [Rational(1, 2), Rational(-1, 2), Rational(1, 3), Rational(-1, 3)]
+        frac_idx = random.choice([0, 1, 2])
+        vals = [random.choice(val_pool_int) for _ in range(3)]
+        vals[frac_idx] = random.choice(val_pool_frac)
+        x0, y0, z0 = vals
+
+        gt_c = hs_c * (x0 ** ax) * (y0 ** by) * (z0 ** cz)
+
+        def fmt_vp(v, e):
+            return v if e == 1 else '%s^{%s}' % (v, e)
+
+        def fmt_frac_tex(r):
+            r = Rational(r)
+            if r.q == 1:
+                return str(r.p)
+            if r < 0:
+                return '-\\frac{%s}{%s}' % (abs(r.p), r.q)
+            return '\\frac{%s}{%s}' % (r.p, r.q)
+
+        def fmt_par_tex(r):
+            r = Rational(r)
+            s = fmt_frac_tex(r)
+            return '\\left(%s\\right)' % s if (r < 0 or r.q != 1) else s
+
+        def fmt_pow_val(r, e):
+            base = fmt_par_tex(r)
+            return base if e == 1 else '%s^{%s}' % (base, e)
+
+        def fmt_eval(r):
+            r = Rational(r)
+            if r.q == 1:
+                return str(r.p)
+            return fmt_frac_tex(r)
+
+        var_a = '%s%s%s' % (fmt_vp('x', a1), fmt_vp('y', b1), fmt_vp('z', c1))
+        var_b = '%s%s%s' % (fmt_vp('x', a2), fmt_vp('y', b2), fmt_vp('z', c2))
+        var_c = '%s%s%s' % (fmt_vp('x', ax), fmt_vp('y', by), fmt_vp('z', cz))
+
+        f1_tex = fmt_frac_tex(f1)
+        f2_tex = fmt_frac_tex(f2)
+        f2_par = '\\left(%s\\right)' % f2_tex if f2 < 0 else f2_tex
+        b_par = '\\left(%s%s\\right)' % (f2_tex, var_b) if f2 < 0 else '%s%s' % (f2_tex, var_b)
+        c_coef = latex(hs_c)
+        c_coef_par = '\\left(%s\\right)' % c_coef if hs_c < 0 else c_coef
+
+        x0_s = fmt_eval(x0)
+        y0_s = fmt_eval(y0)
+        z0_s = fmt_eval(z0)
+
+        px0 = fmt_eval(x0 ** ax)
+        py0 = fmt_eval(y0 ** by)
+        pz0 = fmt_eval(z0 ** cz)
+        px0_par = '\\left(%s\\right)' % px0 if (x0 ** ax < 0) else px0
+        py0_par = '\\left(%s\\right)' % py0 if (y0 ** by < 0) else py0
+        pz0_par = '\\left(%s\\right)' % pz0 if (z0 ** cz < 0) else pz0
+
+        noidungcauhoi = ('Cho hai đơn thức $A = %s%s$ và $B = %s%s$. \\\\\n'
                          'a) Tính tích $C = A \\cdot B$, rồi xác định hệ số, phần biến và bậc của đơn thức $C$. \\\\\n'
-                         'b) Tính giá trị của đơn thức $C$ tại $x = -3$; $y = \\frac{1}{2}$; $z = -1$.')
+                         'b) Tính giá trị của đơn thức $C$ tại $x = %s$; $y = %s$; $z = %s$.'
+                         % (f1_tex, var_a, f2_tex, var_b, x0_s, y0_s, z0_s))
 
         loigiai = ('\\begin{enumEX}[a)]{1} \n'
                    '\\item Ta có:\n'
                    '\\begin{align*}\n'
-                   'C &= A \\cdot B = \\left(\\frac{3}{4}x^{2}y^{3}z\\right) \\cdot \\left(-\\frac{8}{9}xy^{2}z^{3}\\right) \\\\\n'
-                   '&= \\left[\\frac{3}{4} \\cdot \\left(-\\frac{8}{9}\\right)\\right](x^{2} \\cdot x)(y^{3} \\cdot y^{2})(z \\cdot z^{3}) \\\\\n'
-                   '&= %sx^{3}y^{5}z^{4}.\n'
+                   'C &= A \\cdot B = \\left(%s%s\\right) \\cdot %s \\\\\n'
+                   '&= \\left[%s \\cdot %s\\right](%s \\cdot %s)(%s \\cdot %s)(%s \\cdot %s) \\\\\n'
+                   '&= %s%s.\n'
                    '\\end{align*}\n'
-                   'Đơn thức thu gọn $C$ có hệ số là $%s$, phần biến là $x^{3}y^{5}z^{4}$ và bậc là $3 + 5 + 4 = 12$. \n'
-                   '\\item Thay $x = -3$; $y = \\frac{1}{2}$; $z = -1$ vào $C$, ta được:\n'
+                   'Đơn thức thu gọn $C$ có hệ số là $%s$, phần biến là $%s$ và bậc là $%s + %s + %s = %s$. \n'
+                   '\\item Thay $x = %s$; $y = %s$; $z = %s$ vào $C$, ta được:\n'
                    '\\begin{align*}\n'
-                   'C = %s \\cdot (-3)^{3} \\cdot \\left(\\frac{1}{2}\\right)^{5} \\cdot (-1)^{4} = %s \\cdot (-27) \\cdot \\frac{1}{32} \\cdot 1 = %s.\n'
+                   'C = %s \\cdot %s \\cdot %s \\cdot %s = %s \\cdot %s \\cdot %s \\cdot %s = %s.\n'
                    '\\end{align*} \n'
                    '\\end{enumEX} \n'
-                   % (latex(hs_c), latex(hs_c), latex(hs_c), latex(hs_c), latex(gt_c)))
+                   % (f1_tex, var_a, b_par,
+                      f1_tex, f2_par, fmt_vp('x', a1), fmt_vp('x', a2), fmt_vp('y', b1), fmt_vp('y', b2), fmt_vp('z', c1), fmt_vp('z', c2),
+                      c_coef, var_c,
+                      c_coef, var_c, ax, by, cz, bac_c,
+                      x0_s, y0_s, z0_s,
+                      c_coef_par, fmt_pow_val(x0, ax), fmt_pow_val(y0, by), fmt_pow_val(z0, cz),
+                      c_coef_par, px0_par, py0_par, pz0_par, latex(gt_c)))
 
     content = ('\\begin{minipage}{\\textwidth} \n'
                '\\begin{ex}\n' + str(noidungcauhoi) + '\n\\loigiai{ \n' + str(loigiai) + '}\n'

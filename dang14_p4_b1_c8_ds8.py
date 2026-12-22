@@ -29,31 +29,61 @@ def bt_dang14_p4_b1_c8_ds8(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        mon_chinh = ["Phở bò (P)", "Bún chả (B)", "Bánh mì (M)"]
-        do_uong = ["Sữa đậu nành (S)", "Nước cam (C)", "Trà đá (T)", "Cà phê (F)"]
-        mc_code = ['P', 'B', 'M']
-        du_code = ['S', 'C', 'T', 'F']
-        
-        all_combo = [f"({m}; {u})" for m in mc_code for u in du_code]
-        tl = [f"({m}; {u})" for m in ['P', 'B'] for u in ['S', 'C']]
-        
-        noidungcauhoi = ('''Một quán ăn sáng phục vụ $3$ món chính: Phở bò (kí hiệu $P$), Bún chả (kí hiệu $B$), Bánh mì (kí hiệu $M$) và $4$ loại đồ uống: Sữa đậu nành (kí hiệu $S$), Nước cam (kí hiệu $C$), Trà đá (kí hiệu $T$), Cà phê (kí hiệu $F$). Một khách hàng chọn ngẫu nhiên một suất ăn sáng gồm $1$ món chính và $1$ đồ uống.\\
-a) Liệt kê tất cả các thực đơn có thể chọn dưới dạng cặp (món chính; đồ uống). Có bao nhiêu kết quả có thể?\\
-b) Tìm các kết quả thuận lợi cho biến cố $P$: ``Khách hàng không chọn Bánh mì và đồ uống được chọn không chứa caffeine (loại trừ Trà đá và Cà phê)''.'''
-                         )
-        
-        loigiai = ('''\\begin{enumEX}[a)]{1}
-\\item Mỗi món chính có thể kết hợp với $4$ loại đồ uống nên có $3 \\cdot 4 = 12$ thực đơn có thể chọn là:\\
-$%s$.
-\\item Theo điều kiện biến cố $P$:
-\\begin{itemize}
-\\item Không chọn Bánh mì ($M$) nên món chính chỉ có thể là Phở bò ($P$) hoặc Bún chả ($B$).
-\\item Đồ uống không chứa caffeine (loại trừ $T$ và $F$) nên đồ uống chỉ có thể là Sữa đậu nành ($S$) hoặc Nước cam ($C$).
-\\end{itemize}
-Vậy các kết quả thuận lợi cho biến cố $P$ là: $%s$ (có $4$ kết quả thuận lợi).
-\\end{enumEX}'''
-                   % ('; '.join(all_combo), '; '.join(tl)))
-        
+        all_mains = [
+            ('Phở bò', 'P'),
+            ('Bún chả', 'B'),
+            ('Bánh mì', 'M'),
+            ('Xôi xéo', 'X'),
+            ('Cháo gà', 'G')
+        ]
+        caff_drinks = [('Trà đá', 'T'), ('Cà phê', 'F'), ('Trà sữa', 'L')]
+        noncaff_drinks = [('Sữa đậu nành', 'S'), ('Nước cam', 'C'), ('Nước ép táo', 'A')]
+
+        n_main = random.choice([3, 4])
+        chosen_mains = random.sample(all_mains, n_main)
+        n_noncaff = random.choice([2, 3])
+        n_caff = random.choice([1, 2])
+        chosen_noncaff = random.sample(noncaff_drinks, n_noncaff)
+        chosen_caff = random.sample(caff_drinks, n_caff)
+        chosen_drinks = chosen_noncaff + chosen_caff
+        n_drink = len(chosen_drinks)
+
+        excl_main_name, excl_main_code = random.choice(chosen_mains)
+        valid_mains = [(name, code) for name, code in chosen_mains if code != excl_main_code]
+
+        main_list_str = ', '.join('%s (kí hiệu $%s$)' % (name, code) for name, code in chosen_mains)
+        drink_list_str = ', '.join('%s (kí hiệu $%s$)' % (name, code) for name, code in chosen_drinks)
+
+        all_combo = ['(%s; %s)' % (m_code, u_code) for _, m_code in chosen_mains for _, u_code in chosen_drinks]
+        tl = ['(%s; %s)' % (m_code, u_code) for _, m_code in valid_mains for _, u_code in chosen_noncaff]
+        total_combo = n_main * n_drink
+        total_tl = len(tl)
+
+        valid_main_text = ' hoặc '.join('%s ($%s$)' % (name, code) for name, code in valid_mains)
+        valid_drink_text = ' hoặc '.join('%s ($%s$)' % (name, code) for name, code in chosen_noncaff)
+        caff_names_text = ' và '.join(name for name, _ in chosen_caff)
+        caff_codes_text = ' và '.join('$%s$' % code for _, code in chosen_caff)
+
+        noidungcauhoi = (
+            'Một quán ăn sáng phục vụ $%s$ món chính: %s và $%s$ loại đồ uống: %s. '
+            'Một khách hàng chọn ngẫu nhiên một suất ăn sáng gồm $1$ món chính và $1$ đồ uống.\\\\\n'
+            'a) Liệt kê tất cả các thực đơn có thể chọn dưới dạng cặp (món chính; đồ uống). Có bao nhiêu kết quả có thể?\\\\\n'
+            'b) Tìm các kết quả thuận lợi cho biến cố $P$: ``Khách hàng không chọn %s và đồ uống được chọn không chứa caffeine (loại trừ %s)\'\'.'
+        ) % (n_main, main_list_str, n_drink, drink_list_str, excl_main_name, caff_names_text)
+
+        loigiai = (
+            '\\begin{enumEX}[a)]{1}\n'
+            '\\item Mỗi món chính có thể kết hợp với $%s$ loại đồ uống nên có $%s \\cdot %s = %s$ thực đơn có thể chọn là:\\\\\n'
+            '$%s$.\n'
+            '\\item Theo điều kiện biến cố $P$:\n'
+            '\\begin{itemize}\n'
+            '\\item Không chọn %s ($%s$) nên món chính chỉ có thể là %s.\n'
+            '\\item Đồ uống không chứa caffeine (loại trừ %s) nên đồ uống chỉ có thể là %s.\n'
+            '\\end{itemize}\n'
+            'Vậy các kết quả thuận lợi cho biến cố $P$ là: $%s$ (có $%s$ kết quả thuận lợi).\n'
+            '\\end{enumEX}'
+        ) % (n_drink, n_main, n_drink, total_combo, '; '.join(all_combo), excl_main_name, excl_main_code, valid_main_text, caff_codes_text, valid_drink_text, '; '.join(tl), total_tl)
+
     content = ('\\begin{minipage}{\\textwidth} \n' +
                '\\begin{ex}\n' +
                str(noidungcauhoi) + '\n\\loigiai{ \n' +

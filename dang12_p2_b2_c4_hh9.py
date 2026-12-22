@@ -128,11 +128,46 @@ from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
 
 
 def bt_dang12_p2_b2_c4_hh9(self):
-    mat_str = '1,65'
-    ab_str = '1,2'
-    bc_str = '4,8'
-    tan_str = '1,375'
-    cay_str = '6,6'
+    def fmt_dec(d):
+        s = format(d.normalize(), 'f')
+        if '.' in s:
+            s = s.rstrip('0').rstrip('.')
+        return s.replace('.', ',')
+
+    bo_thong_so = [
+        (Decimal('1.2'), Decimal('1.65'), 4, Decimal('0.4')),
+        (Decimal('1.2'), Decimal('1.5'), 4, Decimal('0.4')),
+        (Decimal('1.5'), Decimal('1.65'), 4, Decimal('0.5')),
+        (Decimal('1.6'), Decimal('1.68'), 3, Decimal('0.4')),
+        (Decimal('1.6'), Decimal('1.6'), 4, Decimal('0.4')),
+        (Decimal('1.2'), Decimal('1.56'), 5, Decimal('0.3')),
+        (Decimal('1.5'), Decimal('1.62'), 4, Decimal('0.5')),
+        (Decimal('2.0'), Decimal('1.7'), 3, Decimal('0.5')),
+        (Decimal('1.6'), Decimal('1.76'), 4, Decimal('0.4')),
+        (Decimal('1.2'), Decimal('1.74'), 5, Decimal('0.6'))
+    ]
+    ab_dec, mat_dec, k, lui_dec = random.choice(bo_thong_so)
+    bc_dec = ab_dec * k
+    tan_dec = mat_dec / ab_dec
+    cay_dec = mat_dec * k
+    ab_moi_dec = ab_dec + lui_dec
+    bc_moi_dec = ab_moi_dec * k
+
+    ab_str = fmt_dec(ab_dec)
+    mat_str = fmt_dec(mat_dec)
+    bc_str = fmt_dec(bc_dec)
+    tan_str = fmt_dec(tan_dec)
+    cay_str = fmt_dec(cay_dec)
+    lui_str = fmt_dec(lui_dec)
+    ab_moi_str = fmt_dec(ab_moi_dec)
+    bc_moi_str = fmt_dec(bc_moi_dec)
+
+    inv_tan_dec = (ab_dec / mat_dec).quantize(Decimal('0.001'), rounding=ROUND_HALF_UP)
+    if inv_tan_dec == tan_dec:
+        inv_tan_dec = tan_dec + Decimal('0.25')
+    inv_tan_str = fmt_dec(inv_tan_dec)
+    cay_sai_str = fmt_dec(cay_dec - Decimal('1.2'))
+    bc_moi_sai_str = fmt_dec(bc_moi_dec - Decimal('0.5'))
 
     noidungcauhoi = ('''Một người đứng tại điểm $A$, cách một gương phẳng đặt nằm ngang trên mặt đất tại $B$ một khoảng $%s\\text{ m}$, nhìn thấy ảnh của ngọn cây qua gương $B$. Biết cây mọc thẳng đứng tại gốc $C$ cách $B$ là $%s\\text{ m}$ ($B$ nằm giữa $A$ và $C$), khoảng cách từ mặt đất đến mắt người đó là $%s\\text{ m}$. Xét tính đúng sai của các khẳng định sau:'''
                      % (ab_str, bc_str, mat_str))
@@ -146,23 +181,23 @@ def bt_dang12_p2_b2_c4_hh9(self):
 
     # b)
     th_da_1_d = '\\True Tang của góc tạo bởi tia nhìn từ mắt người đến gương và mặt đất bằng $%s$' % tan_str
-    th_da_1_s = 'Tang của góc tạo bởi tia nhìn từ mắt người đến gương và mặt đất bằng $0,727$'
+    th_da_1_s = 'Tang của góc tạo bởi tia nhìn từ mắt người đến gương và mặt đất bằng $%s$' % inv_tan_str
     list_th_da_1 = [th_da_1_d, th_da_1_s]
-    loigiai_th_1 = ('''Gọi $M$ là vị trí mắt người ($MA \\perp AB$). Trong tam giác vuông $MAB$, ta có $\\tan \\widehat{MBA} = \\dfrac{MA}{AB} = \\dfrac{1,65}{1,2} = %s$.''' % tan_str)
+    loigiai_th_1 = ('''Gọi $M$ là vị trí mắt người ($MA \\perp AB$). Trong tam giác vuông $MAB$, ta có $\\tan \\widehat{MBA} = \\dfrac{MA}{AB} = \\dfrac{%s}{%s} = %s$.''' % (mat_str, ab_str, tan_str))
     list_th_2 = [loigiai_th_1]
 
     # c)
     vd_da_1_d = '\\True Chiều cao của cây là $%s\\text{ m}$' % cay_str
-    vd_da_1_s = 'Chiều cao của cây là $5,4\\text{ m}$'
+    vd_da_1_s = 'Chiều cao của cây là $%s\\text{ m}$' % cay_sai_str
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-    loigiai_vd_1 = ('''Gọi $N$ là ngọn cây ($NC \\perp BC$). Vì $\\widehat{NBC} = \\widehat{MBA}$ nên $NC = BC \\cdot \\tan \\widehat{NBC} = 4,8 \\cdot 1,375 = %s\\text{ (m)}$.''' % cay_str)
+    loigiai_vd_1 = ('''Gọi $N$ là ngọn cây ($NC \\perp BC$). Vì $\\widehat{NBC} = \\widehat{MBA}$ nên $NC = BC \\cdot \\tan \\widehat{NBC} = %s \\cdot %s = %s\\text{ (m)}$.''' % (bc_str, tan_str, cay_str))
     list_vd_2 = [loigiai_vd_1]
 
     # d)
-    vdc_da_1_d = '\\True Nếu người đó lùi ra xa gương thêm $0,4\\text{ m}$ mà vẫn thấy ngọn cây thì gương phải đặt cách gốc cây $6,4\\text{ m}$'
-    vdc_da_1_s = 'Nếu người đó lùi ra xa gương thêm $0,4\\text{ m}$ mà vẫn thấy ngọn cây thì gương phải đặt cách gốc cây $6,0\\text{ m}$'
+    vdc_da_1_d = '\\True Nếu người đó lùi ra xa gương thêm $%s\\text{ m}$ mà vẫn thấy ngọn cây thì gương phải đặt cách gốc cây $%s\\text{ m}$' % (lui_str, bc_moi_str)
+    vdc_da_1_s = 'Nếu người đó lùi ra xa gương thêm $%s\\text{ m}$ mà vẫn thấy ngọn cây thì gương phải đặt cách gốc cây $%s\\text{ m}$' % (lui_str, bc_moi_sai_str)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    loigiai_vdc_1 = ('''Khi lùi xa thêm $0,4\\text{ m}$ thì khoảng cách mới từ người đến gương là $1,2 + 0,4 = 1,6\\text{ (m)}$. Khoảng cách từ gương đến gốc cây phải bằng $6,6 : \\dfrac{1,65}{1,6} = 6,4\\text{ (m)}$.''')
+    loigiai_vdc_1 = ('''Khi lùi xa thêm $%s\\text{ m}$ thì khoảng cách mới từ người đến gương là $%s + %s = %s\\text{ (m)}$. Khoảng cách từ gương đến gốc cây phải bằng $%s : \\dfrac{%s}{%s} = %s\\text{ (m)}$.''' % (lui_str, ab_str, lui_str, ab_moi_str, cay_str, mat_str, ab_moi_str, bc_moi_str))
     list_vdc_2 = [loigiai_vdc_1]
 
     def count_true_answers(answers):

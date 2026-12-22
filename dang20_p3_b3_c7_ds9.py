@@ -132,11 +132,19 @@ def bt_dang20_p3_b3_c7_ds9(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        n = 400
-        m1, m2, m3, m4 = 18, 142, 196, 44
-        m_chuan = m2 + m3
-        f_chuan = Decimal(str(m_chuan * 100)) / Decimal(str(n))
-        kq_str = fmt_vn(f_chuan)
+        n = random.choice([200, 250, 400, 500])
+        while True:
+            m1 = random.randint(10, n // 10)
+            m4 = random.randint(15, n // 6)
+            rem = n - m1 - m4
+            m2 = random.randint(int(rem * 0.35), int(rem * 0.50))
+            m3 = rem - m2
+            m_chuan = m2 + m3
+            if (m_chuan * 1000) % n == 0:
+                f_chuan = Decimal(str(m_chuan * 100)) / Decimal(str(n))
+                kq_str = fmt_vn(f_chuan)
+                if len(kq_str) <= 4:
+                    break
 
         noidungcauhoi = ('''Một dây chuyền đóng gói tự động kiểm tra khối lượng của $%s$ gói cà phê (định mức $500\\text{ g}$) và lập được bảng tần số ghép nhóm sau:
 \\begin{center}
@@ -148,10 +156,10 @@ Số gói cà phê & $%s$ & $%s$ & $%s$ & $%s$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}
-Theo quy định xuất xưởng, những gói cà phê có khối lượng dưới $495\\text{ g}$ hoặc từ $505\\text{ g}$ trở lên bị coi là không đạt chuẩn và phải đóng gói lại. Tỉ lệ phần trăm số gói cà phê \textbf{đạt chuẩn} xuất xưởng của dây chuyền là bao nhiêu?''' % (n, m1, m2, m3, m4))
+Theo quy định xuất xưởng, những gói cà phê có khối lượng dưới $495\\text{ g}$ hoặc từ $505\\text{ g}$ trở lên bị coi là không đạt chuẩn và phải đóng gói lại. Tỉ lệ phần trăm số gói cà phê \\textbf{đạt chuẩn} xuất xưởng của dây chuyền là bao nhiêu?''' % (n, m1, m2, m3, m4))
 
-        loigiai = ('''Các gói cà phê đạt chuẩn xuất xưởng có khối lượng từ $495\\text{ g}$ đến dưới $505\\text{ g}$ (thuộc hai nhóm $[495; 500)$ và $[500; 505)$).\\
-Số gói cà phê đạt chuẩn là: $%s + %s = %s$ (gói).\\
+        loigiai = ('''Các gói cà phê đạt chuẩn xuất xưởng có khối lượng từ $495\\text{ g}$ đến dưới $505\\text{ g}$ (thuộc hai nhóm $[495; 500)$ và $[500; 505)$).\\\\
+Số gói cà phê đạt chuẩn là: $%s + %s = %s$ (gói).\\\\
 Vậy tỉ lệ phần trăm số gói cà phê đạt chuẩn xuất xưởng là:
 $$\\dfrac{%s}{%s} \\cdot 100\\%% = %s\\%%.$$''' % (m2, m3, m_chuan, m_chuan, n, kq_str))
 

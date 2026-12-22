@@ -127,8 +127,15 @@ def bt_dang10_p4_b2_c7_ds9(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        p1, p2, p3, p4 = 65, 40, 50, 35
-        tong_p = 190
+        n_hs = random.choice([50, 60, 70, 80, 90, 100])
+        while True:
+            p1 = random.randrange(45, 76, 5)
+            p2 = random.randrange(25, 56, 5)
+            p3 = random.randrange(30, 66, 5)
+            p4 = random.randrange(20, 51, 5)
+            tong_p = p1 + p2 + p3 + p4
+            if tong_p > 120 and len({p1, p2, p3, p4}) >= 3:
+                break
 
         bang = (
             '\\begin{center}\n'
@@ -136,24 +143,24 @@ def bt_dang10_p4_b2_c7_ds9(self):
             '\\hline\n'
             'Môn thể thao & Bóng đá & Bóng rổ & Cầu lông & Bơi lội \\\\ \n'
             '\\hline\n'
-            'Tỉ lệ học sinh chọn & $65\\%$ & $40\\%$ & $50\\%$ & $35\\%$ \\\\ \n'
+            'Tỉ lệ học sinh chọn & $%s\\%%$ & $%s\\%%$ & $%s\\%%$ & $%s\\%%$ \\\\ \n'
             '\\hline\n'
             '\\end{tabular}\n'
             '\\end{center}'
-        )
+        ) % (p1, p2, p3, p4)
 
         noidungcauhoi = (
-            'Khảo sát $60$ học sinh khối 9 về các môn thể thao yêu thích (mỗi học sinh có thể chọn nhiều hơn $1$ môn), bạn lớp trưởng thu được bảng số liệu sau:%s'
+            'Khảo sát $%s$ học sinh khối $9$ về các môn thể thao yêu thích (mỗi học sinh có thể chọn nhiều hơn $1$ môn), bạn lớp trưởng thu được bảng số liệu sau:%s'
             'a) Bảng thống kê trên có phải là bảng tần số tương đối hay không? Vì sao?\\\\ '
             'b) Bạn Mai định vẽ biểu đồ hình quạt tròn để biểu diễn bảng thống kê trên. Theo em, bạn Mai làm như vậy có đúng không? Nên dùng loại biểu đồ nào là hợp lý nhất?'
-        ) % (bang)
+        ) % (n_hs, bang)
 
         loigiai = (
             '\\begin{enumEX}[a)]{1}\n'
-            '\\item Bảng thống kê trên \\textbf{không phải} là bảng tần số tương đối. Vì mỗi học sinh có thể chọn nhiều hơn $1$ môn thể thao nên tổng các tỉ lệ là $65\\%% + 40\\%% + 50\\%% + 35\\%% = %s\\%% > 100\\%%$.\n'
+            '\\item Bảng thống kê trên \\textbf{không phải} là bảng tần số tương đối. Vì mỗi học sinh có thể chọn nhiều hơn $1$ môn thể thao nên tổng các tỉ lệ là $%s\\%% + %s\\%% + %s\\%% + %s\\%% = %s\\%% > 100\\%%$.\n'
             '\\item Bạn Mai dùng biểu đồ hình quạt tròn là \\textbf{không đúng} vì tổng các tỉ lệ khác $100\\%%$. Loại biểu đồ thích hợp nhất để biểu diễn bảng thống kê này là \\textbf{biểu đồ cột}.\n'
             '\\end{enumEX}'
-        ) % (tong_p)
+        ) % (p1, p2, p3, p4, tong_p)
     content = ('\\begin{minipage}{\\textwidth} \n' +
                '\\begin{ex}\n' +
                str(noidungcauhoi) +

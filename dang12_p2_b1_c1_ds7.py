@@ -148,24 +148,26 @@ def fmt_dec(val_dec):
 
 def bt_dang12_p2_b1_c1_ds7(self):
     # Dạng 12: Sắp xếp dãy số hữu tỉ hỗn hợp
-    s1_dec = Decimal('-1.4')
-    s2_mix_w = 2
-    s2_mix_n = 1
-    s2_mix_d = 5
-    s2_dec = Decimal('2.2')
-    s3_frac = Fraction(-9, 5)
-    s3_dec = Decimal('-1.8')
-    s4_dec = Decimal('2.15')
+    neg_fracs = [
+        Fraction(-3, 2), Fraction(-7, 4), Fraction(-9, 5), Fraction(-19, 10),
+        Fraction(-11, 5), Fraction(-9, 4), Fraction(-23, 10), Fraction(-13, 5),
+        Fraction(-11, 4), Fraction(-29, 10), Fraction(-17, 5), Fraction(-15, 4)
+    ]
+    s3_frac = random.choice(neg_fracs)
+    s3_dec = Decimal(s3_frac.numerator) / Decimal(s3_frac.denominator)
+    while True:
+        step_neg = Decimal(random.choice(['0.15', '0.2', '0.25', '0.3', '0.35', '0.4', '0.45']))
+        s1_dec = s3_dec + step_neg
+        if s1_dec < 0 and s1_dec != s3_dec:
+            break
 
-    if random.choice([True, False]):
-        s1_dec = Decimal('-1.6')
-        s3_frac = Fraction(-19, 10)
-        s3_dec = Decimal('-1.9')
-        s2_mix_w = 3
-        s2_mix_n = 1
-        s2_mix_d = 4
-        s2_dec = Decimal('3.25')
-        s4_dec = Decimal('3.15')
+    s2_mix_w = random.randint(1, 5)
+    s2_mix_n, s2_mix_d = random.choice([
+        (1, 2), (1, 4), (3, 4), (1, 5), (2, 5), (3, 5), (4, 5), (3, 10), (7, 10), (9, 10)
+    ])
+    s2_dec = Decimal(s2_mix_w) + Decimal(s2_mix_n) / Decimal(s2_mix_d)
+    step_pos = Decimal(random.choice(['0.05', '0.1', '0.15', '0.2', '0.25', '0.3']))
+    s4_dec = s2_dec - step_pos
 
     s1_str = fmt_dec(s1_dec)
     s2_str = "%d\\dfrac{%d}{%d}" % (s2_mix_w, s2_mix_n, s2_mix_d)

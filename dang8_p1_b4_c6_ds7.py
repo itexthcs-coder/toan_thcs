@@ -142,41 +142,57 @@ from decimal import Decimal, ROUND_HALF_UP
 
 def bt_dang8_p1_b4_c6_ds7(self):
     # Dạng 8: Phân biệt công thức tỉ lệ thuận và tỉ lệ nghịch
-    lisdang = ['1']
+    lisdang = ['1', '2']
     dang = random.choice(lisdang)
-    
+    vx, vy = random.choice([('x', 'y'), ('u', 'v'), ('m', 'n')])
+    k1, k2, k3, k4 = random.sample([i for i in range(-9, 10) if i not in [0, 1, -1]], 4)
+
     if dang == '1':
-        k1 = random.choice([i for i in range(-9, 10) if i not in [0, 1, -1]])
-        k2 = random.choice([i for i in range(-9, 10) if i not in [0, 1, -1]])
-        k3 = random.choice([i for i in range(-9, 10) if i not in [0, 1, -1]])
-        k4 = random.choice([i for i in range(-9, 10) if i not in [0, 1, -1]])
-        
-        da = '$y = %sx$' % k1
+        da = '$%s = %s%s$' % (vy, k1, vx)
         s = [
-            '$y = \\frac{%s}{x}$' % k2,
-            '$xy = %s$' % k3,
-            '$x = \\frac{%s}{y}$' % k4
+            '$%s = \\frac{%s}{%s}$' % (vy, k2, vx),
+            '$%s%s = %s$' % (vx, vy, k3),
+            '$%s = \\frac{%s}{%s}$' % (vx, k4, vy)
         ]
-        
-        das1 = random.choice(s)
-        s.remove(das1)
-        das2 = random.choice(s)
-        s.remove(das2)
-        das3 = random.choice(s)
-        
-        noidungcauhoi = ('''Trong các công thức sau, công thức nào mô tả $y$ tỉ lệ thuận với $x$ (\\textbf{không} phải tỉ lệ nghịch)?''')
-        
-        da_d = ('\\True ' + str(da))
-        da_s1 = str(das1)
-        da_s2 = str(das2)
-        da_s3 = str(das3)
-        
-        list_1 = [da_d, da_s1, da_s2, da_s3]
+        random.shuffle(s)
+        das1, das2, das3 = s
+
+        noidungcauhoi = ('Trong các công thức sau, công thức nào mô tả $%s$ tỉ lệ thuận với $%s$ (\\textbf{không} phải tỉ lệ nghịch)?' % (vy, vx))
+
+        da_d = '\\True ' + str(da)
+        list_1 = [da_d, das1, das2, das3]
         random.shuffle(list_1)
-        
-        loigiai = ('''- Công thức $y = %sx$ có dạng $y = kx$ ($k = %s \\neq 0$) nên mô tả đại lượng $y$ tỉ lệ thuận với $x$.\\\\
-    - Các công thức $y = \\frac{%s}{x}$, $xy = %s$ và $x = \\frac{%s}{y}$ đều biểu diễn mối quan hệ hai đại lượng $x$ và $y$ tỉ lệ nghịch với nhau.\\\\
-    Vậy công thức cần tìm là $y = %sx$.''' % (k1, k1, k2, k3, k4, k1))
+
+        loigiai = ('- Công thức $%s = %s%s$ có dạng $%s = k%s$ ($k = %s \\neq 0$) nên mô tả đại lượng $%s$ tỉ lệ thuận với $%s$.\\\\\n'
+                   '- Các công thức $%s = \\frac{%s}{%s}$, $%s%s = %s$ và $%s = \\frac{%s}{%s}$ đều biểu diễn mối quan hệ hai đại lượng $%s$ và $%s$ tỉ lệ nghịch với nhau.\\\\\n'
+                   'Vậy công thức cần tìm là $%s = %s%s$.'
+                   % (vy, k1, vx, vy, vx, k1, vy, vx, vy, k2, vx, vx, vy, k3, vx, k4, vy, vx, vy, vy, k1, vx))
+    else:
+        if random.choice([True, False]):
+            da = '$%s = \\frac{%s}{%s}$' % (vy, k1, vx)
+            da_note = '$%s = \\frac{%s}{%s}$ có dạng $%s = \\frac{a}{%s}$ ($a = %s \\neq 0$)' % (vy, k1, vx, vy, vx, k1)
+        else:
+            da = '$%s%s = %s$' % (vx, vy, k1)
+            da_note = '$%s%s = %s$ có dạng $%s%s = a$ ($a = %s \\neq 0$)' % (vx, vy, k1, vx, vy, k1)
+
+        s = [
+            '$%s = %s%s$' % (vy, k2, vx),
+            '$%s = %s%s$' % (vx, k3, vy),
+            '$\\frac{%s}{%s} = %s$' % (vy, vx, k4)
+        ]
+        random.shuffle(s)
+        das1, das2, das3 = s
+
+        noidungcauhoi = ('Trong các công thức sau, công thức nào mô tả $%s$ tỉ lệ nghịch với $%s$ (\\textbf{không} phải tỉ lệ thuận)?' % (vy, vx))
+
+        da_d = '\\True ' + str(da)
+        list_1 = [da_d, das1, das2, das3]
+        random.shuffle(list_1)
+
+        loigiai = ('- Công thức %s nên mô tả đại lượng $%s$ tỉ lệ nghịch với $%s$.\\\\\n'
+                   '- Các công thức $%s = %s%s$, $%s = %s%s$ và $\\frac{%s}{%s} = %s$ đều biểu diễn mối quan hệ hai đại lượng $%s$ và $%s$ tỉ lệ thuận với nhau.\\\\\n'
+                   'Vậy công thức cần tìm là %s.'
+                   % (da_note, vy, vx, vy, k2, vx, vx, k3, vy, vy, vx, k4, vx, vy, da))
         
     content = ('\\begin{minipage}{\\textwidth} \n' +
                '\\begin{ex}\n' +

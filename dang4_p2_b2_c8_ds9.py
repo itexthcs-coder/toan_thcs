@@ -133,30 +133,99 @@ def bt_dang4_p2_b2_c8_ds9(self):
     dang = random.choice(lisdang)
 
     if dang == '1':
-        a, b, c = 2, 3, 7
-        noidungcauhoi = ('''Cho hai túi I và II, mỗi túi chứa $3$ tấm thẻ được ghi các số $%s; %s; %s$. Rút ngẫu nhiên từ mỗi túi ra một tấm thẻ và ghép thành số có hai chữ số với chữ số trên tấm thẻ rút từ túi I là chữ số hàng chục.''' % (a, b, c))
+        def is_prime_int(n):
+            if n < 2:
+                return False
+            for i in range(2, int(n ** 0.5) + 1):
+                if n % i == 0:
+                    return False
+            return True
+
+        def fmt_frac(num, den):
+            f = Fraction(num, den)
+            if f.denominator == 1:
+                return str(f.numerator)
+            return '\\dfrac{%s}{%s}' % (f.numerator, f.denominator)
+
+        def pick_wrong_frac(num, den):
+            cands = []
+            for k in range(1, den):
+                if Fraction(k, den) != Fraction(num, den):
+                    cands.append(fmt_frac(k, den))
+            return random.choice(cands)
+
+        while True:
+            a, b, c = sorted(random.sample(range(1, 10), 3))
+            digits = [a, b, c]
+            omega = [10 * x + y for x in digits for y in digits]
+            div_opts = [(d, [v for v in omega if v % d == 0]) for d in [2, 3, 4, 5, 6, 9]]
+            div_valid = [(d, lst) for d, lst in div_opts if 0 < len(lst) < 9]
+            primes = [v for v in omega if is_prime_int(v)]
+            odds = [v for v in omega if v % 2 == 1]
+            if div_valid and 0 < len(primes) < 9 and 0 < len(odds) < 9:
+                break
+
+        d_div, fav_div = random.choice(div_valid)
+        omega_str = '; '.join(str(v) for v in omega)
+        noidungcauhoi = (
+            'Cho hai túi I và II, mỗi túi chứa $3$ tấm thẻ được ghi các số $%s; %s; %s$. Rút ngẫu nhiên từ mỗi túi ra một tấm thẻ và ghép thành số có hai chữ số với chữ số trên tấm thẻ rút từ túi I là chữ số hàng chục.'
+            % (a, b, c)
+        )
 
         nb_da_1_d = '\\True Không gian mẫu của phép thử gồm $9$ số tự nhiên có hai chữ số'
         nb_da_1_s = 'Không gian mẫu của phép thử gồm $6$ số tự nhiên có hai chữ số'
         list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-        loigiai_nb_1 = ('''Không gian mẫu là $\\Omega = \\{22; 23; 27; 32; 33; 37; 72; 73; 77\\}$, gồm $9$ phần tử đồng khả năng.''')
+        loigiai_nb_1 = 'Không gian mẫu là $\\Omega = \\{%s\\}$, gồm $9$ phần tử đồng khả năng.' % omega_str
 
-        th_da_1_d = '\\True Có $2$ kết quả thuận lợi cho biến cố $A$: ``Số tạo thành chia hết cho $4$'' là $32$ và $72$'
-        th_da_1_s = 'Có $3$ kết quả thuận lợi cho biến cố $A$: ``Số tạo thành chia hết cho $4$'' là $22; 32; 72$'
+        # TH: chia hết cho d_div
+        n_div = len(fav_div)
+        wrong_div = n_div + 1 if n_div < 8 else n_div - 1
+        fav_div_str = '; '.join(str(v) for v in fav_div)
+        non_div = [v for v in omega if v % d_div != 0]
+        wrong_sample = sorted(fav_div + [non_div[0]]) if n_div < 8 else fav_div[:-1]
+        wrong_sample_str = '; '.join(str(v) for v in wrong_sample)
+        th_da_1_d = '\\True Có $%s$ kết quả thuận lợi cho biến cố $A$: ``Số tạo thành chia hết cho $%s$\'\' là $%s$' % (n_div, d_div, fav_div_str)
+        th_da_1_s = 'Có $%s$ kết quả thuận lợi cho biến cố $A$: ``Số tạo thành chia hết cho $%s$\'\' là $%s$' % (len(wrong_sample), d_div, wrong_sample_str)
         list_th_da_1 = [th_da_1_d, th_da_1_s]
-        loigiai_th_1 = ('''Trong tập $\\Omega$, chỉ có $2$ số chia hết cho $4$ là $32$ và $72$. Số $22$ không chia hết cho $4$.''')
+        loigiai_th_1 = 'Trong tập $\\Omega$, các số chia hết cho $%s$ là $%s$, suy ra có $%s$ kết quả thuận lợi.' % (d_div, fav_div_str, n_div)
 
-        vd_da_1_d = '\\True Xác suất của biến cố $B$: ``Số tạo thành là số nguyên tố'' bằng $\\dfrac{1}{3}$'
-        vd_da_1_s = 'Xác suất của biến cố $B$: ``Số tạo thành là số nguyên tố'' bằng $\\dfrac{4}{9}$'
+        # VD: số nguyên tố
+        n_pr = len(primes)
+        p_pr = fmt_frac(n_pr, 9)
+        p_pr_s = pick_wrong_frac(n_pr, 9)
+        pr_str = '; '.join(str(v) for v in primes)
+        pr_step = '\\dfrac{%s}{9}' % n_pr if p_pr == '\\dfrac{%s}{9}' % n_pr else '\\dfrac{%s}{9} = %s' % (n_pr, p_pr)
+        vd_da_1_d = '\\True Xác suất của biến cố $B$: ``Số tạo thành là số nguyên tố\'\' bằng $%s$' % p_pr
+        vd_da_1_s = 'Xác suất của biến cố $B$: ``Số tạo thành là số nguyên tố\'\' bằng $%s$' % p_pr_s
         list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-        loigiai_vd_1 = ('''Các số nguyên tố trong không gian mẫu $\\Omega$ là $23; 37; 73$, suy ra $n(B) = 3$.\\\\
-Vậy xác suất của biến cố $B$ là $P(B) = \\dfrac{3}{9} = \\dfrac{1}{3}$.''')
+        loigiai_vd_1 = (
+            'Các số nguyên tố trong không gian mẫu $\\Omega$ là $%s$, suy ra $n(B) = %s$.\\\\\n'
+            'Vậy xác suất của biến cố $B$ là $P(B) = %s$.'
+            % (pr_str, n_pr, pr_step)
+        )
 
-        vdc_da_1_d = '\\True Xác suất của biến cố $C$: ``Số tạo thành là số lẻ'' bằng $\\dfrac{2}{3}$'
-        vdc_da_1_s = 'Xác suất của biến cố $C$: ``Số tạo thành là số lẻ'' bằng $\\dfrac{1}{3}$'
+        # VDC: số lẻ hoặc số chẵn
+        parity_mode = random.choice(['lẻ', 'chẵn'])
+        if parity_mode == 'lẻ':
+            fav_par = odds
+            end_digits = [d for d in digits if d % 2 == 1]
+        else:
+            fav_par = [v for v in omega if v % 2 == 0]
+            end_digits = [d for d in digits if d % 2 == 0]
+        n_par = len(fav_par)
+        p_par = fmt_frac(n_par, 9)
+        p_par_s = pick_wrong_frac(n_par, 9)
+        par_str = '; '.join(str(v) for v in fav_par)
+        end_str = ' hoặc '.join('$%s$' % d for d in end_digits)
+        par_step = '\\dfrac{%s}{9}' % n_par if p_par == '\\dfrac{%s}{9}' % n_par else '\\dfrac{%s}{9} = %s' % (n_par, p_par)
+        vdc_da_1_d = '\\True Xác suất của biến cố $C$: ``Số tạo thành là số %s\'\' bằng $%s$' % (parity_mode, p_par)
+        vdc_da_1_s = 'Xác suất của biến cố $C$: ``Số tạo thành là số %s\'\' bằng $%s$' % (parity_mode, p_par_s)
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-        loigiai_vdc_1 = ('''Các kết quả thuận lợi cho biến cố $C$ (tận cùng là $3$ hoặc $7$) gồm $6$ số: $23; 27; 33; 37; 73; 77$.\\\\
-Vậy xác suất của biến cố $C$ là $P(C) = \\dfrac{6}{9} = \\dfrac{2}{3}$.''')
+        loigiai_vdc_1 = (
+            'Các kết quả thuận lợi cho biến cố $C$ (tận cùng là %s) gồm $%s$ số: $%s$.\\\\\n'
+            'Vậy xác suất của biến cố $C$ là $P(C) = %s$.'
+            % (end_str, n_par, par_str, par_step)
+        )
 
         def count_true_answers(answers):
             return sum('\\True' in ans for ans in answers)

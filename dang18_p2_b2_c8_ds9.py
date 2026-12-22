@@ -132,32 +132,94 @@ def bt_dang18_p2_b2_c8_ds9(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
 
+    def fmt_frac(num, den):
+        fr = Fraction(num, den)
+        if fr.denominator == 1:
+            return str(fr.numerator)
+        return '\\dfrac{%s}{%s}' % (fr.numerator, fr.denominator)
+
+    def is_prime(val):
+        if val < 2:
+            return False
+        for d in range(2, int(val ** 0.5) + 1):
+            if val % d == 0:
+                return False
+        return True
+
     if dang == '1':
-        noidungcauhoi = ('''Có hai túi I và II. Túi I chứa $3$ tấm thẻ đánh số $2; 3; 4$. Túi II chứa $2$ tấm thẻ đánh số $5; 6$. Từ mỗi túi I và II, rút ngẫu nhiên một tấm thẻ.''')
+        bag_configs = [
+            ([2, 3, 4], [5, 6], 2, 2),
+            ([1, 2, 3], [4, 5], 2, 2),
+            ([1, 2, 3], [4, 5, 6], 2, 2),
+            ([2, 3, 4], [5, 6, 7], 2, 3),
+            ([1, 2, 3, 4], [5, 6], 2, 3),
+            ([2, 3, 4, 5], [6, 7], 2, 3)
+        ]
+        bag1, bag2, d1, d2 = random.choice(bag_configs)
+        n1, n2 = len(bag1), len(bag2)
+        omega = [(a, b) for a in bag1 for b in bag2]
+        n_omega = len(omega)
+        omega_str = '; '.join('(%s, %s)' % p for p in omega)
+        b1_str = '; '.join(str(x) for x in bag1)
+        b2_str = '; '.join(str(x) for x in bag2)
 
-        nb_da_1_d = '\\True Xác suất của biến cố $A$: ``Hai số ghi trên hai tấm thẻ chênh nhau $2$ đơn vị'' là $\\dfrac{1}{3}$'
-        nb_da_1_s = 'Xác suất của biến cố $A$: ``Hai số ghi trên hai tấm thẻ chênh nhau $2$ đơn vị'' là $\\dfrac{1}{6}$'
+        noidungcauhoi = ('Có hai túi I và II. Túi I chứa $%s$ tấm thẻ đánh số $%s$. Túi II chứa $%s$ tấm thẻ đánh số $%s$. Từ mỗi túi I và II, rút ngẫu nhiên một tấm thẻ.' % (n1, b1_str, n2, b2_str))
+
+        # Ý 1: Chênh nhau d1 đơn vị
+        a_pairs = [(a, b) for a, b in omega if abs(a - b) == d1]
+        nA = len(a_pairs)
+        pA_true = fmt_frac(nA, n_omega)
+        pA_false = fmt_frac(max(1, nA - 1), n_omega)
+        if pA_false == pA_true:
+            pA_false = fmt_frac(nA + 1, n_omega)
+        a_str = '; '.join('(%s, %s)' % p for p in a_pairs)
+        nb_da_1_d = '\\True Xác suất của biến cố $A$: ``Hai số ghi trên hai tấm thẻ chênh nhau $%s$ đơn vị\'\' là $%s$' % (d1, pA_true)
+        nb_da_1_s = 'Xác suất của biến cố $A$: ``Hai số ghi trên hai tấm thẻ chênh nhau $%s$ đơn vị\'\' là $%s$' % (d1, pA_false)
         list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-        loigiai_nb_1 = ('''Không gian mẫu $\\Omega = \\{(2, 5); (2, 6); (3, 5); (3, 6); (4, 5); (4, 6)\\}$ có $6$ phần tử. Các kết quả chênh nhau $2$ đơn vị là $(3, 5)$ và $(4, 6)$, suy ra $n(A) = 2$.\\\\
-Vậy $P(A) = \\dfrac{2}{6} = \\dfrac{1}{3}$.''')
+        loigiai_nb_1 = ('Không gian mẫu $\\Omega = \\{%s\\}$ có $%s$ phần tử. Các kết quả chênh nhau $%s$ đơn vị là $%s$, suy ra $n(A) = %s$.\\\\\nVậy $P(A) = \\dfrac{%s}{%s} = %s$.' % (omega_str, n_omega, d1, a_str, nA, nA, n_omega, pA_true))
 
-        th_da_1_d = '\\True Xác suất của biến cố $B$: ``Hai số ghi trên hai tấm thẻ chênh nhau lớn hơn $2$ đơn vị'' là $\\dfrac{1}{2}$'
-        th_da_1_s = 'Xác suất của biến cố $B$: ``Hai số ghi trên hai tấm thẻ chênh nhau lớn hơn $2$ đơn vị'' là $\\dfrac{2}{3}$'
+        # Ý 2: Chênh nhau lớn hơn d2 đơn vị
+        b_pairs = [(a, b) for a, b in omega if abs(a - b) > d2]
+        nB = len(b_pairs)
+        pB_true = fmt_frac(nB, n_omega)
+        pB_false = fmt_frac(max(1, nB - 1), n_omega)
+        if pB_false == pB_true:
+            pB_false = fmt_frac(min(n_omega - 1, nB + 1), n_omega)
+        b_str = '; '.join('(%s, %s)' % p for p in b_pairs)
+        th_da_1_d = '\\True Xác suất của biến cố $B$: ``Hai số ghi trên hai tấm thẻ chênh nhau lớn hơn $%s$ đơn vị\'\' là $%s$' % (d2, pB_true)
+        th_da_1_s = 'Xác suất của biến cố $B$: ``Hai số ghi trên hai tấm thẻ chênh nhau lớn hơn $%s$ đơn vị\'\' là $%s$' % (d2, pB_false)
         list_th_da_1 = [th_da_1_d, th_da_1_s]
-        loigiai_th_1 = ('''Các kết quả thuận lợi cho biến cố $B$ là $(2, 5); (2, 6); (3, 6)$, suy ra $n(B) = 3$.\\\\
-Vậy $P(B) = \\dfrac{3}{6} = \\dfrac{1}{2}$.''')
+        loigiai_th_1 = ('Các kết quả thuận lợi cho biến cố $B$ là $%s$, suy ra $n(B) = %s$.\\\\\nVậy $P(B) = \\dfrac{%s}{%s} = %s$.' % (b_str, nB, nB, n_omega, pB_true))
 
-        vd_da_1_d = '\\True Xác suất của biến cố $C$: ``Tích hai số ghi trên hai tấm thẻ là một số chẵn'' là $\\dfrac{5}{6}$'
-        vd_da_1_s = 'Xác suất của biến cố $C$: ``Tích hai số ghi trên hai tấm thẻ là một số chẵn'' là $\\dfrac{2}{3}$'
+        # Ý 3: Tích là số chẵn (hoặc lẻ)
+        prod_mode = random.choice(['chẵn', 'lẻ'])
+        if prod_mode == 'chẵn':
+            c_pairs = [(a, b) for a, b in omega if (a * b) % 2 == 0]
+        else:
+            c_pairs = [(a, b) for a, b in omega if (a * b) % 2 == 1]
+        nC = len(c_pairs)
+        pC_true = fmt_frac(nC, n_omega)
+        pC_false = fmt_frac(max(1, nC - 1), n_omega)
+        if pC_false == pC_true:
+            pC_false = fmt_frac(min(n_omega - 1, nC + 1), n_omega)
+        c_str = '; '.join('(%s, %s)' % p for p in c_pairs)
+        vd_da_1_d = '\\True Xác suất của biến cố $C$: ``Tích hai số ghi trên hai tấm thẻ là một số %s\'\' là $%s$' % (prod_mode, pC_true)
+        vd_da_1_s = 'Xác suất của biến cố $C$: ``Tích hai số ghi trên hai tấm thẻ là một số %s\'\' là $%s$' % (prod_mode, pC_false)
         list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-        loigiai_vd_1 = ('''Chỉ có cặp $(3, 5)$ có tích lẻ nên có $6 - 1 = 5$ kết quả thuận lợi cho biến cố $C$.\\\\
-Vậy $P(C) = \\dfrac{5}{6}$.''')
+        loigiai_vd_1 = ('Các kết quả thuận lợi cho biến cố $C$ là $%s$, suy ra $n(C) = %s$.\\\\\nVậy $P(C) = \\dfrac{%s}{%s} = %s$.' % (c_str, nC, nC, n_omega, pC_true))
 
-        vdc_da_1_d = '\\True Xác suất của biến cố $D$: ``Tổng hai số ghi trên hai tấm thẻ là một số nguyên tố'' là $\\dfrac{1}{6}$'
-        vdc_da_1_s = 'Xác suất của biến cố $D$: ``Tổng hai số ghi trên hai tấm thẻ là một số nguyên tố'' là $\\dfrac{1}{3}$'
+        # Ý 4: Tổng là số nguyên tố
+        d_pairs = [(a, b) for a, b in omega if is_prime(a + b)]
+        nD = len(d_pairs)
+        pD_true = fmt_frac(nD, n_omega)
+        pD_false = fmt_frac(max(1, nD - 1), n_omega)
+        if pD_false == pD_true:
+            pD_false = fmt_frac(min(n_omega - 1, nD + 1), n_omega)
+        d_str = ', '.join('(%s, %s) \\text{ (tổng } %s\\text{)}' % (a, b, a + b) for a, b in d_pairs)
+        vdc_da_1_d = '\\True Xác suất của biến cố $D$: ``Tổng hai số ghi trên hai tấm thẻ là một số nguyên tố\'\' là $%s$' % pD_true
+        vdc_da_1_s = 'Xác suất của biến cố $D$: ``Tổng hai số ghi trên hai tấm thẻ là một số nguyên tố\'\' là $%s$' % pD_false
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-        loigiai_vdc_1 = ('''Trong $6$ cặp của $\\Omega$, chỉ có duy nhất cặp $(2, 5)$ có tổng bằng $7$ là số nguyên tố, suy ra $n(D) = 1$.\\\\
-Vậy $P(D) = \\dfrac{1}{6}$.''')
+        loigiai_vdc_1 = ('Trong $%s$ cặp của $\\Omega$, các cặp có tổng là số nguyên tố gồm %s, suy ra $n(D) = %s$.\\\\\nVậy $P(D) = \\dfrac{%s}{%s} = %s$.' % (n_omega, d_str, nD, nD, n_omega, pD_true))
 
         def count_true_answers(answers):
             return sum('\\True' in ans for ans in answers)
@@ -171,37 +233,24 @@ Vậy $P(D) = \\dfrac{1}{6}$.''')
             if 1 <= count_true_answers(answers) <= 3:
                 break
 
-        list_nb_1, list_th_1, list_vd_1, list_vdc_1 = [nb_da_1], [th_da_1], [vd_da_1], [vdc_da_1]
-        list_nb_2, list_th_2, list_vd_2, list_vdc_2 = [loigiai_nb_1], [loigiai_th_1], [loigiai_vd_1], [loigiai_vdc_1]
-
-        combined_nb = list(zip(list_nb_1, list_nb_2))
-        combined_th = list(zip(list_th_1, list_th_2))
-        combined_vd = list(zip(list_vd_1, list_vd_2))
-        combined_vdc = list(zip(list_vdc_1, list_vdc_2))
-
-        random.shuffle(combined_nb)
-        random.shuffle(combined_th)
-        random.shuffle(combined_vd)
-        random.shuffle(combined_vdc)
-
-        shuffled_answers_nb, shuffled_solutions_nb = zip(*combined_nb)
-        shuffled_answers_th, shuffled_solutions_th = zip(*combined_th)
-        shuffled_answers_vd, shuffled_solutions_vd = zip(*combined_vd)
-        shuffled_answers_vdc, shuffled_solutions_vdc = zip(*combined_vdc)
+        combined = list(zip([nb_da_1, th_da_1, vd_da_1, vdc_da_1],
+                            [loigiai_nb_1, loigiai_th_1, loigiai_vd_1, loigiai_vdc_1]))
+        random.shuffle(combined)
+        shuffled_answers, shuffled_solutions = zip(*combined)
 
     content = ('\\begin{minipage}{\\textwidth} \n'
                '\\begin{ex}\n' + str(noidungcauhoi) + '\n'
                '\\choiceTFn \n'
-               '{' + str(shuffled_answers_nb[0]) + '}\n'
-               '{' + str(shuffled_answers_th[0]) + '}\n'
-               '{' + str(shuffled_answers_vd[0]) + '}\n'
-               '{' + str(shuffled_answers_vdc[0]) + '}\n'
+               '{' + str(shuffled_answers[0]) + '}\n'
+               '{' + str(shuffled_answers[1]) + '}\n'
+               '{' + str(shuffled_answers[2]) + '}\n'
+               '{' + str(shuffled_answers[3]) + '}\n'
                '\\loigiai{ \n'
                '\\begin{enumEX}[a)]{1} \n'
-               '\\item ' + str(shuffled_solutions_nb[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_th[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_vd[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_vdc[0]) + '\n'
+               '\\item ' + str(shuffled_solutions[0]) + '\n'
+               '\\item ' + str(shuffled_solutions[1]) + '\n'
+               '\\item ' + str(shuffled_solutions[2]) + '\n'
+               '\\item ' + str(shuffled_solutions[3]) + '\n'
                '\\end{enumEX}} \n'
                '\\end{ex}\n \\end{minipage}\n\n')
     return content

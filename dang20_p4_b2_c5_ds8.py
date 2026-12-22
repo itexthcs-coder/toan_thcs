@@ -123,40 +123,89 @@ from mpl_toolkits.mplot3d import Axes3D
 
 
 def bt_dang20_p4_b2_c5_ds8(self):
+    def fmt_vn(val):
+        s = str(val)
+        if '.' in s:
+            s = s.rstrip('0').rstrip('.')
+        return s.replace('.', ',')
+
     # Dạng 20 (Tự luận - Vận dụng thực tế): Chuyển đổi toàn diện bảng thống kê sang biểu đồ cột và hình quạt tròn
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        n0, n1, n2, n3 = 4, 12, 16, 8
-        tong = 40
-        
+        lop = random.choice(['8A', '8B', '8C', '8D', '8E'])
+        month = random.choice([3, 4, 9, 10, 11])
+        combos = [
+            (40, (10, 30, 40, 20)),
+            (40, (15, 25, 40, 20)),
+            (40, (10, 25, 45, 20)),
+            (40, (15, 30, 35, 20)),
+            (50, (10, 30, 40, 20)),
+            (50, (12, 28, 38, 22)),
+            (50, (16, 24, 42, 18)),
+            (30, (10, 30, 40, 20)),
+        ]
+        tong, (p0, p1, p2, p3) = random.choice(combos)
+        n0 = tong * p0 // 100
+        n1 = tong * p1 // 100
+        n2 = tong * p2 // 100
+        n3 = tong - n0 - n1 - n2
+
+        max_n = max(n0, n1, n2, n3)
+        h0 = round(n0 * 1.6 / max_n, 2)
+        h1 = round(n1 * 1.6 / max_n, 2)
+        h2 = round(n2 * 1.6 / max_n, 2)
+        h3 = round(n3 * 1.6 / max_n, 2)
+
+        a1 = fmt_vn(Decimal(p0 * 360) / Decimal(100)).replace(',', '.')
+        a2 = fmt_vn(Decimal((p0 + p1) * 360) / Decimal(100)).replace(',', '.')
+        a3 = fmt_vn(Decimal((p0 + p1 + p2) * 360) / Decimal(100)).replace(',', '.')
+
+        m1 = fmt_vn(Decimal(p0 * 360) / Decimal(200)).replace(',', '.')
+        m2 = fmt_vn(Decimal((2 * p0 + p1) * 360) / Decimal(200)).replace(',', '.')
+        m3 = fmt_vn(Decimal((2 * p0 + 2 * p1 + p2) * 360) / Decimal(200)).replace(',', '.')
+        m4 = fmt_vn(Decimal((2 * p0 + 2 * p1 + 2 * p2 + p3) * 360) / Decimal(200)).replace(',', '.')
+
+        ge2 = n2 + n3
+        lt2 = n0 + n1
+        p_ge2 = p2 + p3
+        p_lt2 = p0 + p1
+        if ge2 > lt2:
+            cmp_c = 'nhiều hơn số học sinh đọc dưới $2$ cuốn ($%s + %s = %s$ em, chiếm $%s\\%%$) là $%s$ học sinh' % (
+                n0, n1, lt2, p_lt2, ge2 - lt2
+            )
+        else:
+            cmp_c = 'ít hơn số học sinh đọc dưới $2$ cuốn ($%s + %s = %s$ em, chiếm $%s\\%%$) là $%s$ học sinh' % (
+                n0, n1, lt2, p_lt2, lt2 - ge2
+            )
+
         tikz_col = ("""\\begin{center}
         \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
         \\draw[line width=1pt, ->] (0,0) -- (0,2.2) node[above] {Số học sinh};
         \\draw[line width=1pt, ->] (0,0) -- (5.8,0) node[right] {Số sách đọc};
-        \\draw[line width=1pt, fill=black!25] (0.5,0) rectangle (1.2,0.4); \\node[above] at (0.85,0.4) {$4$}; \\node[below] at (0.85,0) {$0$ cuốn};
-        \\draw[line width=1pt, fill=black!25] (1.7,0) rectangle (2.4,1.2); \\node[above] at (2.05,1.2) {$12$}; \\node[below] at (2.05,0) {$1$ cuốn};
-        \\draw[line width=1pt, fill=black!25] (2.9,0) rectangle (3.6,1.6); \\node[above] at (3.25,1.6) {$16$}; \\node[below] at (3.25,0) {$2$ cuốn};
-        \\draw[line width=1pt, fill=black!25] (4.1,0) rectangle (4.8,0.8); \\node[above] at (4.45,0.8) {$8$}; \\node[below] at (4.45,0) {$\\ge 3$ cuốn};
+        \\draw[line width=1pt, fill=black!25] (0.5,0) rectangle (1.2,%s); \\node[above] at (0.85,%s) {$%s$}; \\node[below] at (0.85,0) {$0$ cuốn};
+        \\draw[line width=1pt, fill=black!25] (1.7,0) rectangle (2.4,%s); \\node[above] at (2.05,%s) {$%s$}; \\node[below] at (2.05,0) {$1$ cuốn};
+        \\draw[line width=1pt, fill=black!25] (2.9,0) rectangle (3.6,%s); \\node[above] at (3.25,%s) {$%s$}; \\node[below] at (3.25,0) {$2$ cuốn};
+        \\draw[line width=1pt, fill=black!25] (4.1,0) rectangle (4.8,%s); \\node[above] at (4.45,%s) {$%s$}; \\node[below] at (4.45,0) {$\\ge 3$ cuốn};
         \\end{tikzpicture}
-        \\end{center}""" )
-        
+        \\end{center}""" % (h0, h0, n0, h1, h1, n1, h2, h2, n2, h3, h3, n3))
+
         tikz_pie = ("""\\begin{center}
         \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
         \\draw[line width=1pt] (0,0) circle (1.5);
-        \\draw[line width=1pt] (0,0) -- (0:1.5) (0,0) -- (36:1.5) (0,0) -- (144:1.5) (0,0) -- (288:1.5);
-        \\node at (18:1.0) {$10\\%$};
-        \\node at (90:0.9) {$30\\%$};
-        \\node at (216:0.9) {$40\\%$};
-        \\node at (324:0.9) {$20\\%$};
-        \\node[right] at (1.9, 0.8) {$0$ cuốn: $10\\%$};
-        \\node[right] at (1.9, 0.25) {$1$ cuốn: $30\\%$};
-        \\node[right] at (1.9, -0.3) {$2$ cuốn: $40\\%$};
-        \\node[right] at (1.9, -0.85) {Từ $3$ cuốn trở lên: $20\\%$};
+        \\draw[line width=1pt] (0,0) -- (0:1.5) (0,0) -- (%s:1.5) (0,0) -- (%s:1.5) (0,0) -- (%s:1.5);
+        \\node at (%s:1.0) {$%s\\%%$};
+        \\node at (%s:0.9) {$%s\\%%$};
+        \\node at (%s:0.9) {$%s\\%%$};
+        \\node at (%s:0.9) {$%s\\%%$};
+        \\node[right] at (1.9, 0.8) {$0$ cuốn: $%s\\%%$};
+        \\node[right] at (1.9, 0.25) {$1$ cuốn: $%s\\%%$};
+        \\node[right] at (1.9, -0.3) {$2$ cuốn: $%s\\%%$};
+        \\node[right] at (1.9, -0.85) {Từ $3$ cuốn trở lên: $%s\\%%$};
         \\end{tikzpicture}
-        \\end{center}""" )
-        
-        noidungcauhoi = ("""Nhân dịp ngày Hội Sách, lớp 8A khảo sát số cuốn sách mỗi học sinh đọc được trong tháng $3$ và thu được bảng số liệu sau:\\\\
+        \\end{center}""" % (a1, a2, a3, m1, p0, m2, p1, m3, p2, m4, p3, p0, p1, p2, p3))
+
+        noidungcauhoi = ("""Nhân dịp ngày Hội Sách, lớp %s khảo sát số cuốn sách mỗi học sinh đọc được trong tháng $%s$ và thu được bảng số liệu sau:\\\\
         \\begin{center}
         \\begin{tabular}{|c|c|c|c|c|}
         \\hline
@@ -169,15 +218,21 @@ def bt_dang20_p4_b2_c5_ds8(self):
         a) Vẽ biểu đồ cột biểu diễn số lượng học sinh theo từng nhóm mức độ đọc sách.\\\\
         b) Nếu muốn báo cáo với giáo viên chủ nhiệm tỉ lệ phần trăm học sinh của lớp theo từng nhóm mức độ đọc sách, em sẽ dùng biểu đồ nào? Tính các tỉ lệ phần trăm đó và vẽ biểu đồ tương ứng.\\\\
         c) So sánh số học sinh đọc từ $2$ cuốn sách trở lên với số học sinh đọc dưới $2$ cuốn sách bằng một nhận xét ngắn gọn."""
-                         % (n0, n1, n2, n3))
-        
+                         % (lop, month, n0, n1, n2, n3))
+
         loigiai = ("""\\begin{enumEX}[a)]{1}
         \\item Biểu đồ cột biểu diễn số lượng học sinh theo từng nhóm mức độ đọc sách:%s
         \\item Để báo cáo tỉ lệ phần trăm học sinh theo từng nhóm, ta dùng \\textbf{biểu đồ hình quạt tròn}.\\\\
-        Tổng số học sinh lớp 8A là: $4 + 12 + 16 + 8 = %s$ (học sinh).\\\\
-        Tỉ lệ phần trăm từng nhóm là: $0$ cuốn chiếm $\\dfrac{4}{40} = 10\\%%$; $1$ cuốn chiếm $\\dfrac{12}{40} = 30\\%%$; $2$ cuốn chiếm $\\dfrac{16}{40} = 40\\%%$; từ $3$ cuốn trở lên chiếm $\\dfrac{8}{40} = 20\\%%$.%s
-        \\item Số học sinh đọc từ $2$ cuốn sách trở lên là $16 + 8 = 24$ em (chiếm $60\\%%$ sĩ số lớp), nhiều hơn số học sinh đọc dưới $2$ cuốn ($4 + 12 = 16$ em, chiếm $40\\%%$) là $8$ học sinh.
-        \\end{enumEX}""" % (tikz_col, tong, tikz_pie))
+        Tổng số học sinh lớp %s là: $%s + %s + %s + %s = %s$ (học sinh).\\\\
+        Tỉ lệ phần trăm từng nhóm là: $0$ cuốn chiếm $\\dfrac{%s}{%s} = %s\\%%$; $1$ cuốn chiếm $\\dfrac{%s}{%s} = %s\\%%$; $2$ cuốn chiếm $\\dfrac{%s}{%s} = %s\\%%$; từ $3$ cuốn trở lên chiếm $\\dfrac{%s}{%s} = %s\\%%$.%s
+        \\item Số học sinh đọc từ $2$ cuốn sách trở lên là $%s + %s = %s$ em (chiếm $%s\\%%$ sĩ số lớp), %s.
+        \\end{enumEX}""" % (
+            tikz_col,
+            lop, n0, n1, n2, n3, tong,
+            n0, tong, p0, n1, tong, p1, n2, tong, p2, n3, tong, p3,
+            tikz_pie,
+            n2, n3, ge2, p_ge2, cmp_c
+        ))
 
     # Xuất câu tự luận
     content = ('\\begin{minipage}{\\textwidth} \n' +

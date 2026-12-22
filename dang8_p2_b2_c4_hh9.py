@@ -128,12 +128,27 @@ from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
 
 
 def bt_dang8_p2_b2_c4_hh9(self):
-    rong = 250
-    cheo = 320
-    deg_a = int(Decimal(str(math.degrees(math.acos(rong / cheo)))).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
+    bo_song = [
+        (120, 160), (150, 200), (160, 210), (180, 230), (200, 260),
+        (210, 270), (220, 290), (250, 320), (260, 330), (300, 380)
+    ]
+    rong, cheo = random.choice(bo_song)
+    alpha_val = math.degrees(math.acos(rong / cheo))
+    deg_a = int(Decimal(str(alpha_val)).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
+    total_min = int(Decimal(str(alpha_val * 60)).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
+    do_m = total_min // 60
+    phut_m = total_min % 60
     deg_bo = 90 - deg_a
-    troi_val = math.sqrt(cheo**2 - rong**2)
+
+    cos_frac = Fraction(rong, cheo)
+    cos_rut = '\\dfrac{%s}{%s}' % (cos_frac.numerator, cos_frac.denominator)
+
+    troi_sq = cheo**2 - rong**2
+    troi_val = math.sqrt(troi_sq)
     troi_str = str(Decimal(str(troi_val)).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)).replace('.', ',')
+    troi_sai = int(round(troi_val / 10.0) * 10)
+    if abs(troi_sai - troi_val) < 5:
+        troi_sai += 20
 
     noidungcauhoi = ('''Một khúc sông rộng $%s\\text{ m}$ (hai bờ song song). Một con đò chèo qua sông bị dòng nước đẩy xiên nên phải đi quãng đường dài $%s\\text{ m}$ mới sang được bờ bên kia. Xét tính đúng sai của các khẳng định sau:'''
                      % (rong, cheo))
@@ -149,7 +164,7 @@ def bt_dang8_p2_b2_c4_hh9(self):
     th_da_1_d = '\\True Góc lệch $\\alpha$ làm tròn đến độ bằng $%s^\\circ$' % deg_a
     th_da_1_s = 'Góc lệch $\\alpha$ làm tròn đến độ bằng $%s^\\circ$' % (deg_a + 6)
     list_th_da_1 = [th_da_1_d, th_da_1_s]
-    loigiai_th_1 = ('''Từ $\\cos \\alpha = \\dfrac{%s}{%s} = \\dfrac{25}{32}$, sử dụng máy tính cầm tay tìm được $\\alpha \\approx 38^\\circ 37' \\approx %s^\\circ$.''' % (rong, cheo, deg_a))
+    loigiai_th_1 = ('''Từ $\\cos \\alpha = \\dfrac{%s}{%s} = %s$, sử dụng máy tính cầm tay tìm được $\\alpha \\approx %s^\\circ %s' \\approx %s^\\circ$.''' % (rong, cheo, cos_rut, do_m, phut_m, deg_a))
     list_th_2 = [loigiai_th_1]
 
     # c)
@@ -161,9 +176,9 @@ def bt_dang8_p2_b2_c4_hh9(self):
 
     # d)
     vdc_da_1_d = '\\True Dòng nước đã đẩy con đò trôi xuôi theo chiều dòng chảy một đoạn dài xấp xỉ $%s\\text{ m}$' % troi_str
-    vdc_da_1_s = 'Dòng nước đã đẩy con đò trôi xuôi theo chiều dòng chảy một đoạn dài đúng $200\\text{ m}$'
+    vdc_da_1_s = 'Dòng nước đã đẩy con đò trôi xuôi theo chiều dòng chảy một đoạn dài đúng $%s\\text{ m}$' % troi_sai
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    loigiai_vdc_1 = ('''Áp dụng định lí Pythagore, đoạn con đò bị trôi xuôi theo dòng chảy là $\\sqrt{%s^2 - %s^2} = \\sqrt{39900} \\approx %s\\text{ (m)} \\neq 200\\text{ m}$.''' % (cheo, rong, troi_str))
+    loigiai_vdc_1 = ('''Áp dụng định lí Pythagore, đoạn con đò bị trôi xuôi theo dòng chảy là $\\sqrt{%s^2 - %s^2} = \\sqrt{%s} \\approx %s\\text{ (m)} \\neq %s\\text{ m}$.''' % (cheo, rong, troi_sq, troi_str, troi_sai))
     list_vdc_2 = [loigiai_vdc_1]
 
     def count_true_answers(answers):

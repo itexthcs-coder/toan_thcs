@@ -123,31 +123,70 @@ from mpl_toolkits.mplot3d import Axes3D
 
 
 def bt_dang17_p2_b1_c8_ds9(self):
-    ans = 12
-    noidungcauhoi = ("""Cho hai hộp thẻ: Hộp $I$ đựng $3$ tấm thẻ ghi các số $1; 2; 3$; Hộp $II$ đựng $4$ tấm thẻ ghi các số $2; 3; 4; 5$. Rút ngẫu nhiên từ mỗi hộp một tấm thẻ rồi quan sát cặp số $(a, b)$ với $a$ là số rút từ hộp $I$, $b$ là số rút từ hộp $II$.""" % ())
-    # Ý 1
-    st_1_d = '\\True ' + ('Không gian mẫu của phép thử có $12$ phần tử')
-    st_1_s = ('Không gian mẫu của phép thử có $7$ phần tử')
-    sol_1_d = ('Đúng. Hộp $I$ có $3$ khả năng, hộp $II$ có $4$ khả năng nên không gian mẫu có $3 \\cdot 4 = 12$ phần tử.')
-    sol_1_s = ('Sai. Ta áp dụng quy tắc nhân: $3 \\cdot 4 = 12$ phần tử.')
+    box_configs = [
+        ([1, 2, 3], [2, 3, 4, 5]),
+        ([1, 2, 3, 4], [2, 3, 4, 5]),
+        ([1, 2, 3], [1, 2, 3, 4, 5]),
+        ([1, 2, 3, 4], [3, 4, 5, 6]),
+        ([2, 3, 4], [1, 2, 3, 4]),
+        ([2, 3, 4, 5], [3, 4, 5, 6, 7])
+    ]
+    box1, box2 = random.choice(box_configs)
+    n1, n2 = len(box1), len(box2)
+    omega = [(a, b) for a in box1 for b in box2]
+    n_omega = len(omega)
+    b1_str = '; '.join(str(x) for x in box1)
+    b2_str = '; '.join(str(x) for x in box2)
+
+    noidungcauhoi = (
+        'Cho hai hộp thẻ: Hộp $I$ đựng $%s$ tấm thẻ ghi các số $%s$; Hộp $II$ đựng $%s$ tấm thẻ ghi các số $%s$. '
+        'Rút ngẫu nhiên từ mỗi hộp một tấm thẻ rồi quan sát cặp số $(a, b)$ với $a$ là số rút từ hộp $I$, $b$ là số rút từ hộp $II$.'
+    ) % (n1, b1_str, n2, b2_str)
+
+    # Ý 1: Số phần tử không gian mẫu
+    wrong_omega = n1 + n2
+    st_1_d = '\\True ' + ('Không gian mẫu của phép thử có $%s$ phần tử' % n_omega)
+    st_1_s = ('Không gian mẫu của phép thử có $%s$ phần tử' % wrong_omega)
+    sol_1_d = ('Đúng. Hộp $I$ có $%s$ khả năng, hộp $II$ có $%s$ khả năng nên không gian mẫu có $%s \\cdot %s = %s$ phần tử.' % (n1, n2, n1, n2, n_omega))
+    sol_1_s = ('Sai. Ta áp dụng quy tắc nhân: $%s \\cdot %s = %s$ phần tử.' % (n1, n2, n_omega))
     pair_1 = [(st_1_d, sol_1_d), (st_1_s, sol_1_s)]
-    # Ý 2
-    st_2_d = '\\True ' + ('Trong không gian mẫu có đúng $2$ kết quả mà hai tấm thẻ rút ra ghi cùng một số')
+
+    # Ý 2: Hai tấm thẻ ghi cùng một số
+    same_nums = [x for x in box1 if x in box2]
+    cnt_same = len(same_nums)
+    wrong_same = 0 if cnt_same > 0 else 1
+    same_pairs_str = ' và '.join('(%s, %s)' % (x, x) for x in same_nums)
+    same_vals_str = '; '.join(str(x) for x in same_nums)
+    st_2_d = '\\True ' + ('Trong không gian mẫu có đúng $%s$ kết quả mà hai tấm thẻ rút ra ghi cùng một số' % cnt_same)
     st_2_s = ('Trong không gian mẫu không có kết quả nào mà hai tấm thẻ ghi cùng một số')
-    sol_2_d = ('Đúng. Hai số chung của hai hộp là $2$ và $3$ nên có $2$ kết quả trùng số là $(2, 2)$ và $(3, 3)$.')
-    sol_2_s = ('Sai. Vì rút từ hai hộp riêng biệt nên có thể rút được $(2, 2)$ hoặc $(3, 3)$.')
+    sol_2_d = ('Đúng. Các số chung của hai hộp là $%s$ nên có $%s$ kết quả trùng số là %s.' % (same_vals_str, cnt_same, same_pairs_str))
+    sol_2_s = ('Sai. Vì rút từ hai hộp riêng biệt nên có thể rút được %s, gồm $%s$ kết quả.' % (same_pairs_str, cnt_same))
     pair_2 = [(st_2_d, sol_2_d), (st_2_s, sol_2_s)]
-    # Ý 3
-    st_3_d = '\\True ' + ('Số kết quả trong không gian mẫu mà $a > b$ bằng $1$')
-    st_3_s = ('Số kết quả trong không gian mẫu mà $a > b$ bằng $3$')
-    sol_3_d = ('Đúng. Với $a \\in \\{1; 2; 3\\}$ và $b \\in \\{2; 3; 4; 5\\}$, chỉ có duy nhất cặp $(3, 2)$ thỏa mãn $a > b$.')
-    sol_3_s = ('Sai. Chỉ có duy nhất $1$ cặp thỏa mãn $a > b$ là $(3, 2)$.')
+
+    # Ý 3: Số kết quả thỏa mãn a > b
+    gt_pairs = [(a, b) for a, b in omega if a > b]
+    cnt_gt = len(gt_pairs)
+    wrong_gt = cnt_gt + 2
+    gt_str = '; '.join('(%s, %s)' % (a, b) for a, b in gt_pairs)
+    st_3_d = '\\True ' + ('Số kết quả trong không gian mẫu mà $a > b$ bằng $%s$' % cnt_gt)
+    st_3_s = ('Số kết quả trong không gian mẫu mà $a > b$ bằng $%s$' % wrong_gt)
+    sol_3_d = ('Đúng. Với $a \\in \\{%s\\}$ và $b \\in \\{%s\\}$, các cặp thỏa mãn $a > b$ gồm $%s$, tức có $%s$ kết quả.' % (b1_str, b2_str, gt_str, cnt_gt))
+    sol_3_s = ('Sai. Chỉ có $%s$ cặp thỏa mãn $a > b$ là $%s$.' % (cnt_gt, gt_str))
     pair_3 = [(st_3_d, sol_3_d), (st_3_s, sol_3_s)]
-    # Ý 4
-    st_4_d = '\\True ' + ('Số kết quả trong không gian mẫu mà tổng $a + b$ là một số chẵn bằng $6$')
-    st_4_s = ('Số kết quả trong không gian mẫu mà tổng $a + b$ là một số chẵn bằng $4$')
-    sol_4_d = ('Đúng. Tổng $a + b$ chẵn khi cả hai cùng lẻ ($a \\in \\{1; 3\\}, b \\in \\{3; 5\\}$: $4$ cặp) hoặc cùng chẵn ($a = 2, b \\in \\{2; 4\\}$: $2$ cặp), tổng cộng $4 + 2 = 6$ kết quả.')
-    sol_4_s = ('Sai. Các cặp có tổng chẵn là $(1, 3); (1, 5); (3, 3); (3, 5); (2, 2); (2, 4)$, gồm $6$ kết quả.')
+
+    # Ý 4: Tổng a + b chẵn hoặc lẻ
+    sum_par = random.choice(['chẵn', 'lẻ'])
+    if sum_par == 'chẵn':
+        par_pairs = [(a, b) for a, b in omega if (a + b) % 2 == 0]
+    else:
+        par_pairs = [(a, b) for a, b in omega if (a + b) % 2 == 1]
+    cnt_par = len(par_pairs)
+    wrong_par = cnt_par - 2 if cnt_par > 3 else cnt_par + 2
+    par_str = '; '.join('(%s, %s)' % (a, b) for a, b in par_pairs)
+    st_4_d = '\\True ' + ('Số kết quả trong không gian mẫu mà tổng $a + b$ là một số %s bằng $%s$' % (sum_par, cnt_par))
+    st_4_s = ('Số kết quả trong không gian mẫu mà tổng $a + b$ là một số %s bằng $%s$' % (sum_par, wrong_par))
+    sol_4_d = ('Đúng. Các cặp có tổng $a + b$ là số %s gồm $%s$, tổng cộng $%s$ kết quả.' % (sum_par, par_str, cnt_par))
+    sol_4_s = ('Sai. Các cặp có tổng %s là $%s$, gồm $%s$ kết quả.' % (sum_par, par_str, cnt_par))
     pair_4 = [(st_4_d, sol_4_d), (st_4_s, sol_4_s)]
 
     def count_true_answers(answers):
@@ -162,29 +201,24 @@ def bt_dang17_p2_b1_c8_ds9(self):
         if 1 <= count_true_answers(answers) <= 3:
             break
 
-    shuffled_answers_nb = [c1[0]]
-    shuffled_solutions_nb = [c1[1]]
-    shuffled_answers_th = [c2[0]]
-    shuffled_solutions_th = [c2[1]]
-    shuffled_answers_vd = [c3[0]]
-    shuffled_solutions_vd = [c3[1]]
-    shuffled_answers_vdc = [c4[0]]
-    shuffled_solutions_vdc = [c4[1]]
+    combined = [c1, c2, c3, c4]
+    random.shuffle(combined)
+    shuffled_answers, shuffled_solutions = zip(*combined)
 
     content = ('\\begin{minipage}{\\textwidth} \n' +
                '\\begin{ex}\n' +
                str(noidungcauhoi) + '\n' +
                '\\choiceTFn \n' +
-               '{' + str(shuffled_answers_nb[0]) + '}\n' +
-               '{' + str(shuffled_answers_th[0]) + '}\n' +
-               '{' + str(shuffled_answers_vd[0]) + '}\n' +
-               '{' + str(shuffled_answers_vdc[0]) + '}\n' +
+               '{' + str(shuffled_answers[0]) + '}\n' +
+               '{' + str(shuffled_answers[1]) + '}\n' +
+               '{' + str(shuffled_answers[2]) + '}\n' +
+               '{' + str(shuffled_answers[3]) + '}\n' +
                '\\loigiai{ \n' +
                '\\begin{enumEX}[a)]{1} \n' +
-               '\\item ' + str(shuffled_solutions_nb[0]) + '\n' +
-               '\\item ' + str(shuffled_solutions_th[0]) + '\n' +
-               '\\item ' + str(shuffled_solutions_vd[0]) + '\n' +
-               '\\item ' + str(shuffled_solutions_vdc[0]) + '\n' +
+               '\\item ' + str(shuffled_solutions[0]) + '\n' +
+               '\\item ' + str(shuffled_solutions[1]) + '\n' +
+               '\\item ' + str(shuffled_solutions[2]) + '\n' +
+               '\\item ' + str(shuffled_solutions[3]) + '\n' +
                '\\end{enumEX}} \n' +
                '\\end{ex}\n \\end{minipage}\n\n')
     return content

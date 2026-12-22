@@ -149,6 +149,14 @@ def fmt_int_space(n):
     return sign + '\\,'.join(reversed(res))
 
 def bt_dang3_p2_b1_c3_ds6(self):
+    m = random.choice([2, 3, 4])
+    n = random.choice([-2, -1])
+    p = random.choice([-4, -3])
+    abs_n = abs(n)
+    abs_p = abs(p)
+    dist_mn = m - n
+    dist_pn_up = abs_p - 1
+
     tikz = (
         "\\begin{center}\n"
         "\\begin{tikzpicture}[scale=0.75, font=\\footnotesize, line join=round, line cap=round, >=stealth]\n"
@@ -157,36 +165,46 @@ def bt_dang3_p2_b1_c3_ds6(self):
         "\\fill (0,0) circle (1.8pt) node[left=4pt] {$O$} node[right=4pt] {$0$};\n"
         "\\node[right=4pt] at (0,1) {$1$};\n"
         "\\node[right=4pt] at (0,-1) {$-1$};\n"
-        "\\fill (0,3) circle (2pt) node[left=4pt] {$M$};\n"
-        "\\fill (0,-2) circle (2pt) node[left=4pt] {$N$};\n"
-        "\\fill (0,-4) circle (2pt) node[left=4pt] {$P$};\n"
+        "\\fill (0,%s) circle (2pt) node[left=4pt] {$M$};\n"
+        "\\fill (0,%s) circle (2pt) node[left=4pt] {$N$};\n"
+        "\\fill (0,%s) circle (2pt) node[left=4pt] {$P$};\n"
         "\\end{tikzpicture}\n"
         "\\end{center}\n"
+        % (m, n, p)
     )
     noidungcauhoi = "Xét trục số thẳng đứng (chiều dương hướng từ dưới lên trên) với các điểm $M, N, P$ như hình vẽ.\n" + tikz
     list_nb = [
-        ("\\True Điểm $M$ biểu diễn số $3$, điểm $N$ biểu diễn số $-2$ và điểm $P$ biểu diễn số $-4$",
-         "Từ gốc $O$ đi lên $3$ đơn vị là $M$ ($3$); đi xuống $2$ đơn vị là $N$ ($-2$); đi xuống $4$ đơn vị là $P$ ($-4$)."),
+        ("\\True Điểm $M$ biểu diễn số $%s$, điểm $N$ biểu diễn số $%s$ và điểm $P$ biểu diễn số $%s$" % (m, n, p),
+         "Từ gốc $O$ đi lên $%s$ đơn vị là $M$ ($%s$); đi xuống $%s$ đơn vị là $N$ ($%s$); đi xuống $%s$ đơn vị là $P$ ($%s$)." % (m, m, abs_n, n, abs_p, p)),
         ("Các số nguyên âm $N, P$ nằm ở phía trên gốc $O$",
          "Sai vì chiều dương hướng lên trên nên các số nguyên âm nằm phía dưới gốc $O$.")
     ]
+    if m < abs_p:
+        th_wrong = ("Khoảng cách từ điểm $M$ đến gốc $O$ lớn hơn khoảng cách từ điểm $P$ đến gốc $O$",
+                    "Sai vì $M$ cách $O$ là $%s$ đơn vị, còn $P$ cách $O$ là $%s$ đơn vị ($%s < %s$)." % (m, abs_p, m, abs_p))
+    elif m > abs_p:
+        th_wrong = ("Khoảng cách từ điểm $M$ đến gốc $O$ nhỏ hơn khoảng cách từ điểm $P$ đến gốc $O$",
+                    "Sai vì $M$ cách $O$ là $%s$ đơn vị, còn $P$ cách $O$ là $%s$ đơn vị ($%s > %s$)." % (m, abs_p, m, abs_p))
+    else:
+        th_wrong = ("Khoảng cách từ điểm $M$ đến gốc $O$ khác khoảng cách từ điểm $P$ đến gốc $O$",
+                    "Sai vì cả hai điểm $M$ ($%s$) và $P$ ($%s$) đều cách gốc $O$ đúng $%s$ đơn vị." % (m, p, m))
+
     list_th = [
         ("\\True Điểm $P$ nằm phía dưới điểm $N$ nên số biểu diễn của $P$ nhỏ hơn của $N$",
-         "Ta có $P$ ứng với $-4$ và $N$ ứng với $-2$, mà $-4 < -2$."),
-        ("Khoảng cách từ điểm $M$ đến gốc $O$ lớn hơn khoảng cách từ điểm $P$ đến gốc $O$",
-         "Sai vì $M$ cách $O$ là $3$ đơn vị, còn $P$ cách $O$ là $4$ đơn vị ($3 < 4$).")
+         "Ta có $P$ ứng với $%s$ và $N$ ứng với $%s$, mà $%s < %s$." % (p, n, p, n)),
+        th_wrong
     ]
     list_vd = [
-        ("\\True Hai điểm $M$ và $N$ nằm cách nhau $5$ đơn vị trên trục số",
-         "$M$ ở phía trên $O$ $3$ đơn vị, $N$ ở phía dưới $O$ $2$ đơn vị, nên khoảng cách giữa $M$ và $N$ là $3 + 2 = 5$ đơn vị."),
-        ("Nếu từ điểm $P$ di chuyển lên trên $3$ đơn vị thì ta đi đến điểm $0$",
-         "Sai vì $P$ cách $O$ là $4$ đơn vị nên đi lên $3$ đơn vị chỉ đến điểm $-1$.")
+        ("\\True Hai điểm $M$ và $N$ nằm cách nhau $%s$ đơn vị trên trục số" % dist_mn,
+         "$M$ ở phía trên $O$ $%s$ đơn vị, $N$ ở phía dưới $O$ $%s$ đơn vị, nên khoảng cách giữa $M$ và $N$ là $%s + %s = %s$ đơn vị." % (m, abs_n, m, abs_n, dist_mn)),
+        ("Nếu từ điểm $P$ di chuyển lên trên $%s$ đơn vị thì ta đi đến điểm $0$" % dist_pn_up,
+         "Sai vì $P$ cách $O$ là $%s$ đơn vị nên đi lên $%s$ đơn vị chỉ đến điểm $-1$." % (abs_p, dist_pn_up))
     ]
     list_vdc = [
-        ("\\True Từ điểm $N$ ($-2$) di chuyển lên trên $5$ đơn vị theo chiều dương ta đến đúng điểm $M$ ($3$)",
-         "Từ $-2$ lên $O$ hết $2$ đơn vị, lên tiếp $3$ đơn vị đến $M$ ($3$), tổng cộng $5$ đơn vị."),
-        ("Không có điểm nào trên trục số cách đều hai điểm $P$ ($-4$) và $N$ ($-2$)",
-         "Sai vì điểm $-3$ nằm chính giữa $P$ và $N$ (cùng cách $P$ và $N$ $1$ đơn vị).")
+        ("\\True Từ điểm $N$ ($%s$) di chuyển lên trên $%s$ đơn vị theo chiều dương ta đến đúng điểm $M$ ($%s$)" % (n, dist_mn, m),
+         "Từ $%s$ lên $O$ hết $%s$ đơn vị, lên tiếp $%s$ đơn vị đến $M$ ($%s$), tổng cộng $%s$ đơn vị." % (n, abs_n, m, m, dist_mn)),
+        ("Nếu từ điểm $M$ di chuyển xuống dưới $%s$ đơn vị thì ta đi đến gốc $O$" % (m + 1),
+         "Sai vì $M$ cách $O$ là $%s$ đơn vị nên đi xuống $%s$ đơn vị sẽ đi quá $O$ và đến điểm $-1$." % (m, m + 1))
     ]
 
     def count_true_answers(answers):

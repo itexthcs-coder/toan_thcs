@@ -149,6 +149,21 @@ def fmt_int_space(n):
     return sign + '\\,'.join(reversed(res))
 
 def bt_dang2_p2_b1_c3_ds6(self):
+    valid_pts = []
+    for b in [-5, -4]:
+        for e in [-2, -1]:
+            if e - b < 2:
+                continue
+            for c in [1, 2, 3]:
+                for a in [4, 5, 6]:
+                    if a - c >= 2 and abs(b) != abs(a):
+                        valid_pts.append((b, e, c, a))
+    b, e, c, a = random.choice(valid_pts)
+    abs_b = abs(b)
+    abs_e = abs(e)
+    dist_ec = c - e
+    wrong_dist_ec = abs(c - abs_e) if abs(c - abs_e) != dist_ec else 1
+
     tikz = (
         "\\begin{center}\n"
         "\\begin{tikzpicture}[scale=0.85, font=\\footnotesize, line join=round, line cap=round, >=stealth]\n"
@@ -157,37 +172,38 @@ def bt_dang2_p2_b1_c3_ds6(self):
         "\\fill (0,0) circle (1.8pt) node[below=4pt] {$0$} node[above=4pt] {$O$};\n"
         "\\fill (1,0) circle (1.5pt) node[below=4pt] {$1$};\n"
         "\\fill (-1,0) circle (1.5pt) node[below=4pt] {$-1$};\n"
-        "\\fill (-4,0) circle (2pt) node[above=4pt] {$B$};\n"
-        "\\fill (-2,0) circle (2pt) node[above=4pt] {$E$};\n"
-        "\\fill (3,0) circle (2pt) node[above=4pt] {$C$};\n"
-        "\\fill (5,0) circle (2pt) node[above=4pt] {$A$};\n"
+        "\\fill (%s,0) circle (2pt) node[above=4pt] {$B$};\n"
+        "\\fill (%s,0) circle (2pt) node[above=4pt] {$E$};\n"
+        "\\fill (%s,0) circle (2pt) node[above=4pt] {$C$};\n"
+        "\\fill (%s,0) circle (2pt) node[above=4pt] {$A$};\n"
         "\\end{tikzpicture}\n"
         "\\end{center}\n"
+        % (b, e, c, a)
     )
     noidungcauhoi = "Quan sát trục số nằm ngang với các điểm $A, B, C, E$ như hình vẽ dưới đây.\n" + tikz
     list_nb = [
-        ("\\True Điểm $B$ biểu diễn số $-4$ và điểm $E$ biểu diễn số $-2$",
-         "Từ gốc $O$ đi sang trái $2$ đơn vị là điểm $E$ ($-2$), đi sang trái $4$ đơn vị là điểm $B$ ($-4$)."),
-        ("Điểm $C$ biểu diễn số $2$ và điểm $A$ biểu diễn số $4$",
-         "Sai vì đếm từ gốc $O$ sang phải: điểm $C$ biểu diễn số $3$ và điểm $A$ biểu diễn số $5$.")
+        ("\\True Điểm $B$ biểu diễn số $%s$ và điểm $E$ biểu diễn số $%s$" % (b, e),
+         "Từ gốc $O$ đi sang trái $%s$ đơn vị là điểm $E$ ($%s$), đi sang trái $%s$ đơn vị là điểm $B$ ($%s$)." % (abs_e, e, abs_b, b)),
+        ("Điểm $C$ biểu diễn số $%s$ và điểm $A$ biểu diễn số $%s$" % (c - 1, a - 1),
+         "Sai vì đếm từ gốc $O$ sang phải: điểm $C$ biểu diễn số $%s$ và điểm $A$ biểu diễn số $%s$." % (c, a))
     ]
     list_th = [
-        ("\\True Điểm $E$ nằm cách gốc $O$ một khoảng bằng $2$ đơn vị về phía bên trái",
-         "Điểm $E$ ứng với $-2$ nên nằm bên trái gốc $O$ và cách gốc $O$ đúng $2$ đơn vị."),
+        ("\\True Điểm $E$ nằm cách gốc $O$ một khoảng bằng $%s$ đơn vị về phía bên trái" % abs_e,
+         "Điểm $E$ ứng với $%s$ nên nằm bên trái gốc $O$ và cách gốc $O$ đúng $%s$ đơn vị." % (e, abs_e)),
         ("Khoảng cách từ điểm $B$ đến gốc $O$ nhỏ hơn khoảng cách từ điểm $C$ đến gốc $O$",
-         "Sai vì $B$ cách $O$ là $4$ đơn vị, còn $C$ cách $O$ là $3$ đơn vị ($4 > 3$).")
+         "Sai vì $B$ cách $O$ là $%s$ đơn vị, còn $C$ cách $O$ là $%s$ đơn vị ($%s > %s$)." % (abs_b, c, abs_b, c))
     ]
     list_vd = [
-        ("\\True Trên trục số, điểm $B$ nằm trước điểm $E$ nên $-4 < -2$",
-         "Theo chiều dương từ trái sang phải, điểm $B$ ($-4$) nằm bên trái điểm $E$ ($-2$) nên $-4 < -2$."),
-        ("Khoảng cách giữa hai điểm $E$ và $C$ trên trục số là $1$ đơn vị",
-         "Sai vì $E$ ở vị trí $-2$ và $C$ ở vị trí $3$, cách nhau $2 + 3 = 5$ đơn vị.")
+        ("\\True Trên trục số, điểm $B$ nằm trước điểm $E$ nên $%s < %s$" % (b, e),
+         "Theo chiều dương từ trái sang phải, điểm $B$ ($%s$) nằm bên trái điểm $E$ ($%s$) nên $%s < %s$." % (b, e, b, e)),
+        ("Khoảng cách giữa hai điểm $E$ và $C$ trên trục số là $%s$ đơn vị" % wrong_dist_ec,
+         "Sai vì $E$ ở vị trí $%s$ và $C$ ở vị trí $%s$, cách nhau $%s + %s = %s$ đơn vị." % (e, c, abs_e, c, dist_ec))
     ]
     list_vdc = [
-        ("\\True Từ điểm $E$ ($-2$) di chuyển $5$ đơn vị theo chiều dương thì đi đến đúng điểm $C$ ($3$)",
-         "Từ $-2$ sang phải $2$ đơn vị đến $O$ ($0$), đi tiếp $3$ đơn vị nữa đến $C$ ($3$), tổng cộng đi $5$ đơn vị."),
+        ("\\True Từ điểm $E$ ($%s$) di chuyển $%s$ đơn vị theo chiều dương thì đi đến đúng điểm $C$ ($%s$)" % (e, dist_ec, c),
+         "Từ $%s$ sang phải $%s$ đơn vị đến $O$ ($0$), đi tiếp $%s$ đơn vị nữa đến $C$ ($%s$), tổng cộng đi $%s$ đơn vị." % (e, abs_e, c, c, dist_ec)),
         ("Hai điểm $B$ và $A$ nằm đối xứng với nhau qua gốc $O$",
-         "Sai vì $B$ cách $O$ $4$ đơn vị, còn $A$ cách $O$ $5$ đơn vị ($4 \\neq 5$).")
+         "Sai vì $B$ cách $O$ $%s$ đơn vị, còn $A$ cách $O$ $%s$ đơn vị ($%s \\neq %s$)." % (abs_b, a, abs_b, a))
     ]
 
     def count_true_answers(answers):

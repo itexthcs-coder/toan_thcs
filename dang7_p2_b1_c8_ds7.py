@@ -154,36 +154,85 @@ def classify_ev(bools):
 
 def bt_dang7_p2_b1_c8_ds7(self):
     # Dạng 7: Phân loại biến cố khi lập phân số a/b từ hai tập hợp số tự nhiên
-    A = [1, 2, 3]
-    B = [4, 5, 7]
+    mode_ab = random.choice(['lt1', 'mix'])
+    if mode_ab == 'lt1':
+        a_max = random.choice([3, 4])
+        A = sorted(random.sample(range(1, a_max + 1), 3))
+        B = sorted(random.sample(range(max(A) + 1, max(A) + 7), 3))
+    else:
+        A = sorted(random.sample(range(2, 10), 3))
+        B = sorted(random.sample(range(2, 10), 3))
+
     pairs = [(a, b) for a in A for b in B]
     noidungcauhoi = ('Lập phân số $\\dfrac{a}{b}$ bằng cách chọn ngẫu nhiên tử số $a \\in %s$ và mẫu số $b \\in %s$. Xét các khẳng định sau:' % (fmt_set(A), fmt_set(B)))
 
-    # a) a/b < 1 (max a = 3 < min b = 4) -> chắc chắn
-    nb_da_1_d = '\\True Biến cố "Phân số $\\dfrac{a}{b}$ nhỏ hơn $1$" là biến cố chắc chắn'
-    nb_da_1_s = 'Biến cố "Phân số $\\dfrac{a}{b}$ nhỏ hơn $1$" là biến cố ngẫu nhiên'
+    def wrong_class(cls):
+        return random.choice([c for c in ['chắc chắn', 'không thể', 'ngẫu nhiên'] if c != cls])
+
+    # a) a/b < 1
+    ev1 = [a < b for a, b in pairs]
+    t1 = classify_ev(ev1)
+    s1 = wrong_class(t1)
+    nb_da_1_d = '\\True Biến cố ``Phân số $\\dfrac{a}{b}$ nhỏ hơn $1$\'\' là biến cố %s' % t1
+    nb_da_1_s = 'Biến cố ``Phân số $\\dfrac{a}{b}$ nhỏ hơn $1$\'\' là biến cố %s' % s1
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-    loigiai_nb_1 = ('Vì mọi $a \\in %s$ đều nhỏ hơn mọi $b \\in %s$ ($0 < a < b$) nên phân số $\\dfrac{a}{b}$ luôn nhỏ hơn $1$. Đây là biến cố chắc chắn.' % (fmt_set(A), fmt_set(B)))
+    if t1 == 'chắc chắn':
+        loigiai_nb_1 = 'Vì mọi $a \\in %s$ đều nhỏ hơn mọi $b \\in %s$ ($0 < a < b$) nên phân số $\\dfrac{a}{b}$ luôn nhỏ hơn $1$. Đây là biến cố chắc chắn.' % (fmt_set(A), fmt_set(B))
+    elif t1 == 'không thể':
+        loigiai_nb_1 = 'Vì mọi $a \\in %s$ đều lớn hơn hoặc bằng mọi $b \\in %s$ ($a \\ge b$) nên phân số $\\dfrac{a}{b} \\ge 1$, không bao giờ nhỏ hơn $1$. Đây là biến cố không thể.' % (fmt_set(A), fmt_set(B))
+    else:
+        p_ok = next((a, b) for a, b in pairs if a < b)
+        p_no = next((a, b) for a, b in pairs if a >= b)
+        loigiai_nb_1 = 'Chẳng hạn $\\dfrac{%s}{%s} < 1$ (xảy ra) nhưng $\\dfrac{%s}{%s} \\ge 1$ (không xảy ra), do đó đây là biến cố ngẫu nhiên.' % (p_ok[0], p_ok[1], p_no[0], p_no[1])
 
-    # b) a/b là số nguyên -> không thể (vì 0 < a/b < 1)
-    th_da_1_d = '\\True Biến cố "Phân số $\\dfrac{a}{b}$ có giá trị là số nguyên" là biến cố không thể'
-    th_da_1_s = 'Biến cố "Phân số $\\dfrac{a}{b}$ có giá trị là số nguyên" là biến cố ngẫu nhiên'
+    # b) a/b là số nguyên
+    ev2 = [a % b == 0 for a, b in pairs]
+    t2 = classify_ev(ev2)
+    s2 = wrong_class(t2)
+    th_da_1_d = '\\True Biến cố ``Phân số $\\dfrac{a}{b}$ có giá trị là số nguyên\'\' là biến cố %s' % t2
+    th_da_1_s = 'Biến cố ``Phân số $\\dfrac{a}{b}$ có giá trị là số nguyên\'\' là biến cố %s' % s2
     list_th_da_1 = [th_da_1_d, th_da_1_s]
-    loigiai_th_1 = ('Vì $0 < \\dfrac{a}{b} < 1$ với mọi cặp $(a; b)$ nên $\\dfrac{a}{b}$ không bao giờ là số nguyên. Đây là biến cố không thể.')
+    if t2 == 'không thể':
+        loigiai_th_1 = 'Không có cặp $(a; b)$ nào với $a \\in %s, b \\in %s$ mà $a$ chia hết cho $b$, nên $\\dfrac{a}{b}$ không bao giờ là số nguyên. Đây là biến cố không thể.' % (fmt_set(A), fmt_set(B))
+    elif t2 == 'chắc chắn':
+        loigiai_th_1 = 'Mọi cặp $(a; b)$ đều có $a$ chia hết cho $b$ nên $\\dfrac{a}{b}$ luôn là số nguyên. Đây là biến cố chắc chắn.'
+    else:
+        p_ok = next((a, b) for a, b in pairs if a % b == 0)
+        p_no = next((a, b) for a, b in pairs if a % b != 0)
+        loigiai_th_1 = 'Chẳng hạn $\\dfrac{%s}{%s} = %s$ là số nguyên (xảy ra), nhưng $\\dfrac{%s}{%s}$ không là số nguyên (không xảy ra), nên đây là biến cố ngẫu nhiên.' % (p_ok[0], p_ok[1], p_ok[0] // p_ok[1], p_no[0], p_no[1])
 
-    # c) mẫu b chia hết cho 5 -> ngẫu nhiên (chỉ có b = 5)
-    vd_da_1_d = '\\True Biến cố "Mẫu số $b$ chia hết cho $5$" là biến cố ngẫu nhiên'
-    vd_da_1_s = 'Biến cố "Mẫu số $b$ chia hết cho $5$" là biến cố không thể'
+    # c) mẫu b chia hết cho k_div
+    k_div = random.choice([2, 3, 4, 5])
+    ev3 = [b % k_div == 0 for a, b in pairs]
+    t3 = classify_ev(ev3)
+    s3 = wrong_class(t3)
+    vd_da_1_d = '\\True Biến cố ``Mẫu số $b$ chia hết cho $%s$\'\' là biến cố %s' % (k_div, t3)
+    vd_da_1_s = 'Biến cố ``Mẫu số $b$ chia hết cho $%s$\'\' là biến cố %s' % (k_div, s3)
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-    loigiai_vd_1 = ('Nếu chọn $b = 5$ thì biến cố xảy ra, nhưng nếu chọn $b = 4$ thì biến cố không xảy ra, nên đây là biến cố ngẫu nhiên.')
+    if t3 == 'chắc chắn':
+        loigiai_vd_1 = 'Mọi phần tử $b \\in %s$ đều chia hết cho $%s$, nên đây là biến cố chắc chắn.' % (fmt_set(B), k_div)
+    elif t3 == 'không thể':
+        loigiai_vd_1 = 'Không có phần tử nào trong tập $B = %s$ chia hết cho $%s$, nên đây là biến cố không thể.' % (fmt_set(B), k_div)
+    else:
+        b_ok = next(b for b in B if b % k_div == 0)
+        b_no = next(b for b in B if b % k_div != 0)
+        loigiai_vd_1 = 'Nếu chọn $b = %s$ thì biến cố xảy ra, nhưng nếu chọn $b = %s$ thì biến cố không xảy ra, nên đây là biến cố ngẫu nhiên.' % (b_ok, b_no)
 
-    # d) phân số tối giản -> luôn tối giản vì gcd(a, b) = 1 với mọi (a, b) in {1,2,3} x {4,5,7}? Khoan: gcd(2, 4) = 2!
-    # A={1,2,3}, B={4,5,7}: 2/4 chưa tối giản, 1/4 tối giản => ngẫu nhiên!
-    t_irred = classify_ev([math.gcd(a, b) == 1 for a, b in pairs])
-    vdc_da_1_d = '\\True Biến cố "Phân số $\\dfrac{a}{b}$ tối giản" là biến cố %s' % t_irred
-    vdc_da_1_s = 'Biến cố "Phân số $\\dfrac{a}{b}$ tối giản" là biến cố chắc chắn'
+    # d) phân số tối giản
+    ev4 = [math.gcd(a, b) == 1 for a, b in pairs]
+    t4 = classify_ev(ev4)
+    s4 = wrong_class(t4)
+    vdc_da_1_d = '\\True Biến cố ``Phân số $\\dfrac{a}{b}$ tối giản\'\' là biến cố %s' % t4
+    vdc_da_1_s = 'Biến cố ``Phân số $\\dfrac{a}{b}$ tối giản\'\' là biến cố %s' % s4
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    loigiai_vdc_1 = ('Chẳng hạn phân số $\\dfrac{1}{4}$ là phân số tối giản (xảy ra), nhưng phân số $\\dfrac{2}{4}$ chưa tối giản (không xảy ra), do đó đây là biến cố %s.' % t_irred)
+    if t4 == 'chắc chắn':
+        loigiai_vdc_1 = 'Với mọi $a \\in %s$ và $b \\in %s$, ta luôn có $\\gcd(a, b) = 1$, nên phân số $\\dfrac{a}{b}$ luôn tối giản. Đây là biến cố chắc chắn.' % (fmt_set(A), fmt_set(B))
+    elif t4 == 'không thể':
+        loigiai_vdc_1 = 'Với mọi cặp $(a; b)$ đều có $\\gcd(a, b) > 1$, nên phân số $\\dfrac{a}{b}$ không bao giờ tối giản. Đây là biến cố không thể.'
+    else:
+        p_ok = next((a, b) for a, b in pairs if math.gcd(a, b) == 1)
+        p_no = next((a, b) for a, b in pairs if math.gcd(a, b) > 1)
+        loigiai_vdc_1 = 'Chẳng hạn phân số $\\dfrac{%s}{%s}$ là phân số tối giản (xảy ra), nhưng phân số $\\dfrac{%s}{%s}$ chưa tối giản (không xảy ra), do đó đây là biến cố ngẫu nhiên.' % (p_ok[0], p_ok[1], p_no[0], p_no[1])
 
     def count_true_answers(answers):
         return sum('\\True' in ans for ans in answers)

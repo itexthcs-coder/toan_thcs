@@ -133,39 +133,47 @@ def bt_dang19_p2_b2_c6_ds8(self):
     dang = random.choice(lisdang)
 
     if dang == '1':
-        tong_ao = 1200
-        ngay_dau = 5
-        tang_them = 20
+        combos = []
+        for x_val in [60, 80, 100, 120, 150]:
+            for tang_them in [20, 25, 30, 40]:
+                for ngay_dau in [4, 5, 6, 8]:
+                    for con_lai in [400, 500, 600, 700, 800, 900, 1000]:
+                        tong_ao = ngay_dau * x_val + con_lai
+                        if 800 <= tong_ao <= 2200:
+                            r = Rational(con_lai, x_val + tang_them)
+                            if r.q <= 12:
+                                combos.append((tong_ao, ngay_dau, tang_them, x_val, con_lai, r))
+        tong_ao, ngay_dau, tang_them, x_val, con_lai, ngay_sau = random.choice(combos)
+        tong_ngay = ngay_dau + ngay_sau
+        max_x = tong_ao // ngay_dau
+        ngay_sau_s = ngay_sau + 1 if ngay_sau.q > 1 else ngay_sau - 1
+        tong_ngay_s = tong_ngay - 1 if tong_ngay > 2 else tong_ngay + 1
 
-        noidungcauhoi = ('Một phân xưởng may nhận đơn hàng sản xuất $%s$ chiếc áo. Trong $%s$ ngày đầu, mỗi ngày phân xưởng may được $x$ chiếc áo ($x \\in \\mathbb{N}^*, x < 240$). Những ngày sau đó, nhờ cải tiến kỹ thuật nên mỗi ngày phân xưởng may tăng thêm $%s$ chiếc áo so với ban đầu. Xét tính đúng sai của các khẳng định sau:' % (tong_ao, ngay_dau, tang_them))
+        noidungcauhoi = ('Một phân xưởng may nhận đơn hàng sản xuất $%s$ chiếc áo. Trong $%s$ ngày đầu, mỗi ngày phân xưởng may được $x$ chiếc áo ($x \\in \\mathbb{N}^*, x < %s$). Những ngày sau đó, nhờ cải tiến kỹ thuật nên mỗi ngày phân xưởng may tăng thêm $%s$ chiếc áo so với ban đầu. Xét tính đúng sai của các khẳng định sau:' % (tong_ao, ngay_dau, max_x, tang_them))
 
         # Ý a
         nb_da_1_d = '\\True Số áo phân xưởng còn phải may sau $%s$ ngày đầu là $%s - %sx$ (chiếc)' % (ngay_dau, tong_ao, ngay_dau)
         nb_da_1_s = 'Số áo phân xưởng còn phải may sau $%s$ ngày đầu là $%s + %sx$ (chiếc)' % (ngay_dau, tong_ao, ngay_dau)
         list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
         loigiai_nb_1 = ('Trong $%s$ ngày đầu phân xưởng may được $%sx$ chiếc áo nên số áo còn lại là $%s - %sx$ (chiếc).' % (ngay_dau, ngay_dau, tong_ao, ngay_dau))
-        list_nb_2 = [loigiai_nb_1]
 
         # Ý b
         th_da_1_d = '\\True Phân thức biểu thị số ngày phân xưởng hoàn thành số áo còn lại là $\\dfrac{%s - %sx}{x + %s}$ (ngày)' % (tong_ao, ngay_dau, tang_them)
         th_da_1_s = 'Phân thức biểu thị số ngày phân xưởng hoàn thành số áo còn lại là $\\dfrac{%s}{x + %s}$ (ngày)' % (tong_ao, tang_them)
         list_th_da_1 = [th_da_1_d, th_da_1_s]
         loigiai_th_1 = ('Năng suất những ngày sau là $(x + %s)$ chiếc/ngày nên số ngày hoàn thành số áo còn lại là $\\dfrac{%s - %sx}{x + %s}$ (ngày).' % (tang_them, tong_ao, ngay_dau, tang_them))
-        list_th_2 = [loigiai_th_1]
 
         # Ý c
-        vd_da_1_d = '\\True Với $x = 100$, phân thức ở ý b) có giá trị bằng $\\dfrac{35}{6}$ ngày'
-        vd_da_1_s = 'Với $x = 100$, phân thức ở ý b) có giá trị bằng $5$ ngày'
+        vd_da_1_d = '\\True Với $x = %s$, phân thức ở ý b) có giá trị bằng $%s$ ngày' % (x_val, latex(ngay_sau))
+        vd_da_1_s = 'Với $x = %s$, phân thức ở ý b) có giá trị bằng $%s$ ngày' % (x_val, latex(ngay_sau_s))
         list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-        loigiai_vd_1 = ('Thay $x = 100$ vào phân thức $\\dfrac{%s - %sx}{x + %s}$, ta được: $\\dfrac{1200 - 500}{100 + 20} = \\dfrac{700}{120} = \\dfrac{35}{6}$ (ngày).' % (tong_ao, ngay_dau, tang_them))
-        list_vd_2 = [loigiai_vd_1]
+        loigiai_vd_1 = ('Thay $x = %s$ vào phân thức $\\dfrac{%s - %sx}{x + %s}$, ta được: $\\dfrac{%s - %s}{%s + %s} = \\dfrac{%s}{%s} = %s$ (ngày).' % (x_val, tong_ao, ngay_dau, tang_them, tong_ao, ngay_dau * x_val, x_val, tang_them, con_lai, x_val + tang_them, latex(ngay_sau)))
 
         # Ý d
-        vdc_da_1_d = '\\True Nếu mỗi ngày ban đầu phân xưởng may được $100$ chiếc áo thì tổng thời gian hoàn thành toàn bộ đơn hàng là $\\dfrac{65}{6}$ ngày'
-        vdc_da_1_s = 'Nếu mỗi ngày ban đầu phân xưởng may được $100$ chiếc áo thì tổng thời gian hoàn thành toàn bộ đơn hàng là $10$ ngày'
+        vdc_da_1_d = '\\True Nếu mỗi ngày ban đầu phân xưởng may được $%s$ chiếc áo thì tổng thời gian hoàn thành toàn bộ đơn hàng là $%s$ ngày' % (x_val, latex(tong_ngay))
+        vdc_da_1_s = 'Nếu mỗi ngày ban đầu phân xưởng may được $%s$ chiếc áo thì tổng thời gian hoàn thành toàn bộ đơn hàng là $%s$ ngày' % (x_val, latex(tong_ngay_s))
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-        loigiai_vdc_1 = ('Tổng thời gian hoàn thành đơn hàng là $5 + \\dfrac{35}{6} = \\dfrac{65}{6}$ (ngày).')
-        list_vdc_2 = [loigiai_vdc_1]
+        loigiai_vdc_1 = ('Tổng thời gian hoàn thành đơn hàng là $%s + %s = %s$ (ngày).' % (ngay_dau, latex(ngay_sau), latex(tong_ngay)))
 
         def count_true_answers(answers):
             return sum('\\True' in ans for ans in answers)
@@ -179,41 +187,25 @@ def bt_dang19_p2_b2_c6_ds8(self):
             if 1 <= count_true_answers(answers) <= 3:
                 break
 
-        list_nb_1 = [nb_da_1]
-        list_th_1 = [th_da_1]
-        list_vd_1 = [vd_da_1]
-        list_vdc_1 = [vdc_da_1]
-
-        combined_nb = list(zip(list_nb_1, list_nb_2))
-        combined_th = list(zip(list_th_1, list_th_2))
-        combined_vd = list(zip(list_vd_1, list_vd_2))
-        combined_vdc = list(zip(list_vdc_1, list_vdc_2))
-
-        random.shuffle(combined_nb)
-        random.shuffle(combined_th)
-        random.shuffle(combined_vd)
-        random.shuffle(combined_vdc)
-
-        shuffled_answers_nb, shuffled_solutions_nb = zip(*combined_nb)
-        shuffled_answers_th, shuffled_solutions_th = zip(*combined_th)
-        shuffled_answers_vd, shuffled_solutions_vd = zip(*combined_vd)
-        shuffled_answers_vdc, shuffled_solutions_vdc = zip(*combined_vdc)
+        combined = list(zip(answers, [loigiai_nb_1, loigiai_th_1, loigiai_vd_1, loigiai_vdc_1]))
+        random.shuffle(combined)
+        shuffled_answers, shuffled_solutions = zip(*combined)
 
     # Xuất câu hỏi trắc nghiệm đúng sai
     content = ('\\begin{minipage}{\\textwidth} \n' +
                '\\begin{ex}\n' +
                str(noidungcauhoi) + '\n' +
                '\\choiceTFn \n' +
-               '{' + str(shuffled_answers_nb[0]) + '}\n' +
-               '{' + str(shuffled_answers_th[0]) + '}\n' +
-               '{' + str(shuffled_answers_vd[0]) + '}\n' +
-               '{' + str(shuffled_answers_vdc[0]) + '}\n' +
+               '{' + str(shuffled_answers[0]) + '}\n' +
+               '{' + str(shuffled_answers[1]) + '}\n' +
+               '{' + str(shuffled_answers[2]) + '}\n' +
+               '{' + str(shuffled_answers[3]) + '}\n' +
                '\\loigiai{ \n' +
                '\\begin{enumEX}[a)]{1} \n' +
-               '\\item ' + str(shuffled_solutions_nb[0]) + '\n' +
-               '\\item ' + str(shuffled_solutions_th[0]) + '\n' +
-               '\\item ' + str(shuffled_solutions_vd[0]) + '\n' +
-               '\\item ' + str(shuffled_solutions_vdc[0]) + '\n' +
+               '\\item ' + str(shuffled_solutions[0]) + '\n' +
+               '\\item ' + str(shuffled_solutions[1]) + '\n' +
+               '\\item ' + str(shuffled_solutions[2]) + '\n' +
+               '\\item ' + str(shuffled_solutions[3]) + '\n' +
                '\\end{enumEX}} \n' +
                '\\end{ex}\n \\end{minipage}\n\n')
     return content

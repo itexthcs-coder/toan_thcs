@@ -127,20 +127,44 @@ def bt_dang20_p4_b2_c7_ds9(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
+        valid_cases = []
+        for target_pct in [85, 88, 90, 92, 95]:
+            fail_target = 100 - target_pct
+            for n1 in [100, 120, 150, 160, 200, 250]:
+                for p1 in range(72, target_pct):
+                    if (n1 * (100 - p1)) % 100 == 0:
+                        n_fail = n1 * (100 - p1) // 100
+                        if (n_fail * 100) % fail_target == 0:
+                            total_new = (n_fail * 100) // fail_target
+                            if total_new > n1:
+                                valid_cases.append((n1, n_fail, p1, target_pct, fail_target, total_new))
+
+        n1, n_fail, p1, target_pct, fail_target, total_new = random.choice(valid_cases)
+        n_pass1 = n1 - n_fail
+        need = total_new - n1
+
         noidungcauhoi = (
-            'Một nông trại kiểm tra chất lượng $150$ quả bưởi thu hoạch đợt đầu thì phát hiện có $24$ quả không đạt tiêu chuẩn xuất khẩu.\\\\ '
+            'Một nông trại kiểm tra chất lượng $%s$ quả bưởi thu hoạch đợt đầu thì phát hiện có $%s$ quả không đạt tiêu chuẩn xuất khẩu.\\\\ '
             'a) Tính tần số tương đối của số quả bưởi đạt tiêu chuẩn xuất khẩu trong đợt đầu.\\\\ '
-            'b) Ở đợt thu hoạch thứ hai, nông trại muốn nâng tỉ lệ quả bưởi đạt tiêu chuẩn xuất khẩu tính chung cho cả hai đợt lên mức $90\\%$. Hỏi trong đợt thứ hai, nông trại cần thu hoạch thêm ít nhất bao nhiêu quả bưởi đạt tiêu chuẩn (giả sử đợt hai không có quả nào hỏng)?'
+            'b) Ở đợt thu hoạch thứ hai, nông trại muốn nâng tỉ lệ quả bưởi đạt tiêu chuẩn xuất khẩu tính chung cho cả hai đợt lên mức $%s\\%%$. Hỏi trong đợt thứ hai, nông trại cần thu hoạch thêm ít nhất bao nhiêu quả bưởi đạt tiêu chuẩn (giả sử đợt hai không có quả nào hỏng)?' % (
+                n1, n_fail, target_pct
+            )
         )
 
         loigiai = (
             '\\begin{enumEX}[a)]{1}\n'
-            '\\item Số quả bưởi đạt tiêu chuẩn xuất khẩu trong đợt đầu là $150 - 24 = 126$ (quả).\\\\ '
-            'Tần số tương đối tương ứng là: $f = \\frac{126}{150} \\cdot 100\\% = 84\\%$.\n'
-            '\\item Khi tỉ lệ đạt chuẩn chung cả hai đợt đạt $90\\%$ thì $24$ quả không đạt chuẩn chiếm $100\\% - 90\\% = 10\\%$ tổng số quả cả hai đợt.\\\\ '
-            'Tổng số quả bưởi cả hai đợt cần đạt là: $24 : 10\\% = 240$ (quả).\\\\ '
-            'Vậy ở đợt thứ hai, nông trại cần thu hoạch thêm ít nhất: $240 - 150 = 90$ (quả bưởi đạt tiêu chuẩn).\n'
-            '\\end{enumEX}'
+            '\\item Số quả bưởi đạt tiêu chuẩn xuất khẩu trong đợt đầu là $%s - %s = %s$ (quả).\\\\ '
+            'Tần số tương đối tương ứng là: $f = \\dfrac{%s}{%s} \\cdot 100\\%% = %s\\%%$.\n'
+            '\\item Khi tỉ lệ đạt chuẩn chung cả hai đợt đạt $%s\\%%$ thì $%s$ quả không đạt chuẩn chiếm $100\\%% - %s\\%% = %s\\%%$ tổng số quả cả hai đợt.\\\\ '
+            'Tổng số quả bưởi cả hai đợt cần đạt là: $%s : %s\\%% = %s$ (quả).\\\\ '
+            'Vậy ở đợt thứ hai, nông trại cần thu hoạch thêm ít nhất: $%s - %s = %s$ (quả bưởi đạt tiêu chuẩn).\n'
+            '\\end{enumEX}' % (
+                n1, n_fail, n_pass1,
+                n_pass1, n1, p1,
+                target_pct, n_fail, target_pct, fail_target,
+                n_fail, fail_target, total_new,
+                total_new, n1, need
+            )
         )
     content = ('\\begin{minipage}{\\textwidth} \n' +
                '\\begin{ex}\n' +

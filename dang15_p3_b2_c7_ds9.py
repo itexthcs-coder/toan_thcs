@@ -127,14 +127,28 @@ def bt_dang15_p3_b2_c7_ds9(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        nA, fA, mA = 40, 45, 18
-        nB, fB, mB = 45, 40, 18
+        pool_n = [32, 36, 40, 44, 45, 48, 50]
+        while True:
+            nA = random.choice(pool_n)
+            nB = random.choice(pool_n)
+            stepA = 100 // math.gcd(nA, 100)
+            stepB = 100 // math.gcd(nB, 100)
+            candA = [p for p in range(20, 66, stepA) if 20 <= p <= 65]
+            candB = [p for p in range(20, 66, stepB) if 20 <= p <= 65]
+            fA = random.choice(candA)
+            fB = random.choice(candB)
+            if fA == fB:
+                continue
+            mA = (nA * fA) // 100
+            mB = (nB * fB) // 100
+            if ((mA + mB) * 100) % (nA + nB) != 0:
+                break
         kq_dec = (Decimal((mA + mB) * 100) / Decimal(nA + nB)).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)
         kq_str = str(kq_dec).replace('.', ',')
 
-        noidungcauhoi = ('Lớp 9A có $%s$ học sinh với tỉ lệ học sinh cận thị là $%s\\%%$. Lớp 9B có $%s$ học sinh với tỉ lệ học sinh cận thị là $%s\\%%$. Nếu gộp học sinh của cả hai lớp 9A và 9B lại thì tần số tương đối của học sinh cận thị chung cho cả hai lớp bằng bao nhiêu phần trăm (làm tròn kết quả đến hàng phần mười)?' % (nA, fA, nB, fB))
+        noidungcauhoi = ('Lớp $9\\text{A}$ có $%s$ học sinh với tỉ lệ học sinh cận thị là $%s\\%%$. Lớp $9\\text{B}$ có $%s$ học sinh với tỉ lệ học sinh cận thị là $%s\\%%$. Nếu gộp học sinh của cả hai lớp $9\\text{A}$ và $9\\text{B}$ lại thì tần số tương đối của học sinh cận thị chung cho cả hai lớp bằng bao nhiêu phần trăm (làm tròn kết quả đến hàng phần mười)?' % (nA, fA, nB, fB))
 
-        loigiai = ('Số học sinh cận thị của lớp 9A là $%s \\cdot %s\\%% = %s$ (em); của lớp 9B là $%s \\cdot %s\\%% = %s$ (em).\\\\ Khi gộp hai lớp, có tất cả $%s + %s = %s$ học sinh cận thị trên tổng số $%s + %s = %s$ học sinh.\\\\ Tần số tương đối chung là: $\\frac{%s}{%s} \\cdot 100\\%% \\approx %s\\%%$.' % (nA, fA, mA, nB, fB, mB, mA, mB, mA+mB, nA, nB, nA+nB, mA+mB, nA+nB, kq_str))
+        loigiai = ('Số học sinh cận thị của lớp $9\\text{A}$ là $%s \\cdot %s\\%% = %s$ (em); của lớp $9\\text{B}$ là $%s \\cdot %s\\%% = %s$ (em).\\\\ Khi gộp hai lớp, có tất cả $%s + %s = %s$ học sinh cận thị trên tổng số $%s + %s = %s$ học sinh.\\\\ Tần số tương đối chung là: $\\dfrac{%s}{%s} \\cdot 100\\%% \\approx %s\\%%$.' % (nA, fA, mA, nB, fB, mB, mA, mB, mA + mB, nA, nB, nA + nB, mA + mB, nA + nB, kq_str))
         dapan = '\\shortans[0]{$%s$}\n' % (str(kq_str))
 
     content = ('\\begin{minipage}{\\textwidth} \n' +

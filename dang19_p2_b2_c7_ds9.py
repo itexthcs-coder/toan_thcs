@@ -124,43 +124,90 @@ from mpl_toolkits.mplot3d import Axes3D
 
 
 def bt_dang19_p2_b2_c7_ds9(self):
+    def fmt_vn(val):
+        s = str(val)
+        if '.' in s:
+            s = s.rstrip('0').rstrip('.')
+        return s.replace('.', ',')
+
+    lop = random.choice(['9A', '9B', '9C', '9D', '9E'])
+    n, pct_miss = random.choice([
+        (40, 20), (40, 25), (40, 30),
+        (50, 20), (50, 24), (50, 30),
+        (30, 20), (30, 30),
+    ])
+    miss_cnt = n * pct_miss // 100
+    rem = n - miss_cnt
+
+    scores = [6, 7, 8, 9, 10]
+    idx_miss = random.choice([1, 2, 3])
+    miss_score = scores[idx_miss]
+
+    while True:
+        other_vals = []
+        s_cur = 0
+        for i in range(3):
+            v = random.randint(3, rem // 2)
+            other_vals.append(v)
+            s_cur += v
+        v_last = rem - s_cur
+        if v_last >= 3:
+            other_vals.append(v_last)
+            break
+
+    counts = []
+    it = iter(other_vals)
+    for i in range(5):
+        if i == idx_miss:
+            counts.append(miss_cnt)
+        else:
+            counts.append(next(it))
+
+    cells = [('$?$' if i == idx_miss else '$%s$' % counts[i]) for i in range(5)]
+    other_scores_str = ', '.join(str(scores[i]) for i in range(5) if i != idx_miss)
+    other_cnts_str = ' + '.join(str(counts[i]) for i in range(5) if i != idx_miss)
+
+    pct_rem = 100 - pct_miss
+    wrong_pct_rem = pct_rem - 5 if pct_rem > 10 else pct_rem + 5
+    wrong_n = n - 4
+    wrong_miss = miss_cnt + 2
+
+    cnt_ge8 = counts[2] + counts[3] + counts[4]
+    pct_ge8 = fmt_vn(Decimal(cnt_ge8 * 100) / Decimal(n))
+    wrong_ge8 = fmt_vn(Decimal(cnt_ge8 * 100) / Decimal(n) - Decimal('5'))
+
     bang = (
         '\\begin{center}\n'
         '\\begin{tabular}{|l|c|c|c|c|c|}\n'
         '\\hline\n'
         'Điểm thi & $6$ & $7$ & $8$ & $9$ & $10$ \\\\ \n'
         '\\hline\n'
-        'Số học sinh & $4$ & $10$ & $?$ & $12$ & $6$ \\\\ \n'
+        'Số học sinh & %s & %s & %s & %s & %s \\\\ \n'
         '\\hline\n'
         '\\end{tabular}\n'
-        '\\end{center}'
+        '\\end{center}' % (cells[0], cells[1], cells[2], cells[3], cells[4])
     )
 
-    noidungcauhoi = ('Điểm thi thử môn Toán của học sinh lớp 9E được thống kê như bảng sau:%sBiết số học sinh đạt điểm $8$ chiếm tỉ lệ $20\\%%$ tổng số học sinh của lớp. Xét tính đúng sai của các khẳng định sau:' % (bang))
+    noidungcauhoi = ('Điểm thi thử môn Toán của học sinh lớp %s được thống kê như bảng sau:%sBiết số học sinh đạt điểm $%s$ chiếm tỉ lệ $%s\\%%$ tổng số học sinh của lớp. Xét tính đúng sai của các khẳng định sau:' % (
+        lop, bang, miss_score, pct_miss
+    ))
 
-    nb_da_1_d = '\\True Tổng số học sinh đạt các mức điểm $6, 7, 9, 10$ chiếm $80\\%$ tổng số học sinh của lớp'
-    nb_da_1_s = 'Tổng số học sinh đạt các mức điểm $6, 7, 9, 10$ chiếm $75\\%$ tổng số học sinh của lớp'
+    nb_da_1_d = '\\True Tổng số học sinh đạt các mức điểm $%s$ chiếm $%s\\%%$ tổng số học sinh của lớp' % (other_scores_str, pct_rem)
+    nb_da_1_s = 'Tổng số học sinh đạt các mức điểm $%s$ chiếm $%s\\%%$ tổng số học sinh của lớp' % (other_scores_str, wrong_pct_rem)
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-    loigiai_nb_1 = ('Vì học sinh đạt điểm $8$ chiếm $20\\%$ nên tổng số học sinh đạt các mức điểm còn lại chiếm $100\\% - 20\\% = 80\\%$.')
-    list_nb_2 = [loigiai_nb_1]
 
-    th_da_1_d = '\\True Lớp 9E có tất cả $40$ học sinh dự thi'
-    th_da_1_s = 'Lớp 9E có tất cả $36$ học sinh dự thi'
+    th_da_1_d = '\\True Lớp %s có tất cả $%s$ học sinh dự thi' % (lop, n)
+    th_da_1_s = 'Lớp %s có tất cả $%s$ học sinh dự thi' % (lop, wrong_n)
     list_th_da_1 = [th_da_1_d, th_da_1_s]
-    loigiai_th_1 = ('Tổng số học sinh đạt các điểm $6, 7, 9, 10$ là $4 + 10 + 12 + 6 = 32$ (em), ứng với $80\\%$ sĩ số. Vậy lớp 9E có $n = 32 : 80\\% = 40$ (học sinh).')
-    list_th_2 = [loigiai_th_1]
 
-    vd_da_1_d = '\\True Có $8$ học sinh đạt điểm $8$'
-    vd_da_1_s = 'Có $10$ học sinh đạt điểm $8$'
+    vd_da_1_d = '\\True Có $%s$ học sinh đạt điểm $%s$' % (miss_cnt, miss_score)
+    vd_da_1_s = 'Có $%s$ học sinh đạt điểm $%s$' % (wrong_miss, miss_score)
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-    loigiai_vd_1 = ('Số học sinh đạt điểm $8$ là $40 - 32 = 8$ (học sinh).')
-    list_vd_2 = [loigiai_vd_1]
 
-    vdc_da_1_d = '\\True Tỉ lệ học sinh đạt từ $8$ điểm trở lên của lớp 9E là $65\\%$'
-    vdc_da_1_s = 'Tỉ lệ học sinh đạt từ $8$ điểm trở lên của lớp 9E là $60\\%$'
+    vdc_da_1_d = '\\True Tỉ lệ học sinh đạt từ $8$ điểm trở lên của lớp %s là $%s\\%%$' % (lop, pct_ge8)
+    vdc_da_1_s = 'Tỉ lệ học sinh đạt từ $8$ điểm trở lên của lớp %s là $%s\\%%$' % (lop, wrong_ge8)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    loigiai_vdc_1 = ('Số học sinh đạt từ $8$ điểm trở lên gồm điểm $8, 9, 10$, có $8 + 12 + 6 = 26$ (em), chiếm $\\frac{26}{40} \\cdot 100\\% = 65\\%$.')
-    list_vdc_2 = [loigiai_vdc_1]
+
     def count_true_answers(answers):
         return sum('\\True' in ans for ans in answers)
 
@@ -173,7 +220,30 @@ def bt_dang19_p2_b2_c7_ds9(self):
         if 1 <= count_true_answers(answers) <= 3:
             break
 
-    list_nb_1, list_th_1, list_vd_1, list_vdc_1 = [nb_da_1], [th_da_1], [vd_da_1], [vdc_da_1]
+    loigiai_nb_1 = ('Đúng. ' if '\\True' in nb_da_1 else 'Sai. ') + (
+        'Vì học sinh đạt điểm $%s$ chiếm $%s\\%%$ nên tổng số học sinh đạt các mức điểm còn lại chiếm $100\\%% - %s\\%% = %s\\%%$.' % (
+            miss_score, pct_miss, pct_miss, pct_rem
+        )
+    )
+    loigiai_th_1 = ('Đúng. ' if '\\True' in th_da_1 else 'Sai. ') + (
+        'Tổng số học sinh đạt các điểm $%s$ là $%s = %s$ (em), ứng với $%s\\%%$ sĩ số. Vậy lớp %s có $n = %s : %s\\%% = %s$ (học sinh).' % (
+            other_scores_str, other_cnts_str, rem, pct_rem, lop, rem, pct_rem, n
+        )
+    )
+    loigiai_vd_1 = ('Đúng. ' if '\\True' in vd_da_1 else 'Sai. ') + (
+        'Số học sinh đạt điểm $%s$ là $%s - %s = %s$ (học sinh).' % (miss_score, n, rem, miss_cnt)
+    )
+    loigiai_vdc_1 = ('Đúng. ' if '\\True' in vdc_da_1 else 'Sai. ') + (
+        'Số học sinh đạt từ $8$ điểm trở lên gồm điểm $8, 9, 10$, có $%s + %s + %s = %s$ (em), chiếm $\\dfrac{%s}{%s} \\cdot 100\\%% = %s\\%%$.' % (
+            counts[2], counts[3], counts[4], cnt_ge8, cnt_ge8, n, pct_ge8
+        )
+    )
+
+    list_nb_1, list_nb_2 = [nb_da_1], [loigiai_nb_1]
+    list_th_1, list_th_2 = [th_da_1], [loigiai_th_1]
+    list_vd_1, list_vd_2 = [vd_da_1], [loigiai_vd_1]
+    list_vdc_1, list_vdc_2 = [vdc_da_1], [loigiai_vdc_1]
+
     combined_nb = list(zip(list_nb_1, list_nb_2))
     combined_th = list(zip(list_th_1, list_th_2))
     combined_vd = list(zip(list_vd_1, list_vd_2))

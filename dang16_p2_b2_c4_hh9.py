@@ -128,41 +128,66 @@ from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
 
 
 def bt_dang16_p2_b2_c4_hh9(self):
-    qd = 200
-    goc = 21
+    def fmt_dec(d):
+        s = format(d.normalize(), 'f')
+        if '.' in s:
+            s = s.rstrip('0').rstrip('.')
+        return s.replace('.', ',')
+
+    qd = random.choice([150, 180, 200, 240, 250, 300, 360])
+    goc = random.choice([16, 18, 20, 21, 22, 24, 25, 28, 32, 34])
+    v_ms_dec = random.choice([Decimal('2'), Decimal('2.5'), Decimal('3'), Decimal('4'), Decimal('5')])
+    v_kmh_dec = v_ms_dec * Decimal('3.6')
+    v_ms_str = fmt_dec(v_ms_dec)
+    v_kmh_str = fmt_dec(v_kmh_dec)
+
     rad = math.radians(goc)
-    sau_str = str(Decimal(str(qd * math.sin(rad))).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
+    sau_val = qd * math.sin(rad)
+    sau_2dp = str(Decimal(str(sau_val)).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)).replace('.', ',')
+    sau_str = str(Decimal(str(sau_val)).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
+    sau_sai_str = str(Decimal(str(qd * math.cos(rad))).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
+    if sau_sai_str == sau_str:
+        sau_sai_str = str(int(sau_str) + 25)
+
     qd2_val = qd / math.sin(rad)
+    qd2_2dp = str(Decimal(str(qd2_val)).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)).replace('.', ',')
     qd2_str = str(Decimal(str(qd2_val)).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
-    tg_str = str(Decimal(str(qd2_val / 2.5)).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
+    qd2_sai_str = str(int(qd2_str) - 37)
+
+    tg_val = qd2_val / float(v_ms_dec)
+    tg_2dp = str(Decimal(str(tg_val)).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)).replace('.', ',')
+    tg_str = str(Decimal(str(tg_val)).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
+    tg_sai_str = str(int(Decimal(str(tg_val * 0.7)).quantize(Decimal('1'), rounding=ROUND_HALF_UP)))
+    if tg_sai_str == tg_str:
+        tg_sai_str = str(int(tg_str) - 20)
 
     noidungcauhoi = ('''Trong một đợt diễn tập tìm kiếm cứu nạn trên biển, một tàu lặn xuất phát từ mặt nước biển và di chuyển theo đường thẳng tạo với mặt biển một góc nghiêng $%s^\\circ$ để lặn xuống khảo sát đáy biển. Xét tính đúng sai của các khẳng định sau:'''
                      % (goc))
 
     # a)
     nb_da_1_d = '\\True Khi tàu lặn đi được quãng đường $%s\\text{ m}$ theo phương lặn, độ sâu của tàu so với mặt nước biển (làm tròn đến mét) là $%s\\text{ m}$' % (qd, sau_str)
-    nb_da_1_s = 'Khi tàu lặn đi được quãng đường $%s\\text{ m}$ theo phương lặn, độ sâu của tàu so với mặt nước biển (làm tròn đến mét) là $187\\text{ m}$' % qd
+    nb_da_1_s = 'Khi tàu lặn đi được quãng đường $%s\\text{ m}$ theo phương lặn, độ sâu của tàu so với mặt nước biển (làm tròn đến mét) là $%s\\text{ m}$' % (qd, sau_sai_str)
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-    loigiai_nb_1 = ('''Độ sâu của tàu so với mặt nước biển là $h = %s \\cdot \\sin %s^\\circ \\approx 71,67\\text{ (m)} \\approx %s\\text{ (m)}$.''' % (qd, goc, sau_str))
+    loigiai_nb_1 = ('''Độ sâu của tàu so với mặt nước biển là $h = %s \\cdot \\sin %s^\\circ \\approx %s\\text{ (m)} \\approx %s\\text{ (m)}$.''' % (qd, goc, sau_2dp, sau_str))
     list_nb_2 = [loigiai_nb_1]
 
     # b)
     th_da_1_d = '\\True Khi tàu lặn đạt độ sâu $%s\\text{ m}$ so với mặt nước biển, quãng đường tàu đã di chuyển theo phương lặn (làm tròn đến mét) là $%s\\text{ m}$' % (qd, qd2_str)
-    th_da_1_s = 'Khi tàu lặn đạt độ sâu $%s\\text{ m}$ so với mặt nước biển, quãng đường tàu đã di chuyển theo phương lặn (làm tròn đến mét) là $521\\text{ m}$' % qd
+    th_da_1_s = 'Khi tàu lặn đạt độ sâu $%s\\text{ m}$ so với mặt nước biển, quãng đường tàu đã di chuyển theo phương lặn (làm tròn đến mét) là $%s\\text{ m}$' % (qd, qd2_sai_str)
     list_th_da_1 = [th_da_1_d, th_da_1_s]
-    loigiai_th_1 = ('''Khi ở độ sâu $%s\\text{ m}$, quãng đường tàu đã di chuyển là $s = \\dfrac{%s}{\\sin %s^\\circ} \\approx 558,09\\text{ (m)} \\approx %s\\text{ (m)}$.''' % (qd, qd, goc, qd2_str))
+    loigiai_th_1 = ('''Khi ở độ sâu $%s\\text{ m}$, quãng đường tàu đã di chuyển là $s = \\dfrac{%s}{\\sin %s^\\circ} \\approx %s\\text{ (m)} \\approx %s\\text{ (m)}$.''' % (qd, qd, goc, qd2_2dp, qd2_str))
     list_th_2 = [loigiai_th_1]
 
     # c)
-    vd_da_1_d = '\\True Với vận tốc lặn không đổi $9\\text{ km/h}$ (tức $2,5\\text{ m/s}$), thời gian để tàu lặn từ mặt nước xuống độ sâu $%s\\text{ m}$ (làm tròn đến giây) là $%s\\text{ giây}$' % (qd, tg_str)
-    vd_da_1_s = 'Với vận tốc lặn không đổi $9\\text{ km/h}$, thời gian để tàu lặn xuống độ sâu $%s\\text{ m}$ là $150\\text{ giây}$' % qd
+    vd_da_1_d = '\\True Với vận tốc lặn không đổi $%s\\text{ km/h}$ (tức $%s\\text{ m/s}$), thời gian để tàu lặn từ mặt nước xuống độ sâu $%s\\text{ m}$ (làm tròn đến giây) là $%s\\text{ giây}$' % (v_kmh_str, v_ms_str, qd, tg_str)
+    vd_da_1_s = 'Với vận tốc lặn không đổi $%s\\text{ km/h}$, thời gian để tàu lặn xuống độ sâu $%s\\text{ m}$ là $%s\\text{ giây}$' % (v_kmh_str, qd, tg_sai_str)
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-    loigiai_vd_1 = ('''Đổi $9\\text{ km/h} = 2,5\\text{ m/s}$. Thời gian tàu lặn xuống độ sâu $%s\\text{ m}$ là $t \\approx \\dfrac{558,09}{2,5} \\approx 223,24\\text{ (giây)} \\approx %s\\text{ (giây)}$.''' % (qd, tg_str))
+    loigiai_vd_1 = ('''Đổi $%s\\text{ km/h} = %s\\text{ m/s}$. Thời gian tàu lặn xuống độ sâu $%s\\text{ m}$ là $t \\approx \\dfrac{%s}{%s} \\approx %s\\text{ (giây)} \\approx %s\\text{ (giây)}$.''' % (v_kmh_str, v_ms_str, qd, qd2_2dp, v_ms_str, tg_2dp, tg_str))
     list_vd_2 = [loigiai_vd_1]
 
     # d)
-    vdc_da_1_d = '\\True Nếu tàu giữ nguyên vận tốc $9\\text{ km/h}$ nhưng điều chỉnh góc lặn lớn hơn $%s^\\circ$ so với mặt nước biển thì thời gian đạt độ sâu $%s\\text{ m}$ sẽ ngắn hơn $%s\\text{ giây}$' % (goc, qd, tg_str)
-    vdc_da_1_s = 'Nếu tàu giữ nguyên vận tốc $9\\text{ km/h}$ nhưng điều chỉnh góc lặn nhỏ hơn $%s^\\circ$ so với mặt nước biển thì thời gian đạt độ sâu $%s\\text{ m}$ sẽ ngắn hơn $%s\\text{ giây}$' % (goc, qd, tg_str)
+    vdc_da_1_d = '\\True Nếu tàu giữ nguyên vận tốc $%s\\text{ km/h}$ nhưng điều chỉnh góc lặn lớn hơn $%s^\\circ$ so với mặt nước biển thì thời gian đạt độ sâu $%s\\text{ m}$ sẽ ngắn hơn $%s\\text{ giây}$' % (v_kmh_str, goc, qd, tg_str)
+    vdc_da_1_s = 'Nếu tàu giữ nguyên vận tốc $%s\\text{ km/h}$ nhưng điều chỉnh góc lặn nhỏ hơn $%s^\\circ$ so với mặt nước biển thì thời gian đạt độ sâu $%s\\text{ m}$ sẽ ngắn hơn $%s\\text{ giây}$' % (v_kmh_str, goc, qd, tg_str)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = ('''Khi góc lặn $\\alpha$ tăng thì $\\sin \\alpha$ tăng, làm quãng đường lặn $s = \\dfrac{%s}{\\sin \\alpha}$ giảm đi nên thời gian lặn sẽ ngắn hơn.''' % qd)
     list_vdc_2 = [loigiai_vdc_1]

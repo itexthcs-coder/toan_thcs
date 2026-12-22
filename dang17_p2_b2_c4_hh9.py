@@ -128,41 +128,79 @@ from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
 from decimal import Decimal, ROUND_HALF_UP
 
 def bt_dang17_p2_b2_c4_hh9(self):
-    rong_str = '4,4'
-    cao_str = '1,8'
-    nua_str = '2,2'
-    mai_val = math.sqrt(1.8**2 + 2.2**2)
+    def fmt_dec(d):
+        s = format(d.normalize(), 'f')
+        if '.' in s:
+            s = s.rstrip('0').rstrip('.')
+        return s.replace('.', ',')
+
+    nua_10 = random.randint(15, 30)
+    cao_10 = random.choice([c for c in range(14, 28) if c != nua_10])
+    rong_10 = 2 * nua_10
+
+    rong_dec = Decimal(rong_10) / Decimal(10)
+    cao_dec = Decimal(cao_10) / Decimal(10)
+    nua_dec = Decimal(nua_10) / Decimal(10)
+
+    rong_str = fmt_dec(rong_dec)
+    cao_str = fmt_dec(cao_dec)
+    nua_str = fmt_dec(nua_dec)
+
+    tan_frac = Fraction(cao_10, nua_10)
+    inv_frac = Fraction(nua_10, cao_10)
+    tan_latex = str(tan_frac.numerator) if tan_frac.denominator == 1 else '\\dfrac{%s}{%s}' % (tan_frac.numerator, tan_frac.denominator)
+    inv_latex = str(inv_frac.numerator) if inv_frac.denominator == 1 else '\\dfrac{%s}{%s}' % (inv_frac.numerator, inv_frac.denominator)
+    tan_buoc = '\\dfrac{%s}{%s} = \\dfrac{%s}{%s} = %s' % (cao_str, nua_str, cao_10, nua_10, tan_latex) if (cao_10 != tan_frac.numerator or nua_10 != tan_frac.denominator) else '\\dfrac{%s}{%s} = %s' % (cao_str, nua_str, tan_latex)
+
+    alpha_deg_val = math.degrees(math.atan(cao_10 / nua_10))
+    alpha_3dp = str(Decimal(str(alpha_deg_val)).quantize(Decimal('0.001'), rounding=ROUND_HALF_UP)).replace('.', ',')
+    total_min = int(Decimal(str(alpha_deg_val * 60)).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
+    do_val = total_min // 60
+    phut_val = total_min % 60
+    comp_min = 90 * 60 - total_min
+    do_sai = comp_min // 60
+    phut_sai = comp_min % 60
+    goc_str = '%d^\\circ %d\'' % (do_val, phut_val)
+    goc_sai_str = '%d^\\circ %d\'' % (do_sai, phut_sai)
+
+    mai_sq_dec = cao_dec**2 + nua_dec**2
+    mai_sq_str = fmt_dec(mai_sq_dec)
+    mai_val = math.sqrt(float(mai_sq_dec))
     mai_str = str(Decimal(str(mai_val)).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)).replace('.', ',')
-    
+    nguong_dec = (Decimal(str(mai_val)) - Decimal('0.1')).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)
+    if float(nguong_dec) >= mai_val:
+        nguong_dec -= Decimal('0.1')
+    nguong_str = fmt_dec(nguong_dec)
+
     noidungcauhoi = ('''Một chiếc lều dã ngoại có mặt cắt ngang là một tam giác cân với bề rộng đáy lều bằng $%s\\text{ m}$ và chiều cao trụ chống thẳng đứng ở chính giữa bằng $%s\\text{ m}$. Gọi $\\alpha$ là góc tạo bởi mái lều và mặt đất. Xét tính đúng sai của các khẳng định sau:'''
                      % (rong_str, cao_str))
-    
+
     # a)
     nb_da_1_d = '\\True Chân trụ chống chính giữa cách mỗi mép cọc neo hai bên một khoảng bằng $%s\\text{ m}$' % nua_str
-    nb_da_1_s = 'Chân trụ chống chính giữa cách mỗi mép cọc neo hai bên một khoảng bằng $4,4\\text{ m}$'
+    nb_da_1_s = 'Chân trụ chống chính giữa cách mỗi mép cọc neo hai bên một khoảng bằng $%s\\text{ m}$' % rong_str
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-    loigiai_nb_1 = ('''Trong tam giác cân, đường cao đồng thời là đường trung tuyến nên chân trụ chống cách mỗi mép cọc neo hai bên là $\\dfrac{4,4}{2} = %s\\text{ (m)}$.''' % nua_str)
+    loigiai_nb_1 = ('''Trong tam giác cân, đường cao đồng thời là đường trung tuyến nên chân trụ chống cách mỗi mép cọc neo hai bên là $\\dfrac{%s}{2} = %s\\text{ (m)}$.''' % (rong_str, nua_str))
     list_nb_2 = [loigiai_nb_1]
-    
+
     # b)
-    th_da_1_d = '\\True Giá trị của $\\tan \\alpha$ bằng $\\dfrac{9}{11}$'
-    th_da_1_s = 'Giá trị của $\\tan \\alpha$ bằng $\\dfrac{11}{9}$'
+    th_da_1_d = '\\True Giá trị của $\\tan \\alpha$ bằng $%s$' % tan_latex
+    th_da_1_s = 'Giá trị của $\\tan \\alpha$ bằng $%s$' % inv_latex
     list_th_da_1 = [th_da_1_d, th_da_1_s]
-    loigiai_th_1 = ('''Xét tam giác vuông tạo bởi trụ chống, nửa đáy lều và mái lều, ta có $\\tan \\alpha = \\dfrac{1,8}{2,2} = \\dfrac{18}{22} = \\dfrac{9}{11}$.''')
+    loigiai_th_1 = ('''Xét tam giác vuông tạo bởi trụ chống, nửa đáy lều và mái lều, ta có $\\tan \\alpha = %s$.''' % tan_buoc)
     list_th_2 = [loigiai_th_1]
-    
+
     # c)
-    vd_da_1_d = '\\True Số đo góc nghiêng $\\alpha$ của mái lều (làm tròn đến phút) bằng $39^\\circ 17\'$'
-    vd_da_1_s = 'Số đo góc nghiêng $\\alpha$ của mái lều (làm tròn đến phút) bằng $50^\\circ 43\'$'
+    vd_da_1_d = '\\True Số đo góc nghiêng $\\alpha$ của mái lều (làm tròn đến phút) bằng $%s$' % goc_str
+    vd_da_1_s = 'Số đo góc nghiêng $\\alpha$ của mái lều (làm tròn đến phút) bằng $%s$' % goc_sai_str
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-    loigiai_vd_1 = ('''Từ $\\tan \\alpha = \\dfrac{9}{11}$, sử dụng máy tính cầm tay ta tìm được $\\alpha \\approx 39,289^\\circ \\approx 39^\\circ 17'$.''')
+    loigiai_vd_1 = ('''Từ $\\tan \\alpha = %s$, sử dụng máy tính cầm tay ta tìm được $\\alpha \\approx %s^\\circ \\approx %s$.''' % (tan_latex, alpha_3dp, goc_str))
     list_vd_2 = [loigiai_vd_1]
-    
+
     # d)
     vdc_da_1_d = '\\True Độ dài phần bạt căng thẳng một bên mái lều xấp xỉ bằng $%s\\text{ m}$' % mai_str
-    vdc_da_1_s = 'Độ dài phần bạt căng thẳng một bên mái lều nhỏ hơn $2,8\\text{ m}$'
+    vdc_da_1_s = 'Độ dài phần bạt căng thẳng một bên mái lều nhỏ hơn $%s\\text{ m}$' % nguong_str
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    loigiai_vdc_1 = ('''Áp dụng định lí Pythagore, độ dài một bên mái lều là $\\sqrt{1,8^2 + 2,2^2} = \\sqrt{8,08} \\approx %s\\text{ (m)} > 2,8\\text{ m}$.''' % mai_str)
+    loigiai_vdc_1 = ('''Áp dụng định lí Pythagore, độ dài một bên mái lều là $\\sqrt{%s^2 + %s^2} = \\sqrt{%s} \\approx %s\\text{ (m)} > %s\\text{ m}$.''' % (cao_str, nua_str, mai_sq_str, mai_str, nguong_str))
     list_vdc_2 = [loigiai_vdc_1]
     
     def count_true_answers(answers):

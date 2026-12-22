@@ -128,42 +128,77 @@ from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
 
 
 def bt_dang11_p2_b2_c4_hh9(self):
-    rong = 15
-    chenh = 0.9
-    chenh_str = '0,9'
-    ab_val = math.sqrt(rong**2 + chenh**2)
-    ab_str = str(Decimal(str(ab_val)).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)).replace('.', ',')
-    cao6_str = str(Decimal(str(rong * math.tan(math.radians(6)))).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)).replace('.', ',')
+    def fmt_dec(d):
+        s = format(d.normalize(), 'f')
+        if '.' in s:
+            s = s.rstrip('0').rstrip('.')
+        return s.replace('.', ',')
+
+    bo_thong_so = [
+        (10, Decimal('0.6')), (10, Decimal('0.8')), (10, Decimal('0.9')),
+        (12, Decimal('0.6')), (12, Decimal('0.9')), (12, Decimal('1.2')),
+        (14, Decimal('0.7')), (15, Decimal('0.9')), (15, Decimal('1.2')),
+        (16, Decimal('0.8')), (18, Decimal('0.9')), (20, Decimal('1.2')),
+        (20, Decimal('1.4')), (20, Decimal('1.8'))
+    ]
+    rong, chenh_dec = random.choice(bo_thong_so)
+    tan_dec = (chenh_dec / Decimal(rong)).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+    chenh_str = fmt_dec(chenh_dec)
+    tan_str = fmt_dec(tan_dec)
+
+    alpha_exact = math.degrees(math.atan(float(tan_dec)))
+    alpha_2dp = str(Decimal(str(alpha_exact)).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)).replace('.', ',')
+    alpha_deg = int(Decimal(str(alpha_exact)).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
+    alpha_deg_sai = alpha_deg + random.choice([2, 3, 4])
+
+    ab_sq_dec = Decimal(rong)**2 + chenh_dec**2
+    ab_sq_str = fmt_dec(ab_sq_dec)
+    ab_val = math.sqrt(float(ab_sq_dec))
+    ab_2dp = str(Decimal(str(ab_val)).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)).replace('.', ',')
+    ab_1dp = str(Decimal(str(ab_val)).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)).replace('.', ',')
+    ab_sai_dec = (Decimal(rong) + chenh_dec).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)
+    ab_sai_str = str(ab_sai_dec).replace('.', ',')
+
+    goc2_list = [g for g in [6, 7, 8, 9, 10] if g != alpha_deg]
+    goc2 = random.choice(goc2_list)
+    cao2_dec = Decimal(str(rong * math.tan(math.radians(goc2)))).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+    cao2_str = str(cao2_dec).replace('.', ',')
+    double_chenh_dec = chenh_dec * 2
+    double_chenh_str = fmt_dec(double_chenh_dec)
+    while cao2_str == double_chenh_str:
+        goc2 = random.choice([g for g in [6, 7, 8, 9, 10] if g != alpha_deg and g != goc2])
+        cao2_dec = Decimal(str(rong * math.tan(math.radians(goc2)))).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+        cao2_str = str(cao2_dec).replace('.', ',')
 
     noidungcauhoi = ('''Mái của một nhà kho có chiều rộng mặt bằng là $%s\\text{ m}$, phần chênh lệch độ cao giữa đỉnh mái $A$ và mép thấp $B$ là $%s\\text{ m}$. Xét tính đúng sai của các khẳng định sau:'''
                      % (rong, chenh_str))
 
     # a)
-    nb_da_1_d = '\\True Góc nghiêng $\\alpha$ của mái nhà so với phương ngang thỏa mãn $\\tan \\alpha = \\dfrac{0,9}{15} = 0,06$'
-    nb_da_1_s = 'Góc nghiêng $\\alpha$ của mái nhà so với phương ngang thỏa mãn $\\sin \\alpha = \\dfrac{0,9}{15} = 0,06$'
+    nb_da_1_d = '\\True Góc nghiêng $\\alpha$ của mái nhà so với phương ngang thỏa mãn $\\tan \\alpha = \\dfrac{%s}{%s} = %s$' % (chenh_str, rong, tan_str)
+    nb_da_1_s = 'Góc nghiêng $\\alpha$ của mái nhà so với phương ngang thỏa mãn $\\sin \\alpha = \\dfrac{%s}{%s} = %s$' % (chenh_str, rong, tan_str)
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-    loigiai_nb_1 = ('''Trong tam giác vuông tạo bởi mái nhà, phương ngang và đoạn chênh lệch độ cao, ta có $\\tan \\alpha = \\dfrac{0,9}{15} = 0,06$.''')
+    loigiai_nb_1 = ('''Trong tam giác vuông tạo bởi mái nhà, phương ngang và đoạn chênh lệch độ cao, ta có $\\tan \\alpha = \\dfrac{%s}{%s} = %s$.''' % (chenh_str, rong, tan_str))
     list_nb_2 = [loigiai_nb_1]
 
     # b)
-    th_da_1_d = '\\True Số đo góc nghiêng $\\alpha$ làm tròn đến độ bằng $3^\\circ$'
-    th_da_1_s = 'Số đo góc nghiêng $\\alpha$ làm tròn đến độ bằng $6^\\circ$'
+    th_da_1_d = '\\True Số đo góc nghiêng $\\alpha$ làm tròn đến độ bằng $%s^\\circ$' % alpha_deg
+    th_da_1_s = 'Số đo góc nghiêng $\\alpha$ làm tròn đến độ bằng $%s^\\circ$' % alpha_deg_sai
     list_th_da_1 = [th_da_1_d, th_da_1_s]
-    loigiai_th_1 = ('''Từ $\\tan \\alpha = 0,06$, bấm máy tính tìm được $\\alpha \\approx 3,43^\\circ \\approx 3^\\circ$.''')
+    loigiai_th_1 = ('''Từ $\\tan \\alpha = %s$, bấm máy tính tìm được $\\alpha \\approx %s^\\circ \\approx %s^\\circ$.''' % (tan_str, alpha_2dp, alpha_deg))
     list_th_2 = [loigiai_th_1]
 
     # c)
-    vd_da_1_d = '\\True Chiều rộng thực tế $AB$ của tấm lợp mái nhà kho (làm tròn đến dm) là $%s\\text{ m}$' % ab_str
-    vd_da_1_s = 'Chiều rộng thực tế $AB$ của tấm lợp mái nhà kho (làm tròn đến dm) là $15,9\\text{ m}$'
+    vd_da_1_d = '\\True Chiều rộng thực tế $AB$ của tấm lợp mái nhà kho (làm tròn đến dm) là $%s\\text{ m}$' % ab_1dp
+    vd_da_1_s = 'Chiều rộng thực tế $AB$ của tấm lợp mái nhà kho (làm tròn đến dm) là $%s\\text{ m}$' % ab_sai_str
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-    loigiai_vd_1 = ('''Áp dụng định lí Pythagore, ta có $AB = \\sqrt{15^2 + 0,9^2} = \\sqrt{225,81} \\approx 15,03\\text{ (m)} \\approx %s\\text{ (m)}$.''' % ab_str)
+    loigiai_vd_1 = ('''Áp dụng định lí Pythagore, ta có $AB = \\sqrt{%s^2 + %s^2} = \\sqrt{%s} \\approx %s\\text{ (m)} \\approx %s\\text{ (m)}$.''' % (rong, chenh_str, ab_sq_str, ab_2dp, ab_1dp))
     list_vd_2 = [loigiai_vd_1]
 
     # d)
-    vdc_da_1_d = '\\True Nếu muốn góc nghiêng của mái là $6^\\circ$ (với cùng chiều rộng mặt bằng $15\\text{ m}$) thì phần chênh lệch độ cao xấp xỉ $%s\\text{ m}$' % cao6_str
-    vdc_da_1_s = 'Nếu muốn góc nghiêng của mái là $6^\\circ$ (với cùng chiều rộng mặt bằng $15\\text{ m}$) thì phần chênh lệch độ cao phải tăng gấp đôi lên thành $1,8\\text{ m}$'
+    vdc_da_1_d = '\\True Nếu muốn góc nghiêng của mái là $%s^\\circ$ (với cùng chiều rộng mặt bằng $%s\\text{ m}$) thì phần chênh lệch độ cao xấp xỉ $%s\\text{ m}$' % (goc2, rong, cao2_str)
+    vdc_da_1_s = 'Nếu muốn góc nghiêng của mái là $%s^\\circ$ (với cùng chiều rộng mặt bằng $%s\\text{ m}$) thì phần chênh lệch độ cao phải bằng $%s\\text{ m}$' % (goc2, rong, double_chenh_str)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    loigiai_vdc_1 = ('''Khi góc nghiêng là $6^\\circ$, phần chênh lệch độ cao bằng $15 \\cdot \\tan 6^\\circ \\approx %s\\text{ (m)} \\neq 1,8\\text{ m}$.''' % cao6_str)
+    loigiai_vdc_1 = ('''Khi góc nghiêng là $%s^\\circ$, phần chênh lệch độ cao bằng $%s \\cdot \\tan %s^\\circ \\approx %s\\text{ (m)} \\neq %s\\text{ m}$.''' % (goc2, rong, goc2, cao2_str, double_chenh_str))
     list_vdc_2 = [loigiai_vdc_1]
 
     def count_true_answers(answers):

@@ -132,44 +132,60 @@ def bt_dang16_p4_b1_c7_ds9(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        f0, f1, f2, f3 = 4, 36, 50, 10
-        co_mau = 100
-        tu = 60
-        # Nội dung câu hỏi
-        noidungcauhoi = ('''Một công ty nghiên cứu thị trường khảo sát số lượng tivi trong mỗi hộ gia đình tại một khu vực và lập bảng tần số: $0$ tivi ($4$ hộ), $1$ tivi ($36$ hộ), $2$ tivi ($50$ hộ), $3$ tivi ($10$ hộ).\\\\
+        while True:
+            co_mau = random.choice([50, 60, 80, 100, 120])
+            f0 = random.randint(2, max(4, co_mau // 12))
+            f3 = random.randint(max(5, co_mau // 10), max(8, co_mau // 5))
+            f1 = random.randint(co_mau // 4, min(55, co_mau // 2))
+            f2 = co_mau - (f0 + f1 + f3)
+            if 10 <= f2 <= 58 and f1 <= 58 and (f2 + f3) < co_mau:
+                break
+
+        tu = f2 + f3
+        frac_kq = Fraction(tu, co_mau)
+        if frac_kq.numerator == tu and frac_kq.denominator == co_mau:
+            kq_tex = '\\dfrac{%s}{%s}' % (tu, co_mau)
+        else:
+            kq_tex = '\\dfrac{%s}{%s} = \\dfrac{%s}{%s}' % (tu, co_mau, frac_kq.numerator, frac_kq.denominator)
+
+        y0 = round(f0 * 3.6 / 60.0, 2)
+        y1 = round(f1 * 3.6 / 60.0, 2)
+        y2 = round(f2 * 3.6 / 60.0, 2)
+        y3 = round(f3 * 3.6 / 60.0, 2)
+
+        noidungcauhoi = ('''Một công ty nghiên cứu thị trường khảo sát số lượng tivi trong mỗi hộ gia đình tại một khu vực và lập bảng tần số: $0$ tivi ($%s$ hộ), $1$ tivi ($%s$ hộ), $2$ tivi ($%s$ hộ), $3$ tivi ($%s$ hộ).\\\\
 a) Vẽ biểu đồ tần số dạng cột minh họa bảng số liệu trên.\\\\
-b) Tính xác suất thực nghiệm để một gia đình ngẫu nhiên ở khu vực này có từ $2$ tivi trở lên (viết kết quả dưới dạng phân số tối giản).''')
-        
-        # Nội dung lời giải
-        loigiai = ('''\\begin{enumEX}[a)]{1} \\
-    \\item Biểu đồ tần số dạng cột:\\
+b) Tính xác suất thực nghiệm để một gia đình ngẫu nhiên ở khu vực này có từ $2$ tivi trở lên (viết kết quả dưới dạng phân số tối giản).''' % (f0, f1, f2, f3))
+
+        loigiai = ('''\\begin{enumEX}[a)]{1}
+    \\item Biểu đồ tần số dạng cột:\\\\
     \\begin{center}
     \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
     \\draw[line width=1pt, ->] (0,0) -- (5.5,0) node[below] {Số tivi};
-    \\draw[line width=1pt, ->] (0,0) -- (0,3.6) node[left] {Số hộ};
+    \\draw[line width=1pt, ->] (0,0) -- (0,3.8) node[left] {Số hộ};
     \\foreach \\y/\\lbl in {1.2/20, 2.4/40, 3.6/60}{
         \\draw[line width=1pt, dashed] (0,\\y) -- (5.0,\\y);
         \\draw[line width=1pt] (-0.08,\\y) -- (0.08,\\y) node[left=2pt] {$\\lbl$};
     }
     \\node[below left] at (0,0) {$0$};
-    \\draw[line width=1pt] (0.7,0) rectangle (1.3,0.24);
-    \\node[above] at (1,0.24) {$4$};
+    \\draw[line width=1pt] (0.7,0) rectangle (1.3,%s);
+    \\node[above] at (1,%s) {$%s$};
     \\node[below] at (1,0) {$0$};
-    \\draw[line width=1pt] (1.9,0) rectangle (2.5,2.16);
-    \\node[above] at (2.2,2.16) {$36$};
+    \\draw[line width=1pt] (1.9,0) rectangle (2.5,%s);
+    \\node[above] at (2.2,%s) {$%s$};
     \\node[below] at (2.2,0) {$1$};
-    \\draw[line width=1pt] (3.1,0) rectangle (3.7,3.0);
-    \\node[above] at (3.4,3.0) {$50$};
+    \\draw[line width=1pt] (3.1,0) rectangle (3.7,%s);
+    \\node[above] at (3.4,%s) {$%s$};
     \\node[below] at (3.4,0) {$2$};
-    \\draw[line width=1pt] (4.3,0) rectangle (4.9,0.6);
-    \\node[above] at (4.6,0.6) {$10$};
+    \\draw[line width=1pt] (4.3,0) rectangle (4.9,%s);
+    \\node[above] at (4.6,%s) {$%s$};
     \\node[below] at (4.6,0) {$3$};
     \\end{tikzpicture}
     \\end{center}
-    \\item Tổng số hộ tham gia khảo sát là: $4 + 36 + 50 + 10 = 100$ (hộ).\\
-    Số hộ gia đình có từ $2$ tivi trở lên là: $50 + 10 = 60$ (hộ).\\
-    Xác suất thực nghiệm để một gia đình ngẫu nhiên có từ $2$ tivi trở lên là: $\\dfrac{60}{100} = \\dfrac{3}{5}$.\\
-\\end{enumEX}''')
+    \\item Tổng số hộ tham gia khảo sát là: $%s + %s + %s + %s = %s$ (hộ).\\\\
+    Số hộ gia đình có từ $2$ tivi trở lên là: $%s + %s = %s$ (hộ).\\\\
+    Xác suất thực nghiệm để một gia đình ngẫu nhiên có từ $2$ tivi trở lên là: $%s$.
+\\end{enumEX}''' % (y0, y0, f0, y1, y1, f1, y2, y2, f2, y3, y3, f3, f0, f1, f2, f3, co_mau, f2, f3, tu, kq_tex))
         
         # Xuất câu hỏi tự luận theo cấu trúc @tl
         content = ('\\begin{minipage}{\\textwidth} \n' +

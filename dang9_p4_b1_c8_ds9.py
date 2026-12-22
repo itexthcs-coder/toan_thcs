@@ -133,28 +133,48 @@ def bt_dang9_p4_b1_c8_ds9(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        # Dạng 9: Chọn 1 con đường từ A đến B (3 đường) và 1 con đường từ B đến C (2 đường)
-        noidungcauhoi = ('''Từ nhà bạn Nam (điểm $A$) đến hiệu sách (điểm $B$) có $3$ con đường kí hiệu là $a_1, a_2, a_3$. Từ hiệu sách (điểm $B$) đến trường học (điểm $C$) có $2$ con đường kí hiệu là $b_1, b_2$. Bạn Nam chọn ngẫu nhiên một con đường đi từ $A$ đến $B$, sau đó chọn tiếp một con đường đi từ $B$ đến $C$.\\\\
-a) Mô tả mỗi kết quả của phép thử.\\\\
-b) Lập bảng liệt kê không gian mẫu $\\Omega$ và tìm số phần tử của không gian mẫu.''')
-        loigiai = ('''\\begin{enumEX}[a)]{1}
-\\item Mỗi kết quả của phép thử là một cặp lộ trình $(x, y)$, trong đó $x \\in \\{a_1; a_2; a_3\\}$ là con đường đi từ $A$ đến $B$ và $y \\in \\{b_1; b_2\\}$ là con đường đi từ $B$ đến $C$.
-\\item Ta lập bảng hai chiều mô tả không gian mẫu như sau:\\\\
-\\begin{center}
-\\begin{tabular}{|c|c|c|}
-\\hline
-\\text{Đường } A \\to B \text{ / Đường } B \\to C & $b_1$ & $b_2$ \\\\
-\\hline
-$a_1$ & $(a_1, b_1)$ & $(a_1, b_2)$ \\\\
-\\hline
-$a_2$ & $(a_2, b_1)$ & $(a_2, b_2)$ \\\\
-\\hline
-$a_3$ & $(a_3, b_1)$ & $(a_3, b_2)$ \\\\
-\\hline
-\\end{tabular}
-\\end{center}
-Vậy không gian mẫu là $\\Omega = \\{(a_1, b_1); (a_1, b_2); (a_2, b_1); (a_2, b_2); (a_3, b_1); (a_3, b_2)\\}$ và có $3 \\cdot 2 = 6$ phần tử.
-\\end{enumEX}''')
+        # Dạng 9: Chọn 1 con đường từ A đến B (m đường) và 1 con đường từ B đến C (n đường)
+        m = random.choice([2, 3, 4])
+        n = random.choice([2, 3, 4])
+        a_roads = ['a_%s' % i for i in range(1, m + 1)]
+        b_roads = ['b_%s' % j for j in range(1, n + 1)]
+        a_comma = ', '.join(a_roads)
+        b_comma = ', '.join(b_roads)
+        a_semi = '; '.join(a_roads)
+        b_semi = '; '.join(b_roads)
+
+        col_spec = '|c|' + 'c|' * n
+        header = 'Đường $A \\to B$ / Đường $B \\to C$ & ' + ' & '.join('$%s$' % b for b in b_roads) + ' \\\\'
+        rows = [header, '\\hline']
+        for a_r in a_roads:
+            row_cells = ['$%s$' % a_r] + ['$(%s, %s)$' % (a_r, b_r) for b_r in b_roads]
+            rows.append(' & '.join(row_cells) + ' \\\\')
+            rows.append('\\hline')
+
+        pairs = [(a_r, b_r) for a_r in a_roads for b_r in b_roads]
+        omega_str = '; '.join('(%s, %s)' % p for p in pairs)
+        total = m * n
+
+        noidungcauhoi = (
+            'Từ nhà bạn Nam (điểm $A$) đến hiệu sách (điểm $B$) có $%s$ con đường kí hiệu là $%s$. Từ hiệu sách (điểm $B$) đến trường học (điểm $C$) có $%s$ con đường kí hiệu là $%s$. Bạn Nam chọn ngẫu nhiên một con đường đi từ $A$ đến $B$, sau đó chọn tiếp một con đường đi từ $B$ đến $C$.\\\\\n'
+            'a) Mô tả mỗi kết quả của phép thử.\\\\\n'
+            'b) Lập bảng liệt kê không gian mẫu $\\Omega$ và tìm số phần tử của không gian mẫu.'
+            % (m, a_comma, n, b_comma)
+        )
+        loigiai = (
+            '\\begin{enumEX}[a)]{1}\n'
+            '\\item Mỗi kết quả của phép thử là một cặp lộ trình $(x, y)$, trong đó $x \\in \\{%s\\}$ là con đường đi từ $A$ đến $B$ và $y \\in \\{%s\\}$ là con đường đi từ $B$ đến $C$.\n'
+            '\\item Ta lập bảng hai chiều mô tả không gian mẫu như sau:\\\\\n'
+            '\\begin{center}\n'
+            '\\begin{tabular}{%s}\n'
+            '\\hline\n'
+            '%s\n'
+            '\\end{tabular}\n'
+            '\\end{center}\n'
+            'Vậy không gian mẫu là $\\Omega = \\{%s\\}$ và có $%s \\cdot %s = %s$ phần tử.\n'
+            '\\end{enumEX}'
+            % (a_semi, b_semi, col_spec, '\n'.join(rows), omega_str, m, n, total)
+        )
 
     # Xuất câu hỏi với đáp án và lời giải
     content = ('\\begin{minipage}{\\textwidth} \n' +

@@ -123,31 +123,62 @@ from mpl_toolkits.mplot3d import Axes3D
 
 
 def bt_dang9_p2_b1_c8_ds9(self):
-    ans = 12
-    noidungcauhoi = ("""Một câu lạc bộ cờ vua có $4$ thành viên gồm $2$ nam (Hùng, Dũng) và $2$ nữ (Lan, Mai). Ban chủ nhiệm chọn ngẫu nhiên $1$ đội trưởng và $1$ đội phó từ $4$ thành viên này (mỗi người chỉ giữ tối đa một chức vụ).""" % ())
+    n_nam = random.choice([2, 3, 4])
+    n_nu = random.choice([2, 3, 4])
+    total_mem = n_nam + n_nu
+    nam_names = ['Hùng', 'Dũng', 'Tuấn', 'Minh'][:n_nam]
+    nu_names = ['Lan', 'Mai', 'Hoa', 'Ngọc'][:n_nu]
+    nam_str = ', '.join(nam_names)
+    nu_str = ', '.join(nu_names)
+
+    n_omega = total_mem * (total_mem - 1)
+    n_omega_wrong = n_omega // 2
+
+    same_sex = random.choice(['nam', 'nữ'])
+    if same_sex == 'nam':
+        n_same_grp = n_nam
+        same_names_str = ' hoặc '.join(nam_names)
+    else:
+        n_same_grp = n_nu
+        same_names_str = ' hoặc '.join(nu_names)
+    n_same = n_same_grp * (n_same_grp - 1)
+    n_same_wrong = n_same_grp * n_same_grp
+
+    cap_sex, vice_sex = random.choice([('nữ', 'nam'), ('nam', 'nữ')])
+    n_cap = n_nu if cap_sex == 'nữ' else n_nam
+    n_vice = n_nam if vice_sex == 'nam' else n_nu
+    cap_str = nu_str if cap_sex == 'nữ' else nam_str
+    vice_str = nam_str if vice_sex == 'nam' else nu_str
+    n_mixed = n_cap * n_vice
+    n_mixed_wrong = n_mixed // 2
+
+    noidungcauhoi = (
+        'Một câu lạc bộ cờ vua có $%s$ thành viên gồm $%s$ nam (%s) và $%s$ nữ (%s). Ban chủ nhiệm chọn ngẫu nhiên $1$ đội trưởng và $1$ đội phó từ $%s$ thành viên này (mỗi người chỉ giữ tối đa một chức vụ).'
+        % (total_mem, n_nam, nam_str, n_nu, nu_str, total_mem)
+    )
     # Ý 1
-    st_1_d = '\\True ' + ('Phép thử này tương tự bài toán rút lần lượt $2$ lá phiếu từ $4$ lá phiếu không hoàn lại')
-    st_1_s = ('Phép thử này tương tự bài toán rút lần lượt $2$ lá phiếu từ $4$ lá phiếu có hoàn lại')
-    sol_1_d = ('Đúng. Một người đã làm đội trưởng thì không thể kiêm nhiệm đội phó nên không có phần tử trùng lặp.')
-    sol_1_s = ('Sai. Vì mỗi người chỉ giữ tối đa một chức vụ nên người làm đội trưởng không thể làm đội phó.')
+    st_1_d = '\\True Phép thử này tương tự bài toán rút lần lượt $2$ lá phiếu từ $%s$ lá phiếu không hoàn lại' % total_mem
+    st_1_s = 'Phép thử này tương tự bài toán rút lần lượt $2$ lá phiếu từ $%s$ lá phiếu có hoàn lại' % total_mem
+    sol_1_d = 'Đúng. Một người đã làm đội trưởng thì không thể kiêm nhiệm đội phó nên không có phần tử trùng lặp.'
+    sol_1_s = 'Sai. Vì mỗi người chỉ giữ tối đa một chức vụ nên người làm đội trưởng không thể làm đội phó.'
     pair_1 = [(st_1_d, sol_1_d), (st_1_s, sol_1_s)]
     # Ý 2
-    st_2_d = '\\True ' + ('Không gian mẫu của phép thử có $12$ phần tử')
-    st_2_s = ('Không gian mẫu của phép thử có $6$ phần tử')
-    sol_2_d = ('Đúng. Có $4$ cách chọn đội trưởng và $3$ cách chọn đội phó nên không gian mẫu có $4 \\cdot 3 = 12$ phần tử.')
-    sol_2_s = ('Sai. Hai chức vụ đội trưởng và đội phó khác nhau nên số phần tử là $4 \\cdot 3 = 12$.')
+    st_2_d = '\\True Không gian mẫu của phép thử có $%s$ phần tử' % n_omega
+    st_2_s = 'Không gian mẫu của phép thử có $%s$ phần tử' % n_omega_wrong
+    sol_2_d = 'Đúng. Có $%s$ cách chọn đội trưởng và $%s$ cách chọn đội phó nên không gian mẫu có $%s \\cdot %s = %s$ phần tử.' % (total_mem, total_mem - 1, total_mem, total_mem - 1, n_omega)
+    sol_2_s = 'Sai. Hai chức vụ đội trưởng và đội phó khác nhau nên số phần tử là $%s \\cdot %s = %s$.' % (total_mem, total_mem - 1, n_omega)
     pair_2 = [(st_2_d, sol_2_d), (st_2_s, sol_2_s)]
     # Ý 3
-    st_3_d = '\\True ' + ('Số kết quả mà cả đội trưởng và đội phó đều là nam bằng $2$')
-    st_3_s = ('Số kết quả mà cả đội trưởng và đội phó đều là nam bằng $4$')
-    sol_3_d = ('Đúng. Hai kết quả đó là $(\\text{Hùng, Dũng})$ và $(\\text{Dũng, Hùng})$.')
-    sol_3_s = ('Sai. Chỉ có $2$ kết quả là $(\\text{Hùng, Dũng})$ và $(\\text{Dũng, Hùng})$.')
+    st_3_d = '\\True Số kết quả mà cả đội trưởng và đội phó đều là %s bằng $%s$' % (same_sex, n_same)
+    st_3_s = 'Số kết quả mà cả đội trưởng và đội phó đều là %s bằng $%s$' % (same_sex, n_same_wrong)
+    sol_3_d = 'Đúng. Có $%s$ cách chọn đội trưởng %s (%s) và $%s$ cách chọn đội phó %s còn lại nên có $%s \\cdot %s = %s$ kết quả.' % (n_same_grp, same_sex, same_names_str, n_same_grp - 1, same_sex, n_same_grp, n_same_grp - 1, n_same)
+    sol_3_s = 'Sai. Số kết quả cả hai đều là %s là $%s \\cdot %s = %s$.' % (same_sex, n_same_grp, n_same_grp - 1, n_same)
     pair_3 = [(st_3_d, sol_3_d), (st_3_s, sol_3_s)]
     # Ý 4
-    st_4_d = '\\True ' + ('Số kết quả mà đội trưởng là nữ và đội phó là nam bằng $4$')
-    st_4_s = ('Số kết quả mà đội trưởng là nữ và đội phó là nam bằng $2$')
-    sol_4_d = ('Đúng. Có $2$ cách chọn đội trưởng nữ (Lan hoặc Mai) và $2$ cách chọn đội phó nam (Hùng hoặc Dũng) nên có $2 \\cdot 2 = 4$ kết quả.')
-    sol_4_s = ('Sai. Có $2 \\cdot 2 = 4$ kết quả thỏa mãn.')
+    st_4_d = '\\True Số kết quả mà đội trưởng là %s và đội phó là %s bằng $%s$' % (cap_sex, vice_sex, n_mixed)
+    st_4_s = 'Số kết quả mà đội trưởng là %s và đội phó là %s bằng $%s$' % (cap_sex, vice_sex, n_mixed_wrong)
+    sol_4_d = 'Đúng. Có $%s$ cách chọn đội trưởng %s (%s) và $%s$ cách chọn đội phó %s (%s) nên có $%s \\cdot %s = %s$ kết quả.' % (n_cap, cap_sex, cap_str, n_vice, vice_sex, vice_str, n_cap, n_vice, n_mixed)
+    sol_4_s = 'Sai. Có $%s \\cdot %s = %s$ kết quả thỏa mãn.' % (n_cap, n_vice, n_mixed)
     pair_4 = [(st_4_d, sol_4_d), (st_4_s, sol_4_s)]
 
     def count_true_answers(answers):

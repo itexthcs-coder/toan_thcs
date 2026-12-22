@@ -45,17 +45,25 @@ def fmt_p(n):
     return str(n)
 
 def bt_dang16_p4_b4_c3_ds6(self):
-    an = [1, 2, 0, 1, 1]
-    binh = [2, 0, 1, 0, 2]
-    cuong = [0, 3, 1, 1, 0]
-    if random.choice([True, False]):
-        an = [2, 1, 0, 1, 1]
-        binh = [1, 1, 1, 1, 1]
-        cuong = [0, 2, 2, 0, 1]
     scores = [10, 7, 3, -1, -3]
-    s_an = sum(c * s for c, s in zip(an, scores))
-    s_binh = sum(c * s for c, s in zip(binh, scores))
-    s_cuong = sum(c * s for c, s in zip(cuong, scores))
+    n_darts = random.choice([5, 6])
+
+    def rand_counts(total):
+        c = [0, 0, 0, 0, 0]
+        for _ in range(total):
+            c[random.randint(0, 4)] += 1
+        return c
+
+    while True:
+        an = rand_counts(n_darts)
+        binh = rand_counts(n_darts)
+        cuong = rand_counts(n_darts)
+        s_an = sum(c * s for c, s in zip(an, scores))
+        s_binh = sum(c * s for c, s in zip(binh, scores))
+        s_cuong = sum(c * s for c, s in zip(cuong, scores))
+        if len({s_an, s_binh, s_cuong}) == 3:
+            break
+
     hi = max(s_an, s_binh, s_cuong)
     lo = min(s_an, s_binh, s_cuong)
     hi_name = "An" if s_an == hi else ("Bình" if s_binh == hi else "Cường")
@@ -117,7 +125,7 @@ def bt_dang16_p4_b4_c3_ds6(self):
         % (an[0], an[1], an[2], an[3], an[4], s_an,
            binh[0], binh[1], binh[2], binh[3], binh[4], s_binh,
            cuong[0], cuong[1], cuong[2], cuong[3], cuong[4], s_cuong,
-           hi_name, hi, lo_name, lo, hi, lo, hi - lo)
+           hi_name, hi, lo_name, lo, hi, fmt_p(lo), hi - lo)
     )
 
     content = ('\\begin{minipage}{\\textwidth} \n'

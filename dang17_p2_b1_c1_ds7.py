@@ -148,13 +148,32 @@ def fmt_dec(val_dec):
 
 def bt_dang17_p2_b1_c1_ds7(self):
     # Dạng 17: Ứng dụng đo độ sâu mực nước của thiết bị lặn
-    d1_dec = Decimal('-0.85')
-    d2_frac = Fraction(-4, 5)
-    d3_frac = Fraction(-9, 10)
-    d4_dec = random.choice([Decimal('-0.75'), Decimal('-0.78')])
+    while True:
+        d3_frac = random.choice([
+            Fraction(-9, 10), Fraction(-19, 20), Fraction(-11, 10),
+            Fraction(-6, 5), Fraction(-13, 10), Fraction(-7, 5), Fraction(-3, 2)
+        ])
+        d2_frac = random.choice([
+            Fraction(-4, 5), Fraction(-3, 4), Fraction(-7, 10),
+            Fraction(-3, 5), Fraction(-1, 2), Fraction(-2, 5)
+        ])
+        d3_dec = Decimal(d3_frac.numerator) / Decimal(d3_frac.denominator)
+        d2_dec = Decimal(d2_frac.numerator) / Decimal(d2_frac.denominator)
+        if d2_dec - d3_dec >= Decimal('0.10'):
+            break
+
+    d1_dec = d3_dec + Decimal('0.05')
+    if d2_dec - d3_dec >= Decimal('0.20'):
+        d1_dec = random.choice([d3_dec + Decimal('0.05'), d2_dec - Decimal('0.05')])
+    d4_dec = d2_dec + Decimal(random.choice(['0.05', '0.08', '0.10', '0.12', '0.15']))
+    if d4_dec >= 0:
+        d4_dec = d2_dec / Decimal('2')
+
+    depth2_m = int(-d2_dec * 1000)
+    wrong_depth2_m = depth2_m - random.choice([150, 200, 250, 350])
 
     noidungcauhoi = (
-        '''Bốn thiết bị lặn tự hành đang khảo sát đáy biển ở các độ cao so với mực nước biển (lấy mực nước biển là mốc $0\\text{ km}$) được thống kê trong bảng sau:\\
+        '''Bốn thiết bị lặn tự hành đang khảo sát đáy biển ở các độ cao so với mực nước biển (lấy mực nước biển là mốc $0\\text{ km}$) được thống kê trong bảng sau:\\\\
         \\begin{center}
         \\begin{tabular}{|l|c|c|c|c|}
         \\hline
@@ -167,12 +186,12 @@ def bt_dang17_p2_b1_c1_ds7(self):
         % (fmt_dec(d1_dec), fmt_vn(d2_frac), fmt_vn(d3_frac), fmt_dec(d4_dec))
     )
 
-    nb_da_1_d = '\\True Thiết bị 2 đang ở độ sâu $800\\text{ m}$ dưới mực nước biển'
-    nb_da_1_s = 'Thiết bị 2 đang ở độ sâu $450\\text{ m}$ dưới mực nước biển'
+    nb_da_1_d = '\\True Thiết bị 2 đang ở độ sâu $%d\\text{ m}$ dưới mực nước biển' % depth2_m
+    nb_da_1_s = 'Thiết bị 2 đang ở độ sâu $%d\\text{ m}$ dưới mực nước biển' % wrong_depth2_m
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        '''Ta có $%s\\text{ km} = -0,8\\text{ km} = -800\\text{ m}$, nên Thiết bị 2 đang ở độ sâu $800\\text{ m}$ dưới mực nước biển.'''
-        % fmt_vn(d2_frac)
+        '''Ta có $%s\\text{ km} = %s\\text{ km} = -%d\\text{ m}$, nên Thiết bị 2 đang ở độ sâu $%d\\text{ m}$ dưới mực nước biển.'''
+        % (fmt_vn(d2_frac), fmt_dec(d2_dec), depth2_m, depth2_m)
     )
     list_nb_2 = [loigiai_nb_1]
 
@@ -180,8 +199,8 @@ def bt_dang17_p2_b1_c1_ds7(self):
     th_da_1_s = 'Thiết bị 4 đang lặn sâu hơn Thiết bị 1'
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1 = (
-        '''Vì $%s > -0,85$ nên Thiết bị 4 có độ cao lớn hơn Thiết bị 1, tức là ở gần mặt biển hơn Thiết bị 1.'''
-        % fmt_dec(d4_dec)
+        '''Vì $%s > %s$ nên Thiết bị 4 có độ cao lớn hơn Thiết bị 1, tức là ở gần mặt biển hơn Thiết bị 1.'''
+        % (fmt_dec(d4_dec), fmt_dec(d1_dec))
     )
     list_th_2 = [loigiai_th_1]
 
@@ -189,8 +208,8 @@ def bt_dang17_p2_b1_c1_ds7(self):
     vd_da_1_s = 'Thiết bị 1 là thiết bị đang ở vị trí sâu nhất trong bốn thiết bị'
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = (
-        '''Ta có $%s = -0,9 < -0,85 < -0,8 < %s$, nên Thiết bị 3 có độ cao thấp nhất, tức là đang ở vị trí sâu nhất.'''
-        % (fmt_vn(d3_frac), fmt_dec(d4_dec))
+        '''Ta có $%s = %s < %s < %s < %s$, nên Thiết bị 3 có độ cao thấp nhất, tức là đang ở vị trí sâu nhất.'''
+        % (fmt_vn(d3_frac), fmt_dec(d3_dec), fmt_dec(d1_dec), fmt_dec(d2_dec), fmt_dec(d4_dec))
     )
     list_vd_2 = [loigiai_vd_1]
 
@@ -198,8 +217,8 @@ def bt_dang17_p2_b1_c1_ds7(self):
     vdc_da_1_s = 'Thứ tự các thiết bị từ vị trí nông nhất đến sâu nhất là: Thiết bị 4, Thiết bị 1, Thiết bị 2, Thiết bị 3'
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        '''Vì $%s > -0,8 > -0,85 > -0,9$ nên thứ tự từ vị trí nông nhất đến sâu nhất là: Thiết bị 4, Thiết bị 2, Thiết bị 1, Thiết bị 3.'''
-        % fmt_dec(d4_dec)
+        '''Vì $%s > %s > %s > %s$ nên thứ tự từ vị trí nông nhất đến sâu nhất là: Thiết bị 4, Thiết bị 2, Thiết bị 1, Thiết bị 3.'''
+        % (fmt_dec(d4_dec), fmt_dec(d2_dec), fmt_dec(d1_dec), fmt_dec(d3_dec))
     )
     list_vdc_2 = [loigiai_vdc_1]
 

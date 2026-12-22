@@ -132,34 +132,51 @@ def bt_dang15_p4_b1_c7_ds9(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        f0, f1, f2, f3, f4 = 8, 12, 50, 110, 20
-        tong_mui = 0*f0 + 1*f1 + 2*f2 + 3*f3 + 4*f4
-        co_mau = 200
+        def fmt_vn(d):
+            s = str(d)
+            if '.' in s:
+                s = s.rstrip('0').rstrip('.')
+            return s.replace('.', ',')
+
+        co_mau = random.choice([100, 200, 250])
+        while True:
+            f0 = random.randint(max(2, co_mau // 40), co_mau // 12)
+            f1 = random.randint(max(4, co_mau // 25), co_mau // 8)
+            f2 = random.randint(co_mau // 5, co_mau // 3)
+            f4 = random.randint(max(5, co_mau // 15), co_mau // 6)
+            f3 = co_mau - (f0 + f1 + f2 + f4)
+            if f3 > f2 and (f3 + f4) * 100 > 55 * co_mau:
+                break
+
+        p0, p1, p2, p3, p4 = 0 * f0, 1 * f1, 2 * f2, 3 * f3, 4 * f4
+        tong_mui = p0 + p1 + p2 + p3 + p4
         tb = Decimal(tong_mui) / Decimal(co_mau)
-        tb_str = str(tb).replace('.', ',')
+        tb_str = fmt_vn(tb)
         tu_3 = f3 + f4
-        pct_3 = tu_3 * 100 // co_mau
-        # Nội dung câu hỏi
-        noidungcauhoi = ('''Dựa vào bảng tần số khảo sát số lượng tiêm phòng vắc-xin của $200$ hộ dân trong khu phố:
+        pct_exact = Decimal(tu_3 * 100) / Decimal(co_mau)
+        pct_round = pct_exact.quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)
+        op_pct = '=' if pct_exact == pct_round else '\\approx'
+        pct_str = fmt_vn(pct_round)
+
+        noidungcauhoi = ('''Dựa vào bảng tần số khảo sát số lượng tiêm phòng vắc-xin của $%s$ hộ dân trong khu phố:
 \\begin{center}
 \\begin{tabular}{|c|c|c|c|c|c|}
 \\hline
 Số mũi tiêm & $0$ & $1$ & $2$ & $3$ & $4$ \\\\
 \\hline
-Số hộ dân & $8$ & $12$ & $50$ & $110$ & $20$ \\\\
+Số hộ dân & $%s$ & $%s$ & $%s$ & $%s$ & $%s$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}
 a) Tính số mũi tiêm phòng vắc-xin trung bình cho mỗi hộ dân trong khu phố.\\\\
-b) Đánh giá xem đa số hộ dân đã đạt mức tiêm từ $3$ mũi trở lên hay chưa.''')
-        
-        # Nội dung lời giải
-        loigiai = ('''\\begin{enumEX}[a)]{1} \\
-    \\item Tổng số mũi tiêm phòng vắc-xin của tất cả các hộ dân là:\\
-    $0 \\cdot 8 + 1 \\cdot 12 + 2 \\cdot 50 + 3 \\cdot 110 + 4 \\cdot 20 = 0 + 12 + 100 + 330 + 80 = 522$ (mũi).\\
-    Số mũi tiêm trung bình cho mỗi hộ dân là: $\\dfrac{522}{200} = 2,61$ (mũi).\\
-    \\item Đánh giá: Số hộ dân đạt từ $3$ mũi trở lên là $110 + 20 = 130$ hộ, chiếm $\\dfrac{130}{200} \\cdot 100\\%% = 65\\%% > 50\\%%$ tổng số hộ. Do đó, đa số hộ dân đã đạt mức tiêm từ $3$ mũi trở lên.\\
-\\end{enumEX}''')
+b) Đánh giá xem đa số hộ dân đã đạt mức tiêm từ $3$ mũi trở lên hay chưa.''' % (co_mau, f0, f1, f2, f3, f4))
+
+        loigiai = ('''\\begin{enumEX}[a)]{1}
+    \\item Tổng số mũi tiêm phòng vắc-xin của tất cả các hộ dân là:\\\\
+    $0 \\cdot %s + 1 \\cdot %s + 2 \\cdot %s + 3 \\cdot %s + 4 \\cdot %s = %s + %s + %s + %s + %s = %s$ (mũi).\\\\
+    Số mũi tiêm trung bình cho mỗi hộ dân là: $\\dfrac{%s}{%s} = %s$ (mũi).
+    \\item Đánh giá: Số hộ dân đạt từ $3$ mũi trở lên là $%s + %s = %s$ hộ, chiếm $\\dfrac{%s}{%s} \\cdot 100\\%% %s %s\\%% > 50\\%%$ tổng số hộ. Do đó, đa số hộ dân đã đạt mức tiêm từ $3$ mũi trở lên.
+\\end{enumEX}''' % (f0, f1, f2, f3, f4, p0, p1, p2, p3, p4, tong_mui, tong_mui, co_mau, tb_str, f3, f4, tu_3, tu_3, co_mau, op_pct, pct_str))
         
         # Xuất câu hỏi tự luận theo cấu trúc @tl
         content = ('\\begin{minipage}{\\textwidth} \n' +

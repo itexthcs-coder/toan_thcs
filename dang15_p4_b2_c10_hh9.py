@@ -123,20 +123,23 @@ from mpl_toolkits.mplot3d import Axes3D
 
 
 def bt_dang15_p4_b2_c10_hh9(self):
-    R = 3
-    h_non = 4
-    l_non = 5
+    bo_pythagore = [
+        (3, 4, 5), (4, 3, 5), (6, 8, 10), (8, 6, 10),
+        (5, 12, 13), (12, 5, 13), (8, 15, 17), (15, 8, 17),
+        (9, 12, 15), (12, 9, 15), (12, 16, 20), (7, 24, 25)
+    ]
+    R, h_non, l_non = random.choice(bo_pythagore)
     V_nuacau = Rational(2, 3) * R**3
     V_non = Rational(1, 3) * R**2 * h_non
     V_tong = V_nuacau + V_non
     S_tp = 2 * R**2 + R * l_non
 
-    noidungcauhoi = ('''Cho hình phẳng $(M)$ gồm một nửa hình tròn tâm $O$ bán kính $R = %s\\text{ cm}$ đường kính $AB$ và tam giác $SAB$ cân tại $S$ có đường cao $SO = %s\\text{ cm}$ nằm về hai phía khác nhau đối với đường thẳng $AB$. Quay hình phẳng $(M)$ một vòng quanh đường thẳng $SO$ cố định ta được một con quay tròn xoay.\\\na) Tính tổng chiều cao của con quay tròn xoay tạo thành.\\\nb) Tính diện tích bề mặt của con quay đó.\\\nc) Tính thể tích của con quay đó.'''
+    noidungcauhoi = ('''Cho hình phẳng $(M)$ gồm một nửa hình tròn tâm $O$ bán kính $R = %s\\text{ cm}$ đường kính $AB$ và tam giác $SAB$ cân tại $S$ có đường cao $SO = %s\\text{ cm}$ nằm về hai phía khác nhau đối với đường thẳng $AB$. Quay hình phẳng $(M)$ một vòng quanh đường thẳng $SO$ cố định ta được một con quay tròn xoay.\\\\\na) Tính tổng chiều cao của con quay tròn xoay tạo thành.\\\\\nb) Tính diện tích bề mặt của con quay đó.\\\\\nc) Tính thể tích của con quay đó.'''
                      % (R, h_non))
 
     loigiai = ('''\\begin{enumEX}[a)]{1}
-\\item Khi quay hình phẳng $(M)$ quanh trục $SO$, nửa hình tròn tạo thành một nửa hình cầu tâm $O$ bán kính $R = %s\\text{ cm}$ và tam giác cân $SAB$ tạo thành một hình nón đỉnh $S$, bán kính đáy $R = %s\\text{ cm}$, chiều cao $h = SO = %s\\text{ cm}$.\\\nTổng chiều cao của con quay bằng: $H = R + SO = %s + %s = %s\\text{ (cm)}$.
-\\item Độ dài đường sinh của phần hình nón là: $l = SB = \\sqrt{OB^2 + SO^2} = \\sqrt{%s^2 + %s^2} = %s\\text{ (cm)}$.\\\nDiện tích bề mặt của con quay gồm diện tích nửa mặt cầu và diện tích xung quanh hình nón:
+\\item Khi quay hình phẳng $(M)$ quanh trục $SO$, nửa hình tròn tạo thành một nửa hình cầu tâm $O$ bán kính $R = %s\\text{ cm}$ và tam giác cân $SAB$ tạo thành một hình nón đỉnh $S$, bán kính đáy $R = %s\\text{ cm}$, chiều cao $h = SO = %s\\text{ cm}$.\\\\\nTổng chiều cao của con quay bằng: $H = R + SO = %s + %s = %s\\text{ (cm)}$.
+\\item Độ dài đường sinh của phần hình nón là: $l = SB = \\sqrt{OB^2 + SO^2} = \\sqrt{%s^2 + %s^2} = %s\\text{ (cm)}$.\\\\\nDiện tích bề mặt của con quay gồm diện tích nửa mặt cầu và diện tích xung quanh hình nón:
 $$S = 2\\pi R^2 + \\pi R l = 2\\pi \\cdot %s^2 + \\pi \\cdot %s \\cdot %s = %s\\pi\\text{ (cm}^2\\text{)}.$$
 \\item Thể tích của con quay là:
 $$V = V_{\\text{nửa cầu}} + V_{\\text{nón}} = \\dfrac{2}{3}\\pi R^3 + \\dfrac{1}{3}\\pi R^2 h = \\dfrac{2}{3}\\pi \\cdot %s^3 + \\dfrac{1}{3}\\pi \\cdot %s^2 \\cdot %s = %s\\pi\\text{ (cm}^3\\text{)}.$$

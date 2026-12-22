@@ -132,17 +132,17 @@ def bt_dang10_p3_b3_c7_ds9(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        y1 = Decimal('6.5')
-        y2 = Decimal('21.5')
-        y4 = Decimal('34.5')
-        y5 = Decimal('11.5')
+        y1 = Decimal(random.randint(10, 28)) * Decimal('0.5')
+        y2 = Decimal(random.randint(30, 54)) * Decimal('0.5')
+        y4 = Decimal(random.randint(40, 70)) * Decimal('0.5')
+        y5 = Decimal(random.randint(12, 30)) * Decimal('0.5')
         y3 = Decimal('100') - (y1 + y2 + y4 + y5)
         kq_str = fmt_vn(y3)
 
         noidungcauhoi = ('''Một biểu đồ tần số tương đối ghép nhóm dạng đoạn thẳng gồm $5$ điểm $M_1, M_2, M_3, M_4, M_5$ biểu diễn tỉ lệ phần trăm điểm thi môn Ngữ văn của khối $9$. Biết tung độ của $M_1, M_2, M_4, M_5$ lần lượt là $%s$; $%s$; $%s$; $%s$. Tung độ của điểm $M_3$ bằng bao nhiêu?'''
                          % (fmt_vn(y1), fmt_vn(y2), fmt_vn(y4), fmt_vn(y5)))
 
-        loigiai = ('''Tung độ của các điểm trên biểu đồ tần số tương đối ghép nhóm dạng đoạn thẳng biểu diễn tần số tương đối (tính theo $\\%%$) của từng nhóm nên tổng của chúng bằng $100$.\\
+        loigiai = ('''Tung độ của các điểm trên biểu đồ tần số tương đối ghép nhóm dạng đoạn thẳng biểu diễn tần số tương đối (tính theo $\\%%$) của từng nhóm nên tổng của chúng bằng $100$.\\\\
 Vậy tung độ của điểm $M_3$ là:
 $$100 - (%s + %s + %s + %s) = %s.$$''' % (fmt_vn(y1), fmt_vn(y2), fmt_vn(y4), fmt_vn(y5), kq_str))
 

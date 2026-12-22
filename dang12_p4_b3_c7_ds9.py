@@ -126,24 +126,50 @@ def bt_dang12_p4_b3_c7_ds9(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
+        n_tot = random.choice([200, 250])
+        step = 2 if n_tot == 200 else 4
+        while True:
+            p1 = random.randrange(12, 21, step)
+            p2 = random.randrange(32, 41, step)
+            p3 = random.randrange(24, 37, step)
+            p4 = 100 - (p1 + p2 + p3)
+            if 8 <= p4 <= 20:
+                break
+
+        c1 = (n_tot * p1) // 100
+        c2 = (n_tot * p2) // 100
+        c3 = (n_tot * p3) // 100
+        c4 = (n_tot * p4) // 100
+
+        a1 = random.randint(max(5, c1 // 4), c1 - max(5, c1 // 4))
+        a2 = random.randint(max(10, c2 // 4), c2 - max(10, c2 // 4))
+        a3 = random.randint(max(10, c3 // 4), c3 - max(10, c3 // 4))
+        a4 = random.randint(max(5, c4 // 4), c4 - max(5, c4 // 4))
+        b1, b2, b3, b4 = c1 - a1, c2 - a2, c3 - a3, c4 - a4
+
+        y1 = round(p1 * 0.07, 2)
+        y2 = round(p2 * 0.07, 2)
+        y3 = round(p3 * 0.07, 2)
+        y4 = round(p4 * 0.07, 2)
+
         tikz_sol = ('''\\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
 \\draw[->, line width=1pt] (0,0) -- (5.5,0) node[below] {Thời gian (giờ)};
-\\draw[->, line width=1pt] (0,0) -- (0,3.2) node[left] {Tần số tương đối (\\%%)};
+\\draw[->, line width=1pt] (0,0) -- (0,3.3) node[left] {Tần số tương đối (\\%%)};
 \\foreach \\y/\\lbl in {0.7/10, 1.4/20, 2.1/30, 2.8/40} {
     \\draw[line width=1pt] (-0.08,\\y) -- (0.08,\\y) node[left=4pt] {$\\lbl$};
 }
-\\draw[line width=1pt] (1,1.12) -- (2,2.8) -- (3,2.24) -- (4,0.84);
-\\fill (1,1.12) circle (1pt) node[above] {$16\\%%$};
-\\fill (2,2.8) circle (1pt) node[above] {$40\\%%$};
-\\fill (3,2.24) circle (1pt) node[above] {$32\\%%$};
-\\fill (4,0.84) circle (1pt) node[above] {$12\\%%$};
+\\draw[line width=1pt] (1,%s) -- (2,%s) -- (3,%s) -- (4,%s);
+\\fill (1,%s) circle (1pt) node[above] {$%s\\%%$};
+\\fill (2,%s) circle (1pt) node[above] {$%s\\%%$};
+\\fill (3,%s) circle (1pt) node[above] {$%s\\%%$};
+\\fill (4,%s) circle (1pt) node[above] {$%s\\%%$};
 \\node[below] at (1,0) {$1$};
 \\node[below] at (2,0) {$2$};
 \\node[below] at (3,0) {$3$};
 \\node[below] at (4,0) {$4$};
 \\end{tikzpicture}
-\\end{center}''')
+\\end{center}''' % (y1, y2, y3, y4, y1, p1, y2, p2, y3, p3, y4, p4))
 
         noidungcauhoi = ('''Kết quả khảo sát thời gian tự học mỗi tối (đơn vị: giờ) của học sinh hai khối lớp $8$ và lớp $9$ tại một trường THCS được ghi lại như sau:
 \\begin{center}
@@ -151,18 +177,19 @@ def bt_dang12_p4_b3_c7_ds9(self):
 \\hline
 Thời gian (giờ) & $[0,5; 1,5)$ & $[1,5; 2,5)$ & $[2,5; 3,5)$ & $[3,5; 4,5)$ \\\\
 \\hline
-Số HS khối $8$ & $25$ & $55$ & $30$ & $10$ \\\\
+Số HS khối $8$ & $%s$ & $%s$ & $%s$ & $%s$ \\\\
 \\hline
-Số HS khối $9$ & $15$ & $45$ & $50$ & $20$ \\\\
+Số HS khối $9$ & $%s$ & $%s$ & $%s$ & $%s$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}
-a) Lập bảng tần số ghép nhóm và bảng tần số tương đối ghép nhóm chung cho toàn bộ học sinh của cả hai khối được khảo sát.\\
-b) Vẽ biểu đồ tần số tương đối ghép nhóm dạng đoạn thẳng biểu diễn bảng thống kê chung thu được ở câu a.''')
+a) Lập bảng tần số ghép nhóm và bảng tần số tương đối ghép nhóm chung cho toàn bộ học sinh của cả hai khối được khảo sát.\\\\
+b) Vẽ biểu đồ tần số tương đối ghép nhóm dạng đoạn thẳng biểu diễn bảng thống kê chung thu được ở câu a.'''
+                         % (a1, a2, a3, a4, b1, b2, b3, b4))
 
         loigiai = ('''\\begin{enumEX}[a)]{1}
-\\item Cộng tần số tương ứng của hai khối, ta được cỡ mẫu chung $n = 40 + 100 + 80 + 30 = 250$ (học sinh).\\
-Tần số tương đối chung của từng nhóm lần lượt là: $\\dfrac{40}{250} \\cdot 100\\%% = 16\\%%$; $\\dfrac{100}{250} \\cdot 100\\%% = 40\\%%$; $\\dfrac{80}{250} \\cdot 100\\%% = 32\\%%$; $\\dfrac{30}{250} \\cdot 100\\%% = 12\\%%$. Ta có bảng tổng hợp:
+\\item Cộng tần số tương ứng của hai khối, ta được cỡ mẫu chung $n = %s + %s + %s + %s = %s$ (học sinh).\\\\
+Tần số tương đối chung của từng nhóm lần lượt là: $\\dfrac{%s}{%s} \\cdot 100\\%% = %s\\%%$; $\\dfrac{%s}{%s} \\cdot 100\\%% = %s\\%%$; $\\dfrac{%s}{%s} \\cdot 100\\%% = %s\\%%$; $\\dfrac{%s}{%s} \\cdot 100\\%% = %s\\%%$. Ta có bảng tổng hợp:
 \\begin{center}
 \\begin{tabular}{|l|c|c|c|c|}
 \\hline
@@ -170,15 +197,15 @@ Thời gian (giờ) & $[0,5; 1,5)$ & $[1,5; 2,5)$ & $[2,5; 3,5)$ & $[3,5; 4,5)$ 
 \\hline
 Giá trị đại diện & $1$ & $2$ & $3$ & $4$ \\\\
 \\hline
-Tần số chung & $40$ & $100$ & $80$ & $30$ \\\\
+Tần số chung & $%s$ & $%s$ & $%s$ & $%s$ \\\\
 \\hline
-Tần số tương đối & $16\\%%$ & $40\\%%$ & $32\\%%$ & $12\\%%$ \\\\
+Tần số tương đối & $%s\\%%$ & $%s\\%%$ & $%s\\%%$ & $%s\\%%$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}
 \\item Biểu đồ tần số tương đối ghép nhóm dạng đoạn thẳng:
 %s
-\\end{enumEX}''' % (tikz_sol))
+\\end{enumEX}''' % (c1, c2, c3, c4, n_tot, c1, n_tot, p1, c2, n_tot, p2, c3, n_tot, p3, c4, n_tot, p4, c1, c2, c3, c4, p1, p2, p3, p4, tikz_sol))
 
     content = ('\\begin{minipage}{\\textwidth} \n'
                '\\begin{ex}\n' + str(noidungcauhoi) + '\n\\loigiai{ \n' + str(loigiai) + '}\n'

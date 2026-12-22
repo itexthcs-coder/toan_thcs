@@ -132,11 +132,26 @@ def bt_dang16_p3_b3_c7_ds9(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        n = 250
-        m3 = (n * 32) // 100
-        m4 = (n * 14) // 100
-        doanh_thu = Decimal(str(m3 * 45 + m4 * 60)) / Decimal('1000')
-        kq_str = fmt_vn(doanh_thu)
+        while True:
+            n = random.choice([150, 200, 250, 300, 350, 400])
+            step = 100 // math.gcd(n, 100)
+            p1 = random.choice([p for p in range(10, 25, step)])
+            p3 = random.choice([p for p in range(24, 41, step)])
+            p4 = random.choice([p for p in range(10, 25, step)])
+            p2 = 100 - p1 - p3 - p4
+            if not (25 <= p2 <= 45):
+                continue
+            g1 = random.choice([40, 45, 50])
+            g2 = random.choice([55, 60, 65, 70])
+            if g2 <= g1:
+                continue
+            m3 = (n * p3) // 100
+            m4 = (n * p4) // 100
+            tong_nghin = m3 * g1 + m4 * g2
+            doanh_thu = Decimal(str(tong_nghin)) / Decimal('1000')
+            kq_str = fmt_vn(doanh_thu)
+            if len(kq_str) <= 4:
+                break
 
         noidungcauhoi = ('''Một trang trại thu hoạch $%s$ quả bưởi da xanh và thống kê khối lượng (đơn vị: $\\text{kg}$) theo bảng tần số tương đối ghép nhóm:
 \\begin{center}
@@ -144,17 +159,17 @@ def bt_dang16_p3_b3_c7_ds9(self):
 \\hline
 Khối lượng ($\\text{kg}$) & $[1,0; 1,3)$ & $[1,3; 1,6)$ & $[1,6; 1,9)$ & $[1,9; 2,2]$ \\\\
 \\hline
-Tần số tương đối & $16\\%%$ & $38\\%%$ & $32\\%%$ & $14\\%%$ \\\\
+Tần số tương đối & $%s\\%%$ & $%s\\%%$ & $%s\\%%$ & $%s\\%%$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}
-Bưởi loại I (khối lượng từ $1,6\\text{ kg}$ đến dưới $1,9\\text{ kg}$) bán giá $45$ nghìn đồng/quả; bưởi loại Đặc biệt (từ $1,9\\text{ kg}$ trở lên) bán giá $60$ nghìn đồng/quả. Tổng doanh thu (đơn vị: triệu đồng) từ hai loại bưởi này của trang trại là bao nhiêu?''' % (n))
+Bưởi loại I (khối lượng từ $1,6\\text{ kg}$ đến dưới $1,9\\text{ kg}$) bán giá $%s$ nghìn đồng/quả; bưởi loại Đặc biệt (từ $1,9\\text{ kg}$ trở lên) bán giá $%s$ nghìn đồng/quả. Tổng doanh thu (đơn vị: triệu đồng) từ hai loại bưởi này của trang trại là bao nhiêu?''' % (n, p1, p2, p3, p4, g1, g2))
 
-        loigiai = ('''Số quả bưởi loại I (nhóm $[1,6; 1,9)$) là: $\\dfrac{%s \\cdot 32}{100} = %s$ (quả).\\
-Số quả bưởi loại Đặc biệt (nhóm $[1,9; 2,2]$) là: $\\dfrac{%s \\cdot 14}{100} = %s$ (quả).\\
+        loigiai = ('''Số quả bưởi loại I (nhóm $[1,6; 1,9)$) là: $\\dfrac{%s \\cdot %s}{100} = %s$ (quả).\\\\
+Số quả bưởi loại Đặc biệt (nhóm $[1,9; 2,2]$) là: $\\dfrac{%s \\cdot %s}{100} = %s$ (quả).\\\\
 Tổng doanh thu từ hai loại bưởi này là:
-$$%s \\cdot 45 + %s \\cdot 60 = %s \\text{ (nghìn đồng)} = %s \\text{ (triệu đồng)}.$$'''
-                   % (n, m3, n, m4, m3, m4, m3 * 45 + m4 * 60, kq_str))
+$$%s \\cdot %s + %s \\cdot %s = %s \\text{ (nghìn đồng)} = %s \\text{ (triệu đồng)}.$$'''
+                   % (n, p3, m3, n, p4, m4, m3, g1, m4, g2, tong_nghin, kq_str))
 
         dapan = '\\shortans[0]{$%s$}\n' % (str(kq_str))
 

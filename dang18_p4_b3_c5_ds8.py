@@ -122,35 +122,85 @@ from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D
 
 def bt_dang18_p4_b3_c5_ds8(self):
+    def fmt_vn(val):
+        s = str(val)
+        if '.' in s:
+            s = s.rstrip('0').rstrip('.')
+        return s.replace('.', ',')
+
+    def fmt_int_sp(val):
+        s = str(val)
+        parts = []
+        while len(s) > 3:
+            parts.append(s[-3:])
+            s = s[:-3]
+        parts.append(s)
+        return '\\,'.join(reversed(parts))
+
     # Dạng 18: Đánh giá sự thay đổi hình dạng biểu đồ đoạn thẳng khi thay đổi đơn vị đo lường
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        t22, t23, t24, t25 = 1200000, 1350000, 1500000, 1800000
-        tr22, tr23, tr24, tr25 = Decimal('1.2'), Decimal('1.35'), Decimal('1.5'), Decimal('1.8')
-        
-        # Biểu đồ 1: nghìn tấn -> 1800 nghìn tấn, mỗi 1 cm = 200 nghìn tấn -> cao 9 cm
-        # Biểu đồ 2: triệu tấn -> 1,8 triệu tấn, mỗi 1 cm = 0,5 triệu tấn -> cao 3,6 cm
-        
-        noidungcauhoi = ('Một công ty vận tải biển thống kê khối lượng hàng hóa thông qua cảng trong $4$ năm: Năm $2022$ đạt $1\\,200\\,000$ tấn; Năm $2023$ đạt $1\\,350\\,000$ tấn; Năm $2024$ đạt $1\\,500\\,000$ tấn; Năm $2025$ đạt $1\\,800\\,000$ tấn.\n' +
-                         'a) Hãy quy đổi các số liệu trên sang đơn vị triệu tấn và lập bảng thống kê tương ứng.\\\\' +
-                         'b) Nếu vẽ hai biểu đồ đoạn thẳng có cùng độ rộng trên trục ngang: Biểu đồ $1$ dùng đơn vị nghìn tấn với trục đứng chia mỗi $1\\text{ cm}$ ứng với $200$ nghìn tấn; Biểu đồ $2$ dùng đơn vị triệu tấn với trục đứng chia mỗi $1\\text{ cm}$ ứng với $0,5$ triệu tấn. Hãy so sánh độ cao của điểm biểu diễn năm $2025$ trên hai biểu đồ và giải thích vì sao độ dốc của đường biểu diễn ở Biểu đồ $1$ lại lớn hơn Biểu đồ $2$.')
-        
+        y0 = random.choice([2021, 2022])
+        yrs = [y0, y0 + 1, y0 + 2, y0 + 3]
+
+        scale_choices = [
+            (200, Decimal('0.5'), Decimal('0.2')),
+            (200, Decimal('0.8'), Decimal('0.2')),
+            (250, Decimal('0.5'), Decimal('0.25')),
+            (250, Decimal('1.0'), Decimal('0.25')),
+        ]
+
+        valid_pairs = []
+        for s1_n, s2_t, s1_t in scale_choices:
+            for cand_k3 in [160, 180, 200, 220, 240]:
+                if (cand_k3 * 10 * 10) % s1_n == 0 and (Decimal(cand_k3) * Decimal(10)) % (s2_t * Decimal(1000)) == 0:
+                    valid_pairs.append((s1_n, s2_t, s1_t, cand_k3))
+        s1_nghin, s2_trieu, s1_trieu, k3 = random.choice(valid_pairs)
+        k0 = random.choice(range(100, k3 - 30, 5))
+        k1 = random.choice(range(k0 + 10, k3 - 15, 5))
+        k2 = random.choice(range(k1 + 10, k3, 5))
+        ks = [k0, k1, k2, k3]
+        h1 = Decimal(k3 * 10) / Decimal(s1_nghin)
+        h2 = (Decimal(k3) / Decimal(100)) / s2_trieu
+        ratio = (s2_trieu * Decimal(1000)) / Decimal(s1_nghin)
+
+        tons = [k * 10000 for k in ks]
+        tr = [Decimal(k) / Decimal(100) for k in ks]
+        nghin3 = k3 * 10
+
+        noidungcauhoi = ('Một công ty vận tải biển thống kê khối lượng hàng hóa thông qua cảng trong $4$ năm: Năm $%s$ đạt $%s$ tấn; Năm $%s$ đạt $%s$ tấn; Năm $%s$ đạt $%s$ tấn; Năm $%s$ đạt $%s$ tấn.\\\\' % (
+            yrs[0], fmt_int_sp(tons[0]),
+            yrs[1], fmt_int_sp(tons[1]),
+            yrs[2], fmt_int_sp(tons[2]),
+            yrs[3], fmt_int_sp(tons[3])
+        ) +
+            'a) Hãy quy đổi các số liệu trên sang đơn vị triệu tấn và lập bảng thống kê tương ứng.\\\\' +
+            'b) Nếu vẽ hai biểu đồ đoạn thẳng có cùng độ rộng trên trục ngang: Biểu đồ $1$ dùng đơn vị nghìn tấn với trục đứng chia mỗi $1\\text{ cm}$ ứng với $%s$ nghìn tấn; Biểu đồ $2$ dùng đơn vị triệu tấn với trục đứng chia mỗi $1\\text{ cm}$ ứng với $%s$ triệu tấn. Hãy so sánh độ cao của điểm biểu diễn năm $%s$ trên hai biểu đồ và giải thích vì sao độ dốc của đường biểu diễn ở Biểu đồ $1$ lại lớn hơn Biểu đồ $2$.' % (
+                s1_nghin, fmt_vn(s2_trieu), yrs[3]
+            ))
+
         loigiai = ('\\begin{enumEX}[a)]{1}\n' +
                    '\\item Quy đổi sang đơn vị triệu tấn ($1$ triệu tấn $= 1\\,000\\,000$ tấn):\\\\' +
-                   '- Năm $2022$: $1,2$ triệu tấn; Năm $2023$: $1,35$ triệu tấn; Năm $2024$: $1,5$ triệu tấn; Năm $2025$: $1,8$ triệu tấn.\\\\' +
+                   '- Năm $%s$: $%s$ triệu tấn; Năm $%s$: $%s$ triệu tấn; Năm $%s$: $%s$ triệu tấn; Năm $%s$: $%s$ triệu tấn.\\\\' % (
+                       yrs[0], fmt_vn(tr[0]), yrs[1], fmt_vn(tr[1]),
+                       yrs[2], fmt_vn(tr[2]), yrs[3], fmt_vn(tr[3])
+                   ) +
                    'Bảng thống kê:\\\\' +
                    '\\begin{center}\n' +
                    '\\begin{tabular}{|l|c|c|c|c|}\n' +
                    '\\hline\n' +
-                   '\\textbf{Năm} & $2022$ & $2023$ & $2024$ & $2025$ \\\\ \\hline\n' +
-                   '\\textbf{Khối lượng (triệu tấn)} & $1,2$ & $1,35$ & $1,5$ & $1,8$ \\\\ \\hline\n' +
+                   '\\textbf{Năm} & $%s$ & $%s$ & $%s$ & $%s$ \\\\ \\hline\n' % (yrs[0], yrs[1], yrs[2], yrs[3]) +
+                   '\\textbf{Khối lượng (triệu tấn)} & $%s$ & $%s$ & $%s$ & $%s$ \\\\ \\hline\n' % (fmt_vn(tr[0]), fmt_vn(tr[1]), fmt_vn(tr[2]), fmt_vn(tr[3])) +
                    '\\end{tabular}\n' +
                    '\\end{center}\n' +
-                   '\\item Đổi $1\\,800\\,000$ tấn $= 1\\,800$ nghìn tấn $= 1,8$ triệu tấn.\\\\' +
-                   '- Trên Biểu đồ $1$, độ cao của điểm biểu diễn năm $2025$ là: $\\dfrac{1\\,800}{200} = 9\\text{ (cm)}$.\\\\' +
-                   '- Trên Biểu đồ $2$, độ cao của điểm biểu diễn năm $2025$ là: $\\dfrac{1,8}{0,5} = 3,6\\text{ (cm)}$.\\\\' +
-                   'Vậy độ cao điểm biểu diễn năm $2025$ trên Biểu đồ $1$ gấp $\\dfrac{9}{3,6} = 2,5$ lần trên Biểu đồ $2$. Đường biểu diễn ở Biểu đồ $1$ có độ dốc lớn hơn vì tỉ lệ chia khoảng trên trục đứng của Biểu đồ $1$ ($1\\text{ cm}$ ứng với $0,2$ triệu tấn) được phóng to gấp $2,5$ lần so với Biểu đồ $2$ ($1\\text{ cm}$ ứng với $0,5$ triệu tấn) trong khi độ rộng trục ngang giữ nguyên.\n' +
+                   '\\item Đổi $%s$ tấn $= %s$ nghìn tấn $= %s$ triệu tấn.\\\\' % (fmt_int_sp(tons[3]), fmt_int_sp(nghin3), fmt_vn(tr[3])) +
+                   '- Trên Biểu đồ $1$, độ cao của điểm biểu diễn năm $%s$ là: $\\dfrac{%s}{%s} = %s\\text{ (cm)}$.\\\\' % (yrs[3], fmt_int_sp(nghin3), s1_nghin, fmt_vn(h1)) +
+                   '- Trên Biểu đồ $2$, độ cao của điểm biểu diễn năm $%s$ là: $\\dfrac{%s}{%s} = %s\\text{ (cm)}$.\\\\' % (yrs[3], fmt_vn(tr[3]), fmt_vn(s2_trieu), fmt_vn(h2)) +
+                   'Vậy độ cao điểm biểu diễn năm $%s$ trên Biểu đồ $1$ gấp $\\dfrac{%s}{%s} = %s$ lần trên Biểu đồ $2$. Đường biểu diễn ở Biểu đồ $1$ có độ dốc lớn hơn vì tỉ lệ chia khoảng trên trục đứng của Biểu đồ $1$ ($1\\text{ cm}$ ứng với $%s$ triệu tấn) được phóng to gấp $%s$ lần so với Biểu đồ $2$ ($1\\text{ cm}$ ứng với $%s$ triệu tấn) trong khi độ rộng trục ngang giữ nguyên.\n' % (
+                       yrs[3], fmt_vn(h1), fmt_vn(h2), fmt_vn(ratio),
+                       fmt_vn(s1_trieu), fmt_vn(ratio), fmt_vn(s2_trieu)
+                   ) +
                    '\\end{enumEX}'
                    )
 

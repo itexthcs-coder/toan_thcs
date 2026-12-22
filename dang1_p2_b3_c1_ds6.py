@@ -148,7 +148,14 @@ def fmt_int_space(n):
     return '\\,'.join(reversed(res))
 
 def bt_dang1_p2_b3_c1_ds6(self):
-    # Điểm A(2), B(5), C(8), D(9) cố định trên tia số 0..10
+    a = random.choice([1, 2, 3])
+    b = random.choice(list(range(a + 2, 7)))
+    c = random.choice(list(range(b + 2, 10)))
+    d = c + 1
+    succ_a = a + 1
+    dist_ac = c - a
+    wrong_dist = dist_ac - 1
+
     tikz = (
         '\\begin{center}\n'
         '\\begin{tikzpicture}[scale=0.82, font=\\footnotesize, line join=round, line cap=round, >=stealth]\n'
@@ -158,10 +165,10 @@ def bt_dang1_p2_b3_c1_ds6(self):
         '  \\node[below] at (\\i,-0.15) {$\\i$};\n'
         '}\n'
         '\\coordinate (O) at (0,0);\n'
-        '\\coordinate (A) at (2,0);\n'
-        '\\coordinate (B) at (5,0);\n'
-        '\\coordinate (C) at (8,0);\n'
-        '\\coordinate (D) at (9,0);\n'
+        '\\coordinate (A) at (%s,0);\n'
+        '\\coordinate (B) at (%s,0);\n'
+        '\\coordinate (C) at (%s,0);\n'
+        '\\coordinate (D) at (%s,0);\n'
         '\\fill (O) circle (1.5pt) node[above] {$O$};\n'
         '\\fill (A) circle (1.8pt) node[above] {$A$};\n'
         '\\fill (B) circle (1.8pt) node[above] {$B$};\n'
@@ -169,33 +176,35 @@ def bt_dang1_p2_b3_c1_ds6(self):
         '\\fill (D) circle (1.8pt) node[above] {$D$};\n'
         '\\end{tikzpicture}\n'
         '\\end{center}'
+        % (a, b, c, d)
     )
 
     noidungcauhoi = ('Quan sát bốn điểm $A, B, C, D$ được đánh dấu trên tia số gốc $O$ dưới đây:\n%s' % tikz)
 
     list_nb_da_1 = [
-        '\\True Điểm $A$ biểu diễn số $2$ và nằm bên trái điểm $B$ (số $5$)',
+        '\\True Điểm $A$ biểu diễn số $%s$ và nằm bên trái điểm $B$ (số $%s$)' % (a, b),
         'Điểm $A$ nằm bên phải điểm $B$',
     ]
-    loigiai_nb_1 = ('Trên tia số nằm ngang, điểm $A$ ở vạch $2$ và điểm $B$ ở vạch $5$; vì $2 < 5$ nên $A$ nằm bên trái $B$.')
+    loigiai_nb_1 = ('Trên tia số nằm ngang, điểm $A$ ở vạch $%s$ và điểm $B$ ở vạch $%s$; vì $%s < %s$ nên $A$ nằm bên trái $B$.' % (a, b, a, b))
 
     list_th_da_1 = [
-        '\\True Điểm $B$ nằm giữa hai điểm $A$ và $C$ vì $2 < 5 < 8$',
+        '\\True Điểm $B$ nằm giữa hai điểm $A$ và $C$ vì $%s < %s < %s$' % (a, b, c),
         'Điểm $C$ nằm giữa hai điểm $A$ và $B$',
     ]
-    loigiai_th_1 = ('Vì $2 < 5 < 8$ nên điểm $B$ ($5$) nằm bên phải $A$ ($2$) và bên trái $C$ ($8$), tức nằm giữa $A$ và $C$.')
+    loigiai_th_1 = ('Vì $%s < %s < %s$ nên điểm $B$ ($%s$) nằm bên phải $A$ ($%s$) và bên trái $C$ ($%s$), tức nằm giữa $A$ và $C$.' % (a, b, c, b, a, c))
 
     list_vd_da_1 = [
         '\\True Hai số biểu diễn bởi hai điểm $C$ và $D$ là hai số tự nhiên liên tiếp',
         'Hai số biểu diễn bởi hai điểm $A$ và $B$ là hai số tự nhiên liên tiếp',
     ]
-    loigiai_vd_1 = ('Điểm $C$ biểu diễn số $8$ và điểm $D$ biểu diễn số $9$; đây là hai số tự nhiên liên tiếp ($9$ là số liền sau của $8$).')
+    loigiai_vd_1 = ('Điểm $C$ biểu diễn số $%s$ và điểm $D$ biểu diễn số $%s$; đây là hai số tự nhiên liên tiếp ($%s$ là số liền sau của $%s$).' % (c, d, d, c))
 
     list_vdc_da_1 = [
-        '\\True Điểm biểu diễn số tự nhiên liền sau của số $2$ nằm giữa điểm $A$ và điểm $B$',
-        'Khoảng cách giữa điểm $A$ và điểm $C$ trên tia số là $5$ đơn vị',
+        '\\True Điểm biểu diễn số tự nhiên liền sau của số $%s$ nằm giữa điểm $A$ và điểm $B$' % a,
+        'Khoảng cách giữa điểm $A$ và điểm $C$ trên tia số là $%s$ đơn vị' % wrong_dist,
     ]
-    loigiai_vdc_1 = ('Số liền sau của $2$ là $3$; vì $2 < 3 < 5$ nên điểm $3$ nằm giữa điểm $A$ ($2$) và điểm $B$ ($5$). Còn khoảng cách giữa $A$ và $C$ là $8 - 2 = 6$ đơn vị.')
+    loigiai_vdc_1 = ('Số liền sau của $%s$ là $%s$; vì $%s < %s < %s$ nên điểm $%s$ nằm giữa điểm $A$ ($%s$) và điểm $B$ ($%s$). Còn khoảng cách giữa $A$ và $C$ là $%s - %s = %s$ đơn vị.'
+                     % (a, succ_a, a, succ_a, b, succ_a, a, b, c, a, dist_ac))
 
     def count_true_answers(answers):
         return sum('\\True' in ans for ans in answers)

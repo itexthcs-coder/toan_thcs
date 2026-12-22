@@ -124,22 +124,29 @@ from mpl_toolkits.mplot3d import Axes3D
 def bt_dang14_p2_b3_c5_ds8(self):
     # Dạng 14: Bài toán tính toán chỉ số tăng trưởng và tốc độ tăng trưởng phần trăm trên biểu đồ đoạn thẳng
     # Dãy kim ngạch xuất khẩu (tỉ USD)
-    v20 = Decimal('3.27')
-    v21 = Decimal('3.55')
-    v22 = Decimal('3.36')
-    v23 = Decimal('5.60')
-    v24 = Decimal('7.15')
-    
-    diff_23_22 = v23 - v22 # 2.24
-    pct_growth = (diff_23_22 * Decimal(100) / v22).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP) # 66.67
-    
+    while True:
+        v20 = Decimal(random.randint(280, 345)) / Decimal('100')
+        v21 = v20 + Decimal(random.randint(25, 55)) / Decimal('100')
+        v22 = v21 - Decimal(random.randint(15, 38)) / Decimal('100')
+        v23 = v22 + Decimal(random.randint(175, 245)) / Decimal('100')
+        v24 = max(v23 + Decimal(random.randint(105, 165)) / Decimal('100'), 2 * v20 + Decimal('0.35'))
+        if v24 <= Decimal('7.80'):
+            break
+
+    diff_23_22 = v23 - v22
+    pct_growth = (diff_23_22 * Decimal(100) / v22).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+    double_20 = 2 * v20
+
     def fmt_vn(d):
-        return str(d).replace('.', ',')
-        
+        return str(d.quantize(Decimal('0.01'))).replace('.', ',')
+
     vals = [v20, v21, v22, v23, v24]
-    vs = [fmt_vn(x) for x in vals]
-    ys = [round(float(x) / 2.0, 2) for x in vals]
-    
+    vs = [fmt_vn(val) for val in vals]
+    ys = [round(float(val) / 2.0, 2) for val in vals]
+
+    diff_wrong = diff_23_22 + Decimal(random.choice(['-0.15', '0.15', '0.25']))
+    pct_wrong = pct_growth + Decimal(random.choice(['-18.00', '-12.50', '12.50']))
+
     tikz_code = (
         '\\begin{center}\n' +
         '\\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]\n' +
@@ -169,43 +176,30 @@ def bt_dang14_p2_b3_c5_ds8(self):
         '\\end{tikzpicture}\n' +
         '\\end{center}'
     )
-    
+
     noidungcauhoi = ('Biểu đồ đoạn thẳng dưới đây biểu diễn kim ngạch xuất khẩu rau quả của Việt Nam (tỉ USD) giai đoạn $2020 - 2024$:\n' +
                      tikz_code + '\n' +
                      'Xét tính đúng, sai của các khẳng định sau:')
-    
-    # a (Đúng)
+
     nb_da_1_d = '\\True Trong giai đoạn $2020 - 2024$, kim ngạch xuất khẩu rau quả chỉ giảm duy nhất vào năm $2022$'
     nb_da_1_s = 'Trong giai đoạn $2020 - 2024$, kim ngạch xuất khẩu rau quả tăng liên tục qua tất cả các năm'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-    loigiai_nb_1 = ('Từ năm $2021$ ($3,55$ tỉ USD) sang năm $2022$ ($3,36$ tỉ USD) đường biểu diễn đi xuống, các năm còn lại đều đi lên.' )
-    list_nb_2 = [loigiai_nb_1]
-    
-    # b (Đúng)
+
     th_da_1_d = '\\True Mức tăng tuyệt đối của kim ngạch xuất khẩu năm $2023$ so với năm $2022$ là $%s$ tỉ USD' % fmt_vn(diff_23_22)
-    th_da_1_s = 'Mức tăng tuyệt đối của kim ngạch xuất khẩu năm $2023$ so với năm $2022$ là $2,14$ tỉ USD'
+    th_da_1_s = 'Mức tăng tuyệt đối của kim ngạch xuất khẩu năm $2023$ so với năm $2022$ là $%s$ tỉ USD' % fmt_vn(diff_wrong)
     list_th_da_1 = [th_da_1_d, th_da_1_s]
-    loigiai_th_1 = ('Mức tăng tuyệt đối năm $2023$ so với năm $2022$ là $5,60 - 3,36 = 2,24$ (tỉ USD).' )
-    list_th_2 = [loigiai_th_1]
-    
-    # c (Đúng)
+
     vd_da_1_d = '\\True Tỉ lệ phần trăm tăng trưởng kim ngạch xuất khẩu năm $2023$ so với năm $2022$ đạt khoảng $%s\\%%$ (làm tròn đến chữ số thập phân thứ hai)' % fmt_vn(pct_growth)
-    vd_da_1_s = 'Tỉ lệ phần trăm tăng trưởng kim ngạch xuất khẩu năm $2023$ so với năm $2022$ đạt khoảng $40,00\\%%$'
+    vd_da_1_s = 'Tỉ lệ phần trăm tăng trưởng kim ngạch xuất khẩu năm $2023$ so với năm $2022$ đạt khoảng $%s\\%%$' % fmt_vn(pct_wrong)
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-    loigiai_vd_1 = ('Tỉ lệ phần trăm tăng trưởng năm $2023$ so với năm $2022$ là $\\dfrac{2,24}{3,36} \\cdot 100\\%% = \\dfrac{200}{3}\\%% \\approx 66,67\\%%$.' )
-    list_vd_2 = [loigiai_vd_1]
-    
-    # d (Sai)
+
     vdc_da_1_d = '\\True Kim ngạch xuất khẩu năm $2024$ đã tăng vượt mức gấp đôi so với năm $2020$'
     vdc_da_1_s = 'Kim ngạch xuất khẩu năm $2024$ tăng chưa đến gấp đôi so với năm $2020$'
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    loigiai_vdc_1 = ('Gấp đôi kim ngạch năm $2020$ là $2 \\cdot 3,27 = 6,54$ (tỉ USD). Năm $2024$ đạt $7,15 > 6,54$ (tỉ USD) nên đã tăng vượt hơn gấp đôi.' )
-    list_vdc_2 = [loigiai_vdc_1]
 
     def count_true_answers(answers):
         return sum('\\True' in ans for ans in answers)
 
-    # Lặp đến khi đáp án có từ 1 đến 3 đúng
     while True:
         nb_da_1 = random.choice(list_nb_da_1)
         th_da_1 = random.choice(list_th_da_1)
@@ -217,6 +211,16 @@ def bt_dang14_p2_b3_c5_ds8(self):
 
         if 1 <= true_count <= 3:
             break
+
+    loigiai_nb_1 = ('Đúng. Từ năm $2021$ ($%s$ tỉ USD) sang năm $2022$ ($%s$ tỉ USD) đường biểu diễn đi xuống, các năm còn lại đều đi lên.' % (vs[1], vs[2])) if '\\True' in nb_da_1 else ('Sai. Từ năm $2021$ ($%s$ tỉ USD) sang năm $2022$ ($%s$ tỉ USD) kim ngạch giảm xuống chứ không tăng liên tục.' % (vs[1], vs[2]))
+    loigiai_th_1 = ('Đúng. Mức tăng tuyệt đối năm $2023$ so với năm $2022$ là $%s - %s = %s$ (tỉ USD).' % (vs[3], vs[2], fmt_vn(diff_23_22))) if '\\True' in th_da_1 else ('Sai. Mức tăng tuyệt đối năm $2023$ so với năm $2022$ là $%s - %s = %s$ (tỉ USD), không phải $%s$ tỉ USD.' % (vs[3], vs[2], fmt_vn(diff_23_22), fmt_vn(diff_wrong)))
+    loigiai_vd_1 = ('Đúng. Tỉ lệ phần trăm tăng trưởng năm $2023$ so với năm $2022$ là $\\dfrac{%s}{%s} \\cdot 100\\%% \\approx %s\\%%$.' % (fmt_vn(diff_23_22), vs[2], fmt_vn(pct_growth))) if '\\True' in vd_da_1 else ('Sai. Tỉ lệ phần trăm tăng trưởng năm $2023$ so với năm $2022$ là $\\dfrac{%s}{%s} \\cdot 100\\%% \\approx %s\\%%$, không phải $%s\\%%$.' % (fmt_vn(diff_23_22), vs[2], fmt_vn(pct_growth), fmt_vn(pct_wrong)))
+    loigiai_vdc_1 = ('Đúng. Gấp đôi kim ngạch năm $2020$ là $2 \\cdot %s = %s$ (tỉ USD). Năm $2024$ đạt $%s > %s$ (tỉ USD) nên đã tăng vượt hơn gấp đôi.' % (vs[0], fmt_vn(double_20), vs[4], fmt_vn(double_20))) if '\\True' in vdc_da_1 else ('Sai. Gấp đôi kim ngạch năm $2020$ là $2 \\cdot %s = %s$ (tỉ USD), nhỏ hơn mức $%s$ tỉ USD của năm $2024$.' % (vs[0], fmt_vn(double_20), vs[4]))
+
+    list_nb_2 = [loigiai_nb_1]
+    list_th_2 = [loigiai_th_1]
+    list_vd_2 = [loigiai_vd_1]
+    list_vdc_2 = [loigiai_vdc_1]
 
     # Gán lại vào list
     list_nb_1 = [nb_da_1]

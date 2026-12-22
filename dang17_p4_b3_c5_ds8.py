@@ -126,15 +126,65 @@ def bt_dang17_p4_b3_c5_ds8(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        # Người 1 xuất phát 7h00, vận tốc v1 = 12 km/h -> đến B (36 km) lúc 10h00 (hoặc 14,4 km/h -> 9h30)
-        # Chọn v1 = 12 km/h, v2 = 18 km/h, xuất phát 7h00 và 7h30, AB = 36 km -> đẹp tuyệt đối!
-        ab = 36
-        v1 = 12
-        v2 = 18
-        # Người 1 đi 36 km hết 3h -> đến B lúc 10h00
-        # Người 2 xuất phát 7h30, đi 36 km hết 2h -> đến B lúc 9h30
-        # Gặp nhau: 12 * t = 18 * (t - 0,5) => 6t = 9 => t = 1,5h -> lúc 8h30, cách A: 12 * 1,5 = 18 km
-        
+        # (ab, v1, v2, dt_hours) -> exact clean meeting time and arrival times
+        scenarios = [
+            (36, 12, 18, Decimal('0.5')),
+            (48, 12, 16, Decimal('0.5')),
+            (48, 12, 24, Decimal('1.0')),
+            (60, 15, 20, Decimal('0.5')),
+            (60, 15, 30, Decimal('1.0')),
+            (40, 10, 20, Decimal('1.0')),
+            (30, 10, 15, Decimal('0.5')),
+            (45, 15, 30, Decimal('0.5')),
+            (54, 18, 27, Decimal('0.5')),
+            (42, 14, 21, Decimal('0.5')),
+            (24, 8, 12, Decimal('0.5')),
+            (72, 18, 24, Decimal('0.5')),
+        ]
+        ab, v1, v2, dt = random.choice(scenarios)
+        t1 = Decimal(ab) / Decimal(v1)
+        t2 = Decimal(ab) / Decimal(v2)
+        t_meet = (Decimal(v2) * dt) / Decimal(v2 - v1)
+        d_meet = int(Decimal(v1) * t_meet)
+        t_arr2 = dt + t2
+
+        def fmt_time(hours_from_7):
+            total_mins = int(hours_from_7 * 60)
+            h = 7 + total_mins // 60
+            m = total_mins % 60
+            return '%d\\text{h}%02d' % (h, m)
+
+        def fmt_vn(d):
+            s = str(d)
+            if '.' in s:
+                s = s.rstrip('0').rstrip('.')
+            return s.replace('.', ',')
+
+        def fmt_dur_text(d):
+            total_mins = int(d * 60)
+            h = total_mins // 60
+            m = total_mins % 60
+            if m == 0:
+                return '%d\\text{ giờ}' % h
+            return '%d\\text{ giờ } %d\\text{ phút}' % (h, m)
+
+        s_start2 = fmt_time(dt)
+        s_meet = fmt_time(t_meet)
+        s_arr2 = fmt_time(t_arr2)
+        s_arr1 = fmt_time(t1)
+
+        x_start2 = round(float(dt / t1) * 6.0, 2)
+        x_meet = round(float(t_meet / t1) * 6.0, 2)
+        x_arr2 = round(float(t_arr2 / t1) * 6.0, 2)
+        y_meet = round((d_meet / float(ab)) * 3.6, 2)
+
+        dt_str = fmt_vn(dt)
+        t1_str = fmt_vn(t1)
+        t2_str = fmt_vn(t2)
+        t_meet_str = fmt_vn(t_meet)
+        v2_dt_str = fmt_vn(Decimal(v2) * dt)
+        dv = v2 - v1
+
         tikz_code = (
             '\\begin{center}\n' +
             '\\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]\n' +
@@ -142,38 +192,37 @@ def bt_dang17_p4_b3_c5_ds8(self):
             '\\draw[line width=1pt, ->] (0,0) -- (0,4.0) node[left] {Quãng đường ($\\text{km}$)};\n' +
             '\\node[below left] at (0,0) {$0$};\n' +
             '\\coordinate (A1) at (0,0); \\coordinate (B1) at (6.0,3.6);\n' +
-            '\\coordinate (A2) at (1.0,0); \\coordinate (B2) at (5.0,3.6);\n' +
+            '\\coordinate (A2) at (%s,0); \\coordinate (B2) at (%s,3.6);\n' % (x_start2, x_arr2) +
             '\\draw[line width=1pt] (A1)--(B1);\n' +
             '\\draw[line width=1pt, dashed] (A2)--(B2);\n' +
-            '\\fill (A1) circle (1pt) (B1) circle (1pt) (A2) circle (1pt) (B2) circle (1pt) (3.0,1.8) circle (1pt);\n' +
+            '\\fill (A1) circle (1pt) (B1) circle (1pt) (A2) circle (1pt) (B2) circle (1pt) (%s,%s) circle (1pt);\n' % (x_meet, y_meet) +
             '\\node[below] at (0,0) {$7\\text{h}00$};\n' +
-            '\\node[below] at (1.0,0) {$7\\text{h}30$};\n' +
-            '\\node[below] at (3.0,0) {$8\\text{h}30$};\n' +
-            '\\node[below] at (5.0,0) {$9\\text{h}30$};\n' +
-            '\\node[below] at (6.0,0) {$10\\text{h}00$};\n' +
-            '\\node[left] at (0,3.6) {$36$};\n' +
+            '\\node[below] at (%s,0) {$%s$};\n' % (x_start2, s_start2) +
+            '\\node[below] at (%s,0) {$%s$};\n' % (x_meet, s_meet) +
+            '\\node[below] at (%s,0) {$%s$};\n' % (x_arr2, s_arr2) +
+            '\\node[below] at (6.0,0) {$%s$};\n' % s_arr1 +
+            '\\node[left] at (0,3.6) {$%s$};\n' % ab +
             '\\draw[line width=1pt] (6.8,2.8) -- (7.5,2.8) node[right] {Người thứ nhất};\n' +
             '\\draw[line width=1pt, dashed] (6.8,2.1) -- (7.5,2.1) node[right] {Người thứ hai};\n' +
             '\\end{tikzpicture}\n' +
             '\\end{center}'
         )
-        
-        noidungcauhoi = ('Trên cùng một hệ trục tọa độ biểu diễn đồ thị quãng đường – thời gian của hai người đi xe đạp từ địa điểm $A$ đến địa điểm $B$ cách nhau $36\\text{ km}$: người thứ nhất xuất phát lúc $7\\text{h}00$, đi đều và đến $B$ lúc $10\\text{h}00$; người thứ hai xuất phát lúc $7\\text{h}30$, đi đều với vận tốc $18\\text{ km/h}$ không nghỉ cho đến khi tới $B$:\n' +
+
+        noidungcauhoi = ('Trên cùng một hệ trục tọa độ biểu diễn đồ thị quãng đường – thời gian của hai người đi xe đạp từ địa điểm $A$ đến địa điểm $B$ cách nhau $%s\\text{ km}$: người thứ nhất xuất phát lúc $7\\text{h}00$, đi đều và đến $B$ lúc $%s$; người thứ hai xuất phát lúc $%s$, đi đều với vận tốc $%s\\text{ km/h}$ không nghỉ cho đến khi tới $B$:\n' % (ab, s_arr1, s_start2, v2) +
                          tikz_code + '\n' +
                          'a) Xác định thời điểm người thứ hai đến $B$ và tính vận tốc của người thứ nhất.\\\\' +
                          'b) Dựa vào đồ thị đoạn thẳng của hai người, xác định thời điểm hai đường biểu diễn cắt nhau (tức là thời điểm người thứ hai đuổi kịp người thứ nhất) và vị trí gặp nhau cách $A$ bao nhiêu ki-lô-mét.')
-        
+
         loigiai = ('\\begin{enumEX}[a)]{1}\n' +
-                   '\\item Thời gian người thứ hai đi hết quãng đường $AB$ dài $36\\text{ km}$ là: $\\dfrac{36}{18} = 2$ (giờ).\\\\' +
-                   'Vì xuất phát lúc $7\\text{h}30$ nên người thứ hai đến $B$ lúc: $7\\text{h}30 + 2\\text{ giờ} = 9\\text{h}30$.\\\\' +
-                   'Thời gian người thứ nhất đi hết quãng đường $AB$ là: $10\\text{h}00 - 7\\text{h}00 = 3$ (giờ).\\\\' +
-                   'Vận tốc của người thứ nhất là: $\\dfrac{36}{3} = 12\\text{ (km/h)}$.\n' +
-                   '\\item Gọi $t$ (giờ) là thời gian di chuyển của người thứ nhất tính từ lúc $7\\text{h}00$ đến khi hai người gặp nhau ($t > 0,5$).\\\\' +
-                   'Khi đó thời gian di chuyển của người thứ hai là $t - 0,5$ (giờ). Tại thời điểm gặp nhau, quãng đường hai người đi được bằng nhau nên:\\\\' +
-                   '$$12t = 18(t - 0,5) \\Leftrightarrow 12t = 18t - 9 \\Leftrightarrow 6t = 9 \\Leftrightarrow t = 1,5 \\text{ (giờ)}.$$\\\\' +
-                   'Vậy hai đường biểu diễn cắt nhau lúc $7\\text{h}00 + 1\\text{ giờ } 30\\text{ phút} = 8\\text{h}30$ và vị trí gặp nhau cách $A$ là: $12 \\cdot 1,5 = 18\\text{ (km)}$.\n' +
-                   '\\end{enumEX}'
-                   )
+                   '\\item Thời gian người thứ hai đi hết quãng đường $AB$ dài $%s\\text{ km}$ là: $\\dfrac{%s}{%s} = %s$ (giờ).\\\\' % (ab, ab, v2, t2_str) +
+                   'Vì xuất phát lúc $%s$ nên người thứ hai đến $B$ lúc: $%s + %s = %s$.\\\\' % (s_start2, s_start2, fmt_dur_text(t2), s_arr2) +
+                   'Thời gian người thứ nhất đi hết quãng đường $AB$ là: $%s - 7\\text{h}00 = %s$ (giờ).\\\\' % (s_arr1, t1_str) +
+                   'Vận tốc của người thứ nhất là: $\\dfrac{%s}{%s} = %s\\text{ (km/h)}$.\n' % (ab, t1_str, v1) +
+                   '\\item Gọi $t$ (giờ) là thời gian di chuyển của người thứ nhất tính từ lúc $7\\text{h}00$ đến khi hai người gặp nhau ($t > %s$).\\\\' % dt_str +
+                   'Khi đó thời gian di chuyển của người thứ hai là $t - %s$ (giờ). Tại thời điểm gặp nhau, quãng đường hai người đi được bằng nhau nên:\n' % dt_str +
+                   '$$%st = %s(t - %s) \\Leftrightarrow %st = %st - %s \\Leftrightarrow %st = %s \\Leftrightarrow t = %s \\text{ (giờ)}.$$\n' % (v1, v2, dt_str, v1, v2, v2_dt_str, dv, v2_dt_str, t_meet_str) +
+                   'Vậy hai đường biểu diễn cắt nhau lúc $7\\text{h}00 + %s = %s$ và vị trí gặp nhau cách $A$ là: $%s \\cdot %s = %s\\text{ (km)}$.\n' % (fmt_dur_text(t_meet), s_meet, v1, t_meet_str, d_meet) +
+                   '\\end{enumEX}')
 
     # Xuất câu tự luận
     content = ('\\begin{minipage}{\\textwidth} \n' +

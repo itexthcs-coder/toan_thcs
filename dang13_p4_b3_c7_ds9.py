@@ -126,35 +126,69 @@ def bt_dang13_p4_b3_c7_ds9(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        noidungcauhoi = ('''Thống kê thời gian chờ thanh toán tại quầy thu ngân (đơn vị: phút) của $60$ khách hàng trong khung giờ sáng cho kết quả:
+        def fmt_pct_1(num, den):
+            exact = Decimal(num * 100) / Decimal(den)
+            rounded = exact.quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)
+            op = '=' if exact == rounded else '\\approx'
+            s = str(rounded)
+            if exact == rounded and '.' in s:
+                s = s.rstrip('0').rstrip('.')
+            return op, s.replace('.', ',')
+
+        while True:
+            n1 = random.choice([50, 60, 75, 80])
+            n2 = 100 - n1
+            a1 = random.randint(10, n1 // 2)
+            a3 = random.randint(6, n1 // 4)
+            a4 = random.randint(3, min(10, n1 - a1 - a3 - 10))
+            a2 = n1 - (a1 + a3 + a4)
+            if a2 < 10:
+                continue
+            b1 = random.randint(max(8, n2 // 3), n2 - 6)
+            b3 = random.randint(2, max(3, n2 // 4))
+            b4 = random.choice([0, 1, 2])
+            if b1 + b3 + b4 >= n2 - 2:
+                continue
+            b2 = n2 - (b1 + b3 + b4)
+            if (a3 + a4) * n2 > (b3 + b4) * n1:
+                break
+
+        c1, c2, c3, c4 = a1 + b1, a2 + b2, a3 + b3, a4 + b4
+        op_m, str_m = fmt_pct_1(a3 + a4, n1)
+        op_a, str_a = fmt_pct_1(b3 + b4, n2)
+        tot_wait4 = c3 + c4
+        b4_text = ('không có khách nào chờ từ $6$ phút trở lên' if b4 == 0 else ('%s khách chờ từ $6$ phút trở lên' % b4))
+
+        noidungcauhoi = ('''Thống kê thời gian chờ thanh toán tại quầy thu ngân (đơn vị: phút) của $%s$ khách hàng trong khung giờ sáng cho kết quả:
 \\begin{center}
 \\begin{tabular}{|l|c|c|c|c|}
 \\hline
 Thời gian chờ (phút) & $[0; 2)$ & $[2; 4)$ & $[4; 6)$ & $[6; 8)$ \\\\
 \\hline
-Số khách hàng & $18$ & $27$ & $9$ & $6$ \\\\
+Số khách hàng & $%s$ & $%s$ & $%s$ & $%s$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}
-Trong khung giờ chiều, siêu thị mở thêm quầy thanh toán nhanh và phục vụ thêm $40$ khách hàng, trong đó có $22$ khách chờ dưới $2$ phút, $13$ khách chờ từ $2$ đến dưới $4$ phút, $5$ khách chờ từ $4$ đến dưới $6$ phút và không có khách nào chờ từ $6$ phút trở lên.\\
-a) Lập bảng tần số tương đối ghép nhóm cho dữ liệu tổng hợp của cả hai khung giờ sáng và chiều.\\
-b) So sánh tỉ lệ khách hàng phải chờ từ $4$ phút trở lên trước và sau khi siêu thị mở thêm quầy thanh toán nhanh.''')
+Trong khung giờ chiều, siêu thị mở thêm quầy thanh toán nhanh và phục vụ thêm $%s$ khách hàng, trong đó có $%s$ khách chờ dưới $2$ phút, $%s$ khách chờ từ $2$ đến dưới $4$ phút, $%s$ khách chờ từ $4$ đến dưới $6$ phút và %s.\\\\
+a) Lập bảng tần số tương đối ghép nhóm cho dữ liệu tổng hợp của cả hai khung giờ sáng và chiều.\\\\
+b) So sánh tỉ lệ khách hàng phải chờ từ $4$ phút trở lên trước và sau khi siêu thị mở thêm quầy thanh toán nhanh.'''
+                         % (n1, a1, a2, a3, a4, n2, b1, b2, b3, b4_text))
 
         loigiai = ('''\\begin{enumEX}[a)]{1}
-\\item Tổng số khách hàng của cả hai khung giờ là $n = 60 + 40 = 100$ (khách hàng).\\
-Tần số tổng hợp của các nhóm lần lượt là: $[0; 2)$ có $18 + 22 = 40$ khách; $[2; 4)$ có $27 + 13 = 40$ khách; $[4; 6)$ có $9 + 5 = 14$ khách; $[6; 8)$ có $6 + 0 = 6$ khách. Ta có bảng tần số tương đối ghép nhóm tổng hợp:
+\\item Tổng số khách hàng của cả hai khung giờ là $n = %s + %s = 100$ (khách hàng).\\\\
+Tần số tổng hợp của các nhóm lần lượt là: $[0; 2)$ có $%s + %s = %s$ khách; $[2; 4)$ có $%s + %s = %s$ khách; $[4; 6)$ có $%s + %s = %s$ khách; $[6; 8)$ có $%s + %s = %s$ khách. Ta có bảng tần số tương đối ghép nhóm tổng hợp:
 \\begin{center}
 \\begin{tabular}{|l|c|c|c|c|}
 \\hline
 Thời gian chờ (phút) & $[0; 2)$ & $[2; 4)$ & $[4; 6)$ & $[6; 8)$ \\\\
 \\hline
-Tần số tương đối & $40\\%%$ & $40\\%%$ & $14\\%%$ & $6\\%%$ \\\\
+Tần số tương đối & $%s\\%%$ & $%s\\%%$ & $%s\\%%$ & $%s\\%%$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}
-\\item Trong khung giờ sáng (trước khi mở thêm quầy), tỉ lệ khách chờ từ $4$ phút trở lên là: $\\dfrac{9 + 6}{60} \\cdot 100\\%% = 25\\%%$.\\
-Tính chung cả hai khung giờ (sau khi mở thêm quầy), tỉ lệ này giảm xuống còn: $14\\%% + 6\\%% = 20\\%%$ (riêng buổi chiều chỉ còn $\\dfrac{5}{40} \\cdot 100\\%% = 12,5\\%%$). Điều này cho thấy quầy thanh toán nhanh đã rút ngắn đáng kể thời gian chờ đợi của khách hàng.
-\\end{enumEX}''')
+\\item Trong khung giờ sáng (trước khi mở thêm quầy), tỉ lệ khách chờ từ $4$ phút trở lên là: $\\dfrac{%s + %s}{%s} \\cdot 100\\%% %s %s\\%%$.\\\\
+Tính chung cả hai khung giờ (sau khi mở thêm quầy), tỉ lệ này giảm xuống còn: $%s\\%% + %s\\%% = %s\\%%$ (riêng buổi chiều chỉ còn $\\dfrac{%s}{%s} \\cdot 100\\%% %s %s\\%%$). Điều này cho thấy quầy thanh toán nhanh đã rút ngắn đáng kể thời gian chờ đợi của khách hàng.
+\\end{enumEX}''' % (n1, n2, a1, b1, c1, a2, b2, c2, a3, b3, c3, a4, b4, c4, c1, c2, c3, c4, a3, a4, n1, op_m, str_m, c3, c4, tot_wait4, b3 + b4, n2, op_a, str_a))
 
     content = ('\\begin{minipage}{\\textwidth} \n'
                '\\begin{ex}\n' + str(noidungcauhoi) + '\n\\loigiai{ \n' + str(loigiai) + '}\n'

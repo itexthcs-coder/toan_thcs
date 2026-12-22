@@ -131,22 +131,71 @@ from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
 
 def bt_dang18_p2_b4_c6_ds8(self):
     # Dạng 18: Bài toán chuyển động – Ô tô đi từ Hà Nội đến Cửa Lò (Bài 6.44 SGK)
-    nb_da_1_d = '\\True Độ dài quãng đường Hà Nội – Cửa Lò là $300\\text{ km}$ và quãng đường còn lại sau khi dừng nghỉ là $140\\text{ km}$.'
-    nb_da_1_s = 'Độ dài quãng đường Hà Nội – Cửa Lò là $300\\text{ km}$ và quãng đường còn lại sau khi dừng nghỉ là $160\\text{ km}$.'
-    loigiai_nb_1 = """Quãng đường Hà Nội – Cửa Lò dài $60 \\cdot 5 = 300\\text{ (km)}$. Chặng đầu xe đi được $60 \\cdot 2\\frac{2}{3} = 160\\text{ (km)}$, nên quãng đường còn lại là $300 - 160 = 140\\text{ (km)}$."""
-    
-    th_da_1_d = '\\True Biểu thức $P$ biểu thị tổng thời gian thực tế (tính bằng giờ) xe chạy hết quãng đường (kể cả thời gian nghỉ) là $P = 3 + \\frac{140}{60 + x}$.'
-    th_da_1_s = 'Biểu thức $P$ biểu thị tổng thời gian thực tế (tính bằng giờ) xe chạy hết quãng đường (kể cả thời gian nghỉ) là $P = 2\\frac{2}{3} + \\frac{140}{60 + x}$.'
-    loigiai_th_1 = """Thời gian chặng đầu và thời gian nghỉ $20$ phút ($\\frac{1}{3}$ giờ) là $2\\frac{2}{3} + \\frac{1}{3} = 3$ (giờ). Thời gian đi chặng hai là $\\frac{140}{60 + x}$ (giờ). Vậy $P = 3 + \\frac{140}{60 + x}$."""
-    
-    vd_da_1_d = '\\True Nếu tăng vận tốc thêm $10\\text{ km/h}$ ở chặng thứ hai thì xe đến Cửa Lò đúng thời gian dự kiến là $5\\text{ giờ}$.'
-    vd_da_1_s = 'Nếu tăng vận tốc thêm $10\\text{ km/h}$ ở chặng thứ hai thì xe đến Cửa Lò muộn hơn dự kiến $1\\text{ giờ}$.'
-    loigiai_vd_1 = """Thay $x = 10$ vào $P$, ta được $P = 3 + \\frac{140}{60 + 10} = 3 + 2 = 5$ (giờ), đúng bằng thời gian dự kiến."""
-    
-    vdc_da_1_d = '\\True Nếu tăng vận tốc thêm $15\\text{ km/h}$ ở chặng thứ hai thì xe đến Cửa Lò sớm hơn dự kiến $\\frac{2}{15}\\text{ giờ}$.'
-    vdc_da_1_s = 'Nếu tăng vận tốc thêm $15\\text{ km/h}$ ở chặng thứ hai thì xe đến Cửa Lò sớm hơn dự kiến $\\frac{1}{3}\\text{ giờ}$.'
-    loigiai_vdc_1 = """Thay $x = 15$ vào $P$, ta được $P = 3 + \\frac{140}{75} = 4\\frac{13}{15}$ (giờ), sớm hơn dự kiến $5 - 4\\frac{13}{15} = \\frac{2}{15}$ (giờ)."""
-    
+    def fmt_mixed(r):
+        if r.q == 1:
+            return str(r.p)
+        ip = int(r.p // r.q)
+        rem = int(r.p % r.q)
+        if ip == 0:
+            return '\\frac{%s}{%s}' % (rem, r.q)
+        return '%s\\frac{%s}{%s}' % (ip, rem, r.q)
+
+    valid_cases = []
+    for v1 in [45, 48, 50, 60, 72]:
+        for t_du_kien in [4, 5, 6]:
+            for t_tong_dau in [2, 3]:
+                if t_du_kien <= t_tong_dau:
+                    continue
+                for nghi_phut in [15, 20, 30]:
+                    t_nghi = Rational(nghi_phut, 60)
+                    t1 = t_tong_dau - t_nghi
+                    s1 = v1 * t1
+                    if s1.q != 1:
+                        continue
+                    s_tong = v1 * t_du_kien
+                    s2 = s_tong - int(s1)
+                    if s2 <= 0:
+                        continue
+                    v2_on = Rational(s2, t_du_kien - t_tong_dau)
+                    if v2_on.q != 1:
+                        continue
+                    x_vd = int(v2_on) - v1
+                    if x_vd <= 0:
+                        continue
+                    valid_cases.append((v1, t_du_kien, t_tong_dau, nghi_phut, t_nghi, t1, int(s1), s2, s_tong, x_vd))
+
+    v1, t_du_kien, t_tong_dau, nghi_phut, t_nghi, t1, s1, s2, s_tong, x_vd = random.choice(valid_cases)
+    x_vdc = x_vd + random.choice([5, 10, 15])
+    p_vdc = t_tong_dau + Rational(s2, v1 + x_vdc)
+    early_vdc = t_du_kien - p_vdc
+    early_wrong = early_vdc + Rational(1, 5)
+
+    t1_tex = fmt_mixed(t1)
+    t_nghi_tex = '\\frac{%s}{%s}' % (t_nghi.p, t_nghi.q)
+    p_vdc_tex = fmt_mixed(p_vdc)
+    early_tex = fmt_mixed(early_vdc)
+    early_wrong_tex = fmt_mixed(early_wrong)
+
+    nb_da_1_d = '\\True Độ dài quãng đường Hà Nội – Cửa Lò là $%s\\text{ km}$ và quãng đường còn lại sau khi dừng nghỉ là $%s\\text{ km}$' % (s_tong, s2)
+    nb_da_1_s = 'Độ dài quãng đường Hà Nội – Cửa Lò là $%s\\text{ km}$ và quãng đường còn lại sau khi dừng nghỉ là $%s\\text{ km}$' % (s_tong, s1)
+    loigiai_nb_1 = ('Quãng đường Hà Nội – Cửa Lò dài $%s \\cdot %s = %s\\text{ (km)}$. Chặng đầu xe đi được $%s \\cdot %s = %s\\text{ (km)}$, nên quãng đường còn lại là $%s - %s = %s\\text{ (km)}$.'
+                    % (v1, t_du_kien, s_tong, v1, t1_tex, s1, s_tong, s1, s2))
+
+    th_da_1_d = '\\True Biểu thức $P$ biểu thị tổng thời gian thực tế (tính bằng giờ) xe chạy hết quãng đường (kể cả thời gian nghỉ) là $P = %s + \\frac{%s}{%s + x}$' % (t_tong_dau, s2, v1)
+    th_da_1_s = 'Biểu thức $P$ biểu thị tổng thời gian thực tế (tính bằng giờ) xe chạy hết quãng đường (kể cả thời gian nghỉ) là $P = %s + \\frac{%s}{%s + x}$' % (t1_tex, s2, v1)
+    loigiai_th_1 = ('Thời gian chặng đầu và thời gian nghỉ $%s$ phút ($%s$ giờ) là $%s + %s = %s$ (giờ). Thời gian đi chặng hai là $\\frac{%s}{%s + x}$ (giờ). Vậy $P = %s + \\frac{%s}{%s + x}$.'
+                    % (nghi_phut, t_nghi_tex, t1_tex, t_nghi_tex, t_tong_dau, s2, v1, t_tong_dau, s2, v1))
+
+    vd_da_1_d = '\\True Nếu tăng vận tốc thêm $%s\\text{ km/h}$ ở chặng thứ hai thì xe đến Cửa Lò đúng thời gian dự kiến là $%s\\text{ giờ}$' % (x_vd, t_du_kien)
+    vd_da_1_s = 'Nếu tăng vận tốc thêm $%s\\text{ km/h}$ ở chặng thứ hai thì xe đến Cửa Lò muộn hơn dự kiến $1\\text{ giờ}$' % x_vd
+    loigiai_vd_1 = ('Thay $x = %s$ vào $P$, ta được $P = %s + \\frac{%s}{%s + %s} = %s + %s = %s$ (giờ), đúng bằng thời gian dự kiến.'
+                    % (x_vd, t_tong_dau, s2, v1, x_vd, t_tong_dau, t_du_kien - t_tong_dau, t_du_kien))
+
+    vdc_da_1_d = '\\True Nếu tăng vận tốc thêm $%s\\text{ km/h}$ ở chặng thứ hai thì xe đến Cửa Lò sớm hơn dự kiến $%s\\text{ giờ}$' % (x_vdc, early_tex)
+    vdc_da_1_s = 'Nếu tăng vận tốc thêm $%s\\text{ km/h}$ ở chặng thứ hai thì xe đến Cửa Lò sớm hơn dự kiến $%s\\text{ giờ}$' % (x_vdc, early_wrong_tex)
+    loigiai_vdc_1 = ('Thay $x = %s$ vào $P$, ta được $P = %s + \\frac{%s}{%s} = %s$ (giờ), sớm hơn dự kiến $%s - %s = %s$ (giờ).'
+                     % (x_vdc, t_tong_dau, s2, v1 + x_vdc, p_vdc_tex, t_du_kien, p_vdc_tex, early_tex))
+
     while True:
         nb_da_1 = random.choice([nb_da_1_d, nb_da_1_s])
         th_da_1 = random.choice([th_da_1_d, th_da_1_s])
@@ -155,22 +204,27 @@ def bt_dang18_p2_b4_c6_ds8(self):
         answers = [nb_da_1, th_da_1, vd_da_1, vdc_da_1]
         if 1 <= sum('\\True' in ans for ans in answers) <= 3:
             break
-            
-    noidungcauhoi = ("""Một xe ô tô đi từ Hà Nội đến Cửa Lò với vận tốc $60\\text{ km/h}$ và dự kiến đến Cửa Lò sau $5\\text{ giờ}$ xe chạy. Tuy nhiên, sau $2\\frac{2}{3}\\text{ giờ}$ chạy với vận tốc $60\\text{ km/h}$, xe dừng nghỉ $20\\text{ phút}$. Sau khi dừng nghỉ, xe tăng vận tốc thêm $x\\text{ (km/h)}$ ($x > 0$) ở chặng thứ hai. Xét tính đúng sai của các khẳng định sau:""")
-                     
+
+    combined = list(zip(answers, [loigiai_nb_1, loigiai_th_1, loigiai_vd_1, loigiai_vdc_1]))
+    random.shuffle(combined)
+    shuffled_answers, shuffled_solutions = zip(*combined)
+
+    noidungcauhoi = ('Một xe ô tô đi từ Hà Nội đến Cửa Lò với vận tốc $%s\\text{ km/h}$ và dự kiến đến Cửa Lò sau $%s\\text{ giờ}$ xe chạy. Tuy nhiên, sau $%s\\text{ giờ}$ chạy với vận tốc $%s\\text{ km/h}$, xe dừng nghỉ $%s\\text{ phút}$. Sau khi dừng nghỉ, xe tăng vận tốc thêm $x\\text{ (km/h)}$ ($x > 0$) ở chặng thứ hai. Xét tính đúng sai của các khẳng định sau:'
+                     % (v1, t_du_kien, t1_tex, v1, nghi_phut))
+
     content = ('\\begin{minipage}{\\textwidth} \n' +
                '\\begin{ex}\n' + str(noidungcauhoi) + '\n' +
                '\\choiceTFn \n' +
-               '{' + str(nb_da_1) + '}\n' +
-               '{' + str(th_da_1) + '}\n' +
-               '{' + str(vd_da_1) + '}\n' +
-               '{' + str(vdc_da_1) + '}\n' +
+               '{' + str(shuffled_answers[0]) + '}\n' +
+               '{' + str(shuffled_answers[1]) + '}\n' +
+               '{' + str(shuffled_answers[2]) + '}\n' +
+               '{' + str(shuffled_answers[3]) + '}\n' +
                '\\loigiai{ \n' +
                '\\begin{enumEX}[a)]{1} \n' +
-               '\\item ' + str(loigiai_nb_1) + '\n' +
-               '\\item ' + str(loigiai_th_1) + '\n' +
-               '\\item ' + str(loigiai_vd_1) + '\n' +
-               '\\item ' + str(loigiai_vdc_1) + '\n' +
+               '\\item ' + str(shuffled_solutions[0]) + '\n' +
+               '\\item ' + str(shuffled_solutions[1]) + '\n' +
+               '\\item ' + str(shuffled_solutions[2]) + '\n' +
+               '\\item ' + str(shuffled_solutions[3]) + '\n' +
                '\\end{enumEX}} \n' +
                '\\end{ex}\n \\end{minipage}\n\n')
     return content

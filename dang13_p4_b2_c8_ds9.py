@@ -132,19 +132,60 @@ def bt_dang13_p4_b2_c8_ds9(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
 
-    if dang == '1':
-        noidungcauhoi = ('''Một hộp đựng $5$ viên bi cùng khối lượng và kích thước, được đánh số $2; 3; 4; 5; 6$. Lấy ngẫu nhiên đồng thời $2$ viên bi từ trong hộp. Tính xác suất của các biến cố:\\\\
-a) $M$: ``Hai số ghi trên hai viên bi là hai số nguyên tố cùng nhau'';\\\\
-b) $N$: ``Tổng hai số ghi trên hai viên bi là một số chia hết cho $3$''.''')
+    def fmt_frac(num, den):
+        fr = Fraction(num, den)
+        if fr.denominator == 1:
+            return str(fr.numerator)
+        return '\\dfrac{%s}{%s}' % (fr.numerator, fr.denominator)
 
-        loigiai = ('''Vì lấy đồng thời $2$ viên bi nên không phân biệt thứ tự. Không gian mẫu $\\Omega$ gồm $10$ kết quả đồng khả năng:\\\\
-$\\Omega = \\{\\{2, 3\\}; \\{2, 4\\}; \\{2, 5\\}; \\{2, 6\\}; \\{3, 4\\}; \\{3, 5\\}; \\{3, 6\\}; \\{4, 5\\}; \\{4, 6\\}; \\{5, 6\\}\\}$, suy ra $n(\\Omega) = 10$.
-\\begin{enumEX}[a)]{1}
-\\item Các cặp số nguyên tố cùng nhau (có ước chung lớn nhất bằng $1$) gồm: $\\{2, 3\\}; \\{2, 5\\}; \\{3, 4\\}; \\{3, 5\\}; \\{4, 5\\}; \\{5, 6\\}$, suy ra $n(M) = 6$.\\\\
-Vậy xác suất của biến cố $M$ là $P(M) = \\dfrac{n(M)}{n(\\Omega)} = \\dfrac{6}{10} = \\dfrac{3}{5}$.
-\\item Các cặp có tổng chia hết cho $3$ gồm: $\\{2, 4\\}$ (tổng $6$), $\\{3, 6\\}$ (tổng $9$), $\\{4, 5\\}$ (tổng $9$), suy ra $n(N) = 3$.\\\\
-Vậy xác suất của biến cố $N$ là $P(N) = \\dfrac{n(N)}{n(\\Omega)} = \\dfrac{3}{10}$.
-\\end{enumEX}''')
+    if dang == '1':
+        ball_sets = [
+            [1, 2, 3, 4],
+            [2, 3, 4, 5],
+            [1, 2, 3, 4, 5],
+            [2, 3, 4, 5, 6],
+            [3, 4, 5, 6, 7],
+            [1, 3, 4, 5, 6],
+            [2, 3, 5, 6, 7]
+        ]
+        balls = random.choice(ball_sets)
+        n = len(balls)
+        balls_str = '; '.join(str(b) for b in balls)
+        pairs = list(itertools.combinations(balls, 2))
+        n_omega = len(pairs)
+        omega_str = '; '.join('\\{%s, %s\\}' % (a, b) for a, b in pairs)
+
+        m_pairs = [(a, b) for a, b in pairs if math.gcd(a, b) == 1]
+        nM = len(m_pairs)
+        m_str = '; '.join('\\{%s, %s\\}' % (a, b) for a, b in m_pairs)
+        pM_raw = '\\dfrac{%s}{%s}' % (nM, n_omega)
+        pM_simp = fmt_frac(nM, n_omega)
+        pM_tex = pM_raw if pM_raw == pM_simp else '%s = %s' % (pM_raw, pM_simp)
+
+        div_k = random.choice([2, 3, 4])
+        n_pairs = [(a, b) for a, b in pairs if (a + b) % div_k == 0]
+        nN = len(n_pairs)
+        n_str = '; '.join('\\{%s, %s\\} \\text{ (tổng } %s\\text{)}' % (a, b, a + b) for a, b in n_pairs)
+        pN_raw = '\\dfrac{%s}{%s}' % (nN, n_omega)
+        pN_simp = fmt_frac(nN, n_omega)
+        pN_tex = pN_raw if pN_raw == pN_simp else '%s = %s' % (pN_raw, pN_simp)
+
+        noidungcauhoi = (
+            'Một hộp đựng $%s$ viên bi cùng khối lượng và kích thước, được đánh số $%s$. Lấy ngẫu nhiên đồng thời $2$ viên bi từ trong hộp. Tính xác suất của các biến cố:\\\\\n'
+            'a) $M$: ``Hai số ghi trên hai viên bi là hai số nguyên tố cùng nhau\'\';\\\\\n'
+            'b) $N$: ``Tổng hai số ghi trên hai viên bi là một số chia hết cho $%s$\'\'.'
+        ) % (n, balls_str, div_k)
+
+        loigiai = (
+            'Vì lấy đồng thời $2$ viên bi nên không phân biệt thứ tự. Không gian mẫu $\\Omega$ gồm $%s$ kết quả đồng khả năng:\\\\\n'
+            '$\\Omega = \\{%s\\}$, suy ra $n(\\Omega) = %s$.\n'
+            '\\begin{enumEX}[a)]{1}\n'
+            '\\item Các cặp số nguyên tố cùng nhau (có ước chung lớn nhất bằng $1$) gồm: $%s$, suy ra $n(M) = %s$.\\\\\n'
+            'Vậy xác suất của biến cố $M$ là $P(M) = \\dfrac{n(M)}{n(\\Omega)} = %s$.\n'
+            '\\item Các cặp có tổng chia hết cho $%s$ gồm: %s, suy ra $n(N) = %s$.\\\\\n'
+            'Vậy xác suất của biến cố $N$ là $P(N) = \\dfrac{n(N)}{n(\\Omega)} = %s$.\n'
+            '\\end{enumEX}'
+        ) % (n_omega, omega_str, n_omega, m_str, nM, pM_tex, div_k, n_str, nN, pN_tex)
 
     content = ('\\begin{minipage}{\\textwidth} \n'
                '\\begin{ex}\n' + str(noidungcauhoi) + '\n'

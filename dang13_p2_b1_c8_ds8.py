@@ -124,39 +124,65 @@ from mpl_toolkits.mplot3d import Axes3D
 
 def bt_dang13_p2_b1_c8_ds8(self):
     # Dạng 13: Chọn ngẫu nhiên một tháng trong năm dương lịch
-    quy_list = [
-        ("Quý I (tháng 1, 2, 3)", 2, "tháng 1 và tháng 3"),
-        ("Quý II (tháng 4, 5, 6)", 1, "tháng 5"),
-        ("Quý III (tháng 7, 8, 9)", 2, "tháng 7 và tháng 8"),
-        ("Quý IV (tháng 10, 11, 12)", 2, "tháng 10 và tháng 12")
-    ]
-    ten_quy, so_31, str_31 = random.choice(quy_list)
+    days_31 = [1, 3, 5, 7, 8, 10, 12]
+    days_30 = [4, 6, 9, 11]
 
-    noidungcauhoi = ("Chọn ngẫu nhiên một tháng trong năm dương lịch.")
+    noidungcauhoi = ('Chọn ngẫu nhiên một tháng trong năm dương lịch.')
 
     # Nhận biết
-    nb_da_1_d = "\\True Có $12$ kết quả có thể của hành động này."
-    nb_da_1_s = "Có $10$ kết quả có thể của hành động này."
+    nb_wrong = random.choice([10, 11, 13])
+    nb_da_1_d = '\\True Có $12$ kết quả có thể của hành động này'
+    nb_da_1_s = 'Có $%s$ kết quả có thể của hành động này' % nb_wrong
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-    loigiai_nb_1 = ("Một năm dương lịch có $12$ tháng (từ tháng $1$ đến tháng $12$) nên có $12$ kết quả có thể.")
+    loigiai_nb_1 = ('Một năm dương lịch có $12$ tháng (từ tháng $1$ đến tháng $12$) nên có $12$ kết quả có thể.')
 
     # Thông hiểu
-    th_da_1_d = "\\True Biến cố \\textit{``Tháng được chọn có đúng $30$ ngày''} có $4$ kết quả thuận lợi."
-    th_da_1_s = "Biến cố \\textit{``Tháng được chọn có đúng $30$ ngày''} có $5$ kết quả thuận lợi."
+    th_cases = [
+        ('có đúng $30$ ngày', 4, 5, 'Các tháng có đúng $30$ ngày trong năm là tháng $4; 6; 9; 11$. Vậy có $4$ kết quả thuận lợi.'),
+        ('có $31$ ngày', 7, 6, 'Các tháng có $31$ ngày gồm tháng $1; 3; 5; 7; 8; 10; 12$. Vậy có $7$ kết quả thuận lợi.'),
+        ('có $28$ hoặc $29$ ngày', 1, 2, 'Chỉ có tháng $2$ có $28$ hoặc $29$ ngày. Vậy có $1$ kết quả thuận lợi.'),
+        ('có ít nhất $30$ ngày', 11, 10, 'Trừ tháng $2$, tất cả $11$ tháng còn lại đều có $30$ hoặc $31$ ngày. Vậy có $11$ kết quả thuận lợi.')
+    ]
+    th_desc, th_true_cnt, th_false_cnt, loigiai_th_1 = random.choice(th_cases)
+    th_da_1_d = '\\True Biến cố \\textit{``Tháng được chọn %s\'\'} có $%s$ kết quả thuận lợi' % (th_desc, th_true_cnt)
+    th_da_1_s = 'Biến cố \\textit{``Tháng được chọn %s\'\'} có $%s$ kết quả thuận lợi' % (th_desc, th_false_cnt)
     list_th_da_1 = [th_da_1_d, th_da_1_s]
-    loigiai_th_1 = ("Các tháng có đúng $30$ ngày trong năm là tháng $4, 6, 9, 11$. Vậy có $4$ kết quả thuận lợi.")
 
     # Vận dụng 1
-    vd_da_1_d = "\\True Số kết quả thuận lợi cho biến cố \\textit{``Tháng được chọn có $31$ ngày''} là $7$."
-    vd_da_1_s = "Số kết quả thuận lợi cho biến cố \\textit{``Tháng được chọn có $31$ ngày''} là $6$."
+    vd_cases = [
+        ('là số chẵn', 6, 5, 'Các tháng chẵn là tháng $2; 4; 6; 8; 10; 12$. Vậy có $6$ kết quả thuận lợi.'),
+        ('là số lẻ', 6, 7, 'Các tháng lẻ là tháng $1; 3; 5; 7; 9; 11$. Vậy có $6$ kết quả thuận lợi.'),
+        ('chia hết cho $3$', 4, 3, 'Các tháng chia hết cho $3$ là tháng $3; 6; 9; 12$. Vậy có $4$ kết quả thuận lợi.'),
+        ('là số nguyên tố', 5, 4, 'Các tháng là số nguyên tố gồm tháng $2; 3; 5; 7; 11$. Vậy có $5$ kết quả thuận lợi.')
+    ]
+    vd_desc, vd_true_cnt, vd_false_cnt, loigiai_vd_1 = random.choice(vd_cases)
+    vd_da_1_d = '\\True Số kết quả thuận lợi cho biến cố \\textit{``Số thứ tự của tháng được chọn %s\'\'} là $%s$' % (vd_desc, vd_true_cnt)
+    vd_da_1_s = 'Số kết quả thuận lợi cho biến cố \\textit{``Số thứ tự của tháng được chọn %s\'\'} là $%s$' % (vd_desc, vd_false_cnt)
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-    loigiai_vd_1 = ("Các tháng có $31$ ngày gồm tháng $1, 3, 5, 7, 8, 10, 12$. Vậy có $7$ kết quả thuận lợi.")
 
     # Vận dụng 2
-    vdc_da_1_d = f"\\True Biến cố \\textit{{``Tháng được chọn thuộc {ten_quy} và có $31$ ngày''}} có ${so_31}$ kết quả thuận lợi."
-    vdc_da_1_s = f"Biến cố \\textit{{``Tháng được chọn thuộc {ten_quy} và có $31$ ngày''}} có $3$ kết quả thuận lợi."
+    quy_list = [
+        ('Quý I (tháng $1; 2; 3$)', [1, 2, 3]),
+        ('Quý II (tháng $4; 5; 6$)', [4, 5, 6]),
+        ('Quý III (tháng $7; 8; 9$)', [7, 8, 9]),
+        ('Quý IV (tháng $10; 11; 12$)', [10, 11, 12])
+    ]
+    ten_quy, q_months = random.choice(quy_list)
+    day_target = random.choice([30, 31])
+    if day_target == 31:
+        matched = [m for m in q_months if m in days_31]
+    else:
+        matched = [m for m in q_months if m in days_30]
+    so_matched = len(matched)
+    wrong_matched = 3 if so_matched != 3 else 2
+    if so_matched == 1:
+        str_matched = 'tháng $%s$' % matched[0]
+    else:
+        str_matched = ' và '.join('tháng $%s$' % m for m in matched)
+    vdc_da_1_d = '\\True Biến cố \\textit{``Tháng được chọn thuộc %s và có $%s$ ngày\'\'} có $%s$ kết quả thuận lợi' % (ten_quy, day_target, so_matched)
+    vdc_da_1_s = 'Biến cố \\textit{``Tháng được chọn thuộc %s và có $%s$ ngày\'\'} có $%s$ kết quả thuận lợi' % (ten_quy, day_target, wrong_matched)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    loigiai_vdc_1 = (f"Trong {ten_quy}, tháng có $31$ ngày là {str_31}. Vậy có ${so_31}$ kết quả thuận lợi.")
+    loigiai_vdc_1 = ('Trong %s, tháng có $%s$ ngày là %s. Vậy có $%s$ kết quả thuận lợi.' % (ten_quy, day_target, str_matched, so_matched))
 
     def count_true_answers(answers):
         return sum('\\True' in ans for ans in answers)
@@ -170,19 +196,24 @@ def bt_dang13_p2_b1_c8_ds8(self):
         if 1 <= count_true_answers(answers) <= 3:
             break
 
+    combined = list(zip([nb_da_1, th_da_1, vd_da_1, vdc_da_1],
+                        [loigiai_nb_1, loigiai_th_1, loigiai_vd_1, loigiai_vdc_1]))
+    random.shuffle(combined)
+    shuffled_answers, shuffled_solutions = zip(*combined)
+
     content = ('\\begin{minipage}{\\textwidth} \n'
                '\\begin{ex}\n' + str(noidungcauhoi) + '\n'
                '\\choiceTFn \n'
-               '{' + str(nb_da_1) + '}\n'
-               '{' + str(th_da_1) + '}\n'
-               '{' + str(vd_da_1) + '}\n'
-               '{' + str(vdc_da_1) + '}\n'
+               '{' + str(shuffled_answers[0]) + '}\n'
+               '{' + str(shuffled_answers[1]) + '}\n'
+               '{' + str(shuffled_answers[2]) + '}\n'
+               '{' + str(shuffled_answers[3]) + '}\n'
                '\\loigiai{ \n'
                '\\begin{enumEX}[a)]{1} \n'
-               '\\item ' + str(loigiai_nb_1) + '\n'
-               '\\item ' + str(loigiai_th_1) + '\n'
-               '\\item ' + str(loigiai_vd_1) + '\n'
-               '\\item ' + str(loigiai_vdc_1) + '\n'
+               '\\item ' + str(shuffled_solutions[0]) + '\n'
+               '\\item ' + str(shuffled_solutions[1]) + '\n'
+               '\\item ' + str(shuffled_solutions[2]) + '\n'
+               '\\item ' + str(shuffled_solutions[3]) + '\n'
                '\\end{enumEX}} \n'
                '\\end{ex}\n \\end{minipage}\n\n')
     return content

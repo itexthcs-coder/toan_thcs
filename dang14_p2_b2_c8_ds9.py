@@ -132,32 +132,69 @@ def bt_dang14_p2_b2_c8_ds9(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
 
+    def fmt_frac(num, den):
+        fr = Fraction(num, den)
+        if fr.denominator == 1:
+            return str(fr.numerator)
+        return '\\dfrac{%s}{%s}' % (fr.numerator, fr.denominator)
+
     if dang == '1':
-        noidungcauhoi = ('''Gieo đồng thời hai con xúc xắc cân đối và đồng chất I và II.''')
+        noidungcauhoi = ('Gieo đồng thời hai con xúc xắc cân đối và đồng chất I và II.')
 
-        nb_da_1_d = '\\True Xác suất của biến cố $G$: ``Không có con xúc xắc nào xuất hiện mặt $6$ chấm'' là $\\dfrac{25}{36}$'
-        nb_da_1_s = 'Xác suất của biến cố $G$: ``Không có con xúc xắc nào xuất hiện mặt $6$ chấm'' là $\\dfrac{5}{6}$'
+        # Ý 1: Không có con nào xuất hiện mặt k chấm
+        k_miss = random.randint(1, 6)
+        nb_da_1_d = '\\True Xác suất của biến cố $G$: ``Không có con xúc xắc nào xuất hiện mặt $%s$ chấm\'\' là $\\dfrac{25}{36}$' % k_miss
+        nb_da_1_s = 'Xác suất của biến cố $G$: ``Không có con xúc xắc nào xuất hiện mặt $%s$ chấm\'\' là $\\dfrac{5}{6}$' % k_miss
         list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-        loigiai_nb_1 = ('''Mỗi con xúc xắc có $5$ khả năng xuất hiện mặt khác $6$ chấm nên có $5 \\cdot 5 = 25$ kết quả thuận lợi.\\\\
-Vậy $P(G) = \\dfrac{25}{36}$.''')
+        loigiai_nb_1 = ('Mỗi con xúc xắc có $5$ khả năng xuất hiện mặt khác $%s$ chấm nên có $5 \\cdot 5 = 25$ kết quả thuận lợi.\\\\\nVậy $P(G) = \\dfrac{25}{36}$.' % k_miss)
 
-        th_da_1_d = '\\True Xác suất của biến cố $H$: ``Số chấm xuất hiện trên con xúc xắc I là số lẻ và số chấm xuất hiện trên con xúc xắc II lớn hơn $4$'' là $\\dfrac{1}{6}$'
-        th_da_1_s = 'Xác suất của biến cố $H$: ``Số chấm xuất hiện trên con xúc xắc I là số lẻ và số chấm xuất hiện trên con xúc xắc II lớn hơn $4$'' là $\\dfrac{1}{4}$'
+        # Ý 2: Con I lẻ/chẵn và con II > t2 (hoặc < t2)
+        par1 = random.choice(['lẻ', 'chẵn'])
+        faces1 = [1, 3, 5] if par1 == 'lẻ' else [2, 4, 6]
+        t2 = random.choice([3, 4, 5])
+        faces2 = [x for x in range(1, 7) if x > t2]
+        nH = len(faces1) * len(faces2)
+        pH_true = fmt_frac(nH, 36)
+        pH_false = fmt_frac(len(faces2), 6) if fmt_frac(len(faces2), 6) != pH_true else fmt_frac(nH + 3, 36)
+        if pH_false == pH_true:
+            pH_false = '\\dfrac{1}{4}'
+        f1_str = '; '.join(str(x) for x in faces1)
+        f2_str = '; '.join(str(x) for x in faces2)
+        th_da_1_d = '\\True Xác suất của biến cố $H$: ``Số chấm xuất hiện trên con xúc xắc I là số %s và số chấm xuất hiện trên con xúc xắc II lớn hơn $%s$\'\' là $%s$' % (par1, t2, pH_true)
+        th_da_1_s = 'Xác suất của biến cố $H$: ``Số chấm xuất hiện trên con xúc xắc I là số %s và số chấm xuất hiện trên con xúc xắc II lớn hơn $%s$\'\' là $%s$' % (par1, t2, pH_false)
         list_th_da_1 = [th_da_1_d, th_da_1_s]
-        loigiai_th_1 = ('''Con xúc xắc I có $3$ mặt lẻ ($1; 3; 5$), con xúc xắc II có $2$ mặt lớn hơn $4$ ($5; 6$).\\\\
-Suy ra có $3 \\cdot 2 = 6$ kết quả thuận lợi. Vậy $P(H) = \\dfrac{6}{36} = \\dfrac{1}{6}$.''')
+        loigiai_th_1 = ('Con xúc xắc I có $%s$ mặt %s ($%s$), con xúc xắc II có $%s$ mặt lớn hơn $%s$ ($%s$).\\\\\nSuy ra có $%s \\cdot %s = %s$ kết quả thuận lợi. Vậy $P(H) = \\dfrac{%s}{36} = %s$.' % (len(faces1), par1, f1_str, len(faces2), t2, f2_str, len(faces1), len(faces2), nH, nH, pH_true))
 
-        vd_da_1_d = '\\True Xác suất của biến cố $K$: ``Số chấm xuất hiện trên cả hai con xúc xắc lớn hơn $2$'' là $\\dfrac{4}{9}$'
-        vd_da_1_s = 'Xác suất của biến cố $K$: ``Số chấm xuất hiện trên cả hai con xúc xắc lớn hơn $2$'' là $\\dfrac{2}{3}$'
+        # Ý 3: Cả hai con đều lớn hơn t3
+        t3 = random.choice([1, 2, 3, 4])
+        faces3 = [x for x in range(1, 7) if x > t3]
+        c3 = len(faces3)
+        nK = c3 * c3
+        pK_true = fmt_frac(nK, 36)
+        pK_false = fmt_frac(c3, 6)
+        f3_str = '; '.join(str(x) for x in faces3)
+        vd_da_1_d = '\\True Xác suất của biến cố $K$: ``Số chấm xuất hiện trên cả hai con xúc xắc lớn hơn $%s$\'\' là $%s$' % (t3, pK_true)
+        vd_da_1_s = 'Xác suất của biến cố $K$: ``Số chấm xuất hiện trên cả hai con xúc xắc lớn hơn $%s$\'\' là $%s$' % (t3, pK_false)
         list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-        loigiai_vd_1 = ('''Mỗi con xúc xắc có $4$ mặt lớn hơn $2$ ($3; 4; 5; 6$) nên có $4 \\cdot 4 = 16$ kết quả thuận lợi.\\\\
-Vậy $P(K) = \\dfrac{16}{36} = \\dfrac{4}{9}$.''')
+        loigiai_vd_1 = ('Mỗi con xúc xắc có $%s$ mặt lớn hơn $%s$ ($%s$) nên có $%s \\cdot %s = %s$ kết quả thuận lợi.\\\\\nVậy $P(K) = \\dfrac{%s}{36} = %s$.' % (c3, t3, f3_str, c3, c3, nK, nK, pK_true))
 
-        vdc_da_1_d = '\\True Xác suất của biến cố $L$: ``Số chấm xuất hiện trên con xúc xắc I gấp đôi số chấm trên con xúc xắc II'' là $\\dfrac{1}{12}$'
-        vdc_da_1_s = 'Xác suất của biến cố $L$: ``Số chấm xuất hiện trên con xúc xắc I gấp đôi số chấm trên con xúc xắc II'' là $\\dfrac{1}{6}$'
+        # Ý 4: Tỉ số hoặc quan hệ giữa hai con
+        l_cases = [
+            ('Số chấm xuất hiện trên con xúc xắc I gấp đôi số chấm trên con xúc xắc II',
+             [(2, 1), (4, 2), (6, 3)], '\\dfrac{1}{12}', '\\dfrac{1}{6}'),
+            ('Số chấm xuất hiện trên con xúc xắc I gấp ba lần số chấm trên con xúc xắc II',
+             [(3, 1), (6, 2)], '\\dfrac{1}{18}', '\\dfrac{1}{12}'),
+            ('Số chấm xuất hiện trên hai con xúc xắc bằng nhau',
+             [(1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6)], '\\dfrac{1}{6}', '\\dfrac{1}{12}'),
+            ('Số chấm xuất hiện trên con xúc xắc I lớn hơn số chấm trên con xúc xắc II đúng $4$ đơn vị',
+             [(5, 1), (6, 2)], '\\dfrac{1}{18}', '\\dfrac{1}{9}')
+        ]
+        l_desc, l_pairs, l_true_p, l_false_p = random.choice(l_cases)
+        l_pairs_str = '; '.join('(%s, %s)' % p for p in l_pairs)
+        vdc_da_1_d = '\\True Xác suất của biến cố $L$: ``%s\'\' là $%s$' % (l_desc, l_true_p)
+        vdc_da_1_s = 'Xác suất của biến cố $L$: ``%s\'\' là $%s$' % (l_desc, l_false_p)
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-        loigiai_vdc_1 = ('''Chỉ có $3$ kết quả thuận lợi cho biến cố $L$ là $(2, 1); (4, 2); (6, 3)$.\\\\
-Vậy $P(L) = \\dfrac{3}{36} = \\dfrac{1}{12}$.''')
+        loigiai_vdc_1 = ('Chỉ có $%s$ kết quả thuận lợi cho biến cố $L$ là $%s$.\\\\\nVậy $P(L) = \\dfrac{%s}{36} = %s$.' % (len(l_pairs), l_pairs_str, len(l_pairs), l_true_p))
 
         def count_true_answers(answers):
             return sum('\\True' in ans for ans in answers)
@@ -171,37 +208,24 @@ Vậy $P(L) = \\dfrac{3}{36} = \\dfrac{1}{12}$.''')
             if 1 <= count_true_answers(answers) <= 3:
                 break
 
-        list_nb_1, list_th_1, list_vd_1, list_vdc_1 = [nb_da_1], [th_da_1], [vd_da_1], [vdc_da_1]
-        list_nb_2, list_th_2, list_vd_2, list_vdc_2 = [loigiai_nb_1], [loigiai_th_1], [loigiai_vd_1], [loigiai_vdc_1]
-
-        combined_nb = list(zip(list_nb_1, list_nb_2))
-        combined_th = list(zip(list_th_1, list_th_2))
-        combined_vd = list(zip(list_vd_1, list_vd_2))
-        combined_vdc = list(zip(list_vdc_1, list_vdc_2))
-
-        random.shuffle(combined_nb)
-        random.shuffle(combined_th)
-        random.shuffle(combined_vd)
-        random.shuffle(combined_vdc)
-
-        shuffled_answers_nb, shuffled_solutions_nb = zip(*combined_nb)
-        shuffled_answers_th, shuffled_solutions_th = zip(*combined_th)
-        shuffled_answers_vd, shuffled_solutions_vd = zip(*combined_vd)
-        shuffled_answers_vdc, shuffled_solutions_vdc = zip(*combined_vdc)
+        combined = list(zip([nb_da_1, th_da_1, vd_da_1, vdc_da_1],
+                            [loigiai_nb_1, loigiai_th_1, loigiai_vd_1, loigiai_vdc_1]))
+        random.shuffle(combined)
+        shuffled_answers, shuffled_solutions = zip(*combined)
 
     content = ('\\begin{minipage}{\\textwidth} \n'
                '\\begin{ex}\n' + str(noidungcauhoi) + '\n'
                '\\choiceTFn \n'
-               '{' + str(shuffled_answers_nb[0]) + '}\n'
-               '{' + str(shuffled_answers_th[0]) + '}\n'
-               '{' + str(shuffled_answers_vd[0]) + '}\n'
-               '{' + str(shuffled_answers_vdc[0]) + '}\n'
+               '{' + str(shuffled_answers[0]) + '}\n'
+               '{' + str(shuffled_answers[1]) + '}\n'
+               '{' + str(shuffled_answers[2]) + '}\n'
+               '{' + str(shuffled_answers[3]) + '}\n'
                '\\loigiai{ \n'
                '\\begin{enumEX}[a)]{1} \n'
-               '\\item ' + str(shuffled_solutions_nb[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_th[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_vd[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_vdc[0]) + '\n'
+               '\\item ' + str(shuffled_solutions[0]) + '\n'
+               '\\item ' + str(shuffled_solutions[1]) + '\n'
+               '\\item ' + str(shuffled_solutions[2]) + '\n'
+               '\\item ' + str(shuffled_solutions[3]) + '\n'
                '\\end{enumEX}} \n'
                '\\end{ex}\n \\end{minipage}\n\n')
     return content

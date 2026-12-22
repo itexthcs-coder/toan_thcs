@@ -133,28 +133,56 @@ def bt_dang10_p4_b1_c8_ds9(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        # Dạng 10: Chọn ngẫu nhiên 1 ô trong bảng vuông 3x3
-        noidungcauhoi = ('''Cho một bảng ô vuông kích thước $3 \\times 3$ gồm $9$ ô vuông nhỏ (các hàng được đánh số từ $1$ đến $3$ từ trên xuống dưới, các cột được đánh số từ $1$ đến $3$ từ trái sang phải). Máy tính chọn ngẫu nhiên một ô vuông nhỏ trên bảng để hiển thị biểu tượng ngôi sao.\\\\
-a) Kí hiệu tọa độ mỗi ô vuông được chọn như thế nào?\\\\
-b) Liệt kê tất cả các phần tử của không gian mẫu $\\Omega$ dưới dạng bảng và cho biết số phần tử của $\\Omega$.''')
-        loigiai = ('''\\begin{enumEX}[a)]{1}
-\\item Mỗi kết quả của phép thử là một cặp số $(h, c)$, trong đó $h \\in \\{1; 2; 3\\}$ là chỉ số hàng và $c \\in \\{1; 2; 3\\}$ là chỉ số cột của ô vuông được chọn.
-\\item Bảng liệt kê tất cả các phần tử của không gian mẫu $\\Omega$:\\\\
-\\begin{center}
-\\begin{tabular}{|c|c|c|c|}
-\\hline
-\\text{Hàng / Cột} & $1$ & $2$ & $3$ \\\\
-\\hline
-$1$ & $(1, 1)$ & $(1, 2)$ & $(1, 3)$ \\\\
-\\hline
-$2$ & $(2, 1)$ & $(2, 2)$ & $(2, 3)$ \\\\
-\\hline
-$3$ & $(3, 1)$ & $(3, 2)$ & $(3, 3)$ \\\\
-\\hline
-\\end{tabular}
-\\end{center}
-Không gian mẫu $\\Omega = \\{(1, 1); (1, 2); (1, 3); (2, 1); (2, 2); (2, 3); (3, 1); (3, 2); (3, 3)\\}$ có $3 \\cdot 3 = 9$ phần tử.
-\\end{enumEX}''')
+        # Dạng 10: Chọn ngẫu nhiên 1 ô trong bảng chữ nhật/vuông kích thước m x n
+        dims = [(2, 3), (3, 2), (3, 3), (2, 4), (4, 2), (3, 4), (4, 3)]
+        rows, cols = random.choice(dims)
+        total = rows * cols
+        hinh_desc = 'vuông' if rows == cols else 'chữ nhật'
+        icons = ['ngôi sao', 'mặt cười', 'trái tim', 'chiếc cúp']
+        icon = random.choice(icons)
+
+        row_set = '; '.join(str(i) for i in range(1, rows + 1))
+        col_set = '; '.join(str(j) for j in range(1, cols + 1))
+
+        col_spec = '|c|' + 'c|' * cols
+        header_cells = ' & '.join('$%s$' % j for j in range(1, cols + 1))
+        table_rows = []
+        all_pairs = []
+        for r_idx in range(1, rows + 1):
+            row_cells = []
+            for c_idx in range(1, cols + 1):
+                pair_str = '(%s, %s)' % (r_idx, c_idx)
+                row_cells.append('$%s$' % pair_str)
+                all_pairs.append(pair_str)
+            table_rows.append('$%s$ & %s \\\\\n\\hline' % (r_idx, ' & '.join(row_cells)))
+
+        table_str = (
+            '\\begin{center}\n'
+            '\\begin{tabular}{%s}\n'
+            '\\hline\n'
+            '\\text{Hàng / Cột} & %s \\\\\n'
+            '\\hline\n'
+            '%s\n'
+            '\\end{tabular}\n'
+            '\\end{center}'
+        ) % (col_spec, header_cells, '\n'.join(table_rows))
+
+        noidungcauhoi = (
+            'Cho một bảng ô vuông hình %s kích thước $%s \\times %s$ gồm $%s$ ô vuông nhỏ '
+            '(các hàng được đánh số từ $1$ đến $%s$ từ trên xuống dưới, các cột được đánh số từ $1$ đến $%s$ từ trái sang phải). '
+            'Máy tính chọn ngẫu nhiên một ô vuông nhỏ trên bảng để hiển thị biểu tượng %s.\\\\\n'
+            'a) Kí hiệu tọa độ mỗi ô vuông được chọn như thế nào?\\\\\n'
+            'b) Liệt kê tất cả các phần tử của không gian mẫu $\\Omega$ dưới dạng bảng và cho biết số phần tử của $\\Omega$.'
+        ) % (hinh_desc, rows, cols, total, rows, cols, icon)
+
+        loigiai = (
+            '\\begin{enumEX}[a)]{1}\n'
+            '\\item Mỗi kết quả của phép thử là một cặp số $(h, c)$, trong đó $h \\in \\{%s\\}$ là chỉ số hàng và $c \\in \\{%s\\}$ là chỉ số cột của ô vuông được chọn.\n'
+            '\\item Bảng liệt kê tất cả các phần tử của không gian mẫu $\\Omega$:\\\\\n'
+            '%s\n'
+            'Không gian mẫu $\\Omega = \\{%s\\}$ có $%s \\cdot %s = %s$ phần tử.\n'
+            '\\end{enumEX}'
+        ) % (row_set, col_set, table_str, '; '.join(all_pairs), rows, cols, total)
 
     # Xuất câu hỏi với đáp án và lời giải
     content = ('\\begin{minipage}{\\textwidth} \n' +

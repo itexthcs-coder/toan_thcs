@@ -123,36 +123,56 @@ from mpl_toolkits.mplot3d import Axes3D
 
 def bt_dang16_p2_b3_c5_ds8(self):
     # Dạng 16: Phân tích bài toán mật độ che phủ rừng và diện tích đất tự nhiên (Liên môn Địa lí)
-    area_a = 6400
-    area_b = 9200
-    pa20, pa24 = Decimal('42.5'), Decimal('45.0')
-    pb20, pb24 = Decimal('54.0'), Decimal('51.5')
-    
-    for_a24 = int(Decimal(area_a) * pa24 / Decimal(100)) # 2880
-    for_a_inc = int(Decimal(area_a) * (pa24 - pa20) / Decimal(100)) # 160
-    for_b24 = int(Decimal(area_b) * pb24 / Decimal(100)) # 4738
-    diff_ba = for_b24 - for_a24 # 1858
-    
+    area_a = random.choice([5200, 5600, 6000, 6400, 6800, 7200, 7600, 8000])
+    area_b = random.choice([8400, 8800, 9200, 9600, 10000, 10400])
+    pa20 = random.choice([Decimal('41.5'), Decimal('42.0'), Decimal('42.5'), Decimal('43.0'), Decimal('43.5')])
+    d_a = random.choice([Decimal('2.0'), Decimal('2.5'), Decimal('3.0'), Decimal('3.5')])
+    pa24 = pa20 + d_a
+    pb20 = random.choice([Decimal('52.5'), Decimal('53.0'), Decimal('53.5'), Decimal('54.0'), Decimal('54.5')])
+    d_b = random.choice([Decimal('2.0'), Decimal('2.5'), Decimal('3.0'), Decimal('3.5')])
+    pb24 = pb20 - d_b
+
+    for_a24 = int(Decimal(area_a) * pa24 / Decimal(100))
+    for_a_inc = int(Decimal(area_a) * (pa24 - pa20) / Decimal(100))
+    for_b24 = int(Decimal(area_b) * pb24 / Decimal(100))
+    diff_ba = for_b24 - for_a24
+
     def fmt_int(n):
-        return f"{n:,}".replace(",", "\\,")
-        
+        return "{:,}".format(n).replace(",", "\\,")
+
+    def fmt_p(d):
+        return str(d.quantize(Decimal('0.1'))).replace('.', ',')
+
+    ya1 = round(float(pa20 - Decimal('40')) * 3.5 / 16.0, 2)
+    ya2 = round(float(pa24 - Decimal('40')) * 3.5 / 16.0, 2)
+    yb1 = round(float(pb20 - Decimal('40')) * 3.5 / 16.0, 2)
+    yb2 = round(float(pb24 - Decimal('40')) * 3.5 / 16.0, 2)
+
+    pa20_s, pa24_s = fmt_p(pa20), fmt_p(pa24)
+    pb20_s, pb24_s = fmt_p(pb20), fmt_p(pb24)
+    da_s = fmt_p(d_a)
+
+    for_a24_sai = for_a24 + random.choice([-160, 160, 240])
+    for_a_inc_sai = for_a_inc + random.choice([-60, 80, 100])
+    diff_ba_sai = diff_ba + random.choice([-120, 120, 180])
+
     tikz_code = (
         '\\begin{center}\n' +
         '\\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]\n' +
         '\\draw[line width=1pt, ->] (0,0) -- (4.6,0) node[below] {Năm};\n' +
-        '\\draw[line width=1pt, ->] (0,0) -- (0,3.8) node[left] {Tỉ lệ ($\\%%$)};\n' +
+        '\\draw[line width=1pt, ->] (0,0) -- (0,3.8) node[left] {Tỉ lệ ($\\%$)};\n' +
         '\\node[left] at (0,0) {$40$};\n' +
         '\\node[left] at (0,3.5) {$56$};\n' +
-        '\\coordinate (A1) at (1.2,0.55);\n' +
-        '\\coordinate (A2) at (3.4,1.1);\n' +
+        '\\coordinate (A1) at (1.2,%s);\n' % ya1 +
+        '\\coordinate (A2) at (3.4,%s);\n' % ya2 +
         '\\draw[line width=1pt] (A1)--(A2);\n' +
-        '\\fill (A1) circle (1pt) node[below] {$42,5$};\n' +
-        '\\fill (A2) circle (1pt) node[above] {$45,0$};\n' +
-        '\\coordinate (B1) at (1.2,3.05);\n' +
-        '\\coordinate (B2) at (3.4,2.5);\n' +
+        '\\fill (A1) circle (1pt) node[below] {$%s$};\n' % pa20_s +
+        '\\fill (A2) circle (1pt) node[above] {$%s$};\n' % pa24_s +
+        '\\coordinate (B1) at (1.2,%s);\n' % yb1 +
+        '\\coordinate (B2) at (3.4,%s);\n' % yb2 +
         '\\draw[line width=1pt, dashed] (B1)--(B2);\n' +
-        '\\fill (B1) circle (1pt) node[above] {$54,0$};\n' +
-        '\\fill (B2) circle (1pt) node[below] {$51,5$};\n' +
+        '\\fill (B1) circle (1pt) node[above] {$%s$};\n' % pb20_s +
+        '\\fill (B2) circle (1pt) node[below] {$%s$};\n' % pb24_s +
         '\\node[below] at (1.2,0) {$2020$};\n' +
         '\\node[below] at (3.4,0) {$2024$};\n' +
         '\\draw[line width=1pt] (4.8,2.8) -- (5.5,2.8) node[right] {Tỉnh $A$};\n' +
@@ -160,43 +180,30 @@ def bt_dang16_p2_b3_c5_ds8(self):
         '\\end{tikzpicture}\n' +
         '\\end{center}'
     )
-    
+
     noidungcauhoi = ('Quan sát biểu đồ đoạn thẳng dưới đây biểu diễn tỉ lệ diện tích đất có rừng trên tổng diện tích đất tự nhiên của tỉnh $A$ (tổng diện tích $%s\\text{ km}^2$) và tỉnh $B$ (tổng diện tích $%s\\text{ km}^2$):\n' % (fmt_int(area_a), fmt_int(area_b)) +
                      tikz_code + '\n' +
                      'Xét tính đúng, sai của các khẳng định sau:')
-    
-    # a (Đúng)
+
     nb_da_1_d = '\\True Từ năm $2020$ đến năm $2024$, tỉ lệ che phủ rừng của tỉnh $A$ tăng lên trong khi của tỉnh $B$ giảm xuống'
     nb_da_1_s = 'Từ năm $2020$ đến năm $2024$, tỉ lệ che phủ rừng của cả hai tỉnh $A$ và $B$ đều tăng lên'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-    loigiai_nb_1 = ('Đường biểu diễn của tỉnh $A$ đi lên từ $42,5\\%%$ lên $45,0\\%%$, còn của tỉnh $B$ đi xuống từ $54,0\\%%$ xuống $51,5\\%%$.' )
-    list_nb_2 = [loigiai_nb_1]
-    
-    # b (Đúng)
+
     th_da_1_d = '\\True Diện tích đất có rừng của tỉnh $A$ năm $2024$ là $%s\\text{ km}^2$' % fmt_int(for_a24)
-    th_da_1_s = 'Diện tích đất có rừng của tỉnh $A$ năm $2024$ là $%s\\text{ km}^2$' % fmt_int(for_a24 - 160)
+    th_da_1_s = 'Diện tích đất có rừng của tỉnh $A$ năm $2024$ là $%s\\text{ km}^2$' % fmt_int(for_a24_sai)
     list_th_da_1 = [th_da_1_d, th_da_1_s]
-    loigiai_th_1 = ('Diện tích đất có rừng của tỉnh $A$ năm $2024$ là $%s \\cdot 45,0\\%% = %s\\text{ (km}^2\\text{)}$.' % (fmt_int(area_a), fmt_int(for_a24)))
-    list_th_2 = [loigiai_th_1]
-    
-    # c (Đúng)
+
     vd_da_1_d = '\\True Trong giai đoạn $2020 - 2024$, tỉnh $A$ đã trồng mới và phục hồi thêm được $%s\\text{ km}^2$ rừng' % fmt_int(for_a_inc)
-    vd_da_1_s = 'Trong giai đoạn $2020 - 2024$, tỉnh $A$ đã trồng mới và phục hồi thêm được $250\\text{ km}^2$ rừng'
+    vd_da_1_s = 'Trong giai đoạn $2020 - 2024$, tỉnh $A$ đã trồng mới và phục hồi thêm được $%s\\text{ km}^2$ rừng' % fmt_int(for_a_inc_sai)
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-    loigiai_vd_1 = ('Tỉ lệ che phủ rừng tỉnh $A$ tăng $45,0\\%% - 42,5\\%% = 2,5\\%%$, tương ứng diện tích rừng tăng thêm $%s \\cdot 2,5\\%% = %s\\text{ (km}^2\\text{)}$.' % (fmt_int(area_a), fmt_int(for_a_inc)))
-    list_vd_2 = [loigiai_vd_1]
-    
-    # d (Sai)
+
     vdc_da_1_d = '\\True Năm $2024$, diện tích đất có rừng của tỉnh $B$ nhiều hơn tỉnh $A$ là $%s\\text{ km}^2$' % fmt_int(diff_ba)
-    vdc_da_1_s = 'Năm $2024$, diện tích đất có rừng của tỉnh $B$ nhiều hơn tỉnh $A$ là $1\\,800\\text{ km}^2$'
+    vdc_da_1_s = 'Năm $2024$, diện tích đất có rừng của tỉnh $B$ nhiều hơn tỉnh $A$ là $%s\\text{ km}^2$' % fmt_int(diff_ba_sai)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    loigiai_vdc_1 = ('Diện tích rừng tỉnh $B$ năm $2024$ là $%s \\cdot 51,5\\%% = %s\\text{ km}^2$. Chênh lệch diện tích rừng giữa tỉnh $B$ và tỉnh $A$ là $%s - %s = %s\\text{ (km}^2\\text{)}$.' % (fmt_int(area_b), fmt_int(for_b24), fmt_int(for_b24), fmt_int(for_a24), fmt_int(diff_ba)))
-    list_vdc_2 = [loigiai_vdc_1]
 
     def count_true_answers(answers):
         return sum('\\True' in ans for ans in answers)
 
-    # Lặp đến khi đáp án có từ 1 đến 3 đúng
     while True:
         nb_da_1 = random.choice(list_nb_da_1)
         th_da_1 = random.choice(list_th_da_1)
@@ -209,11 +216,19 @@ def bt_dang16_p2_b3_c5_ds8(self):
         if 1 <= true_count <= 3:
             break
 
-    # Gán lại vào list
+    loigiai_nb_1 = ('Đúng. Đường biểu diễn của tỉnh $A$ đi lên từ $%s\\%%$ lên $%s\\%%$, còn của tỉnh $B$ đi xuống từ $%s\\%%$ xuống $%s\\%%$.' % (pa20_s, pa24_s, pb20_s, pb24_s)) if '\\True' in nb_da_1 else ('Sai. Tỉ lệ che phủ rừng của tỉnh $A$ tăng từ $%s\\%%$ lên $%s\\%%$, nhưng của tỉnh $B$ giảm từ $%s\\%%$ xuống $%s\\%%$.' % (pa20_s, pa24_s, pb20_s, pb24_s))
+    loigiai_th_1 = ('Đúng. Diện tích đất có rừng của tỉnh $A$ năm $2024$ là $%s \\cdot %s\\%% = %s\\text{ (km}^2\\text{)}$.' % (fmt_int(area_a), pa24_s, fmt_int(for_a24))) if '\\True' in th_da_1 else ('Sai. Diện tích đất có rừng của tỉnh $A$ năm $2024$ là $%s \\cdot %s\\%% = %s\\text{ (km}^2\\text{)}$, không phải $%s\\text{ km}^2$.' % (fmt_int(area_a), pa24_s, fmt_int(for_a24), fmt_int(for_a24_sai)))
+    loigiai_vd_1 = ('Đúng. Tỉ lệ che phủ rừng tỉnh $A$ tăng $%s\\%% - %s\\%% = %s\\%%$, tương ứng diện tích rừng tăng thêm $%s \\cdot %s\\%% = %s\\text{ (km}^2\\text{)}$.' % (pa24_s, pa20_s, da_s, fmt_int(area_a), da_s, fmt_int(for_a_inc))) if '\\True' in vd_da_1 else ('Sai. Diện tích rừng tỉnh $A$ tăng thêm là $%s \\cdot %s\\%% = %s\\text{ (km}^2\\text{)}$, không phải $%s\\text{ km}^2$.' % (fmt_int(area_a), da_s, fmt_int(for_a_inc), fmt_int(for_a_inc_sai)))
+    loigiai_vdc_1 = ('Đúng. Diện tích rừng tỉnh $B$ năm $2024$ là $%s \\cdot %s\\%% = %s\\text{ km}^2$. Chênh lệch diện tích rừng giữa tỉnh $B$ và tỉnh $A$ là $%s - %s = %s\\text{ (km}^2\\text{)}$.' % (fmt_int(area_b), pb24_s, fmt_int(for_b24), fmt_int(for_b24), fmt_int(for_a24), fmt_int(diff_ba))) if '\\True' in vdc_da_1 else ('Sai. Diện tích rừng tỉnh $B$ năm $2024$ là $%s\\text{ km}^2$, nhiều hơn tỉnh $A$ là $%s - %s = %s\\text{ (km}^2\\text{)}$, không phải $%s\\text{ km}^2$.' % (fmt_int(for_b24), fmt_int(for_b24), fmt_int(for_a24), fmt_int(diff_ba), fmt_int(diff_ba_sai)))
+
     list_nb_1 = [nb_da_1]
     list_th_1 = [th_da_1]
     list_vd_1 = [vd_da_1]
     list_vdc_1 = [vdc_da_1]
+    list_nb_2 = [loigiai_nb_1]
+    list_th_2 = [loigiai_th_1]
+    list_vd_2 = [loigiai_vd_1]
+    list_vdc_2 = [loigiai_vdc_1]
 
     combined_nb = list(zip(list_nb_1, list_nb_2))
     combined_th = list(zip(list_th_1, list_th_2))

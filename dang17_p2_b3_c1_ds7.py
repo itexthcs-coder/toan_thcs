@@ -124,43 +124,71 @@ from mpl_toolkits.mplot3d import Axes3D
 
 def bt_dang17_p2_b3_c1_ds7(self):
     # Dạng 17: Ứng dụng Thiên văn học & Khoảng cách vũ trụ
-    dist_ly_choice = random.choice([
-        ('4,2', '3,969', 'Cận Tinh'),
-        ('8,6', '8,127', 'Thiên Lang'),
-        ('6,0', '5,67', 'Barnard')
-    ])
-    ly_str, km_coef_str, star_name = dist_ly_choice
+    def fmt_dec(d):
+        s = format(d.normalize(), 'f')
+        if '.' in s:
+            s = s.rstrip('0').rstrip('.')
+        return s.replace('.', ',')
 
-    noidungcauhoi = ('''Ánh sáng di chuyển trong chân không với vận tốc khoảng $3 \\cdot 10^5\\text{ km/s}$. Biết một năm có khoảng $3,15 \\cdot 10^7\\text{ giây}$. Quãng đường ánh sáng đi được trong một năm gọi là $1\\text{ năm ánh sáng}$. Xét tính đúng sai của các khẳng định sau:''')
+    star_list = [
+        ('Cận Tinh', Decimal('4.2')),
+        ('Barnard', Decimal('6.0')),
+        ('Wolf 359', Decimal('7.8')),
+        ('Thiên Lang', Decimal('8.6')),
+        ('Ross 154', Decimal('9.6')),
+        ('Epsilon Eridani', Decimal('10.5')),
+        ('Procyon', Decimal('11.4')),
+        ('Tau Ceti', Decimal('11.9'))
+    ]
+    star_name, ly_dec = random.choice(star_list)
+    ly_str = fmt_dec(ly_dec)
+    raw_km_12 = ly_dec * Decimal('9.45')
+    if raw_km_12 >= Decimal('100'):
+        km_exp = 14
+        km_coef = raw_km_12 / Decimal('100')
+    else:
+        km_exp = 13
+        km_coef = raw_km_12 / Decimal('10')
+    raw_km_12_str = fmt_dec(raw_km_12)
+    km_coef_str = fmt_dec(km_coef)
+
+    t_exp = random.choice([2, 3, 4])
+    sum_exp = 5 + t_exp
+    prod_exp = 5 * t_exp
+
+    obj_name, obj_coef, obj_exp = random.choice([
+        ('Mặt Trời', '1,5', 8),
+        ('Sao Hỏa', '2,28', 8),
+        ('Sao Mộc', '7,8', 8),
+        ('Sao Hải Vương', '4,5', 9)
+    ])
+
+    noidungcauhoi = ('Ánh sáng di chuyển trong chân không với vận tốc khoảng $3 \\cdot 10^5\\text{ km/s}$. Biết một năm có khoảng $3,15 \\cdot 10^7\\text{ giây}$. Quãng đường ánh sáng đi được trong một năm gọi là $1\\text{ năm ánh sáng}$. Ngôi sao %s cách Trái Đất khoảng $%s\\text{ năm ánh sáng}$. Xét tính đúng sai của các khẳng định sau:' % (star_name, ly_str))
 
     # Mệnh đề a
-    nb_da_1_d = '\\True Quãng đường ánh sáng đi được trong $10^2\\text{ giây}$ là $3 \\cdot 10^7\\text{ km}$'
-    nb_da_1_s = 'Quãng đường ánh sáng đi được trong $10^2\\text{ giây}$ là $3 \\cdot 10^{10}\\text{ km}$'
+    nb_da_1_d = '\\True Quãng đường ánh sáng đi được trong $10^{%s}\\text{ giây}$ là $3 \\cdot 10^{%s}\\text{ km}$' % (t_exp, sum_exp)
+    nb_da_1_s = 'Quãng đường ánh sáng đi được trong $10^{%s}\\text{ giây}$ là $3 \\cdot 10^{%s}\\text{ km}$' % (t_exp, prod_exp)
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-    loigiai_nb_1 = ('''Quãng đường ánh sáng đi được trong $10^2\\text{ giây}$ là $(3 \\cdot 10^5) \\cdot 10^2 = 3 \\cdot 10^{5+2} = 3 \\cdot 10^7\\text{ km}$.''')
-    list_nb_2 = [loigiai_nb_1]
+    loigiai_nb_1 = ('Quãng đường ánh sáng đi được trong $10^{%s}\\text{ giây}$ là $(3 \\cdot 10^5) \\cdot 10^{%s} = 3 \\cdot 10^{5+%s} = 3 \\cdot 10^{%s}\\text{ km}$.' % (t_exp, t_exp, t_exp, sum_exp))
 
     # Mệnh đề b
     th_da_1_d = '\\True $1\\text{ năm ánh sáng}$ bằng khoảng $9,45 \\cdot 10^{12}\\text{ km}$'
     th_da_1_s = '$1\\text{ năm ánh sáng}$ bằng khoảng $9,45 \\cdot 10^{35}\\text{ km}$'
     list_th_da_1 = [th_da_1_d, th_da_1_s]
-    loigiai_th_1 = ('''$1\\text{ năm ánh sáng}$ dài khoảng $(3 \\cdot 10^5) \\cdot (3,15 \\cdot 10^7) = (3 \\cdot 3,15) \\cdot (10^5 \\cdot 10^7) = 9,45 \\cdot 10^{12}\\text{ km}$.''')
-    list_th_2 = [loigiai_th_1]
+    loigiai_th_1 = ('$1\\text{ năm ánh sáng}$ dài khoảng $(3 \\cdot 10^5) \\cdot (3,15 \\cdot 10^7) = (3 \\cdot 3,15) \\cdot (10^5 \\cdot 10^7) = 9,45 \\cdot 10^{12}\\text{ km}$.')
 
     # Mệnh đề c
-    vd_da_1_d = '\\True Ngôi sao %s cách Trái Đất khoảng $%s\\text{ năm ánh sáng}$, tức là khoảng $%s \\cdot 10^{13}\\text{ km}$' % (star_name, ly_str, km_coef_str)
-    vd_da_1_s = 'Ngôi sao %s cách Trái Đất khoảng $%s\\text{ năm ánh sáng}$, tức là khoảng $%s \\cdot 10^{12}\\text{ km}$' % (star_name, ly_str, km_coef_str)
+    vd_da_1_d = '\\True Khoảng cách từ ngôi sao %s đến Trái Đất bằng khoảng $%s \\cdot 10^{%s}\\text{ km}$' % (star_name, km_coef_str, km_exp)
+    vd_da_1_s = 'Khoảng cách từ ngôi sao %s đến Trái Đất bằng khoảng $%s \\cdot 10^{%s}\\text{ km}$' % (star_name, km_coef_str, km_exp - 1)
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-    loigiai_vd_1 = ('''Khoảng cách từ ngôi sao %s đến Trái Đất là $%s \\cdot 9,45 \\cdot 10^{12} = 39,69 \\cdot 10^{12} = 3,969 \\cdot 10^{13}\\text{ km}$ (tương ứng theo hệ số $%s \\cdot 10^{13}\\text{ km}$).'''
-                    % (star_name, ly_str, km_coef_str))
-    list_vd_2 = [loigiai_vd_1]
+    loigiai_vd_1 = ('Khoảng cách từ ngôi sao %s đến Trái Đất là $%s \\cdot 9,45 \\cdot 10^{12} = %s \\cdot 10^{12} = %s \\cdot 10^{%s}\\text{ km}$.'
+                    % (star_name, ly_str, raw_km_12_str, km_coef_str, km_exp))
 
     # Mệnh đề d
-    vdc_da_1_d = '\\True Khoảng cách từ Trái Đất đến Mặt Trời khoảng $1,5 \\cdot 10^8\\text{ km}$, nhỏ hơn $1\\text{ năm ánh sáng}$'
-    vdc_da_1_s = 'Khoảng cách từ Trái Đất đến Mặt Trời khoảng $1,5 \\cdot 10^8\\text{ km}$, lớn hơn $1\\text{ năm ánh sáng}$'
+    vdc_da_1_d = '\\True Khoảng cách từ Trái Đất đến %s khoảng $%s \\cdot 10^{%s}\\text{ km}$, nhỏ hơn $1\\text{ năm ánh sáng}$' % (obj_name, obj_coef, obj_exp)
+    vdc_da_1_s = 'Khoảng cách từ Trái Đất đến %s khoảng $%s \\cdot 10^{%s}\\text{ km}$, lớn hơn $1\\text{ năm ánh sáng}$' % (obj_name, obj_coef, obj_exp)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    loigiai_vdc_1 = ('''Vì $10^8 < 10^{12}$ nên $1,5 \\cdot 10^8 < 9,45 \\cdot 10^{12}$, tức là khoảng cách từ Trái Đất đến Mặt Trời nhỏ hơn $1\\text{ năm ánh sáng}$.''')
-    list_vdc_2 = [loigiai_vdc_1]
+    loigiai_vdc_1 = ('Vì $10^{%s} < 10^{12}$ nên $%s \\cdot 10^{%s} < 9,45 \\cdot 10^{12}$, tức là khoảng cách từ Trái Đất đến %s nhỏ hơn $1\\text{ năm ánh sáng}$.' % (obj_exp, obj_coef, obj_exp, obj_name))
 
     def count_true_answers(answers):
         return sum('\\True' in ans for ans in answers)
@@ -177,40 +205,24 @@ def bt_dang17_p2_b3_c1_ds7(self):
         if 1 <= true_count <= 3:
             break
 
-    list_nb_1 = [nb_da_1]
-    list_th_1 = [th_da_1]
-    list_vd_1 = [vd_da_1]
-    list_vdc_1 = [vdc_da_1]
-
-    combined_nb = list(zip(list_nb_1, list_nb_2))
-    combined_th = list(zip(list_th_1, list_th_2))
-    combined_vd = list(zip(list_vd_1, list_vd_2))
-    combined_vdc = list(zip(list_vdc_1, list_vdc_2))
-
-    random.shuffle(combined_nb)
-    random.shuffle(combined_th)
-    random.shuffle(combined_vd)
-    random.shuffle(combined_vdc)
-
-    shuffled_answers_nb, shuffled_solutions_nb = zip(*combined_nb)
-    shuffled_answers_th, shuffled_solutions_th = zip(*combined_th)
-    shuffled_answers_vd, shuffled_solutions_vd = zip(*combined_vd)
-    shuffled_answers_vdc, shuffled_solutions_vdc = zip(*combined_vdc)
+    combined = list(zip(answers, [loigiai_nb_1, loigiai_th_1, loigiai_vd_1, loigiai_vdc_1]))
+    random.shuffle(combined)
+    shuffled_answers, shuffled_solutions = zip(*combined)
 
     content = ('\\begin{minipage}{\\textwidth} \n' +
                '\\begin{ex}\n' +
                str(noidungcauhoi) + '\n' +
                '\\choiceTFn \n' +
-               '{' + str(shuffled_answers_nb[0]) + '}\n' +
-               '{' + str(shuffled_answers_th[0]) + '}\n' +
-               '{' + str(shuffled_answers_vd[0]) + '}\n' +
-               '{' + str(shuffled_answers_vdc[0]) + '}\n' +
+               '{' + str(shuffled_answers[0]) + '}\n' +
+               '{' + str(shuffled_answers[1]) + '}\n' +
+               '{' + str(shuffled_answers[2]) + '}\n' +
+               '{' + str(shuffled_answers[3]) + '}\n' +
                '\\loigiai{ \n' +
                '\\begin{enumEX}[a)]{1} \n' +
-               '\\item ' + str(shuffled_solutions_nb[0]) + '\\\\\n' +
-               '\\item ' + str(shuffled_solutions_th[0]) + '\\\\\n' +
-               '\\item ' + str(shuffled_solutions_vd[0]) + '\\\\\n' +
-               '\\item ' + str(shuffled_solutions_vdc[0]) + '\n' +
+               '\\item ' + str(shuffled_solutions[0]) + '\\\\\n' +
+               '\\item ' + str(shuffled_solutions[1]) + '\\\\\n' +
+               '\\item ' + str(shuffled_solutions[2]) + '\\\\\n' +
+               '\\item ' + str(shuffled_solutions[3]) + '\n' +
                '\\end{enumEX}} \n' +
                '\\end{ex}\n \\end{minipage}\n\n')
     return content

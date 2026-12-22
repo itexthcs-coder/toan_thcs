@@ -128,19 +128,57 @@ from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
 
 
 def bt_dang13_p4_b1_c6_ds8(self):
-    # Dạng 13: Tìm giá trị lớn nhất và giá trị nhỏ nhất của phân thức dạng (4x + 3)/(x^2 + 1)
+    # Dạng 13: Tìm giá trị lớn nhất và giá trị nhỏ nhất của phân thức dạng (bx + c)/(x^2 + 1)
     lisdang = ['1']
     dang = random.choice(lisdang)
     
     if dang == '1':
-        noidungcauhoi = ('Cho phân thức $F = \\dfrac{4x + 3}{x^2 + 1}$. Chứng minh rằng $-1 \\le F \\le 4$ với mọi số thực $x$, từ đó chỉ ra giá trị lớn nhất và giá trị nhỏ nhất của $F$.')
+        p = random.choice([1, 2, 3, 4])
+        u = random.choice([k for k in [1, 2, 3, 4] if k != p])
+        s = random.choice([1, -1])
+
+        M = p * p
+        m = -u * u
+        b = 2 * s * p * u
+        c = p * p - u * u
+
+        c_str = '+ %s' % c if c > 0 else '- %s' % abs(c)
+        num_str = '%sx %s' % (b, c_str)
+
+        px = 'x' if p == 1 else '%sx' % p
+        ux = 'x' if u == 1 else '%sx' % u
+        p2x2 = 'x^2' if M == 1 else '%sx^2' % M
+        u2x2 = 'x^2' if (-m) == 1 else '%sx^2' % (-m)
+
+        sq_max = '%s - %s' % (px, u) if s > 0 else '%s + %s' % (px, u)
+        sq_max_exp = '%s - %sx + %s' % (p2x2, abs(b), -m) if s > 0 else '%s + %sx + %s' % (p2x2, abs(b), -m)
+        x_max = Rational(s * u, p)
+
+        sq_min = '%s + %s' % (ux, p) if s > 0 else '%s - %s' % (ux, p)
+        sq_min_exp = '%s + %sx + %s' % (u2x2, abs(b), M) if s > 0 else '%s - %sx + %s' % (u2x2, abs(b), M)
+        x_min = Rational(-s * p, u)
+
+        num_sub_str = '-(%sx %s)' % (b, c_str) if b > 0 else '+ %sx %s' % (abs(b), '+ %s' % abs(c) if c < 0 else '- %s' % c)
+        # M(x^2 + 1) - (bx + c)
+        max_expand = '%s(x^2 + 1) - (%s)' % (M, num_str)
+        min_add = '%s + %s' % (num_str, -m)
+        min_add_b = '+ %sx' % b if b > 0 else '- %sx' % abs(b)
+        min_add_c = '+ %s' % (-m)
+
+        noidungcauhoi = ('Cho phân thức $F = \\dfrac{%s}{x^2 + 1}$. Chứng minh rằng $%s \\le F \\le %s$ với mọi số thực $x$, từ đó chỉ ra giá trị lớn nhất và giá trị nhỏ nhất của $F$.'
+                         % (num_str, m, M))
         
-        loigiai = ('Vì $x^2 + 1 \\ge 1 > 0$ với mọi $x \\in \\mathbb{R}$ nên phân thức $F$ xác định với mọi số thực $x$.\\\n'
-                   '- Xét hiệu $4 - F$: $4 - \\dfrac{4x + 3}{x^2 + 1} = \\dfrac{4(x^2 + 1) - (4x + 3)}{x^2 + 1} = \\dfrac{4x^2 - 4x + 1}{x^2 + 1} = \\dfrac{(2x - 1)^2}{x^2 + 1} \\ge 0$ với mọi $x \\in \\mathbb{R}$.\\\n'
-                   'Suy ra $F \\le 4$ với mọi $x$, dấu "$=$" xảy ra khi $2x - 1 = 0 \\Leftrightarrow x = \\dfrac{1}{2}$.\\\n'
-                   '- Xét hiệu $F - (-1)$: $\\dfrac{4x + 3}{x^2 + 1} + 1 = \\dfrac{4x + 3 + x^2 + 1}{x^2 + 1} = \\dfrac{x^2 + 4x + 4}{x^2 + 1} = \\dfrac{(x + 2)^2}{x^2 + 1} \\ge 0$ với mọi $x \\in \\mathbb{R}$.\\\n'
-                   'Suy ra $F \\ge -1$ với mọi $x$, dấu "$=$" xảy ra khi $x + 2 = 0 \\Leftrightarrow x = -2$.\\\n'
-                   'Vậy $-1 \\le F \\le 4$ với mọi $x \\in \\mathbb{R}$; giá trị lớn nhất của $F$ là $4$ (tại $x = \\dfrac{1}{2}$) và giá trị nhỏ nhất của $F$ là $-1$ (tại $x = -2$).')
+        loigiai = ('Vì $x^2 + 1 \\ge 1 > 0$ với mọi $x \\in \\mathbb{R}$ nên phân thức $F$ xác định với mọi số thực $x$.\\\\\n'
+                   '- Xét hiệu $%s - F$: $%s - \\dfrac{%s}{x^2 + 1} = \\dfrac{%s}{x^2 + 1} = \\dfrac{%s}{x^2 + 1} = \\dfrac{(%s)^2}{x^2 + 1} \\ge 0$ với mọi $x \\in \\mathbb{R}$.\\\\\n'
+                   'Suy ra $F \\le %s$ với mọi $x$, dấu "$=$" xảy ra khi $%s = 0 \\Leftrightarrow x = %s$.\\\\\n'
+                   '- Xét hiệu $F - (%s)$: $\\dfrac{%s}{x^2 + 1} + %s = \\dfrac{%s %s %s}{x^2 + 1} = \\dfrac{%s}{x^2 + 1} = \\dfrac{(%s)^2}{x^2 + 1} \\ge 0$ với mọi $x \\in \\mathbb{R}$.\\\\\n'
+                   'Suy ra $F \\ge %s$ với mọi $x$, dấu "$=$" xảy ra khi $%s = 0 \\Leftrightarrow x = %s$.\\\\\n'
+                   'Vậy $%s \\le F \\le %s$ với mọi $x \\in \\mathbb{R}$; giá trị lớn nhất của $F$ là $%s$ (tại $x = %s$) và giá trị nhỏ nhất của $F$ là $%s$ (tại $x = %s$).'
+                   % (M, M, num_str, max_expand, sq_max_exp, sq_max,
+                      M, sq_max, latex(x_max),
+                      m, num_str, -m, num_str, '+', -m, sq_min_exp, sq_min,
+                      m, sq_min, latex(x_min),
+                      m, M, M, latex(x_max), m, latex(x_min)))
 
     # Xuất câu hỏi tự luận
     content = ('\\begin{minipage}{\\textwidth} \n' +

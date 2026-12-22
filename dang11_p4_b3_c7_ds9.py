@@ -126,34 +126,58 @@ def bt_dang11_p4_b3_c7_ds9(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
+        n1 = random.choice([40, 50, 60])
+        n2 = random.choice([40, 50, 60])
+        step1 = 100 // math.gcd(n1, 100)
+        step2 = 100 // math.gcd(n2, 100)
+        while True:
+            p1_1 = random.choice([p for p in range(10, 26, step1)])
+            p1_2 = random.choice([p for p in range(30, 51, step1)])
+            p1_3 = random.choice([p for p in range(20, 36, step1)])
+            p1_4 = 100 - (p1_1 + p1_2 + p1_3)
+            if not (5 <= p1_4 <= 20):
+                continue
+            p2_1 = random.choice([p for p in range(4, p1_1, step2) if p >= 4])
+            p2_2 = random.choice([p for p in range(20, 36, step2)])
+            p2_3 = random.choice([p for p in range(30, 46, step2)])
+            p2_4 = 100 - (p2_1 + p2_2 + p2_3)
+            if 10 <= p2_4 <= 30 and (p2_3 + p2_4) > (p1_3 + p1_4):
+                break
+
+        c1_1, c1_2, c1_3, c1_4 = (n1 * p1_1) // 100, (n1 * p1_2) // 100, (n1 * p1_3) // 100, (n1 * p1_4) // 100
+        c2_1, c2_2, c2_3, c2_4 = (n2 * p2_1) // 100, (n2 * p2_2) // 100, (n2 * p2_3) // 100, (n2 * p2_4) // 100
+        hi1 = p1_3 + p1_4
+        hi2 = p2_3 + p2_4
+
         noidungcauhoi = ('''Một nông trường trồng thử nghiệm hai giống lúa mới OM18 và ST25 trên các thửa ruộng có cùng diện tích và thu được kết quả về năng suất (đơn vị: tạ/ha) như sau:
 \\begin{itemize}
-\\item Giống OM18 ($50$ thửa): $[55; 60)$ có $8$ thửa; $[60; 65)$ có $22$ thửa; $[65; 70)$ có $15$ thửa; $[70; 75)$ có $5$ thửa.
-\\item Giống ST25 ($40$ thửa): $[55; 60)$ có $4$ thửa; $[60; 65)$ có $12$ thửa; $[65; 70)$ có $16$ thửa; $[70; 75)$ có $8$ thửa.
+\\item Giống OM18 ($%s$ thửa): $[55; 60)$ có $%s$ thửa; $[60; 65)$ có $%s$ thửa; $[65; 70)$ có $%s$ thửa; $[70; 75)$ có $%s$ thửa.
+\\item Giống ST25 ($%s$ thửa): $[55; 60)$ có $%s$ thửa; $[60; 65)$ có $%s$ thửa; $[65; 70)$ có $%s$ thửa; $[70; 75)$ có $%s$ thửa.
 \\end{itemize}
-a) Lập bảng tần số tương đối ghép nhóm cho từng giống lúa.\\
-b) Dựa vào bảng tần số tương đối ghép nhóm, hãy so sánh năng suất của hai giống lúa OM18 và ST25.''')
+a) Lập bảng tần số tương đối ghép nhóm cho từng giống lúa.\\\\
+b) Dựa vào bảng tần số tương đối ghép nhóm, hãy so sánh năng suất của hai giống lúa OM18 và ST25.'''
+                         % (n1, c1_1, c1_2, c1_3, c1_4, n2, c2_1, c2_2, c2_3, c2_4))
 
         loigiai = ('''\\begin{enumEX}[a)]{1}
-\\item Tính tần số tương đối cho từng giống lúa (OM18 chia cho $50$, ST25 chia cho $40$), ta có bảng tần số tương đối ghép nhóm tổng hợp:
+\\item Tính tần số tương đối cho từng giống lúa (OM18 chia cho $%s$, ST25 chia cho $%s$), ta có bảng tần số tương đối ghép nhóm tổng hợp:
 \\begin{center}
 \\begin{tabular}{|l|c|c|c|c|}
 \\hline
 Năng suất (tạ/ha) & $[55; 60)$ & $[60; 65)$ & $[65; 70)$ & $[70; 75)$ \\\\
 \\hline
-Giống OM18 & $16\\%%$ & $44\\%%$ & $30\\%%$ & $10\\%%$ \\\\
+Giống OM18 & $%s\\%%$ & $%s\\%%$ & $%s\\%%$ & $%s\\%%$ \\\\
 \\hline
-Giống ST25 & $10\\%%$ & $30\\%%$ & $40\\%%$ & $20\\%%$ \\\\
+Giống ST25 & $%s\\%%$ & $%s\\%%$ & $%s\\%%$ & $%s\\%%$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}
 \\item So sánh năng suất:
 \\begin{itemize}
-\\item Tỉ lệ thửa ruộng đạt năng suất cao từ $65$ tạ/ha trở lên ở giống ST25 là $40\\%% + 20\\%% = 60\\%%$, cao hơn hẳn so với giống OM18 ($30\\%% + 10\\%% = 40\\%%$).
-\\item Tỉ lệ thửa ruộng năng suất thấp dưới $60$ tạ/ha của giống ST25 ($10\\%%$) cũng thấp hơn giống OM18 ($16\\%%$).
+\\item Tỉ lệ thửa ruộng đạt năng suất cao từ $65$ tạ/ha trở lên ở giống ST25 là $%s\\%% + %s\\%% = %s\\%%$, cao hơn hẳn so với giống OM18 ($%s\\%% + %s\\%% = %s\\%%$).
+\\item Tỉ lệ thửa ruộng năng suất thấp dưới $60$ tạ/ha của giống ST25 ($%s\\%%$) cũng thấp hơn giống OM18 ($%s\\%%$).
 \\item Kết luận: Giống lúa ST25 cho năng suất vượt trội hơn giống OM18 trong đợt trồng thử nghiệm này.
 \\end{itemize}
-\\end{enumEX}''')
+\\end{enumEX}''' % (n1, n2, p1_1, p1_2, p1_3, p1_4, p2_1, p2_2, p2_3, p2_4, p2_3, p2_4, hi2, p1_3, p1_4, hi1, p2_1, p1_1))
 
     content = ('\\begin{minipage}{\\textwidth} \n'
                '\\begin{ex}\n' + str(noidungcauhoi) + '\n\\loigiai{ \n' + str(loigiai) + '}\n'

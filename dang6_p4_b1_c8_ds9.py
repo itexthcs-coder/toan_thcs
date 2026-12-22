@@ -133,16 +133,31 @@ def bt_dang6_p4_b1_c8_ds9(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        # Dạng 6: Rút thăm trúng thưởng 2 khách hàng từ 5 khách hàng A, B, C, D, E (không hoàn lại)
-        noidungcauhoi = ('''Một siêu thị điện máy tổ chức bốc thăm tri ân khách hàng để trao $1$ giải Nhất và $1$ giải Nhì cho hai trong số $5$ khách hàng may mắn là $A, B, C, D, E$. Nhân viên viết tên $5$ khách hàng vào $5$ lá phiếu bỏ vào hộp, rút ngẫu nhiên một lá phiếu trao giải Nhất (không trả lại vào hộp), sau đó rút tiếp một lá phiếu trao giải Nhì.\\\\
-a) Giải thích vì sao cặp kết quả $(A, B)$ và $(B, A)$ là hai phần tử khác nhau trong không gian mẫu.\\\\
-b) Liệt kê tất cả các phần tử của không gian mẫu $\\Omega$ và tính số phần tử của $\\Omega$.''')
-        loigiai = ('''\\begin{enumEX}[a)]{1}
-\\item Trong cặp kết quả $(x, y)$, phần tử đứng trước $x$ là người nhận giải Nhất và phần tử đứng sau $y$ là người nhận giải Nhì. Cặp $(A, B)$ nghĩa là khách hàng $A$ trúng giải Nhất và $B$ trúng giải Nhì; còn cặp $(B, A)$ nghĩa là $B$ trúng giải Nhất và $A$ trúng giải Nhì. Do hai giải thưởng khác nhau nên đây là hai kết quả khác nhau.
-\\item Vì lá phiếu rút ra lần đầu không trả lại vào hộp nên $x \\neq y$. Liệt kê tất cả các cặp $(x, y)$ với $x, y \\in \\{A; B; C; D; E\\}$ và $x \\neq y$:\\\\
-$\\Omega = \\{(A, B); (A, C); (A, D); (A, E); (B, A); (B, C); (B, D); (B, E); (C, A); (C, B); (C, D); (C, E); (D, A); (D, B); (D, C); (D, E); (E, A); (E, B); (E, C); (E, D)\\}$.\\\\
-Vậy không gian mẫu có $5 \\cdot 4 = 20$ phần tử.
-\\end{enumEX}''')
+        # Dạng 6: Rút thăm trúng thưởng 2 khách hàng từ N khách hàng (không hoàn lại)
+        n_cust = random.choice([3, 4, 5, 6])
+        custs = ['A', 'B', 'C', 'D', 'E', 'F'][:n_cust]
+        custs_comma = ', '.join(custs)
+        custs_semi = '; '.join(custs)
+        c1, c2 = random.sample(custs, 2)
+        pairs = [(x, y) for x in custs for y in custs if x != y]
+        omega_str = '; '.join('(%s, %s)' % (x, y) for x, y in pairs)
+        total = n_cust * (n_cust - 1)
+
+        noidungcauhoi = (
+            'Một siêu thị điện máy tổ chức bốc thăm tri ân khách hàng để trao $1$ giải Nhất và $1$ giải Nhì cho hai trong số $%s$ khách hàng may mắn là $%s$. Nhân viên viết tên $%s$ khách hàng vào $%s$ lá phiếu bỏ vào hộp, rút ngẫu nhiên một lá phiếu trao giải Nhất (không trả lại vào hộp), sau đó rút tiếp một lá phiếu trao giải Nhì.\\\\\n'
+            'a) Giải thích vì sao cặp kết quả $(%s, %s)$ và $(%s, %s)$ là hai phần tử khác nhau trong không gian mẫu.\\\\\n'
+            'b) Liệt kê tất cả các phần tử của không gian mẫu $\\Omega$ và tính số phần tử của $\\Omega$.'
+            % (n_cust, custs_comma, n_cust, n_cust, c1, c2, c2, c1)
+        )
+        loigiai = (
+            '\\begin{enumEX}[a)]{1}\n'
+            '\\item Trong cặp kết quả $(x, y)$, phần tử đứng trước $x$ là người nhận giải Nhất và phần tử đứng sau $y$ là người nhận giải Nhì. Cặp $(%s, %s)$ nghĩa là khách hàng $%s$ trúng giải Nhất và $%s$ trúng giải Nhì; còn cặp $(%s, %s)$ nghĩa là $%s$ trúng giải Nhất và $%s$ trúng giải Nhì. Do hai giải thưởng khác nhau nên đây là hai kết quả khác nhau.\n'
+            '\\item Vì lá phiếu rút ra lần đầu không trả lại vào hộp nên $x \\neq y$. Liệt kê tất cả các cặp $(x, y)$ với $x, y \\in \\{%s\\}$ và $x \\neq y$:\\\\\n'
+            '$\\Omega = \\{%s\\}$.\\\\\n'
+            'Vậy không gian mẫu có $%s \\cdot %s = %s$ phần tử.\n'
+            '\\end{enumEX}'
+            % (c1, c2, c1, c2, c2, c1, c2, c1, custs_semi, omega_str, n_cust, n_cust - 1, total)
+        )
 
     # Xuất câu hỏi với đáp án và lời giải
     content = ('\\begin{minipage}{\\textwidth} \n' +

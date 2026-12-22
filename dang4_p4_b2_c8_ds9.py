@@ -133,32 +133,101 @@ def bt_dang4_p4_b2_c8_ds9(self):
     dang = random.choice(lisdang)
 
     if dang == '1':
-        bang_mau = '''\\begin{center}
-\\begin{tabular}{|c|c|c|c|}
-\\hline
-Hộp I $\\backslash$ Hộp II & $2$ & $5$ & $8$ \\\\
-\\hline
-$1$ & $12$ & $15$ & $18$ \\\\
-\\hline
-$4$ & $42$ & $45$ & $48$ \\\\
-\\hline
-$6$ & $62$ & $65$ & $68$ \\\\
-\\hline
-\\end{tabular}
-\\end{center}'''
+        def is_prime_int(n):
+            if n < 2:
+                return False
+            for i in range(2, int(n ** 0.5) + 1):
+                if n % i == 0:
+                    return False
+            return True
 
-        noidungcauhoi = ('''Hộp I chứa $3$ tấm thẻ ghi các số $1; 4; 6$. Hộp II chứa $3$ tấm thẻ ghi các số $2; 5; 8$. Rút ngẫu nhiên từ mỗi hộp một tấm thẻ rồi ghép thành số có hai chữ số với chữ số rút từ hộp I làm hàng chục. Tính xác suất của các biến cố:\\\\
-a) $M$: ``Số tạo thành chia hết cho $3$'';\\\\
-b) $N$: ``Số tạo thành là một số chính phương''.''')
+        def fmt_frac(num, den):
+            if num == 0:
+                return '0'
+            f = Fraction(num, den)
+            if f.denominator == 1:
+                return str(f.numerator)
+            return '\\dfrac{%s}{%s}' % (f.numerator, f.denominator)
 
-        loigiai = ('''Ta lập bảng liệt kê tất cả các số có hai chữ số được tạo thành:%s
-Không gian mẫu $\\Omega = \\{12; 15; 18; 42; 45; 48; 62; 65; 68\\}$ gồm $9$ số đồng khả năng nên $n(\\Omega) = 9$.
-\\begin{enumEX}[a)]{1}
-\\item Các số chia hết cho $3$ trong $\\Omega$ là $12; 15; 18; 42; 45; 48$, suy ra $n(M) = 6$.\\\\
-Vậy xác suất của biến cố $M$ là $P(M) = \\dfrac{n(M)}{n(\\Omega)} = \\dfrac{6}{9} = \\dfrac{2}{3}$.
-\\item Trong tập $\\Omega$ không có số nào là số chính phương (các số chính phương có hai chữ số là $16; 25; 36; 49; 64; 81$), suy ra $n(N) = 0$.\\\\
-Vậy xác suất của biến cố $N$ là $P(N) = \\dfrac{0}{9} = 0$.
-\\end{enumEX}''' % (bang_mau))
+        while True:
+            A = sorted(random.sample(range(1, 10), 3))
+            B = sorted(random.sample(range(1, 10), 3))
+            omega = [10 * x + y for x in A for y in B]
+            div_valid = [(d, [v for v in omega if v % d == 0]) for d in [3, 4, 5, 6, 9]]
+            div_valid = [(d, lst) for d, lst in div_valid if 0 < len(lst) < 9]
+            if div_valid:
+                break
+
+        d_div, fav_m = random.choice(div_valid)
+        squares = [16, 25, 36, 49, 64, 81]
+        b_mode = random.choice(['square', 'prime'])
+        if b_mode == 'square':
+            b_desc = 'là một số chính phương'
+            fav_n = [v for v in omega if v in squares]
+        else:
+            b_desc = 'là một số nguyên tố'
+            fav_n = [v for v in omega if is_prime_int(v)]
+
+        header = 'Hộp I $\\backslash$ Hộp II & ' + ' & '.join('$%s$' % y for y in B) + ' \\\\'
+        rows = [header, '\\hline']
+        for x_val in A:
+            row_cells = ['$%s$' % x_val] + ['$%s$' % (10 * x_val + y) for y in B]
+            rows.append(' & '.join(row_cells) + ' \\\\')
+            rows.append('\\hline')
+
+        bang_mau = (
+            '\\begin{center}\n'
+            '\\begin{tabular}{|c|c|c|c|}\n'
+            '\\hline\n'
+            '%s\n'
+            '\\end{tabular}\n'
+            '\\end{center}'
+            % ('\n'.join(rows))
+        )
+
+        a_str = '; '.join(str(v) for v in A)
+        b_str = '; '.join(str(v) for v in B)
+        omega_str = '; '.join(str(v) for v in omega)
+        pm_str = fmt_frac(len(fav_m), 9)
+        pm_step = '\\dfrac{%s}{9}' % len(fav_m) if pm_str == '\\dfrac{%s}{9}' % len(fav_m) else '\\dfrac{%s}{9} = %s' % (len(fav_m), pm_str)
+        pn_str = fmt_frac(len(fav_n), 9)
+        if len(fav_n) == 0:
+            pn_step = '\\dfrac{0}{9} = 0'
+            if b_mode == 'square':
+                sol_n = (
+                    'Trong tập $\\Omega$ không có số nào là số chính phương (các số chính phương có hai chữ số là $16; 25; 36; 49; 64; 81$), suy ra $n(N) = 0$.\\\\\n'
+                    'Vậy xác suất của biến cố $N$ là $P(N) = %s$.' % pn_step
+                )
+            else:
+                sol_n = (
+                    'Trong tập $\\Omega$ không có số nào là số nguyên tố, suy ra $n(N) = 0$.\\\\\n'
+                    'Vậy xác suất của biến cố $N$ là $P(N) = %s$.' % pn_step
+                )
+        else:
+            pn_step = '\\dfrac{%s}{9}' % len(fav_n) if pn_str == '\\dfrac{%s}{9}' % len(fav_n) else '\\dfrac{%s}{9} = %s' % (len(fav_n), pn_str)
+            sol_n = (
+                'Các số %s trong $\\Omega$ là $%s$, suy ra $n(N) = %s$.\\\\\n'
+                'Vậy xác suất của biến cố $N$ là $P(N) = \\dfrac{n(N)}{n(\\Omega)} = %s$.'
+                % (b_desc.replace('là một ', ''), '; '.join(str(v) for v in fav_n), len(fav_n), pn_step)
+            )
+
+        noidungcauhoi = (
+            'Hộp I chứa $3$ tấm thẻ ghi các số $%s$. Hộp II chứa $3$ tấm thẻ ghi các số $%s$. Rút ngẫu nhiên từ mỗi hộp một tấm thẻ rồi ghép thành số có hai chữ số với chữ số rút từ hộp I làm hàng chục. Tính xác suất của các biến cố:\\\\\n'
+            'a) $M$: ``Số tạo thành chia hết cho $%s$\'\';\\\\\n'
+            'b) $N$: ``Số tạo thành %s\'\'.'
+            % (a_str, b_str, d_div, b_desc)
+        )
+
+        loigiai = (
+            'Ta lập bảng liệt kê tất cả các số có hai chữ số được tạo thành:%s\n'
+            'Không gian mẫu $\\Omega = \\{%s\\}$ gồm $9$ số đồng khả năng nên $n(\\Omega) = 9$.\n'
+            '\\begin{enumEX}[a)]{1}\n'
+            '\\item Các số chia hết cho $%s$ trong $\\Omega$ là $%s$, suy ra $n(M) = %s$.\\\\\n'
+            'Vậy xác suất của biến cố $M$ là $P(M) = \\dfrac{n(M)}{n(\\Omega)} = %s$.\n'
+            '\\item %s\n'
+            '\\end{enumEX}'
+            % (bang_mau, omega_str, d_div, '; '.join(str(v) for v in fav_m), len(fav_m), pm_step, sol_n)
+        )
 
     content = ('\\begin{minipage}{\\textwidth} \n'
                '\\begin{ex}\n' + str(noidungcauhoi) + '\n'

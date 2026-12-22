@@ -123,31 +123,72 @@ from mpl_toolkits.mplot3d import Axes3D
 
 
 def bt_dang14_p2_b1_c8_ds9(self):
-    ans = 16
-    noidungcauhoi = ("""Ở một loài thực vật, xét hai cặp gene phân li độc lập quy định hai tính trạng khác nhau: cặp gene thứ nhất có $2$ allele $A, a$; cặp gene thứ hai có $2$ allele $B, b$. Thực hiện phép thử cho lai giữa cây bố có kiểu gene $(Aa, Bb)$ với cây mẹ có kiểu gene $(Aa, Bb)$. Cây con nhận ngẫu nhiên $1$ gene từ bố và $1$ gene từ mẹ ở mỗi cặp.""" % ())
-    # Ý 1
-    st_1_d = '\\True ' + ('Ở cặp tính trạng thứ nhất, không gian mẫu về tổ hợp gene nhận từ bố và mẹ có $4$ kết quả là $AA; Aa; aA; aa$')
-    st_1_s = ('Ở cặp tính trạng thứ nhất, không gian mẫu về tổ hợp gene nhận từ bố và mẹ chỉ có $3$ kết quả là $AA; Aa; aa$')
-    sol_1_d = ('Đúng. Xét theo nguồn gốc giao tử (bố trước, mẹ sau), $Aa$ (bố cho $A$, mẹ cho $a$) và $aA$ (bố cho $a$, mẹ cho $A$) là hai kết quả phân biệt.')
-    sol_1_s = ('Sai. Trong phép thử lai tạo, kết quả $Aa$ và $aA$ có nguồn gốc giao tử khác nhau nên là $4$ phần tử.')
+    allele_pairs = [
+        ('A', 'a', 'B', 'b'),
+        ('D', 'd', 'E', 'e'),
+        ('M', 'm', 'N', 'n'),
+        ('P', 'p', 'Q', 'q')
+    ]
+    A, a, B, b = random.choice(allele_pairs)
+    g1_list = [A + A, A + a, a + A, a + a]
+    g2_list = [B + B, B + b, b + B, b + b]
+    g1_str = '; '.join(g1_list)
+    g1_short = '; '.join([A + A, A + a, a + a])
+
+    noidungcauhoi = (
+        'Ở một loài thực vật, xét hai cặp gene phân li độc lập quy định hai tính trạng khác nhau: '
+        'cặp gene thứ nhất có $2$ allele $%s, %s$; cặp gene thứ hai có $2$ allele $%s, %s$. '
+        'Thực hiện phép thử cho lai giữa cây bố có kiểu gene $(%s%s, %s%s)$ với cây mẹ có kiểu gene $(%s%s, %s%s)$. '
+        'Cây con nhận ngẫu nhiên $1$ gene từ bố và $1$ gene từ mẹ ở mỗi cặp.'
+    ) % (A, a, B, b, A, a, B, b, A, a, B, b)
+
+    # Ý 1: Không gian mẫu cặp thứ nhất
+    st_1_d = '\\True ' + ('Ở cặp tính trạng thứ nhất, không gian mẫu về tổ hợp gene nhận từ bố và mẹ có $4$ kết quả là $%s$' % g1_str)
+    st_1_s = ('Ở cặp tính trạng thứ nhất, không gian mẫu về tổ hợp gene nhận từ bố và mẹ chỉ có $3$ kết quả là $%s$' % g1_short)
+    sol_1_d = ('Đúng. Xét theo nguồn gốc giao tử (bố trước, mẹ sau), $%s%s$ (bố cho $%s$, mẹ cho $%s$) và $%s%s$ (bố cho $%s$, mẹ cho $%s$) là hai kết quả phân biệt.' % (A, a, A, a, a, A, a, A))
+    sol_1_s = ('Sai. Trong phép thử lai tạo, kết quả $%s%s$ và $%s%s$ có nguồn gốc giao tử khác nhau nên là $4$ phần tử.' % (A, a, a, A))
     pair_1 = [(st_1_d, sol_1_d), (st_1_s, sol_1_s)]
-    # Ý 2
+
+    # Ý 2: Tổng số phần tử không gian mẫu
+    wrong_total = random.choice([8, 9, 12])
     st_2_d = '\\True ' + ('Không gian mẫu của phép lai hai tính trạng trên có tất cả $16$ phần tử')
-    st_2_s = ('Không gian mẫu của phép lai hai tính trạng trên có tất cả $9$ phần tử')
+    st_2_s = ('Không gian mẫu của phép lai hai tính trạng trên có tất cả $%s$ phần tử' % wrong_total)
     sol_2_d = ('Đúng. Cặp gene thứ nhất có $4$ tổ hợp và cặp gene thứ hai có $4$ tổ hợp nên không gian mẫu có $4 \\cdot 4 = 16$ phần tử.')
     sol_2_s = ('Sai. Lập bảng hai chiều $4 \\times 4$, không gian mẫu có $4 \\cdot 4 = 16$ phần tử.')
     pair_2 = [(st_2_d, sol_2_d), (st_2_s, sol_2_s)]
-    # Ý 3
-    st_3_d = '\\True ' + ('Số kết quả trong không gian mẫu mà cây con có kiểu gene đồng hợp lặn ở cả hai cặp tính trạng $(aa, bb)$ là $1$')
-    st_3_s = ('Số kết quả trong không gian mẫu mà cây con có kiểu gene đồng hợp lặn ở cả hai cặp tính trạng $(aa, bb)$ là $4$')
-    sol_3_d = ('Đúng. Cây con chỉ có $(aa, bb)$ khi cả bố và mẹ đều truyền giao tử $a$ và $b$, nên chỉ có duy nhất $1$ kết quả.')
-    sol_3_s = ('Sai. Chỉ có $1$ kết quả duy nhất tạo ra $(aa, bb)$.')
+
+    # Ý 3: Số kết quả cho kiểu gene cụ thể
+    geno_cases = [
+        ('đồng hợp lặn ở cả hai cặp tính trạng $(%s%s, %s%s)$' % (a, a, b, b), 1, 4,
+         'Cây con chỉ có $(%s%s, %s%s)$ khi cả bố và mẹ đều truyền giao tử $%s$ và $%s$, nên chỉ có duy nhất $1$ kết quả.' % (a, a, b, b, a, b)),
+        ('đồng hợp trội ở cả hai cặp tính trạng $(%s%s, %s%s)$' % (A, A, B, B), 1, 4,
+         'Cây con chỉ có $(%s%s, %s%s)$ khi cả bố và mẹ đều truyền giao tử $%s$ và $%s$, nên chỉ có duy nhất $1$ kết quả.' % (A, A, B, B, A, B)),
+        ('đồng hợp ở cả hai cặp tính trạng' , 4, 2,
+         'Cặp thứ nhất đồng hợp có $2$ kết quả ($%s%s; %s%s$), cặp thứ hai đồng hợp có $2$ kết quả ($%s%s; %s%s$) nên có $2 \\cdot 2 = 4$ kết quả.' % (A, A, a, a, B, B, b, b)),
+        ('dị hợp ở cặp thứ nhất và đồng hợp lặn ở cặp thứ hai', 2, 4,
+         'Cặp thứ nhất dị hợp có $2$ kết quả ($%s%s; %s%s$), cặp thứ hai đồng hợp lặn ($%s%s$) có $1$ kết quả nên có $2 \\cdot 1 = 2$ kết quả.' % (A, a, a, A, b, b))
+    ]
+    g_desc, g_true_cnt, g_false_cnt, g_sol_reason = random.choice(geno_cases)
+    st_3_d = '\\True ' + ('Số kết quả trong không gian mẫu mà cây con có kiểu gene %s là $%s$' % (g_desc, g_true_cnt))
+    st_3_s = ('Số kết quả trong không gian mẫu mà cây con có kiểu gene %s là $%s$' % (g_desc, g_false_cnt))
+    sol_3_d = ('Đúng. %s' % g_sol_reason)
+    sol_3_s = ('Sai. %s' % g_sol_reason)
     pair_3 = [(st_3_d, sol_3_d), (st_3_s, sol_3_s)]
-    # Ý 4
-    st_4_d = '\\True ' + ('Số kết quả trong không gian mẫu mà cây con mang ít nhất một allele trội $A$ ở cặp thứ nhất là $12$')
-    st_4_s = ('Số kết quả trong không gian mẫu mà cây con mang ít nhất một allele trội $A$ ở cặp thứ nhất là $8$')
-    sol_4_d = ('Đúng. Có $3$ tổ hợp ở cặp thứ nhất chứa $A$ ($AA; Aa; aA$) kết hợp với $4$ tổ hợp ở cặp thứ hai nên có $3 \\cdot 4 = 12$ kết quả.')
-    sol_4_s = ('Sai. Số kết quả chứa ít nhất một allele trội $A$ là $3 \\cdot 4 = 12$.')
+
+    # Ý 4: Allele trội / lặn
+    dom_cases = [
+        ('mang ít nhất một allele trội $%s$ ở cặp thứ nhất' % A, 12, 8,
+         'Có $3$ tổ hợp ở cặp thứ nhất chứa $%s$ ($%s%s; %s%s; %s%s$) kết hợp với $4$ tổ hợp ở cặp thứ hai nên có $3 \\cdot 4 = 12$ kết quả.' % (A, A, A, A, a, a, A)),
+        ('mang ít nhất một allele trội ở cả hai cặp tính trạng', 9, 12,
+         'Mỗi cặp có $3$ tổ hợp chứa ít nhất một allele trội nên số kết quả là $3 \\cdot 3 = 9$.'),
+        ('mang ít nhất một allele lặn $%s$ ở cặp thứ hai' % b, 12, 6,
+         'Có $3$ tổ hợp ở cặp thứ hai chứa $%s$ ($%s%s; %s%s; %s%s$) kết hợp với $4$ tổ hợp ở cặp thứ nhất nên có $4 \\cdot 3 = 12$ kết quả.' % (b, B, b, b, B, b, b))
+    ]
+    d_desc, d_true_cnt, d_false_cnt, d_sol_reason = random.choice(dom_cases)
+    st_4_d = '\\True ' + ('Số kết quả trong không gian mẫu mà cây con %s là $%s$' % (d_desc, d_true_cnt))
+    st_4_s = ('Số kết quả trong không gian mẫu mà cây con %s là $%s$' % (d_desc, d_false_cnt))
+    sol_4_d = ('Đúng. %s' % d_sol_reason)
+    sol_4_s = ('Sai. %s' % d_sol_reason)
     pair_4 = [(st_4_d, sol_4_d), (st_4_s, sol_4_s)]
 
     def count_true_answers(answers):
@@ -162,29 +203,24 @@ def bt_dang14_p2_b1_c8_ds9(self):
         if 1 <= count_true_answers(answers) <= 3:
             break
 
-    shuffled_answers_nb = [c1[0]]
-    shuffled_solutions_nb = [c1[1]]
-    shuffled_answers_th = [c2[0]]
-    shuffled_solutions_th = [c2[1]]
-    shuffled_answers_vd = [c3[0]]
-    shuffled_solutions_vd = [c3[1]]
-    shuffled_answers_vdc = [c4[0]]
-    shuffled_solutions_vdc = [c4[1]]
+    combined = [c1, c2, c3, c4]
+    random.shuffle(combined)
+    shuffled_answers, shuffled_solutions = zip(*combined)
 
     content = ('\\begin{minipage}{\\textwidth} \n' +
                '\\begin{ex}\n' +
                str(noidungcauhoi) + '\n' +
                '\\choiceTFn \n' +
-               '{' + str(shuffled_answers_nb[0]) + '}\n' +
-               '{' + str(shuffled_answers_th[0]) + '}\n' +
-               '{' + str(shuffled_answers_vd[0]) + '}\n' +
-               '{' + str(shuffled_answers_vdc[0]) + '}\n' +
+               '{' + str(shuffled_answers[0]) + '}\n' +
+               '{' + str(shuffled_answers[1]) + '}\n' +
+               '{' + str(shuffled_answers[2]) + '}\n' +
+               '{' + str(shuffled_answers[3]) + '}\n' +
                '\\loigiai{ \n' +
                '\\begin{enumEX}[a)]{1} \n' +
-               '\\item ' + str(shuffled_solutions_nb[0]) + '\n' +
-               '\\item ' + str(shuffled_solutions_th[0]) + '\n' +
-               '\\item ' + str(shuffled_solutions_vd[0]) + '\n' +
-               '\\item ' + str(shuffled_solutions_vdc[0]) + '\n' +
+               '\\item ' + str(shuffled_solutions[0]) + '\n' +
+               '\\item ' + str(shuffled_solutions[1]) + '\n' +
+               '\\item ' + str(shuffled_solutions[2]) + '\n' +
+               '\\item ' + str(shuffled_solutions[3]) + '\n' +
                '\\end{enumEX}} \n' +
                '\\end{ex}\n \\end{minipage}\n\n')
     return content

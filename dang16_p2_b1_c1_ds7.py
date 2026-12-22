@@ -148,13 +148,24 @@ def fmt_dec(val_dec):
 
 def bt_dang16_p2_b1_c1_ds7(self):
     # Dạng 16: Ứng dụng biến động giá cổ phiếu
-    x_dec = Decimal('-1.25')
-    y_frac = Fraction(3, 2)
-    z_mix = "-1\\dfrac{3}{10}"
-    t_dec = random.choice([Decimal('1.35'), Decimal('1.45')])
+    z_choices = [
+        (1, 3, 10), (1, 2, 5), (1, 3, 5), (1, 7, 10), (1, 4, 5),
+        (1, 9, 10), (2, 1, 5), (2, 3, 10), (2, 2, 5), (2, 3, 5)
+    ]
+    z_w, z_n, z_d = random.choice(z_choices)
+    z_dec = -(Decimal(z_w) + Decimal(z_n) / Decimal(z_d))
+    z_mix = "-%d\\dfrac{%d}{%d}" % (z_w, z_n, z_d)
+    x_dec = z_dec + Decimal(random.choice(['0.05', '0.1', '0.15', '0.2']))
+
+    y_frac = random.choice([
+        Fraction(3, 2), Fraction(7, 4), Fraction(9, 5), Fraction(11, 5),
+        Fraction(9, 4), Fraction(13, 5), Fraction(11, 4), Fraction(14, 5)
+    ])
+    y_dec = Decimal(y_frac.numerator) / Decimal(y_frac.denominator)
+    t_dec = y_dec - Decimal(random.choice(['0.05', '0.1', '0.15', '0.2']))
 
     noidungcauhoi = (
-        '''Bảng sau ghi lại mức biến động giá (đơn vị: nghìn đồng) của bốn mã cổ phiếu sau một phiên giao dịch (dấu $+$ biểu thị tăng giá, dấu $-$ biểu thị giảm giá):\\
+        '''Bảng sau ghi lại mức biến động giá (đơn vị: nghìn đồng) của bốn mã cổ phiếu sau một phiên giao dịch (dấu $+$ biểu thị tăng giá, dấu $-$ biểu thị giảm giá):\\\\
         \\begin{center}
         \\begin{tabular}{|l|c|c|c|c|}
         \\hline
@@ -171,8 +182,8 @@ def bt_dang16_p2_b1_c1_ds7(self):
     nb_da_1_s = 'Mã T có mức tăng giá cao hơn Mã Y'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        '''Ta có $+%s = +1,5 > +%s$, nên Mã Y có mức tăng giá cao hơn Mã T.'''
-        % (fmt_vn(y_frac), fmt_dec(t_dec))
+        '''Ta có $+%s = +%s > +%s$, nên Mã Y có mức tăng giá cao hơn Mã T.'''
+        % (fmt_vn(y_frac), fmt_dec(y_dec), fmt_dec(t_dec))
     )
     list_nb_2 = [loigiai_nb_1]
 
@@ -180,8 +191,8 @@ def bt_dang16_p2_b1_c1_ds7(self):
     th_da_1_s = 'Mã X bị giảm giá nhiều hơn Mã Z'
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1 = (
-        '''Mã Z có mức biến động $%s = -1,3$ (giảm $1,3$ nghìn đồng), còn Mã X giảm $1,25$ nghìn đồng. Vì $1,3 > 1,25$ nên Mã Z giảm giá nhiều hơn Mã X.'''
-        % z_mix
+        '''Mã Z có mức biến động $%s = %s$ (giảm $%s$ nghìn đồng), còn Mã X giảm $%s$ nghìn đồng. Vì $%s > %s$ nên Mã Z giảm giá nhiều hơn Mã X.'''
+        % (z_mix, fmt_dec(z_dec), fmt_dec(-z_dec), fmt_dec(-x_dec), fmt_dec(-z_dec), fmt_dec(-x_dec))
     )
     list_th_2 = [loigiai_th_1]
 
@@ -189,7 +200,8 @@ def bt_dang16_p2_b1_c1_ds7(self):
     vd_da_1_s = 'Trên trục số nằm ngang, điểm biểu diễn mức biến động của Mã Z nằm bên phải điểm biểu diễn của Mã X'
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = (
-        '''Vì $-1,3 < -1,25$ nên trên trục số nằm ngang, điểm biểu diễn của Mã Z nằm trước (bên trái) điểm biểu diễn của Mã X.'''
+        '''Vì $%s < %s$ nên trên trục số nằm ngang, điểm biểu diễn của Mã Z nằm trước (bên trái) điểm biểu diễn của Mã X.'''
+        % (fmt_dec(z_dec), fmt_dec(x_dec))
     )
     list_vd_2 = [loigiai_vd_1]
 
@@ -197,8 +209,8 @@ def bt_dang16_p2_b1_c1_ds7(self):
     vdc_da_1_s = 'Sắp xếp các mã từ giảm sâu nhất đến tăng mạnh nhất ta được: Mã X, Mã Z, Mã T, Mã Y'
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        '''Ta có $-1,3 < -1,25 < +%s < +1,5$, nên thứ tự từ giảm sâu nhất đến tăng mạnh nhất là: Mã Z, Mã X, Mã T, Mã Y.'''
-        % fmt_dec(t_dec)
+        '''Ta có $%s < %s < +%s < +%s$, nên thứ tự từ giảm sâu nhất đến tăng mạnh nhất là: Mã Z, Mã X, Mã T, Mã Y.'''
+        % (fmt_dec(z_dec), fmt_dec(x_dec), fmt_dec(t_dec), fmt_dec(y_dec))
     )
     list_vdc_2 = [loigiai_vdc_1]
 

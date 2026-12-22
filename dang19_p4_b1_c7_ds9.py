@@ -132,34 +132,51 @@ def bt_dang19_p4_b1_c7_ds9(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        f0, f1, f2, f3, f4 = 3, 7, 9, 4, 1
-        tong_goi = 41
+        while True:
+            f0 = random.randint(2, 5)
+            f1 = random.randint(5, 9)
+            f2 = random.randint(6, 10)
+            f3 = random.randint(2, 6)
+            f4 = 24 - (f0 + f1 + f2 + f3)
+            if 1 <= f4 <= 4:
+                break
+
+        tong_goi = 0 * f0 + 1 * f1 + 2 * f2 + 3 * f3 + 4 * f4
         tb = (Decimal(tong_goi) / Decimal(24)).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
         tb_str = str(tb).replace('.', ',')
+
+        y0 = round(f0 * 0.3, 2)
+        y1 = round(f1 * 0.3, 2)
+        y2 = round(f2 * 0.3, 2)
+        y3 = round(f3 * 0.3, 2)
+        y4 = round(f4 * 0.3, 2)
+
         # Nội dung câu hỏi
-        noidungcauhoi = ('''Thống kê số lượng cuộc gọi khẩn cấp tới tổng đài $115$ trong mỗi giờ qua một ngày đêm ($24$ giờ) cho kết quả: $0$ cuộc ($3$ giờ), $1$ cuộc ($7$ giờ), $2$ cuộc ($9$ giờ), $3$ cuộc ($4$ giờ), $4$ cuộc ($1$ giờ).\\\\
+        noidungcauhoi = ('''Thống kê số lượng cuộc gọi khẩn cấp tới tổng đài $115$ trong mỗi giờ qua một ngày đêm ($24$ giờ) cho kết quả: $0$ cuộc ($%s$ giờ), $1$ cuộc ($%s$ giờ), $2$ cuộc ($%s$ giờ), $3$ cuộc ($%s$ giờ), $4$ cuộc ($%s$ giờ).\\\\
 a) Lập bảng tần số theo cột dọc và tính số cuộc gọi khẩn cấp trung bình trong một giờ (làm tròn đến chữ số thập phân thứ hai).\\\\
-b) Vẽ biểu đồ tần số dạng đoạn thẳng (đa giác tần số) để minh họa sự phân bố trên.''')
-        
+b) Vẽ biểu đồ tần số dạng đoạn thẳng (đa giác tần số) để minh họa sự phân bố trên.''' % (
+            f0, f1, f2, f3, f4
+        ))
+
         # Nội dung lời giải
-        loigiai = ('''\\begin{enumEX}[a)]{1} \\
-    \\item Lập bảng tần số dọc:\\
+        loigiai = ('''\\begin{enumEX}[a)]{1}
+    \\item Lập bảng tần số dọc:\\\\
     \\begin{center}
     \\begin{tabular}{|c|c|}
     \\hline
     Số cuộc gọi & Tần số (giờ) \\\\
     \\hline
-    $0$ & $3$ \\\\
-    $1$ & $7$ \\\\
-    $2$ & $9$ \\\\
-    $3$ & $4$ \\\\
-    $4$ & $1$ \\\\
+    $0$ & $%s$ \\\\
+    $1$ & $%s$ \\\\
+    $2$ & $%s$ \\\\
+    $3$ & $%s$ \\\\
+    $4$ & $%s$ \\\\
     \\hline
     \\end{tabular}
     \\end{center}
-    Tổng số cuộc gọi khẩn cấp trong ngày đêm là: $0 \\cdot 3 + 1 \\cdot 7 + 2 \\cdot 9 + 3 \\cdot 4 + 4 \\cdot 1 = 41$ (cuộc).\\
-    Số cuộc gọi trung bình trong một giờ là: $\\dfrac{41}{24} \\approx %s$ (cuộc).\\
-    \\item Biểu đồ tần số dạng đoạn thẳng:\\
+    Tổng số cuộc gọi khẩn cấp trong ngày đêm là: $0 \\cdot %s + 1 \\cdot %s + 2 \\cdot %s + 3 \\cdot %s + 4 \\cdot %s = %s$ (cuộc).\\\\
+    Số cuộc gọi trung bình trong một giờ là: $\\dfrac{%s}{24} \\approx %s$ (cuộc).\\\\
+    \\item Biểu đồ tần số dạng đoạn thẳng:\\\\
     \\begin{center}
     \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
     \\draw[line width=1pt, ->] (0,0) -- (6.2,0) node[below] {Số cuộc gọi};
@@ -169,17 +186,17 @@ b) Vẽ biểu đồ tần số dạng đoạn thẳng (đa giác tần số) đ
         \\draw[line width=1pt] (-0.08,\\y) -- (0.08,\\y) node[left=2pt] {$\\lbl$};
     }
     \\node[below left] at (0,0) {$0$};
-    \\coordinate (A) at (1,0.9);
-    \\coordinate (B) at (2,2.1);
-    \\coordinate (C) at (3,2.7);
-    \\coordinate (D) at (4,1.2);
-    \\coordinate (E) at (5,0.3);
+    \\coordinate (A) at (1,%s);
+    \\coordinate (B) at (2,%s);
+    \\coordinate (C) at (3,%s);
+    \\coordinate (D) at (4,%s);
+    \\coordinate (E) at (5,%s);
     \\draw[line width=1pt] (A) -- (B) -- (C) -- (D) -- (E);
-    \\fill (A) circle (1pt) node[above] {$3$};
-    \\fill (B) circle (1pt) node[above] {$7$};
-    \\fill (C) circle (1pt) node[above] {$9$};
-    \\fill (D) circle (1pt) node[above] {$4$};
-    \\fill (E) circle (1pt) node[above] {$1$};
+    \\fill (A) circle (1pt) node[above] {$%s$};
+    \\fill (B) circle (1pt) node[above] {$%s$};
+    \\fill (C) circle (1pt) node[above] {$%s$};
+    \\fill (D) circle (1pt) node[above] {$%s$};
+    \\fill (E) circle (1pt) node[above] {$%s$};
     \\node[below] at (1,0) {$0$};
     \\node[below] at (2,0) {$1$};
     \\node[below] at (3,0) {$2$};
@@ -187,8 +204,14 @@ b) Vẽ biểu đồ tần số dạng đoạn thẳng (đa giác tần số) đ
     \\node[below] at (5,0) {$4$};
     \\end{tikzpicture}
     \\end{center}
-\\end{enumEX}''' % tb_str)
-        
+\\end{enumEX}''' % (
+            f0, f1, f2, f3, f4,
+            f0, f1, f2, f3, f4, tong_goi,
+            tong_goi, tb_str,
+            y0, y1, y2, y3, y4,
+            f0, f1, f2, f3, f4
+        ))
+
         # Xuất câu hỏi tự luận theo cấu trúc @tl
         content = ('\\begin{minipage}{\\textwidth} \n' +
                    '\\begin{ex}\n' +

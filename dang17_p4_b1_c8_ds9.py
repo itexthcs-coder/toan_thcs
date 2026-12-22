@@ -134,27 +134,66 @@ def bt_dang17_p4_b1_c8_ds9(self):
     dang = random.choice(lisdang)
     if dang == '1':
         # Dạng 17: Rút mỗi hộp 1 thẻ từ hai hộp có số đánh khác nhau, xét tính chất so sánh
-        noidungcauhoi = ('''Cho hai hộp kín: Hộp $I$ đựng $3$ tấm thẻ ghi các số $1; 3; 5$; Hộp $II$ đựng $3$ tấm thẻ ghi các số $2; 4; 6$. Lấy ngẫu nhiên từ mỗi hộp một tấm thẻ rồi quan sát cặp số $(a, b)$, với $a$ là số rút từ hộp $I$ và $b$ là số rút từ hộp $II$.\\\\
-a) Lập bảng liệt kê không gian mẫu $\\Omega$ và tính số phần tử của $\\Omega$.\\\\
-b) Liệt kê các phần tử trong không gian mẫu thỏa mãn điều kiện $a > b$.''')
-        loigiai = ('''\\begin{enumEX}[a)]{1}
-\\item Ta lập bảng hai chiều mô tả không gian mẫu của phép thử như sau:\\\\
-\\begin{center}
-\\begin{tabular}{|c|c|c|c|}
-\\hline
-\\text{Hộp I / Hộp II} & $2$ & $4$ & $6$ \\\\
-\\hline
-$1$ & $(1, 2)$ & $(1, 4)$ & $(1, 6)$ \\\\
-\\hline
-$3$ & $(3, 2)$ & $(3, 4)$ & $(3, 6)$ \\\\
-\\hline
-$5$ & $(5, 2)$ & $(5, 4)$ & $(5, 6)$ \\\\
-\\hline
-\\end{tabular}
-\\end{center}
-Không gian mẫu $\\Omega$ gồm $9$ ô trong bảng trên, vậy không gian mẫu có $3 \\cdot 3 = 9$ phần tử.
-\\item Quan sát bảng trên, các cặp số $(a, b)$ thỏa mãn $a > b$ là: $(3, 2); (5, 2); (5, 4)$. Vậy có $3$ phần tử thỏa mãn điều kiện.
-\\end{enumEX}''')
+        box_configs = [
+            ([1, 3, 5], [2, 4, 6]),
+            ([1, 3, 5, 7], [2, 4, 6]),
+            ([1, 3, 5], [2, 4, 6, 8]),
+            ([2, 4, 6], [1, 3, 5]),
+            ([1, 4, 7], [2, 5, 8]),
+            ([1, 2, 5], [2, 3, 6])
+        ]
+        box1, box2 = random.choice(box_configs)
+        n1, n2 = len(box1), len(box2)
+        n_omega = n1 * n2
+        b1_str = '; '.join(str(x) for x in box1)
+        b2_str = '; '.join(str(x) for x in box2)
+
+        col_spec = '|c|' + 'c|' * n2
+        header_cells = ' & '.join('$%s$' % b for b in box2)
+        rows_tex = []
+        for a in box1:
+            cells = ' & '.join('$(%s, %s)$' % (a, b) for b in box2)
+            rows_tex.append('$%s$ & %s \\\\\n\\hline' % (a, cells))
+
+        table_str = (
+            '\\begin{center}\n'
+            '\\begin{tabular}{%s}\n'
+            '\\hline\n'
+            '\\text{Hộp I / Hộp II} & %s \\\\\n'
+            '\\hline\n'
+            '%s\n'
+            '\\end{tabular}\n'
+            '\\end{center}'
+        ) % (col_spec, header_cells, '\n'.join(rows_tex))
+
+        cond_mode = random.choice(['gt', 'lt', 'sum_div3'])
+        omega = [(a, b) for a in box1 for b in box2]
+        if cond_mode == 'gt':
+            matched = [(a, b) for a, b in omega if a > b]
+            cond_tex = 'a > b'
+        elif cond_mode == 'lt':
+            matched = [(a, b) for a, b in omega if a < b]
+            cond_tex = 'a < b'
+        else:
+            matched = [(a, b) for a, b in omega if (a + b) % 3 == 0]
+            cond_tex = 'a + b \\text{ chia hết cho } 3'
+        matched_str = '; '.join('(%s, %s)' % (a, b) for a, b in matched)
+
+        noidungcauhoi = (
+            'Cho hai hộp kín: Hộp $I$ đựng $%s$ tấm thẻ ghi các số $%s$; Hộp $II$ đựng $%s$ tấm thẻ ghi các số $%s$. '
+            'Lấy ngẫu nhiên từ mỗi hộp một tấm thẻ rồi quan sát cặp số $(a, b)$, với $a$ là số rút từ hộp $I$ và $b$ là số rút từ hộp $II$.\\\\\n'
+            'a) Lập bảng liệt kê không gian mẫu $\\Omega$ và tính số phần tử của $\\Omega$.\\\\\n'
+            'b) Liệt kê các phần tử trong không gian mẫu thỏa mãn điều kiện $%s$.'
+        ) % (n1, b1_str, n2, b2_str, cond_tex)
+
+        loigiai = (
+            '\\begin{enumEX}[a)]{1}\n'
+            '\\item Ta lập bảng hai chiều mô tả không gian mẫu của phép thử như sau:\\\\\n'
+            '%s\n'
+            'Không gian mẫu $\\Omega$ gồm $%s$ ô trong bảng trên, vậy không gian mẫu có $%s \\cdot %s = %s$ phần tử.\n'
+            '\\item Quan sát bảng trên, các cặp số $(a, b)$ thỏa mãn $%s$ là: $%s$. Vậy có $%s$ phần tử thỏa mãn điều kiện.\n'
+            '\\end{enumEX}'
+        ) % (table_str, n_omega, n1, n2, n_omega, cond_tex, matched_str, len(matched))
 
     # Xuất câu hỏi với đáp án và lời giải
     content = ('\\begin{minipage}{\\textwidth} \n' +

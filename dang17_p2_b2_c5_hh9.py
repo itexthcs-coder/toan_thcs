@@ -127,30 +127,41 @@ from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
 
 def bt_dang17_p2_b2_c5_hh9(self):
-    p_bo = 25
-    p_dap = 40
-    p_buyt = 20
-    p_khac = 15
+    while True:
+        p_bo = random.choice([15, 20, 25, 30])
+        p_dap = random.choice([30, 35, 40, 45])
+        p_buyt = random.choice([15, 20, 25])
+        p_khac = 100 - p_bo - p_dap - p_buyt
+        if 10 <= p_khac <= 35 and p_khac != p_bo and p_dap != p_buyt and (p_bo + p_buyt) != 50:
+            break
 
-    g_bo = 90
-    g_dap = 144
-    g_buyt = 72
-    g_khac = 54
+    g_bo = p_bo * 18 // 5
+    g_dap = p_dap * 18 // 5
+    g_buyt = p_buyt * 18 // 5
+    g_khac = p_khac * 18 // 5
     tong_bo_buyt = g_bo + g_buyt
+
+    a1 = g_bo
+    a2 = a1 + g_dap
+    a3 = a2 + g_buyt
+    m1 = g_bo / 2.0
+    m2 = a1 + g_dap / 2.0
+    m3 = a2 + g_buyt / 2.0
+    m4 = a3 + g_khac / 2.0
 
     noidungcauhoi = ('''Một biểu đồ hình quạt tròn tâm $O$ biểu diễn tỉ lệ các loại phương tiện đến trường của học sinh một trường THCS như sau: Đi bộ chiếm $%s\\%%$, Xe đạp chiếm $%s\\%%$, Xe buýt chiếm $%s\\%%$, Phương tiện khác chiếm $%s\\%%$ (như hình vẽ).
     \\begin{center}
     \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
     \\coordinate (O) at (0,0);
     \\draw[line width=1pt] (O) circle (1.8);
-    \\draw[line width=1pt] (O)--(0:1.8) (O)--(90:1.8) (O)--(234:1.8) (O)--(306:1.8);
-    \\fill (O) circle (1.2pt);
-    \\node at (45:1.1) {$25\\%%$};
-    \\node at (162:1.1) {$40\\%%$};
-    \\node at (270:1.1) {$20\\%%$};
-    \\node at (333:1.1) {$15\\%%$};
+    \\draw[line width=1pt] (O)--(0:1.8) (O)--(%s:1.8) (O)--(%s:1.8) (O)--(%s:1.8);
+    \\fill (O) circle (1pt);
+    \\node at (%s:1.1) {$%s\\%%$};
+    \\node at (%s:1.1) {$%s\\%%$};
+    \\node at (%s:1.1) {$%s\\%%$};
+    \\node at (%s:1.1) {$%s\\%%$};
     \\end{tikzpicture}
-    \\end{center}''' % (p_bo, p_dap, p_buyt, p_khac))
+    \\end{center}''' % (p_bo, p_dap, p_buyt, p_khac, a1, a2, a3, m1, p_bo, m2, p_dap, m3, p_buyt, m4, p_khac))
 
     nb_da_1_d = '\\True Hình quạt tròn biểu diễn nhóm học sinh đi bộ có góc ở tâm bằng $%s^\\circ$' % (g_bo)
     nb_da_1_s = 'Hình quạt tròn biểu diễn nhóm học sinh đi bộ có góc ở tâm bằng $%s^\\circ$' % (p_bo)

@@ -127,19 +127,32 @@ def bt_dang17_p3_b2_c5_ds8(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        p_nc, p_vt, p_vc, p_dp = 40, 30, 18, 12
-        tong_moi = p_nc + p_vt + p_vc
+        while True:
+            p_nc = random.randint(32, 46)
+            p_vt = random.randint(24, 34)
+            p_vc = random.randint(12, 24)
+            p_dp = 100 - (p_nc + p_vt + p_vc)
+            if 8 <= p_dp <= 18:
+                tong_moi = p_nc + p_vt + p_vc
+                if (p_vc * 360 * 2) % tong_moi != 0:
+                    break
         goc_moi = (Decimal(str(p_vc * 360)) / Decimal(str(tong_moi))).quantize(Decimal('1'), rounding=ROUND_HALF_UP)
         kq_str = str(goc_moi)
-        
-        noidungcauhoi = ("""Một biểu đồ hình quạt tròn biểu diễn $4$ loại chi phí của một dự án gồm: Nhân công ($40\\%$), Vật tư ($30\\%$), Vận chuyển ($18\\%$) và Dự phòng ($12\\%$). Nếu loại bỏ khoản Dự phòng và vẽ lại biểu đồ hình quạt tròn mới chỉ cho $3$ khoản còn lại (giữ nguyên giá trị tiền của từng khoản), thì hình quạt biểu diễn chi phí Vận chuyển mới có góc ở tâm bằng bao nhiêu độ (làm tròn kết quả đến hàng đơn vị)?""" )
-        
-        loigiai = ("""Khi loại bỏ khoản Dự phòng ($12\\%%$), tổng tỉ trọng của $3$ khoản chi phí còn lại so với tổng ban đầu là:
-        $$40\\%% + 30\\%% + 18\\%% = 88\\%%.$$
-        Tỉ lệ mới của chi phí Vận chuyển trong tổng $3$ khoản còn lại là $\\dfrac{18}{88}$.\\\\
+        frac_deg = Fraction(p_vc * 360, tong_moi)
+        if frac_deg.denominator == 1:
+            deg_expr = '%s^\\circ' % frac_deg.numerator
+        else:
+            deg_expr = '\\dfrac{%s}{%s}^\\circ \\approx %s^\\circ' % (frac_deg.numerator, frac_deg.denominator, kq_str)
+
+        noidungcauhoi = ("""Một biểu đồ hình quạt tròn biểu diễn $4$ loại chi phí của một dự án gồm: Nhân công ($%s\\%%$), Vật tư ($%s\\%%$), Vận chuyển ($%s\\%%$) và Dự phòng ($%s\\%%$). Nếu loại bỏ khoản Dự phòng và vẽ lại biểu đồ hình quạt tròn mới chỉ cho $3$ khoản còn lại (giữ nguyên giá trị tiền của từng khoản), thì hình quạt biểu diễn chi phí Vận chuyển mới có góc ở tâm bằng bao nhiêu độ (làm tròn kết quả đến hàng đơn vị)?"""
+                         % (p_nc, p_vt, p_vc, p_dp))
+
+        loigiai = ("""Khi loại bỏ khoản Dự phòng ($%s\\%%$), tổng tỉ trọng của $3$ khoản chi phí còn lại so với tổng ban đầu là:
+        $$%s\\%% + %s\\%% + %s\\%% = %s\\%%.$$
+        Tỉ lệ mới của chi phí Vận chuyển trong tổng $3$ khoản còn lại là $\\dfrac{%s}{%s}$.\\\\
         Do đó, hình quạt biểu diễn chi phí Vận chuyển mới có góc ở tâm bằng:
-        $$\\dfrac{18}{88} \\cdot 360^\\circ = \\dfrac{810}{11}^\\circ \\approx %s^\\circ.$$"""
-                   % kq_str)
+        $$\\dfrac{%s}{%s} \\cdot 360^\\circ = %s.$$"""
+                   % (p_dp, p_nc, p_vt, p_vc, tong_moi, p_vc, tong_moi, p_vc, tong_moi, deg_expr))
 
     # Đáp án
     dapan = '\\shortans[0]{$%s$}\n' % (str(kq_str))

@@ -132,26 +132,80 @@ def bt_dang11_p4_b2_c8_ds9(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
 
-    if dang == '1':
-        noidungcauhoi = ('''Gieo đồng thời hai con xúc xắc cân đối và đồng chất I và II. Tính xác suất của các biến cố sau:\\\\
-a) $A$: ``Tổng số chấm xuất hiện trên hai con xúc xắc chia hết cho $5$'';\\\\
-b) $B$: ``Tích số chấm xuất hiện trên hai con xúc xắc là một số chính phương''.''')
+    def fmt_frac(num, den):
+        fr = Fraction(num, den)
+        if fr.denominator == 1:
+            return str(fr.numerator)
+        return '\\dfrac{%s}{%s}' % (fr.numerator, fr.denominator)
 
-        loigiai = ('''Không gian mẫu $\\Omega$ gồm $6 \\cdot 6 = 36$ cặp số $(a, b)$ đồng khả năng với $a, b \\in \\{1; 2; 3; 4; 5; 6\\}$, suy ra $n(\\Omega) = 36$.
-\\begin{enumEX}[a)]{1}
-\\item Tổng số chấm $a + b \\in \\{2; 3; \\dots; 12\\}$ chia hết cho $5$ khi $a + b = 5$ hoặc $a + b = 10$:\\\\
-- Với $a + b = 5$: có $4$ cặp là $(1, 4); (2, 3); (3, 2); (4, 1)$.\\\\
-- Với $a + b = 10$: có $3$ cặp là $(4, 6); (5, 5); (6, 4)$.\\\\
-Suy ra $n(A) = 4 + 3 = 7$. Vậy xác suất của biến cố $A$ là $P(A) = \\dfrac{7}{36}$.
-\\item Tích số chấm $a \\cdot b \\in \\{1; 2; \\dots; 36\\}$ là một số chính phương khi $a \\cdot b \\in \\{1; 4; 9; 16; 25; 36\\}$:\\\\
-- Với $a \\cdot b = 1$: có $1$ cặp $(1, 1)$.\\\\
-- Với $a \\cdot b = 4$: có $3$ cặp $(1, 4); (2, 2); (4, 1)$.\\\\
-- Với $a \\cdot b = 9$: có $1$ cặp $(3, 3)$.\\\\
-- Với $a \\cdot b = 16$: có $1$ cặp $(4, 4)$.\\\\
-- Với $a \\cdot b = 25$: có $1$ cặp $(5, 5)$.\\\\
-- Với $a \\cdot b = 36$: có $1$ cặp $(6, 6)$.\\\\
-Suy ra $n(B) = 8$. Vậy xác suất của biến cố $B$ là $P(B) = \\dfrac{8}{36} = \\dfrac{2}{9}$.
-\\end{enumEX}''')
+    if dang == '1':
+        dice_pairs = [(a, b) for a in range(1, 7) for b in range(1, 7)]
+        d_sum = random.choice([3, 4, 5, 6])
+        valid_sums = [s for s in range(2, 13) if s % d_sum == 0]
+        sum_lines = []
+        nA = 0
+        for s in valid_sums:
+            pairs_s = [(a, b) for a, b in dice_pairs if a + b == s]
+            nA += len(pairs_s)
+            p_str = '; '.join('(%s, %s)' % (a, b) for a, b in pairs_s)
+            sum_lines.append('- Với $a + b = %s$: có $%s$ cặp là $%s$.' % (s, len(pairs_s), p_str))
+        sum_detail = '\\\\\n'.join(sum_lines)
+        pA_raw = '\\dfrac{%s}{36}' % nA
+        pA_simp = fmt_frac(nA, 36)
+        pA_str = pA_raw if pA_raw == pA_simp else '%s = %s' % (pA_raw, pA_simp)
+
+        b_type = random.choice(['square', 'prime', 'odd', 'div9', 'div5'])
+        if b_type == 'square':
+            b_title = 'Tích số chấm xuất hiện trên hai con xúc xắc là một số chính phương'
+            targets = [1, 4, 9, 16, 25, 36]
+            b_intro = 'Tích số chấm $a \\cdot b \\in \\{1; 2; \\dots; 36\\}$ là một số chính phương khi $a \\cdot b \\in \\{1; 4; 9; 16; 25; 36\\}$:'
+        elif b_type == 'prime':
+            b_title = 'Tích số chấm xuất hiện trên hai con xúc xắc là một số nguyên tố'
+            targets = [2, 3, 5]
+            b_intro = 'Tích số chấm $a \\cdot b$ là số nguyên tố khi một mặt bằng $1$ và mặt kia là số nguyên tố ($2; 3; 5$), tức $a \\cdot b \\in \\{2; 3; 5\\}$:'
+        elif b_type == 'odd':
+            b_title = 'Tích số chấm xuất hiện trên hai con xúc xắc là một số lẻ'
+            targets = [1, 3, 5, 9, 15, 25]
+            b_intro = 'Tích số chấm $a \\cdot b$ là số lẻ khi cả $a$ và $b$ đều lẻ ($a, b \\in \\{1; 3; 5\\}$), tức $a \\cdot b \\in \\{1; 3; 5; 9; 15; 25\\}$:'
+        elif b_type == 'div9':
+            b_title = 'Tích số chấm xuất hiện trên hai con xúc xắc chia hết cho $9$'
+            targets = [9, 18, 36]
+            b_intro = 'Tích số chấm $a \\cdot b \\in \\{1; 2; \\dots; 36\\}$ chia hết cho $9$ khi $a \\cdot b \\in \\{9; 18; 36\\}$:'
+        else:
+            b_title = 'Tích số chấm xuất hiện trên hai con xúc xắc chia hết cho $5$'
+            targets = [5, 10, 15, 20, 25, 30]
+            b_intro = 'Tích số chấm $a \\cdot b \\in \\{1; 2; \\dots; 36\\}$ chia hết cho $5$ khi ít nhất một mặt bằng $5$, tức $a \\cdot b \\in \\{5; 10; 15; 20; 25; 30\\}$:'
+
+        b_lines = []
+        nB = 0
+        for t_val in targets:
+            pairs_t = [(a, b) for a, b in dice_pairs if a * b == t_val]
+            if pairs_t:
+                nB += len(pairs_t)
+                p_str = '; '.join('(%s, %s)' % (a, b) for a, b in pairs_t)
+                b_lines.append('- Với $a \\cdot b = %s$: có $%s$ cặp là $%s$.' % (t_val, len(pairs_t), p_str))
+        b_detail = '\\\\\n'.join(b_lines)
+        pB_raw = '\\dfrac{%s}{36}' % nB
+        pB_simp = fmt_frac(nB, 36)
+        pB_str = pB_raw if pB_raw == pB_simp else '%s = %s' % (pB_raw, pB_simp)
+
+        noidungcauhoi = (
+            'Gieo đồng thời hai con xúc xắc cân đối và đồng chất I và II. Tính xác suất của các biến cố sau:\\\\\n'
+            'a) $A$: ``Tổng số chấm xuất hiện trên hai con xúc xắc chia hết cho $%s$\'\';\\\\\n'
+            'b) $B$: ``%s\'\'.'
+        ) % (d_sum, b_title)
+
+        loigiai = (
+            'Không gian mẫu $\\Omega$ gồm $6 \\cdot 6 = 36$ cặp số $(a, b)$ đồng khả năng với $a, b \\in \\{1; 2; 3; 4; 5; 6\\}$, suy ra $n(\\Omega) = 36$.\n'
+            '\\begin{enumEX}[a)]{1}\n'
+            '\\item Tổng số chấm $a + b \\in \\{2; 3; \\dots; 12\\}$ chia hết cho $%s$ khi $a + b \\in \\{%s\\}$:\\\\\n'
+            '%s\\\\\n'
+            'Suy ra $n(A) = %s$. Vậy xác suất của biến cố $A$ là $P(A) = %s$.\n'
+            '\\item %s\\\\\n'
+            '%s\\\\\n'
+            'Suy ra $n(B) = %s$. Vậy xác suất của biến cố $B$ là $P(B) = %s$.\n'
+            '\\end{enumEX}'
+        ) % (d_sum, '; '.join(str(s) for s in valid_sums), sum_detail, nA, pA_str, b_intro, b_detail, nB, pB_str)
 
     content = ('\\begin{minipage}{\\textwidth} \n'
                '\\begin{ex}\n' + str(noidungcauhoi) + '\n'

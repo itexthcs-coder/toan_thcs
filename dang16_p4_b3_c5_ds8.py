@@ -126,52 +126,74 @@ def bt_dang16_p4_b3_c5_ds8(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        dt = [680, 620, 850, 790]
-        cp = [540, 510, 640, 610]
-        ln = [dt[i] - cp[i] for i in range(4)] # [140, 110, 210, 180]
-        ty_suat = (Decimal(ln[2] * 100) / Decimal(dt[2])).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP) # 24.71
-        
+        while True:
+            dt = [
+                random.randrange(640, 741, 10),
+                random.randrange(580, 671, 10),
+                random.randrange(800, 911, 10),
+                random.randrange(730, 841, 10),
+            ]
+            cp = [
+                random.randrange(500, dt[0] - 110, 10),
+                random.randrange(460, dt[1] - 90, 10),
+                random.randrange(580, dt[2] - 180, 10),
+                random.randrange(560, dt[3] - 140, 10),
+            ]
+            ln = [dt[i] - cp[i] for i in range(4)]
+            if dt[2] > max(dt[0], dt[1], dt[3]) and ln[2] > max(ln[0], ln[1], ln[3]) and ln[1] < ln[0] and ln[3] < ln[2]:
+                break
+
+        exact_ts = Decimal(ln[2] * 100) / Decimal(dt[2])
+        ty_suat = exact_ts.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+        op_ts = '=' if exact_ts == ty_suat else '\\approx'
+
         def fmt_vn(d):
-            return str(d).replace('.', ',')
-            
+            s = str(d)
+            if exact_ts == ty_suat and '.' in s:
+                s = s.rstrip('0').rstrip('.')
+            return s.replace('.', ',')
+
+        y_dt = [round(v / 200.0, 2) for v in dt]
+        y_cp = [round(v / 200.0, 2) for v in cp]
+        y_top = round(max(y_dt) + 0.5, 2)
+
         tikz_code = (
             '\\begin{center}\n' +
             '\\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]\n' +
             '\\draw[line width=1pt, ->] (0,0) -- (7.8,0) node[below] {Quý};\n' +
-            '\\draw[line width=1pt, ->] (0,0) -- (0,4.5) node[left] {Triệu đồng};\n' +
+            '\\draw[line width=1pt, ->] (0,0) -- (0,%s) node[left] {Triệu đồng};\n' % y_top +
             '\\node[below left] at (0,0) {$0$};\n' +
-            '\\draw[line width=1pt, fill=black!15] (0.5,0) rectangle (1.1,3.4); \\node[above] at (0.8,3.4) {$680$};\n' +
-            '\\draw[line width=1pt, fill=black!45] (1.1,0) rectangle (1.7,2.7); \\node[above] at (1.4,2.7) {$540$};\n' +
+            '\\draw[line width=1pt, fill=black!15] (0.5,0) rectangle (1.1,%s); \\node[above] at (0.8,%s) {$%s$};\n' % (y_dt[0], y_dt[0], dt[0]) +
+            '\\draw[line width=1pt, fill=black!45] (1.1,0) rectangle (1.7,%s); \\node[above] at (1.4,%s) {$%s$};\n' % (y_cp[0], y_cp[0], cp[0]) +
             '\\node[below] at (1.1,0) {Quý I};\n' +
-            '\\draw[line width=1pt, fill=black!15] (2.3,0) rectangle (2.9,3.1); \\node[above] at (2.6,3.1) {$620$};\n' +
-            '\\draw[line width=1pt, fill=black!45] (2.9,0) rectangle (3.5,2.55); \\node[above] at (3.2,2.55) {$510$};\n' +
+            '\\draw[line width=1pt, fill=black!15] (2.3,0) rectangle (2.9,%s); \\node[above] at (2.6,%s) {$%s$};\n' % (y_dt[1], y_dt[1], dt[1]) +
+            '\\draw[line width=1pt, fill=black!45] (2.9,0) rectangle (3.5,%s); \\node[above] at (3.2,%s) {$%s$};\n' % (y_cp[1], y_cp[1], cp[1]) +
             '\\node[below] at (2.9,0) {Quý II};\n' +
-            '\\draw[line width=1pt, fill=black!15] (4.1,0) rectangle (4.7,4.25); \\node[above] at (4.4,4.25) {$850$};\n' +
-            '\\draw[line width=1pt, fill=black!45] (4.7,0) rectangle (5.3,3.2); \\node[above] at (5.0,3.2) {$640$};\n' +
+            '\\draw[line width=1pt, fill=black!15] (4.1,0) rectangle (4.7,%s); \\node[above] at (4.4,%s) {$%s$};\n' % (y_dt[2], y_dt[2], dt[2]) +
+            '\\draw[line width=1pt, fill=black!45] (4.7,0) rectangle (5.3,%s); \\node[above] at (5.0,%s) {$%s$};\n' % (y_cp[2], y_cp[2], cp[2]) +
             '\\node[below] at (4.7,0) {Quý III};\n' +
-            '\\draw[line width=1pt, fill=black!15] (5.9,0) rectangle (6.5,3.95); \\node[above] at (6.2,3.95) {$790$};\n' +
-            '\\draw[line width=1pt, fill=black!45] (6.5,0) rectangle (7.1,3.05); \\node[above] at (6.8,3.05) {$610$};\n' +
+            '\\draw[line width=1pt, fill=black!15] (5.9,0) rectangle (6.5,%s); \\node[above] at (6.2,%s) {$%s$};\n' % (y_dt[3], y_dt[3], dt[3]) +
+            '\\draw[line width=1pt, fill=black!45] (6.5,0) rectangle (7.1,%s); \\node[above] at (6.8,%s) {$%s$};\n' % (y_cp[3], y_cp[3], cp[3]) +
             '\\node[below] at (6.5,0) {Quý IV};\n' +
             '\\draw[line width=1pt, fill=black!15] (7.6,3.2) rectangle (8.0,3.5) node[right, yshift=-4pt] {Doanh thu};\n' +
             '\\draw[line width=1pt, fill=black!45] (7.6,2.4) rectangle (8.0,2.7) node[right, yshift=-4pt] {Chi phí};\n' +
             '\\end{tikzpicture}\n' +
             '\\end{center}'
         )
-        
+
         noidungcauhoi = ('Biểu đồ cột kép dưới đây ghi lại doanh thu và tổng chi phí vận hành (đơn vị: triệu đồng) của một cửa hàng sách trong $4$ quý năm $2025$:\n' +
                          tikz_code + '\n' +
                          'a) Tính lợi nhuận ($\\text{Doanh thu} - \\text{Chi phí}$) và tỉ suất lợi nhuận trên doanh thu ($\\dfrac{\\text{Lợi nhuận}}{\\text{Doanh thu}} \\cdot 100\\%$) của cửa hàng trong Quý III (làm tròn tỉ suất lợi nhuận đến chữ số thập phân thứ hai).\\\\' +
                          'b) Nhận xét xu hướng biến động doanh thu và lợi nhuận của cửa hàng qua $4$ quý; giải thích vì sao Quý III lại có doanh thu và lợi nhuận cao nhất trong năm đối với ngành kinh doanh sách.')
-        
+
         loigiai = ('\\begin{enumEX}[a)]{1}\n' +
                    '\\item Trong Quý III, lợi nhuận của cửa hàng sách đạt:\\\\' +
-                   '$$850 - 640 = 210 \\text{ (triệu đồng)}.$$\\\\' +
+                   '$$%s - %s = %s \\text{ (triệu đồng)}.$$\\\\' % (dt[2], cp[2], ln[2]) +
                    'Tỉ suất lợi nhuận trên doanh thu của cửa hàng trong Quý III là:\\\\' +
-                   '$$\\dfrac{210}{850} \\cdot 100\\%% \\approx %s\\%%.$$\n' +
-                   '\\item Lợi nhuận các quý lần lượt là: Quý I đạt $140$ triệu đồng; Quý II giảm xuống $110$ triệu đồng; Quý III tăng vọt lên đỉnh điểm $210$ triệu đồng và Quý IV giảm nhẹ còn $180$ triệu đồng.\\\\' +
+                   '$$\\dfrac{%s}{%s} \\cdot 100\\%% %s %s\\%%.$$\n' % (ln[2], dt[2], op_ts, fmt_vn(ty_suat)) +
+                   '\\item Lợi nhuận các quý lần lượt là: Quý I đạt $%s$ triệu đồng; Quý II giảm xuống $%s$ triệu đồng; Quý III tăng vọt lên đỉnh điểm $%s$ triệu đồng và Quý IV giảm nhẹ còn $%s$ triệu đồng.\\\\' % (ln[0], ln[1], ln[2], ln[3]) +
                    'Giải thích: Quý III (từ tháng $7$ đến tháng $9$) trùng với dịp chuẩn bị khai giảng năm học mới nên nhu cầu mua sắm sách giáo khoa, sách tham khảo và đồ dùng học tập của học sinh tăng đột biến, giúp doanh thu và lợi nhuận đạt mức cao nhất năm.\n' +
-                   '\\end{enumEX}'
-                   ) % (fmt_vn(ty_suat))
+                   '\\end{enumEX}')
 
     # Xuất câu tự luận
     content = ('\\begin{minipage}{\\textwidth} \n' +

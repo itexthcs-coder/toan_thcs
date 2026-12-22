@@ -148,13 +148,21 @@ def fmt_dec(val_dec):
 
 def bt_dang18_p2_b1_c1_ds7(self):
     # Dạng 18: Ứng dụng đánh giá thành tích thể thao (điền kinh)
-    an_dec = Decimal('-0.12')
-    binh_frac = Fraction(1, 5)
-    cuong_frac = Fraction(-3, 20)
-    dung_dec = random.choice([Decimal('0.16'), Decimal('0.18')])
+    record_str = random.choice(['10,20', '10,40', '10,50', '10,60', '10,80'])
+    cuong_frac = random.choice([
+        Fraction(-3, 20), Fraction(-1, 5), Fraction(-1, 4), Fraction(-7, 20), Fraction(-2, 5)
+    ])
+    cuong_dec = Decimal(cuong_frac.numerator) / Decimal(cuong_frac.denominator)
+    an_dec = cuong_dec + Decimal(random.choice(['0.03', '0.04', '0.05', '0.07', '0.08']))
+
+    binh_frac = random.choice([
+        Fraction(1, 5), Fraction(1, 4), Fraction(3, 10), Fraction(7, 20), Fraction(2, 5)
+    ])
+    binh_dec = Decimal(binh_frac.numerator) / Decimal(binh_frac.denominator)
+    dung_dec = binh_dec - Decimal(random.choice(['0.03', '0.04', '0.05', '0.06']))
 
     noidungcauhoi = (
-        '''Trong một cuộc thi chạy cự li $100\\text{ m}$, thành tích chênh lệch so với kỉ lục giải đấu ($10,50\\text{ giây}$) của bốn vận động viên được ghi nhận bằng số hữu tỉ (số âm biểu thị chạy nhanh hơn kỉ lục, số dương biểu thị chạy chậm hơn kỉ lục):\\
+        '''Trong một cuộc thi chạy cự li $100\\text{ m}$, thành tích chênh lệch so với kỉ lục giải đấu ($%s\\text{ giây}$) của bốn vận động viên được ghi nhận bằng số hữu tỉ (số âm biểu thị chạy nhanh hơn kỉ lục, số dương biểu thị chạy chậm hơn kỉ lục):\\\\
         \\begin{center}
         \\begin{tabular}{|l|c|c|c|c|}
         \\hline
@@ -164,15 +172,15 @@ def bt_dang18_p2_b1_c1_ds7(self):
         \\hline
         \\end{tabular}
         \\end{center}'''
-        % (fmt_dec(an_dec), fmt_vn(binh_frac), fmt_vn(cuong_frac), fmt_dec(dung_dec))
+        % (record_str, fmt_dec(an_dec), fmt_vn(binh_frac), fmt_vn(cuong_frac), fmt_dec(dung_dec))
     )
 
     nb_da_1_d = '\\True Có đúng hai vận động viên đã phá được kỉ lục của giải đấu'
     nb_da_1_s = 'Có ba vận động viên đã phá được kỉ lục của giải đấu'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
     loigiai_nb_1 = (
-        '''Các vận động viên phá kỉ lục có mức chênh lệch là số âm (chạy ít thời gian hơn kỉ lục), gồm An ($-0,12\\text{ giây}$) và Cường ($%s = -0,15\\text{ giây}$). Vậy có $2$ vận động viên.'''
-        % fmt_vn(cuong_frac)
+        '''Các vận động viên phá kỉ lục có mức chênh lệch là số âm (chạy ít thời gian hơn kỉ lục), gồm An ($%s\\text{ giây}$) và Cường ($%s = %s\\text{ giây}$). Vậy có $2$ vận động viên.'''
+        % (fmt_dec(an_dec), fmt_vn(cuong_frac), fmt_dec(cuong_dec))
     )
     list_nb_2 = [loigiai_nb_1]
 
@@ -180,8 +188,8 @@ def bt_dang18_p2_b1_c1_ds7(self):
     th_da_1_s = 'Vận động viên An chạy nhanh hơn vận động viên Cường'
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1 = (
-        '''Ta có $%s = -0,15 < -0,12$, nghĩa là Cường ít thời gian hơn kỉ lục $0,15\\text{ giây}$ trong khi An ít hơn $0,12\\text{ giây}$, nên Cường chạy nhanh hơn An.'''
-        % fmt_vn(cuong_frac)
+        '''Ta có $%s = %s < %s$, nghĩa là Cường ít thời gian hơn kỉ lục $%s\\text{ giây}$ trong khi An ít hơn $%s\\text{ giây}$, nên Cường chạy nhanh hơn An.'''
+        % (fmt_vn(cuong_frac), fmt_dec(cuong_dec), fmt_dec(an_dec), fmt_dec(-cuong_dec), fmt_dec(-an_dec))
     )
     list_th_2 = [loigiai_th_1]
 
@@ -189,8 +197,8 @@ def bt_dang18_p2_b1_c1_ds7(self):
     vd_da_1_s = 'Vận động viên Bình về đích sớm hơn vận động viên Dũng'
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     loigiai_vd_1 = (
-        '''Ta có $+%s = +0,20 > +%s$, nên Dũng chậm hơn kỉ lục ít thời gian hơn Bình, suy ra Dũng về đích sớm hơn Bình.'''
-        % (fmt_vn(binh_frac), fmt_dec(dung_dec))
+        '''Ta có $+%s = +%s > +%s$, nên Dũng chậm hơn kỉ lục ít thời gian hơn Bình, suy ra Dũng về đích sớm hơn Bình.'''
+        % (fmt_vn(binh_frac), fmt_dec(binh_dec), fmt_dec(dung_dec))
     )
     list_vd_2 = [loigiai_vd_1]
 
@@ -198,8 +206,8 @@ def bt_dang18_p2_b1_c1_ds7(self):
     vdc_da_1_s = 'Người giành huy chương Vàng (thời gian chạy ít nhất) là vận động viên An'
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     loigiai_vdc_1 = (
-        '''So sánh mức chênh lệch: $-0,15 < -0,12 < +%s < +0,20$, nên Cường có thời gian chạy ít nhất và giành huy chương Vàng.'''
-        % fmt_dec(dung_dec)
+        '''So sánh mức chênh lệch: $%s < %s < +%s < +%s$, nên Cường có thời gian chạy ít nhất và giành huy chương Vàng.'''
+        % (fmt_dec(cuong_dec), fmt_dec(an_dec), fmt_dec(dung_dec), fmt_dec(binh_dec))
     )
     list_vdc_2 = [loigiai_vdc_1]
 

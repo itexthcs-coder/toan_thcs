@@ -133,33 +133,53 @@ def bt_dang17_p4_b2_c6_ds8(self):
     dang = random.choice(lisdang)
 
     if dang == '1':
-        k_str = '2,5'
-        pct = '\\%'
-        c50 = '2,5'
-        c80 = '10'
-        c90 = '22,5'
-        c95 = '47,5'
+        def fmt_dec(d):
+            s = format(d.normalize(), 'f')
+            if '.' in s:
+                s = s.rstrip('0').rstrip('.')
+            return s.replace('.', ',')
 
-        noidungcauhoi = ('Để loại bỏ $x%s$ chất gây ô nhiễm không khí từ khí thải của một nhà máy luyện kim, người ta ước tính chi phí cần thiết là $C(x) = \\dfrac{%sx}{100 - x}$ (tỉ đồng).\\\n'
-                         'a) Viết điều kiện xác định của phân thức $C(x)$ và giải thích ý nghĩa thực tiễn của điều kiện này đối với việc xử lý ô nhiễm của nhà máy.\\\n'
-                         'b) Tính chi phí cần thiết khi nhà máy muốn loại bỏ lần lượt $50%s$, $80%s$, $90%s$ và $95%s$ chất gây ô nhiễm. Nhận xét về tốc độ tăng chi phí khi tỉ lệ loại bỏ tiến gần tới $100%s$.\\\n'
+        k_dec = random.choice([Decimal('1.5'), Decimal('2'), Decimal('2.5'), Decimal('3'), Decimal('3.5'), Decimal('4'), Decimal('4.5'), Decimal('5')])
+        k_str = fmt_dec(k_dec)
+        pct = '\\%'
+
+        p1, p2, p3, p4 = sorted(random.sample([50, 60, 75, 80, 90, 95], 4))
+        c1 = k_dec * Decimal(p1) / Decimal(100 - p1)
+        c2 = k_dec * Decimal(p2) / Decimal(100 - p2)
+        c3 = k_dec * Decimal(p3) / Decimal(100 - p3)
+        c4 = k_dec * Decimal(p4) / Decimal(100 - p4)
+
+        p_target, c_target = random.choice([(p2, c2), (p3, c3)])
+        c1_s, c2_s, c3_s, c4_s = fmt_dec(c1), fmt_dec(c2), fmt_dec(c3), fmt_dec(c4)
+        b_str = fmt_dec(c_target)
+        b100_str = fmt_dec(c_target * Decimal(100))
+        sum_kb_str = fmt_dec(k_dec + c_target)
+
+        noidungcauhoi = ('Để loại bỏ $x%s$ chất gây ô nhiễm không khí từ khí thải của một nhà máy luyện kim, người ta ước tính chi phí cần thiết là $C(x) = \\dfrac{%sx}{100 - x}$ (tỉ đồng).\\\\\n'
+                         'a) Viết điều kiện xác định của phân thức $C(x)$ và giải thích ý nghĩa thực tiễn của điều kiện này đối với việc xử lý ô nhiễm của nhà máy.\\\\\n'
+                         'b) Tính chi phí cần thiết khi nhà máy muốn loại bỏ lần lượt $%s%s$, $%s%s$, $%s%s$ và $%s%s$ chất gây ô nhiễm. Nhận xét về tốc độ tăng chi phí khi tỉ lệ loại bỏ tiến gần tới $100%s$.\\\\\n'
                          'c) Với ngân sách tối đa là $%s$ tỉ đồng, nhà máy có thể loại bỏ được nhiều nhất bao nhiêu phần trăm chất gây ô nhiễm?'
-                         % (pct, k_str, pct, pct, pct, pct, pct, c90))
+                         % (pct, k_str, p1, pct, p2, pct, p3, pct, p4, pct, pct, b_str))
 
         loigiai = ('\\begin{enumEX}[a)]{1}\n'
-                   '\\item Điều kiện xác định của phân thức $C(x)$ là $100 - x \\neq 0$, hay $x \\neq 100$.\\\n'
+                   '\\item Điều kiện xác định của phân thức $C(x)$ là $100 - x \\neq 0$, hay $x \\neq 100$.\\\\\n'
                    'Ý nghĩa thực tiễn: Tại $x = 100$ thì phân thức chi phí không xác định, điều này có nghĩa là về mặt kĩ thuật và chi phí, nhà máy không thể loại bỏ hoàn toàn $100%s$ chất gây ô nhiễm khỏi khí thải.\n'
-                   '\\item Thay lần lượt các giá trị của $x$ vào phân thức $C(x) = \\dfrac{%sx}{100 - x}$:\\\n'
-                   '- Với $x = 50$: $C(50) = \\dfrac{%s \\cdot 50}{100 - 50} = %s$ (tỉ đồng).\\\n'
-                   '- Với $x = 80$: $C(80) = \\dfrac{%s \\cdot 80}{100 - 80} = %s$ (tỉ đồng).\\\n'
-                   '- Với $x = 90$: $C(90) = \\dfrac{%s \\cdot 90}{100 - 90} = %s$ (tỉ đồng).\\\n'
-                   '- Với $x = 95$: $C(95) = \\dfrac{%s \\cdot 95}{100 - 95} = %s$ (tỉ đồng).\\\n'
+                   '\\item Thay lần lượt các giá trị của $x$ vào phân thức $C(x) = \\dfrac{%sx}{100 - x}$:\\\\\n'
+                   '- Với $x = %s$: $C(%s) = \\dfrac{%s \\cdot %s}{100 - %s} = %s$ (tỉ đồng).\\\\\n'
+                   '- Với $x = %s$: $C(%s) = \\dfrac{%s \\cdot %s}{100 - %s} = %s$ (tỉ đồng).\\\\\n'
+                   '- Với $x = %s$: $C(%s) = \\dfrac{%s \\cdot %s}{100 - %s} = %s$ (tỉ đồng).\\\\\n'
+                   '- Với $x = %s$: $C(%s) = \\dfrac{%s \\cdot %s}{100 - %s} = %s$ (tỉ đồng).\\\\\n'
                    'Nhận xét: Khi tỉ lệ loại bỏ $x$ càng tiến gần tới $100%s$ thì chi phí xử lý tăng lên rất nhanh.\n'
-                   '\\item Với ngân sách $%s$ tỉ đồng, ta có $\\dfrac{%sx}{100 - x} = %s \\Leftrightarrow %sx = %s(100 - x) \\Leftrightarrow %sx = 2250 - %sx \\Leftrightarrow 25x = 2250 \\Leftrightarrow x = 90$.\\\n'
-                   'Vậy với ngân sách tối đa $%s$ tỉ đồng, nhà máy có thể loại bỏ được nhiều nhất $90%s$ chất gây ô nhiễm.\n'
+                   '\\item Với ngân sách $%s$ tỉ đồng, ta có $\\dfrac{%sx}{100 - x} = %s \\Leftrightarrow %sx = %s(100 - x) \\Leftrightarrow %sx = %s - %sx \\Leftrightarrow %sx = %s \\Leftrightarrow x = %s$.\\\\\n'
+                   'Vậy với ngân sách tối đa $%s$ tỉ đồng, nhà máy có thể loại bỏ được nhiều nhất $%s%s$ chất gây ô nhiễm.\n'
                    '\\end{enumEX}'
-                   % (pct, k_str, k_str, c50, k_str, c80, k_str, c90, k_str, c95, pct,
-                      c90, k_str, c90, k_str, c90, k_str, c90, c90, pct))
+                   % (pct, k_str,
+                      p1, p1, k_str, p1, p1, c1_s,
+                      p2, p2, k_str, p2, p2, c2_s,
+                      p3, p3, k_str, p3, p3, c3_s,
+                      p4, p4, k_str, p4, p4, c4_s, pct,
+                      b_str, k_str, b_str, k_str, b_str, k_str, b100_str, b_str, sum_kb_str, b100_str, p_target,
+                      b_str, p_target, pct))
 
     # Xuất câu tự luận
     content = ('\\begin{minipage}{\\textwidth} \n' +

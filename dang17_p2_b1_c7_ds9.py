@@ -133,41 +133,61 @@ def bt_dang17_p2_b1_c7_ds9(self):
     dang = random.choice(lisdang)
     
     if dang == '1':
-        f1, f2, f3, f4, f5 = 42, 28, 35, 65, 50
-        noidungcauhoi = ('''Một phòng khám nha khoa thống kê số lượt bệnh nhân đến khám theo từng khung giờ trong $10$ ngày làm việc và lập được bảng tần số:
+        days = random.choice([10, 12, 14, 15])
+        while True:
+            f2 = random.randint(22, 34)
+            f3 = random.randint(f2 + 4, 42)
+            f1 = random.randint(f3 + 4, 52)
+            f5 = random.randint(f1 + 4, f1 + f2 - 10)
+            f4 = random.randint(f5 + 8, f5 + 24)
+            tong_luot = f1 + f2 + f3 + f4 + f5
+            if f1 + f2 > f5 and f4 > f5 > f1 > f3 > f2:
+                break
+
+        pct4 = (Decimal(f4 * 100) / Decimal(tong_luot)).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)
+        pct5 = (Decimal(f5 * 100) / Decimal(tong_luot)).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)
+        pct4_str = str(pct4).replace('.', ',')
+        pct5_sai_str = str((pct5 + Decimal('4.0')).quantize(Decimal('0.1'))).replace('.', ',')
+
+        sang = f1 + f2
+        chenh_sang_toi = sang - f5
+        tong_sai = tong_luot + random.choice([-10, 10, 15])
+        chenh_sai = chenh_sang_toi + random.choice([-5, 5, 8])
+
+        noidungcauhoi = ('''Một phòng khám nha khoa thống kê số lượt bệnh nhân đến khám theo từng khung giờ trong $%s$ ngày làm việc và lập được bảng tần số:
 \\begin{center}
 \\begin{tabular}{|c|c|c|c|c|c|}
 \\hline
 Khung giờ & $8\\text{h}$–$10\\text{h}$ & $10\\text{h}$–$12\\text{h}$ & $14\\text{h}$–$16\\text{h}$ & $16\\text{h}$–$18\\text{h}$ & $18\\text{h}$–$20\\text{h}$ \\\\
 \\hline
-Số lượt bệnh nhân & $42$ & $28$ & $35$ & $65$ & $50$ \\\\
+Số lượt bệnh nhân & $%s$ & $%s$ & $%s$ & $%s$ & $%s$ \\\\
 \\hline
 \\end{tabular}
-\\end{center}''')
-        
+\\end{center}''' % (days, f1, f2, f3, f4, f5))
+
         ######################################################################## Mệnh đề a ############################################################################
-        nb_da_1_d = '\\True ' + ('Cỡ mẫu của cuộc thống kê này là $220$ lượt bệnh nhân')
-        nb_da_1_s = ('Cỡ mẫu của cuộc thống kê này là $210$ lượt bệnh nhân')
+        nb_da_1_d = '\\True ' + ('Cỡ mẫu của cuộc thống kê này là $%s$ lượt bệnh nhân' % tong_luot)
+        nb_da_1_s = ('Cỡ mẫu của cuộc thống kê này là $%s$ lượt bệnh nhân' % tong_sai)
         list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-        
+
         ######################################################################## Mệnh đề b ###########################################################################
-        th_da_1_d = '\\True ' + ('Khung giờ cao điểm nhất là $16\\text{h}$–$18\\text{h}$ với tần số chiếm gần $30\\%$ tổng số lượt khám')
-        th_da_1_s = ('Khung giờ cao điểm nhất là $18\\text{h}$–$20\\text{h}$ với tần số chiếm $25\\%$ tổng số lượt khám')
+        th_da_1_d = '\\True ' + ('Khung giờ cao điểm nhất là $16\\text{h}$–$18\\text{h}$ với tần số chiếm khoảng $%s\\%%$ tổng số lượt khám' % pct4_str)
+        th_da_1_s = ('Khung giờ cao điểm nhất là $18\\text{h}$–$20\\text{h}$ với tần số chiếm khoảng $%s\\%%$ tổng số lượt khám' % pct5_sai_str)
         list_th_da_1 = [th_da_1_d, th_da_1_s]
-        
+
         ######################################################################## Mệnh đề c ############################################################################
-        vd_da_1_d = '\\True ' + ('Tổng số lượt bệnh nhân khám vào buổi sáng ($8\\text{h}$–$12\\text{h}$) nhiều hơn buổi tối ($18\\text{h}$–$20\\text{h}$) là $20$ lượt')
-        vd_da_1_s = ('Tổng số lượt bệnh nhân khám vào buổi sáng ($8\\text{h}$–$12\\text{h}$) nhiều hơn buổi tối ($18\\text{h}$–$20\\text{h}$) là $15$ lượt')
+        vd_da_1_d = '\\True ' + ('Tổng số lượt bệnh nhân khám vào buổi sáng ($8\\text{h}$–$12\\text{h}$) nhiều hơn buổi tối ($18\\text{h}$–$20\\text{h}$) là $%s$ lượt' % chenh_sang_toi)
+        vd_da_1_s = ('Tổng số lượt bệnh nhân khám vào buổi sáng ($8\\text{h}$–$12\\text{h}$) nhiều hơn buổi tối ($18\\text{h}$–$20\\text{h}$) là $%s$ lượt' % chenh_sai)
         list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-        
+
         ######################################################################## Mệnh đề d ############################################################################
         vdc_da_1_d = '\\True ' + ('Để giảm tải ùn ứ, phòng khám cần tăng cường thêm bác sĩ trực vào khung giờ $16\\text{h}$–$18\\text{h}$ và $18\\text{h}$–$20\\text{h}$')
         vdc_da_1_s = ('Phòng khám cần tập trung toàn bộ bác sĩ vào khung giờ $10\\text{h}$–$12\\text{h}$ vì đây là lúc đông nhất')
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-        
+
         def count_true_answers(answers):
             return sum('\\True' in ans for ans in answers)
-        
+
         while True:
             nb_da_1 = random.choice(list_nb_da_1)
             th_da_1 = random.choice(list_th_da_1)
@@ -177,11 +197,11 @@ Số lượt bệnh nhân & $42$ & $28$ & $35$ & $65$ & $50$ \\\\
             true_count = count_true_answers(answers)
             if 1 <= true_count <= 3:
                 break
-        
-        loigiai_nb_1 = ('Đúng. Tổng số lượt bệnh nhân là $42 + 28 + 35 + 65 + 50 = 220$ (lượt).') if '\\True' in nb_da_1 else ('Sai. Cộng tần số của cả $5$ khung giờ ta được $42 + 28 + 35 + 65 + 50 = 220$ (lượt).')
-        loigiai_th_1 = ('Đúng. Khung giờ $16\\text{h}$–$18\\text{h}$ có tần số cao nhất ($65$ lượt), chiếm $\\dfrac{65}{220} \\cdot 100\\% \\approx 29,5\\%$.') if '\\True' in th_da_1 else ('Sai. Khung giờ $16\\text{h}$–$18\\text{h}$ mới có tần số cao nhất ($65$ lượt), chiếm khoảng $29,5\\%$.')
-        loigiai_vd_1 = ('Đúng. Buổi sáng có $42 + 28 = 70$ lượt, nhiều hơn buổi tối ($50$ lượt) là $70 - 50 = 20$ (lượt).') if '\\True' in vd_da_1 else ('Sai. Tổng số lượt khám buổi sáng là $42 + 28 = 70$ lượt, nhiều hơn buổi tối $70 - 50 = 20$ lượt.')
-        loigiai_vdc_1 = ('Đúng. Hai khung giờ $16\\text{h}$–$18\\text{h}$ ($65$ lượt) và $18\\text{h}$–$20\\text{h}$ ($50$ lượt) có tần số cao nhất nên cần tăng cường nhân lực.') if '\\True' in vdc_da_1 else ('Sai. Khung giờ $10\\text{h}$–$12\\text{h}$ có tần số thấp nhất ($28$ lượt), đông nhất là từ $16\\text{h}$ đến $20\\text{h}$.')
+
+        loigiai_nb_1 = ('Đúng. Tổng số lượt bệnh nhân là $%s + %s + %s + %s + %s = %s$ (lượt).' % (f1, f2, f3, f4, f5, tong_luot)) if '\\True' in nb_da_1 else ('Sai. Cộng tần số của cả $5$ khung giờ ta được $%s + %s + %s + %s + %s = %s$ (lượt).' % (f1, f2, f3, f4, f5, tong_luot))
+        loigiai_th_1 = ('Đúng. Khung giờ $16\\text{h}$–$18\\text{h}$ có tần số cao nhất ($%s$ lượt), chiếm $\\dfrac{%s}{%s} \\cdot 100\\%% \\approx %s\\%%$.' % (f4, f4, tong_luot, pct4_str)) if '\\True' in th_da_1 else ('Sai. Khung giờ $16\\text{h}$–$18\\text{h}$ mới có tần số cao nhất ($%s$ lượt), chiếm khoảng $%s\\%%$.' % (f4, pct4_str))
+        loigiai_vd_1 = ('Đúng. Buổi sáng có $%s + %s = %s$ lượt, nhiều hơn buổi tối ($%s$ lượt) là $%s - %s = %s$ (lượt).' % (f1, f2, sang, f5, sang, f5, chenh_sang_toi)) if '\\True' in vd_da_1 else ('Sai. Tổng số lượt khám buổi sáng là $%s + %s = %s$ lượt, nhiều hơn buổi tối $%s - %s = %s$ lượt.' % (f1, f2, sang, sang, f5, chenh_sang_toi))
+        loigiai_vdc_1 = ('Đúng. Hai khung giờ $16\\text{h}$–$18\\text{h}$ ($%s$ lượt) và $18\\text{h}$–$20\\text{h}$ ($%s$ lượt) có tần số cao nhất nên cần tăng cường nhân lực.' % (f4, f5)) if '\\True' in vdc_da_1 else ('Sai. Khung giờ $10\\text{h}$–$12\\text{h}$ có tần số thấp nhất ($%s$ lượt), đông nhất là từ $16\\text{h}$ đến $20\\text{h}$.' % f2)
         
         list_nb_1 = [nb_da_1]
         list_nb_2 = [loigiai_nb_1]

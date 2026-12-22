@@ -50,11 +50,22 @@ def fmt_int_space(n):
     return '\\,'.join(reversed(res))
 
 def bt_dang4_p4_b6_c1_ds6(self):
-    cases = [
-        (2, 10, 1024, 9, 512, 11, 2048, 12, 4096),
-        (3, 6, 729, 5, 243, 7, 2187, 8, 6561),
+    pairs = [
+        (2, 7), (2, 8), (2, 9), (2, 10), (2, 11),
+        (3, 4), (3, 5), (3, 6), (3, 7),
+        (4, 4), (4, 5),
+        (5, 3), (5, 4), (5, 5),
+        (6, 3), (6, 4),
+        (7, 3), (7, 4)
     ]
-    base, e0, v0, e_down, v_down, e_up1, v_up1, e_up2, v_up2 = random.choice(cases)
+    base, e0 = random.choice(pairs)
+    v0 = base ** e0
+    e_down = e0 - 1
+    v_down = v0 // base
+    e_up1 = e0 + 1
+    v_up1 = v0 * base
+    e_up2 = e0 + 2
+    v_up2 = v_up1 * base
     noidungcauhoi = (
         """Biết rằng $%s^{%s} = %s$. Không tính trực tiếp tích tất cả các thừa số từ đầu, hãy tính:
 \\begin{enumEX}[a)]{1}
@@ -73,7 +84,7 @@ $%s^{%s} = %s^{%s} \\cdot %s = %s \\cdot %s = %s$.
 Hiệu cần tính là: $%s^{%s} - %s^{%s} = %s - %s = %s$.
 \\end{enumEX}"""
         % (
-            base, e_down, base, e0, base, fmt_int_space(v0), base, v_down,
+            base, e_down, base, e0, base, fmt_int_space(v0), base, fmt_int_space(v_down),
             base, e_up1, base, e0, base, fmt_int_space(v0), base, fmt_int_space(v_up1),
             base, e_up2, base, e_up1, base, fmt_int_space(v_up1), base, fmt_int_space(v_up2),
             base, e_up2, base, e_up1, fmt_int_space(v_up2), fmt_int_space(v_up1), fmt_int_space(v_up2 - v_up1),

@@ -131,44 +131,73 @@ def bt_dang11_p2_b4_c3_ds9(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        configs = [
-            (2, 1, 1, 5, 3, 4, -14),
-            (3, 2, 1, 8, 2, 3, -9)
-        ]
-        a1, b1, a2, b2, x_cmp, x_eq, x_neg = random.choice(configs)
+        def is_cube(n):
+            r = round(abs(n) ** (1.0 / 3.0))
+            return r ** 3 == abs(n)
+
+        while True:
+            a1 = random.choice([2, 3, 4, 5])
+            p = random.choice([-3, -2, -1, 1, 2, 3])
+            q = random.choice([-3, -2, -1, 1, 2, 3])
+            if p == q:
+                continue
+            x_neg = random.randint(-18, 8)
+            if x_neg == 0:
+                continue
+            b1 = p ** 3 - a1 * x_neg
+            b2 = q ** 3 - x_neg
+            if not (1 <= b1 <= 40 and 1 <= b2 <= 40):
+                continue
+            if (b2 - b1) % (a1 - 1) != 0:
+                continue
+            x_eq = (b2 - b1) // (a1 - 1)
+            if x_eq == x_neg or abs(x_eq) > 20:
+                continue
+            A_eq_in = a1 * x_eq + b1
+            if A_eq_in == 0 or is_cube(A_eq_in):
+                continue
+            break
+
+        x_cmp = x_eq + random.choice([-2, -1, 1, 2])
         A_cmp_in = a1 * x_cmp + b1
-        B_cmp_in = a2 * x_cmp + b2
-        A_eq_in = a1 * x_eq + b1
+        B_cmp_in = x_cmp + b2
         A_neg_in = a1 * x_neg + b1
-        B_neg_in = a2 * x_neg + b2
-        A_neg_val = round(A_neg_in / abs(A_neg_in) * (abs(A_neg_in)**(1/3)))
-        B_neg_val = round(B_neg_in / abs(B_neg_in) * (abs(B_neg_in)**(1/3)))
+        B_neg_in = x_neg + b2
+        A_neg_val = p
+        B_neg_val = q
         diff_neg = A_neg_val - B_neg_val
+        sum_neg = A_neg_val + B_neg_val
 
         noidungcauhoi = ('Cho hai căn thức $A(x) = \\sqrt[3]{%sx + %s}$ và $B(x) = \\sqrt[3]{x + %s}$. Xét tính đúng sai của các khẳng định sau:' % (a1, b1, b2))
 
-        nb_da_1_d = '\\True Tại $x = %s$, giá trị của $A(%s)$ nhỏ hơn giá trị của $B(%s)$.' % (x_cmp, x_cmp, x_cmp)
-        nb_da_1_s = 'Tại $x = %s$, giá trị của $A(%s)$ lớn hơn giá trị của $B(%s)$.' % (x_cmp, x_cmp, x_cmp)
+        if A_cmp_in < B_cmp_in:
+            cmp_true_txt, cmp_false_txt, cmp_sym = 'nhỏ hơn', 'lớn hơn', '<'
+        else:
+            cmp_true_txt, cmp_false_txt, cmp_sym = 'lớn hơn', 'nhỏ hơn', '>'
+
+        nb_da_1_d = '\\True Tại $x = %s$, giá trị của $A(%s)$ %s giá trị của $B(%s)$' % (x_cmp, x_cmp, cmp_true_txt, x_cmp)
+        nb_da_1_s = 'Tại $x = %s$, giá trị của $A(%s)$ %s giá trị của $B(%s)$' % (x_cmp, x_cmp, cmp_false_txt, x_cmp)
         list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-        loigiai_nb_1 = ('Ta có $A(%s) = \\sqrt[3]{%s}$ và $B(%s) = \\sqrt[3]{%s}$. Vì $%s < %s$ nên $A(%s) < B(%s)$.' % (x_cmp, A_cmp_in, x_cmp, B_cmp_in, A_cmp_in, B_cmp_in, x_cmp, x_cmp))
+        loigiai_nb_1 = ('Ta có $A(%s) = \\sqrt[3]{%s}$ và $B(%s) = \\sqrt[3]{%s}$. Vì $%s %s %s$ nên $A(%s) %s B(%s)$.' % (x_cmp, A_cmp_in, x_cmp, B_cmp_in, A_cmp_in, cmp_sym, B_cmp_in, x_cmp, cmp_sym, x_cmp))
         list_nb_2 = [loigiai_nb_1]
 
-        th_da_1_d = '\\True Có duy nhất một giá trị của $x$ để $A(x) = B(x)$.'
-        th_da_1_s = 'Có hai giá trị phân biệt của $x$ để $A(x) = B(x)$.'
+        th_da_1_d = '\\True Có duy nhất một giá trị của $x$ để $A(x) = B(x)$'
+        th_da_1_s = 'Có hai giá trị phân biệt của $x$ để $A(x) = B(x)$'
         list_th_da_1 = [th_da_1_d, th_da_1_s]
         loigiai_th_1 = ('Ta có $A(x) = B(x) \\Leftrightarrow \\sqrt[3]{%sx + %s} = \\sqrt[3]{x + %s} \\Leftrightarrow %sx + %s = x + %s \\Leftrightarrow x = %s$ (duy nhất).' % (a1, b1, b2, a1, b1, b2, x_eq))
         list_th_2 = [loigiai_th_1]
 
-        vd_da_1_d = '\\True Khi $x = %s$, giá trị của $A(%s)$ và $B(%s)$ đều bằng $\\sqrt[3]{%s}$.' % (x_eq, x_eq, x_eq, A_eq_in)
-        vd_da_1_s = 'Khi $x = %s$, tổng $A(%s) + B(%s)$ là một số nguyên.' % (x_eq, x_eq, x_eq)
+        vd_da_1_d = '\\True Khi $x = %s$, giá trị của $A(%s)$ và $B(%s)$ đều bằng $\\sqrt[3]{%s}$' % (x_eq, x_eq, x_eq, A_eq_in)
+        vd_da_1_s = 'Khi $x = %s$, tổng $A(%s) + B(%s)$ là một số nguyên' % (x_eq, x_eq, x_eq)
         list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
         loigiai_vd_1 = ('Thay $x = %s$, ta được $A(%s) = B(%s) = \\sqrt[3]{%s}$ (là số vô tỉ nên tổng của chúng không phải số nguyên).' % (x_eq, x_eq, x_eq, A_eq_in))
         list_vd_2 = [loigiai_vd_1]
 
-        vdc_da_1_d = '\\True Khi $x = %s$, giá trị của biểu thức $A(%s) - B(%s)$ bằng $%s$.' % (x_neg, x_neg, x_neg, diff_neg)
-        vdc_da_1_s = 'Khi $x = %s$, giá trị của biểu thức $A(%s) - B(%s)$ bằng $%s$.' % (x_neg, x_neg, x_neg, A_neg_val + B_neg_val)
+        b_neg_fmt = ('(%s)' % B_neg_val) if B_neg_val < 0 else str(B_neg_val)
+        vdc_da_1_d = '\\True Khi $x = %s$, giá trị của biểu thức $A(%s) - B(%s)$ bằng $%s$' % (x_neg, x_neg, x_neg, diff_neg)
+        vdc_da_1_s = 'Khi $x = %s$, giá trị của biểu thức $A(%s) - B(%s)$ bằng $%s$' % (x_neg, x_neg, x_neg, sum_neg)
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-        loigiai_vdc_1 = ('Ta có $A(%s) = \\sqrt[3]{%s} = %s$ và $B(%s) = \\sqrt[3]{%s} = %s$. \\\\ Do đó $A(%s) - B(%s) = %s - (%s) = %s$.' % (x_neg, A_neg_in, A_neg_val, x_neg, B_neg_in, B_neg_val, x_neg, x_neg, A_neg_val, B_neg_val, diff_neg))
+        loigiai_vdc_1 = ('Ta có $A(%s) = \\sqrt[3]{%s} = %s$ và $B(%s) = \\sqrt[3]{%s} = %s$. \\\\ Do đó $A(%s) - B(%s) = %s - %s = %s$.' % (x_neg, A_neg_in, A_neg_val, x_neg, B_neg_in, B_neg_val, x_neg, x_neg, A_neg_val, b_neg_fmt, diff_neg))
         list_vdc_2 = [loigiai_vdc_1]
 
         def count_true_answers(answers):

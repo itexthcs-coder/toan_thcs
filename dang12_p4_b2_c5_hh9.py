@@ -133,14 +133,61 @@ from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
 
 def bt_dang12_p4_b2_c5_hh9(self):
+    def fmt_dec(d):
+        s = format(d.normalize(), 'f')
+        if '.' in s:
+            s = s.rstrip('0').rstrip('.')
+        return s.replace('.', ',')
+
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        R_str = '6,5'
-        OH_str = '2,5'
-        AB = 12
-        rong_xe_str = '3,6'
-        cao_xe_str = '5,8'
+        bo_ham = [
+            (Decimal('3.9'), Decimal('1.5'), Decimal('3.6')),
+            (Decimal('4.25'), Decimal('2'), Decimal('3.75')),
+            (Decimal('5'), Decimal('1.4'), Decimal('4.8')),
+            (Decimal('5'), Decimal('3'), Decimal('4')),
+            (Decimal('5.2'), Decimal('2'), Decimal('4.8')),
+            (Decimal('6.25'), Decimal('1.75'), Decimal('6')),
+            (Decimal('6.5'), Decimal('2.5'), Decimal('6'))
+        ]
+        R_dec, OH_dec, AH_dec = random.choice(bo_ham)
+        AB_dec = 2 * AH_dec
+        R_str = fmt_dec(R_dec)
+        OH_str = fmt_dec(OH_dec)
+        AH_str = fmt_dec(AH_dec)
+        AB_str = fmt_dec(AB_dec)
+        R_sq_str = fmt_dec(R_dec**2)
+        OH_sq_str = fmt_dec(OH_dec**2)
+        AH_sq_str = fmt_dec(AH_dec**2)
+
+        nua_xe_list = [x for x in [Decimal('1.4'), Decimal('1.6'), Decimal('1.8'), Decimal('2.0'), Decimal('2.2')] if x < AH_dec - Decimal('0.5')]
+        nua_xe_dec = random.choice(nua_xe_list)
+        rong_xe_dec = 2 * nua_xe_dec
+        rong_xe_str = fmt_dec(rong_xe_dec)
+        nua_xe_str = fmt_dec(nua_xe_dec)
+
+        mk_sq_dec = R_dec**2 - nua_xe_dec**2
+        mk_sq_str = fmt_dec(mk_sq_dec)
+        mk_dec = Decimal(str(math.sqrt(float(mk_sq_dec)))).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+        mk_str = fmt_dec(mk_dec)
+        h_tt_dec = OH_dec + mk_dec
+        h_tt_str = fmt_dec(h_tt_dec)
+
+        qua_duoc = random.choice([True, False]) if h_tt_dec <= Decimal('7.0') else True
+        if qua_duoc:
+            cao_xe_dec = (h_tt_dec - random.choice([Decimal('0.8'), Decimal('1.2'), Decimal('1.5')])).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)
+            if cao_xe_dec > Decimal('6.2'):
+                cao_xe_dec = random.choice([Decimal('4.8'), Decimal('5.2'), Decimal('5.6'), Decimal('5.8')])
+            if cao_xe_dec < Decimal('3.2'):
+                cao_xe_dec = (h_tt_dec - Decimal('0.5')).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)
+            so_sanh = '>'
+            ket_luan = 'Vậy xe tải đi qua đường hầm hoàn toàn an toàn.'
+        else:
+            cao_xe_dec = (h_tt_dec + random.choice([Decimal('0.4'), Decimal('0.6'), Decimal('0.8')])).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)
+            so_sanh = '<'
+            ket_luan = 'Vậy xe tải không thể đi qua đường hầm an toàn vì sẽ chạm vào vòm hầm.'
+        cao_xe_str = fmt_dec(cao_xe_dec)
 
         noidungcauhoi = ('''Một đường hầm giao thông có mặt cắt ngang là một phần hình tròn tâm $O$, bán kính $R = %s\\text{ m}$ với mặt đường nằm ngang là dây cung $AB$ (như hình vẽ). Biết tâm $O$ nằm cao hơn mặt đường $AB$ một khoảng $OH = %s\\text{ m}$.\\\\
                          a) Tính chiều rộng $AB$ của mặt đường bên trong đường hầm.\\\\
@@ -165,16 +212,19 @@ def bt_dang12_p4_b2_c5_hh9(self):
         loigiai = ('''\\begin{enumEX}[a)]{1}
                         \\item Vì tam giác $OAB$ cân tại $O$ có đường cao $OH$ nên $H$ là trung điểm của $AB$.\\\\
                         Áp dụng định lí Pythagore trong tam giác $OHA$ vuông tại $H$, ta có:\\\\
-                        $AH = \\sqrt{OA^2 - OH^2} = \\sqrt{6,5^2 - 2,5^2} = \\sqrt{42,25 - 6,25} = \\sqrt{36} = 6\\text{ m}$.\\\\
-                        Vậy chiều rộng của mặt đường bên trong đường hầm là $AB = 2AH = 2 \\cdot 6 = %s\\text{ m}$.
-                        \\item Khi xe chạy chính giữa hầm, khoảng cách từ tim đường $H$ đến mép ngoài của xe là $\\dfrac{3,6}{2} = 1,8\\text{ m}$.\\\\
-                        Gọi $M$ là điểm trên vòm hầm thẳng đứng phía trên mép ngoài của xe và $K$ là hình chiếu của $M$ trên đường thẳng qua $O$ song song với $AB$, ta có $OK = 1,8\\text{ m}$.\\\\
+                        $AH = \\sqrt{OA^2 - OH^2} = \\sqrt{%s^2 - %s^2} = \\sqrt{%s - %s} = \\sqrt{%s} = %s\\text{ m}$.\\\\
+                        Vậy chiều rộng của mặt đường bên trong đường hầm là $AB = 2AH = 2 \\cdot %s = %s\\text{ m}$.
+                        \\item Khi xe chạy chính giữa hầm, khoảng cách từ tim đường $H$ đến mép ngoài của xe là $\\dfrac{%s}{2} = %s\\text{ m}$.\\\\
+                        Gọi $M$ là điểm trên vòm hầm thẳng đứng phía trên mép ngoài của xe và $K$ là hình chiếu của $M$ trên đường thẳng qua $O$ song song với $AB$, ta có $OK = %s\\text{ m}$.\\\\
                         Áp dụng định lí Pythagore trong tam giác $OKM$ vuông tại $K$, ta có:\\\\
-                        $MK = \\sqrt{OM^2 - OK^2} = \\sqrt{6,5^2 - 1,8^2} = \\sqrt{39,01} \\approx 6,25\\text{ m}$.\\\\
-                        Chiều cao thông thủy của hầm tại vị trí mép ngoài của xe là $OH + MK \\approx 2,5 + 6,25 = 8,75\\text{ m} > 5,8\\text{ m}$.\\\\
-                        Vậy xe tải đi qua đường hầm hoàn toàn an toàn.
+                        $MK = \\sqrt{OM^2 - OK^2} = \\sqrt{%s^2 - %s^2} = \\sqrt{%s} \\approx %s\\text{ m}$.\\\\
+                        Chiều cao thông thủy của hầm tại vị trí mép ngoài của xe là $OH + MK \\approx %s + %s = %s\\text{ m} %s %s\\text{ m}$.\\\\
+                        %s
                         \\end{enumEX}'''
-                   % (AB))
+                   % (R_str, OH_str, R_sq_str, OH_sq_str, AH_sq_str, AH_str, AH_str, AB_str,
+                      rong_xe_str, nua_xe_str, nua_xe_str,
+                      R_str, nua_xe_str, mk_sq_str, mk_str,
+                      OH_str, mk_str, h_tt_str, so_sanh, cao_xe_str, ket_luan))
 
     # Xuất câu hỏi tự luận
     content = ('\\begin{minipage}{\\textwidth} \n' +

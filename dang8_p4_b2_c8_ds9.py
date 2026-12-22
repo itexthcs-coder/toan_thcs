@@ -133,32 +133,100 @@ def bt_dang8_p4_b2_c8_ds9(self):
     dang = random.choice(lisdang)
 
     if dang == '1':
-        bang_mau = '''\\begin{center}
-\\begin{tabular}{|c|c|c|c|}
-\\hline
-Túi I $\\backslash$ Túi II & $2$ & $4$ & $6$ \\\\
-\\hline
-$1$ & $(1, 2)$ & $(1, 4)$ & $(1, 6)$ \\\\
-\\hline
-$3$ & $(3, 2)$ & $(3, 4)$ & $(3, 6)$ \\\\
-\\hline
-$5$ & $(5, 2)$ & $(5, 4)$ & $(5, 6)$ \\\\
-\\hline
-\\end{tabular}
-\\end{center}'''
+        def is_prime_int(n):
+            if n < 2:
+                return False
+            for i in range(2, int(n ** 0.5) + 1):
+                if n % i == 0:
+                    return False
+            return True
 
-        noidungcauhoi = ('''Túi I chứa $3$ tấm thẻ đánh số $1; 3; 5$. Túi II chứa $3$ tấm thẻ đánh số $2; 4; 6$. Rút ngẫu nhiên từ mỗi túi một tấm thẻ và cộng hai số ghi trên hai tấm thẻ lại với nhau. Tính xác suất của các biến cố:\\\\
-a) $E$: ``Tổng nhận được bằng $7$'';\\\\
-b) $F$: ``Tổng nhận được là một số nguyên tố''.''')
+        def is_square_int(n):
+            r = int(n ** 0.5)
+            return r * r == n
 
-        loigiai = ('''Ta lập bảng liệt kê các kết quả có thể của phép thử:%s
-Không gian mẫu $\\Omega$ gồm $3 \\cdot 3 = 9$ cặp số đồng khả năng nên $n(\\Omega) = 9$.
-\\begin{enumEX}[a)]{1}
-\\item Các kết quả thuận lợi cho biến cố $E$ (tổng bằng $7$) là $(1, 6); (3, 4); (5, 2)$, suy ra $n(E) = 3$.\\\\
-Vậy xác suất của biến cố $E$ là $P(E) = \\dfrac{n(E)}{n(\\Omega)} = \\dfrac{3}{9} = \\dfrac{1}{3}$.
-\\item Các kết quả có tổng là số nguyên tố ($3; 5; 7; 11$) gồm $7$ cặp: $(1, 2); (1, 4); (3, 2); (1, 6); (3, 4); (5, 2); (5, 6)$, suy ra $n(F) = 7$.\\\\
-Vậy xác suất của biến cố $F$ là $P(F) = \\dfrac{n(F)}{n(\\Omega)} = \\dfrac{7}{9}$.
-\\end{enumEX}''' % (bang_mau))
+        def fmt_frac(num, den):
+            f = Fraction(num, den)
+            if f.denominator == 1:
+                return str(f.numerator)
+            return '\\dfrac{%s}{%s}' % (f.numerator, f.denominator)
+
+        while True:
+            m, k = random.choice([(3, 3), (3, 4), (4, 3), (4, 4)])
+            A = sorted(random.sample(range(1, 10), m))
+            B = sorted(random.sample(range(1, 10), k))
+            pairs = [(x_v, y_v) for x_v in A for y_v in B]
+            total = m * k
+            sums_count = Counter(p[0] + p[1] for p in pairs)
+            target_opts = [s for s, cnt in sums_count.items() if 2 <= cnt < total]
+            if not target_opts:
+                target_opts = [s for s, cnt in sums_count.items() if 1 <= cnt < total]
+            ev_b_cands = [
+                ('Tổng nhận được là một số nguyên tố',
+                 'tổng là số nguyên tố',
+                 [p for p in pairs if is_prime_int(p[0] + p[1])]),
+                ('Tổng nhận được là một số chính phương',
+                 'tổng là số chính phương',
+                 [p for p in pairs if is_square_int(p[0] + p[1])]),
+                ('Tổng nhận được chia hết cho $3$',
+                 'tổng chia hết cho $3$',
+                 [p for p in pairs if (p[0] + p[1]) % 3 == 0]),
+                ('Tổng nhận được chia hết cho $5$',
+                 'tổng chia hết cho $5$',
+                 [p for p in pairs if (p[0] + p[1]) % 5 == 0]),
+            ]
+            ev_b_valid = [ev for ev in ev_b_cands if 0 < len(ev[2]) < total]
+            if target_opts and ev_b_valid:
+                break
+
+        S_target = random.choice(target_opts)
+        fav_e = [p for p in pairs if p[0] + p[1] == S_target]
+        ev_b_title, ev_b_note, fav_f = random.choice(ev_b_valid)
+        f_vals = sorted(set(p[0] + p[1] for p in fav_f))
+
+        col_spec = '|c|' + 'c|' * k
+        header = 'Túi I $\\backslash$ Túi II & ' + ' & '.join('$%s$' % y_v for y_v in B) + ' \\\\'
+        rows = [header, '\\hline']
+        for x_v in A:
+            row_cells = ['$%s$' % x_v] + ['$(%s, %s)$' % (x_v, y_v) for y_v in B]
+            rows.append(' & '.join(row_cells) + ' \\\\')
+            rows.append('\\hline')
+
+        bang_mau = (
+            '\\begin{center}\n'
+            '\\begin{tabular}{%s}\n'
+            '\\hline\n'
+            '%s\n'
+            '\\end{tabular}\n'
+            '\\end{center}'
+            % (col_spec, '\n'.join(rows))
+        )
+
+        pe_str = fmt_frac(len(fav_e), total)
+        pe_step = '\\dfrac{%s}{%s}' % (len(fav_e), total) if pe_str == '\\dfrac{%s}{%s}' % (len(fav_e), total) else '\\dfrac{%s}{%s} = %s' % (len(fav_e), total, pe_str)
+        pf_str = fmt_frac(len(fav_f), total)
+        pf_step = '\\dfrac{%s}{%s}' % (len(fav_f), total) if pf_str == '\\dfrac{%s}{%s}' % (len(fav_f), total) else '\\dfrac{%s}{%s} = %s' % (len(fav_f), total, pf_str)
+
+        noidungcauhoi = (
+            'Túi I chứa $%s$ tấm thẻ đánh số $%s$. Túi II chứa $%s$ tấm thẻ đánh số $%s$. Rút ngẫu nhiên từ mỗi túi một tấm thẻ và cộng hai số ghi trên hai tấm thẻ lại với nhau. Tính xác suất của các biến cố:\\\\\n'
+            'a) $E$: ``Tổng nhận được bằng $%s$\'\';\\\\\n'
+            'b) $F$: ``%s\'\'.'
+            % (m, '; '.join(str(v) for v in A), k, '; '.join(str(v) for v in B), S_target, ev_b_title)
+        )
+
+        loigiai = (
+            'Ta lập bảng liệt kê các kết quả có thể của phép thử:%s\n'
+            'Không gian mẫu $\\Omega$ gồm $%s \\cdot %s = %s$ cặp số đồng khả năng nên $n(\\Omega) = %s$.\n'
+            '\\begin{enumEX}[a)]{1}\n'
+            '\\item Các kết quả thuận lợi cho biến cố $E$ (tổng bằng $%s$) là $%s$, suy ra $n(E) = %s$.\\\\\n'
+            'Vậy xác suất của biến cố $E$ là $P(E) = \\dfrac{n(E)}{n(\\Omega)} = %s$.\n'
+            '\\item Các kết quả có %s ($%s$) gồm $%s$ cặp: $%s$, suy ra $n(F) = %s$.\\\\\n'
+            'Vậy xác suất của biến cố $F$ là $P(F) = \\dfrac{n(F)}{n(\\Omega)} = %s$.\n'
+            '\\end{enumEX}'
+            % (bang_mau, m, k, total, total,
+               S_target, '; '.join('(%s, %s)' % p for p in fav_e), len(fav_e), pe_step,
+               ev_b_note, '; '.join(str(v) for v in f_vals), len(fav_f), '; '.join('(%s, %s)' % p for p in fav_f), len(fav_f), pf_step)
+        )
 
     content = ('\\begin{minipage}{\\textwidth} \n'
                '\\begin{ex}\n' + str(noidungcauhoi) + '\n'

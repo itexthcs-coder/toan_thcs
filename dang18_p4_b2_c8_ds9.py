@@ -133,18 +133,81 @@ def bt_dang18_p4_b2_c8_ds9(self):
     dang = random.choice(lisdang)
 
     if dang == '1':
-        noidungcauhoi = ('''Gieo đồng thời hai con xúc xắc cân đối, đồng chất I và II. Gọi $b$ là số chấm xuất hiện trên con xúc xắc I, $c$ là số chấm xuất hiện trên con xúc xắc II. Tính xác suất để phương trình bậc hai $x^2 + bx + c = 0$ có nghiệm kép.''')
+        def fmt_frac(num, den):
+            if num == 0:
+                return '0'
+            if num == den:
+                return '1'
+            f = Fraction(num, den)
+            if f.denominator == 1:
+                return str(f.numerator)
+            return '\\dfrac{%s}{%s}' % (f.numerator, f.denominator)
 
-        loigiai = ('''Không gian mẫu $\\Omega$ gồm $6 \\cdot 6 = 36$ cặp số $(b, c)$ đồng khả năng với $b, c \\in \\{1; 2; 3; 4; 5; 6\\}$, suy ra $n(\\Omega) = 36$.\\\\
-Phương trình bậc hai $x^2 + bx + c = 0$ có nghiệm kép khi và chỉ khi:\\\\
-$$\\Delta = b^2 - 4c = 0 \\Leftrightarrow b^2 = 4c.$$
-Ta lần lượt xét các giá trị của $b \\in \\{1; 2; 3; 4; 5; 6\\}$:\\\\
-- Nếu $b \\in \\{1; 3; 5\\}$ thì $b^2$ là số lẻ nên không chia hết cho $4$ (không có giá trị $c$ thỏa mãn).\\\\
-- Nếu $b = 2$ thì $4c = 4 \\Leftrightarrow c = 1$ (thỏa mãn).\\\\
-- Nếu $b = 4$ thì $4c = 16 \\Leftrightarrow c = 4$ (thỏa mãn).\\\\
-- Nếu $b = 6$ thì $4c = 36 \\Leftrightarrow c = 9$ (loại vì $c \\le 6$).\\\\
-Vậy có $2$ kết quả thuận lợi là $(2, 1)$ và $(4, 4)$.\\\\
-Xác suất cần tìm là $P = \\dfrac{2}{36} = \\dfrac{1}{18}$.''')
+        eq_mode = random.choice(['ax2_bx_c', 'x2_2bx_kc'])
+        cond_key = random.choice(['kep', 'phan_biet', 'vo_nghiem', 'co_nghiem'])
+        cond_map = {
+            'kep': ('có nghiệm kép', '= 0', lambda d: d == 0),
+            'phan_biet': ('có hai nghiệm phân biệt', '> 0', lambda d: d > 0),
+            'vo_nghiem': ('vô nghiệm', '< 0', lambda d: d < 0),
+            'co_nghiem': ('có nghiệm', '\\ge 0', lambda d: d >= 0),
+        }
+        cond_text, cond_ineq, cond_fn = cond_map[cond_key]
+
+        if eq_mode == 'ax2_bx_c':
+            a0 = random.choice([1, 2])
+            eq_str = 'x^2 + bx + c = 0' if a0 == 1 else '%sx^2 + bx + c = 0' % a0
+            k_rhs = 4 * a0
+            delta_sym = '\\Delta'
+            delta_expr = 'b^2 - %sc' % k_rhs
+            ineq_str = 'b^2 - %sc %s \\Leftrightarrow %sc %s b^2' % (
+                k_rhs, cond_ineq, k_rhs,
+                {'= 0': '=', '> 0': '<', '< 0': '>', '\\ge 0': '\\le'}[cond_ineq]
+            )
+            val_fn = lambda b, c: b * b - k_rhs * c
+        else:
+            k_c = random.choice([1, 2, 3, 4])
+            eq_str = 'x^2 + 2bx + c = 0' if k_c == 1 else 'x^2 + 2bx + %sc = 0' % k_c
+            k_rhs = k_c
+            delta_sym = "\\Delta'"
+            delta_expr = 'b^2 - c' if k_c == 1 else 'b^2 - %sc' % k_c
+            rhs_term = 'c' if k_c == 1 else '%sc' % k_c
+            ineq_str = '%s %s \\Leftrightarrow %s %s b^2' % (
+                delta_expr, cond_ineq, rhs_term,
+                {'= 0': '=', '> 0': '<', '< 0': '>', '\\ge 0': '\\le'}[cond_ineq]
+            )
+            val_fn = lambda b, c: b * b - k_c * c
+
+        rows_lines = []
+        fav_pairs = []
+        for b in range(1, 7):
+            c_ok = [c for c in range(1, 7) if cond_fn(val_fn(b, c))]
+            for c in c_ok:
+                fav_pairs.append((b, c))
+            if not c_ok:
+                rows_lines.append('- Với $b = %s$: $b^2 = %s$, không có giá trị $c \\in \\{1; 2; 3; 4; 5; 6\\}$ nào thỏa mãn ($0$ kết quả).' % (b, b * b))
+            else:
+                c_list_str = '; '.join(str(c) for c in c_ok)
+                rows_lines.append('- Với $b = %s$: $b^2 = %s$, chọn được $c \\in \\{%s\\}$ ($%s$ kết quả).' % (b, b * b, c_list_str, len(c_ok)))
+
+        total_fav = len(fav_pairs)
+        prob_str = fmt_frac(total_fav, 36)
+        step_prob = '\\dfrac{%s}{36}' % total_fav if prob_str == '\\dfrac{%s}{36}' % total_fav else '\\dfrac{%s}{36} = %s' % (total_fav, prob_str)
+
+        noidungcauhoi = (
+            'Gieo đồng thời hai con xúc xắc cân đối, đồng chất I và II. Gọi $b$ là số chấm xuất hiện trên con xúc xắc I, $c$ là số chấm xuất hiện trên con xúc xắc II. Tính xác suất để phương trình bậc hai $%s$ %s.'
+            % (eq_str, cond_text)
+        )
+
+        loigiai = (
+            'Không gian mẫu $\\Omega$ gồm $6 \\cdot 6 = 36$ cặp số $(b, c)$ đồng khả năng với $b, c \\in \\{1; 2; 3; 4; 5; 6\\}$, suy ra $n(\\Omega) = 36$.\\\\\n'
+            'Phương trình bậc hai $%s$ %s khi và chỉ khi:\\\\\n'
+            '$$%s = %s %s.$$\n'
+            'Ta lần lượt xét các giá trị của $b \\in \\{1; 2; 3; 4; 5; 6\\}$:\\\\\n'
+            '%s\\\\\n'
+            'Vậy có tất cả $%s$ kết quả thuận lợi.\\\\\n'
+            'Xác suất cần tìm là $P = %s$.'
+            % (eq_str, cond_text, delta_sym, delta_expr, cond_ineq, '\\\\\n'.join(rows_lines), total_fav, step_prob)
+        )
 
     content = ('\\begin{minipage}{\\textwidth} \n'
                '\\begin{ex}\n' + str(noidungcauhoi) + '\n'

@@ -133,46 +133,131 @@ def bt_dang8_p2_b2_c8_ds9(self):
     dang = random.choice(lisdang)
 
     if dang == '1':
-        noidungcauhoi = ('''Có hai túi I và II, mỗi túi chứa $4$ tấm thẻ được đánh số $1; 2; 3; 4$. Rút ngẫu nhiên từ mỗi túi ra một tấm thẻ và nhân hai số ghi trên hai tấm thẻ với nhau.''')
+        def is_prime_int(n):
+            if n < 2:
+                return False
+            for i in range(2, int(n ** 0.5) + 1):
+                if n % i == 0:
+                    return False
+            return True
 
-        bang_mau = '''\\begin{center}
-\\begin{tabular}{|c|c|c|c|c|}
-\\hline
-Túi I $\\backslash$ Túi II & $1$ & $2$ & $3$ & $4$ \\\\
-\\hline
-$1$ & $(1, 1)$ & $(1, 2)$ & $(1, 3)$ & $(1, 4)$ \\\\
-\\hline
-$2$ & $(2, 1)$ & $(2, 2)$ & $(2, 3)$ & $(2, 4)$ \\\\
-\\hline
-$3$ & $(3, 1)$ & $(3, 2)$ & $(3, 3)$ & $(3, 4)$ \\\\
-\\hline
-$4$ & $(4, 1)$ & $(4, 2)$ & $(4, 3)$ & $(4, 4)$ \\\\
-\\hline
-\\end{tabular}
-\\end{center}'''
+        def is_square_int(n):
+            r = int(n ** 0.5)
+            return r * r == n
 
-        nb_da_1_d = '\\True Không gian mẫu của phép thử có $16$ phần tử'
-        nb_da_1_s = 'Không gian mẫu của phép thử có $8$ phần tử'
+        def fmt_frac(num, den):
+            f = Fraction(num, den)
+            if f.denominator == 1:
+                return str(f.numerator)
+            return '\\dfrac{%s}{%s}' % (f.numerator, f.denominator)
+
+        def pick_wrong_frac(num, den):
+            cands = []
+            for d2 in [2, 3, 4, 5, 8, 9, 12, 16, 20, 25]:
+                for k in range(1, d2):
+                    if Fraction(k, d2) != Fraction(num, den):
+                        cands.append(fmt_frac(k, d2))
+            return random.choice(list(dict.fromkeys(cands)))
+
+        m, k = random.choice([(3, 3), (3, 4), (4, 3), (4, 4), (4, 5)])
+        A = list(range(1, m + 1))
+        B = list(range(1, k + 1))
+        pairs = [(x_v, y_v) for x_v in A for y_v in B]
+        total = m * k
+        wrong_total = m + k
+
+        a_str = '; '.join(str(v) for v in A)
+        b_str = '; '.join(str(v) for v in B)
+
+        col_spec = '|c|' + 'c|' * k
+        header = 'Túi I $\\backslash$ Túi II & ' + ' & '.join('$%s$' % y_v for y_v in B) + ' \\\\'
+        rows = [header, '\\hline']
+        for x_v in A:
+            row_cells = ['$%s$' % x_v] + ['$(%s, %s)$' % (x_v, y_v) for y_v in B]
+            rows.append(' & '.join(row_cells) + ' \\\\')
+            rows.append('\\hline')
+
+        bang_mau = (
+            '\\begin{center}\n'
+            '\\begin{tabular}{%s}\n'
+            '\\hline\n'
+            '%s\n'
+            '\\end{tabular}\n'
+            '\\end{center}'
+            % (col_spec, '\n'.join(rows))
+        )
+
+        if m == k:
+            noidungcauhoi = (
+                'Có hai túi I và II, mỗi túi chứa $%s$ tấm thẻ được đánh số $%s$. Rút ngẫu nhiên từ mỗi túi ra một tấm thẻ và nhân hai số ghi trên hai tấm thẻ với nhau.'
+                % (m, a_str)
+            )
+            loigiai_nb_1 = 'Ta lập bảng liệt kê không gian mẫu $\\Omega$:%sMỗi túi có $%s$ tấm thẻ nên không gian mẫu $\\Omega$ gồm $%s \\cdot %s = %s$ cặp số đồng khả năng.' % (bang_mau, m, m, k, total)
+        else:
+            noidungcauhoi = (
+                'Có hai túi đựng các tấm thẻ: túi I chứa $%s$ tấm thẻ đánh số $%s$; túi II chứa $%s$ tấm thẻ đánh số $%s$. Rút ngẫu nhiên từ mỗi túi ra một tấm thẻ và nhân hai số ghi trên hai tấm thẻ với nhau.'
+                % (m, a_str, k, b_str)
+            )
+            loigiai_nb_1 = 'Ta lập bảng liệt kê không gian mẫu $\\Omega$:%sTúi I có $%s$ tấm thẻ và túi II có $%s$ tấm thẻ nên không gian mẫu $\\Omega$ gồm $%s \\cdot %s = %s$ cặp số đồng khả năng.' % (bang_mau, m, k, m, k, total)
+
+        nb_da_1_d = '\\True Không gian mẫu của phép thử có $%s$ phần tử' % total
+        nb_da_1_s = 'Không gian mẫu của phép thử có $%s$ phần tử' % wrong_total
         list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-        loigiai_nb_1 = ('''Ta lập bảng liệt kê không gian mẫu $\\Omega$:%sMỗi túi có $4$ tấm thẻ nên không gian mẫu $\\Omega$ gồm $4 \\cdot 4 = 16$ cặp số đồng khả năng.''' % (bang_mau))
 
-        th_da_1_d = '\\True Xác suất của biến cố $A$: ``Kết quả là một số lẻ'' bằng $\\dfrac{1}{4}$'
-        th_da_1_s = 'Xác suất của biến cố $A$: ``Kết quả là một số lẻ'' bằng $\\dfrac{1}{2}$'
+        # TH: số lẻ / số chẵn
+        par_mode = random.choice(['lẻ', 'chẵn'])
+        if par_mode == 'lẻ':
+            fav_a = [p for p in pairs if (p[0] * p[1]) % 2 == 1]
+            a_note = 'Tích hai số là số lẻ khi cả hai số đều lẻ'
+        else:
+            fav_a = [p for p in pairs if (p[0] * p[1]) % 2 == 0]
+            a_note = 'Tích hai số là số chẵn khi có ít nhất một số chẵn'
+        pa = fmt_frac(len(fav_a), total)
+        pa_w = pick_wrong_frac(len(fav_a), total)
+        pa_step = '\\dfrac{%s}{%s}' % (len(fav_a), total) if pa == '\\dfrac{%s}{%s}' % (len(fav_a), total) else '\\dfrac{%s}{%s} = %s' % (len(fav_a), total, pa)
+        th_da_1_d = '\\True Xác suất của biến cố $A$: ``Kết quả là một số %s\'\' bằng $%s$' % (par_mode, pa)
+        th_da_1_s = 'Xác suất của biến cố $A$: ``Kết quả là một số %s\'\' bằng $%s$' % (par_mode, pa_w)
         list_th_da_1 = [th_da_1_d, th_da_1_s]
-        loigiai_th_1 = ('''Tích hai số là số lẻ khi cả hai số đều lẻ: $(1, 1); (1, 3); (3, 1); (3, 3)$, suy ra $n(A) = 4$.\\\\
-Vậy $P(A) = \\dfrac{4}{16} = \\dfrac{1}{4}$.''')
+        loigiai_th_1 = (
+            '%s: $%s$, suy ra $n(A) = %s$.\\\\\n'
+            'Vậy $P(A) = %s$.'
+            % (a_note, '; '.join('(%s, %s)' % p for p in fav_a), len(fav_a), pa_step)
+        )
 
-        vd_da_1_d = '\\True Xác suất của biến cố $B$: ``Kết quả là $1$ hoặc một số nguyên tố'' bằng $\\dfrac{5}{16}$'
-        vd_da_1_s = 'Xác suất của biến cố $B$: ``Kết quả là $1$ hoặc một số nguyên tố'' bằng $\\dfrac{1}{4}$'
+        # VD: 1 hoặc số nguyên tố / số nguyên tố
+        vd_mode = random.choice(['one_or_prime', 'prime'])
+        if vd_mode == 'one_or_prime':
+            fav_b = [p for p in pairs if p[0] * p[1] == 1 or is_prime_int(p[0] * p[1])]
+            b_desc = 'Kết quả là $1$ hoặc một số nguyên tố'
+        else:
+            fav_b = [p for p in pairs if is_prime_int(p[0] * p[1])]
+            b_desc = 'Kết quả là một số nguyên tố'
+        pb = fmt_frac(len(fav_b), total)
+        pb_w = pick_wrong_frac(len(fav_b), total)
+        pb_step = '\\dfrac{%s}{%s}' % (len(fav_b), total) if pb == '\\dfrac{%s}{%s}' % (len(fav_b), total) else '\\dfrac{%s}{%s} = %s' % (len(fav_b), total, pb)
+        vd_da_1_d = '\\True Xác suất của biến cố $B$: ``%s\'\' bằng $%s$' % (b_desc, pb)
+        vd_da_1_s = 'Xác suất của biến cố $B$: ``%s\'\' bằng $%s$' % (b_desc, pb_w)
         list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-        loigiai_vd_1 = ('''Các kết quả thuận lợi cho biến cố $B$ là $(1, 1); (1, 2); (2, 1); (1, 3); (3, 1)$, suy ra $n(B) = 5$.\\\\
-Vậy $P(B) = \\dfrac{5}{16}$.''')
+        loigiai_vd_1 = (
+            'Các kết quả thuận lợi cho biến cố $B$ là $%s$, suy ra $n(B) = %s$.\\\\\n'
+            'Vậy $P(B) = %s$.'
+            % ('; '.join('(%s, %s)' % p for p in fav_b), len(fav_b), pb_step)
+        )
 
-        vdc_da_1_d = '\\True Xác suất của biến cố $C$: ``Kết quả là một số chính phương'' bằng $\\dfrac{3}{8}$'
-        vdc_da_1_s = 'Xác suất của biến cố $C$: ``Kết quả là một số chính phương'' bằng $\\dfrac{1}{4}$'
+        # VDC: số chính phương
+        fav_c = [p for p in pairs if is_square_int(p[0] * p[1])]
+        sq_vals = sorted(set(p[0] * p[1] for p in fav_c))
+        pc = fmt_frac(len(fav_c), total)
+        pc_w = pick_wrong_frac(len(fav_c), total)
+        pc_step = '\\dfrac{%s}{%s}' % (len(fav_c), total) if pc == '\\dfrac{%s}{%s}' % (len(fav_c), total) else '\\dfrac{%s}{%s} = %s' % (len(fav_c), total, pc)
+        vdc_da_1_d = '\\True Xác suất của biến cố $C$: ``Kết quả là một số chính phương\'\' bằng $%s$' % pc
+        vdc_da_1_s = 'Xác suất của biến cố $C$: ``Kết quả là một số chính phương\'\' bằng $%s$' % pc_w
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-        loigiai_vdc_1 = ('''Các kết quả có tích là số chính phương ($1; 4; 9; 16$) là: $(1, 1); (1, 4); (2, 2); (4, 1); (3, 3); (4, 4)$, suy ra $n(C) = 6$.\\\\
-Vậy $P(C) = \\dfrac{6}{16} = \\dfrac{3}{8}$.''')
+        loigiai_vdc_1 = (
+            'Các kết quả có tích là số chính phương ($%s$) là: $%s$, suy ra $n(C) = %s$.\\\\\n'
+            'Vậy $P(C) = %s$.'
+            % ('; '.join(str(v) for v in sq_vals), '; '.join('(%s, %s)' % p for p in fav_c), len(fav_c), pc_step)
+        )
 
         def count_true_answers(answers):
             return sum('\\True' in ans for ans in answers)

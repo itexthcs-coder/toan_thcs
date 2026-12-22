@@ -165,15 +165,31 @@ def fmt_pf(d):
     return " \\cdot ".join(parts)
 
 def bt_dang19_p1_b4_c2_ds6(self):
-    good_comp = [(4, 9), (8, 9), (8, 15), (9, 10), (9, 14), (10, 21), (14, 15), (15, 16), (21, 25), (12, 25)]
-    bad_comp = [(6, 9), (8, 12), (10, 15), (12, 18), (14, 21), (16, 20)]
-    prime_comp = [(5, 12), (7, 15), (11, 18), (3, 10), (13, 14), (5, 9)]
-    prime_pair = [(5, 7), (7, 11), (11, 13), (3, 17), (5, 13)]
+    def is_prime(n):
+        if n < 2:
+            return False
+        for d in range(2, int(n ** 0.5) + 1):
+            if n % d == 0:
+                return False
+        return True
+
+    primes = [n for n in range(3, 24) if is_prime(n)]
+    comps = [n for n in range(4, 31) if not is_prime(n)]
+
+    good_comp = [(a, b) for a in comps for b in comps if a < b and math.gcd(a, b) == 1]
+    bad_comp = [(a, b) for a in comps for b in comps if a < b and math.gcd(a, b) > 1]
+    prime_comp = [(min(p, c), max(p, c)) for p in primes for c in comps if p < 20 and c < 25 and math.gcd(p, c) == 1]
+    prime_pair = [(a, b) for a in primes for b in primes if a < b]
+
     gc = random.choice(good_comp)
     bc = random.choice(bad_comp)
     pc = random.choice(prime_comp)
     pp = random.choice(prime_pair)
-    noidungcauhoi = "Cặp số nào sau đây gồm hai hợp số nguyên tố cùng nhau?"
+    noidungcauhoi = random.choice([
+        "Cặp số nào sau đây gồm hai hợp số nguyên tố cùng nhau?",
+        "Trong các cặp số dưới đây, cặp nào gồm hai hợp số nguyên tố cùng nhau?",
+        "Chọn cặp số gồm hai hợp số nguyên tố cùng nhau:"
+    ])
     da = "$%s$ và $%s$" % (gc[0], gc[1])
     wrongs = ["$%s$ và $%s$" % (bc[0], bc[1]), "$%s$ và $%s$" % (pc[0], pc[1]), "$%s$ và $%s$" % (pp[0], pp[1])]
     gbc = math.gcd(bc[0], bc[1])

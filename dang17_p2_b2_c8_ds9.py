@@ -132,31 +132,91 @@ def bt_dang17_p2_b2_c8_ds9(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
 
+    def fmt_frac(num, den):
+        fr = Fraction(num, den)
+        if fr.denominator == 1:
+            return str(fr.numerator)
+        return '\\dfrac{%s}{%s}' % (fr.numerator, fr.denominator)
+
+    def is_prime(val):
+        if val < 2:
+            return False
+        for d in range(2, int(val ** 0.5) + 1):
+            if val % d == 0:
+                return False
+        return True
+
     if dang == '1':
-        noidungcauhoi = ('''Một túi đựng $4$ viên bi có cùng khối lượng và kích thước, được đánh số $1; 2; 3; 4$. Lấy ngẫu nhiên đồng thời hai viên bi từ trong túi.''')
+        ball_sets = [
+            [1, 2, 3, 4],
+            [1, 2, 3, 4, 5],
+            [2, 3, 4, 5],
+            [2, 3, 4, 5, 6],
+            [1, 2, 3, 4, 5, 6]
+        ]
+        balls = random.choice(ball_sets)
+        n = len(balls)
+        balls_str = '; '.join(str(b) for b in balls)
+        pairs = list(itertools.combinations(balls, 2))
+        n_omega = len(pairs)
+        omega_str = '; '.join('\\{%s, %s\\}' % p for p in pairs)
+        wrong_omega = n * (n - 1)
 
-        nb_da_1_d = '\\True Không gian mẫu của phép thử gồm $6$ kết quả đồng khả năng'
-        nb_da_1_s = 'Không gian mẫu của phép thử gồm $12$ kết quả đồng khả năng'
+        noidungcauhoi = ('Một túi đựng $%s$ viên bi có cùng khối lượng và kích thước, được đánh số $%s$. Lấy ngẫu nhiên đồng thời hai viên bi từ trong túi.' % (n, balls_str))
+
+        # Ý 1: Không gian mẫu
+        nb_da_1_d = '\\True Không gian mẫu của phép thử gồm $%s$ kết quả đồng khả năng' % n_omega
+        nb_da_1_s = 'Không gian mẫu của phép thử gồm $%s$ kết quả đồng khả năng' % wrong_omega
         list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-        loigiai_nb_1 = ('''Vì lấy đồng thời hai viên bi nên không phân biệt thứ tự: $\\Omega = \\{\\{1, 2\\}; \\{1, 3\\}; \\{1, 4\\}; \\{2, 3\\}; \\{2, 4\\}; \\{3, 4\\}\\}$, suy ra $n(\\Omega) = 6$.''')
+        loigiai_nb_1 = ('Vì lấy đồng thời hai viên bi nên không phân biệt thứ tự: $\\Omega = \\{%s\\}$, suy ra $n(\\Omega) = %s$.' % (omega_str, n_omega))
 
-        th_da_1_d = '\\True Xác suất của biến cố $A$: ``Tích hai số ghi trên hai viên bi lớn hơn $3$'' là $\\dfrac{2}{3}$'
-        th_da_1_s = 'Xác suất của biến cố $A$: ``Tích hai số ghi trên hai viên bi lớn hơn $3$'' là $\\dfrac{5}{6}$'
+        # Ý 2: Tích hai số lớn hơn T
+        prods = sorted(set(a * b for a, b in pairs))
+        t_prod = prods[len(prods) // 3]
+        a_pairs = [(a, b) for a, b in pairs if a * b > t_prod]
+        nA = len(a_pairs)
+        pA_true = fmt_frac(nA, n_omega)
+        pA_false = fmt_frac(max(1, nA - 1), n_omega)
+        if pA_false == pA_true:
+            pA_false = fmt_frac(min(n_omega - 1, nA + 1), n_omega)
+        a_str = '; '.join('\\{%s, %s\\}' % p for p in a_pairs)
+        th_da_1_d = '\\True Xác suất của biến cố $A$: ``Tích hai số ghi trên hai viên bi lớn hơn $%s$\'\' là $%s$' % (t_prod, pA_true)
+        th_da_1_s = 'Xác suất của biến cố $A$: ``Tích hai số ghi trên hai viên bi lớn hơn $%s$\'\' là $%s$' % (t_prod, pA_false)
         list_th_da_1 = [th_da_1_d, th_da_1_s]
-        loigiai_th_1 = ('''Các kết quả thuận lợi cho biến cố $A$ là $\\{1, 4\\}; \\{2, 3\\}; \\{2, 4\\}; \\{3, 4\\}$, suy ra $n(A) = 4$.\\\\
-Vậy $P(A) = \\dfrac{4}{6} = \\dfrac{2}{3}$.''')
+        loigiai_th_1 = ('Các kết quả thuận lợi cho biến cố $A$ là $%s$, suy ra $n(A) = %s$.\\\\\nVậy $P(A) = \\dfrac{%s}{%s} = %s$.' % (a_str, nA, nA, n_omega, pA_true))
 
-        vd_da_1_d = '\\True Xác suất của biến cố $B$: ``Tổng hai số ghi trên hai viên bi là một số nguyên tố'' là $\\dfrac{2}{3}$'
-        vd_da_1_s = 'Xác suất của biến cố $B$: ``Tổng hai số ghi trên hai viên bi là một số nguyên tố'' là $\\dfrac{1}{2}$'
+        # Ý 3: Tổng hai số là số nguyên tố
+        b_pairs = [(a, b) for a, b in pairs if is_prime(a + b)]
+        nB = len(b_pairs)
+        pB_true = fmt_frac(nB, n_omega)
+        pB_false = fmt_frac(max(1, nB - 1), n_omega)
+        if pB_false == pB_true:
+            pB_false = fmt_frac(min(n_omega - 1, nB + 1), n_omega)
+        b_str = ', '.join('\\{%s, %s\\} \\text{ (tổng } %s\\text{)}' % (a, b, a + b) for a, b in b_pairs)
+        vd_da_1_d = '\\True Xác suất của biến cố $B$: ``Tổng hai số ghi trên hai viên bi là một số nguyên tố\'\' là $%s$' % pB_true
+        vd_da_1_s = 'Xác suất của biến cố $B$: ``Tổng hai số ghi trên hai viên bi là một số nguyên tố\'\' là $%s$' % pB_false
         list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-        loigiai_vd_1 = ('''Các kết quả thuận lợi cho biến cố $B$ là $\\{1, 2\\}$ (tổng $3$), $\\{1, 4\\}$ (tổng $5$), $\\{2, 3\\}$ (tổng $5$), $\\{3, 4\\}$ (tổng $7$), suy ra $n(B) = 4$.\\\\
-Vậy $P(B) = \\dfrac{4}{6} = \\dfrac{2}{3}$.''')
+        loigiai_vd_1 = ('Các kết quả thuận lợi cho biến cố $B$ là %s, suy ra $n(B) = %s$.\\\\\nVậy $P(B) = \\dfrac{%s}{%s} = %s$.' % (b_str, nB, nB, n_omega, pB_true))
 
-        vdc_da_1_d = '\\True Xác suất của biến cố $C$: ``Hai viên bi lấy ra có ít nhất một viên ghi số chẵn'' là $\\dfrac{5}{6}$'
-        vdc_da_1_s = 'Xác suất của biến cố $C$: ``Hai viên bi lấy ra có ít nhất một viên ghi số chẵn'' là $\\dfrac{2}{3}$'
+        # Ý 4: Có ít nhất một viên ghi số chẵn (hoặc lẻ)
+        par_target = random.choice(['chẵn', 'lẻ'])
+        if par_target == 'chẵn':
+            bad_pairs = [(a, b) for a, b in pairs if a % 2 == 1 and b % 2 == 1]
+            opp_label = 'toàn số lẻ'
+        else:
+            bad_pairs = [(a, b) for a, b in pairs if a % 2 == 0 and b % 2 == 0]
+            opp_label = 'toàn số chẵn'
+        n_bad = len(bad_pairs)
+        nC = n_omega - n_bad
+        pC_true = fmt_frac(nC, n_omega)
+        pC_false = fmt_frac(max(1, nC - 1), n_omega)
+        if pC_false == pC_true:
+            pC_false = fmt_frac(min(n_omega - 1, nC + 1), n_omega)
+        bad_str = '; '.join('\\{%s, %s\\}' % p for p in bad_pairs)
+        vdc_da_1_d = '\\True Xác suất của biến cố $C$: ``Hai viên bi lấy ra có ít nhất một viên ghi số %s\'\' là $%s$' % (par_target, pC_true)
+        vdc_da_1_s = 'Xác suất của biến cố $C$: ``Hai viên bi lấy ra có ít nhất một viên ghi số %s\'\' là $%s$' % (par_target, pC_false)
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-        loigiai_vdc_1 = ('''Chỉ có kết quả $\\{1, 3\\}$ gồm toàn số lẻ nên có $6 - 1 = 5$ kết quả thuận lợi cho biến cố $C$.\\\\
-Vậy $P(C) = \\dfrac{5}{6}$.''')
+        loigiai_vdc_1 = ('Chỉ có $%s$ kết quả gồm %s là $%s$ nên có $%s - %s = %s$ kết quả thuận lợi cho biến cố $C$.\\\\\nVậy $P(C) = \\dfrac{%s}{%s} = %s$.' % (n_bad, opp_label, bad_str, n_omega, n_bad, nC, nC, n_omega, pC_true))
 
         def count_true_answers(answers):
             return sum('\\True' in ans for ans in answers)
@@ -170,37 +230,24 @@ Vậy $P(C) = \\dfrac{5}{6}$.''')
             if 1 <= count_true_answers(answers) <= 3:
                 break
 
-        list_nb_1, list_th_1, list_vd_1, list_vdc_1 = [nb_da_1], [th_da_1], [vd_da_1], [vdc_da_1]
-        list_nb_2, list_th_2, list_vd_2, list_vdc_2 = [loigiai_nb_1], [loigiai_th_1], [loigiai_vd_1], [loigiai_vdc_1]
-
-        combined_nb = list(zip(list_nb_1, list_nb_2))
-        combined_th = list(zip(list_th_1, list_th_2))
-        combined_vd = list(zip(list_vd_1, list_vd_2))
-        combined_vdc = list(zip(list_vdc_1, list_vdc_2))
-
-        random.shuffle(combined_nb)
-        random.shuffle(combined_th)
-        random.shuffle(combined_vd)
-        random.shuffle(combined_vdc)
-
-        shuffled_answers_nb, shuffled_solutions_nb = zip(*combined_nb)
-        shuffled_answers_th, shuffled_solutions_th = zip(*combined_th)
-        shuffled_answers_vd, shuffled_solutions_vd = zip(*combined_vd)
-        shuffled_answers_vdc, shuffled_solutions_vdc = zip(*combined_vdc)
+        combined = list(zip([nb_da_1, th_da_1, vd_da_1, vdc_da_1],
+                            [loigiai_nb_1, loigiai_th_1, loigiai_vd_1, loigiai_vdc_1]))
+        random.shuffle(combined)
+        shuffled_answers, shuffled_solutions = zip(*combined)
 
     content = ('\\begin{minipage}{\\textwidth} \n'
                '\\begin{ex}\n' + str(noidungcauhoi) + '\n'
                '\\choiceTFn \n'
-               '{' + str(shuffled_answers_nb[0]) + '}\n'
-               '{' + str(shuffled_answers_th[0]) + '}\n'
-               '{' + str(shuffled_answers_vd[0]) + '}\n'
-               '{' + str(shuffled_answers_vdc[0]) + '}\n'
+               '{' + str(shuffled_answers[0]) + '}\n'
+               '{' + str(shuffled_answers[1]) + '}\n'
+               '{' + str(shuffled_answers[2]) + '}\n'
+               '{' + str(shuffled_answers[3]) + '}\n'
                '\\loigiai{ \n'
                '\\begin{enumEX}[a)]{1} \n'
-               '\\item ' + str(shuffled_solutions_nb[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_th[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_vd[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_vdc[0]) + '\n'
+               '\\item ' + str(shuffled_solutions[0]) + '\n'
+               '\\item ' + str(shuffled_solutions[1]) + '\n'
+               '\\item ' + str(shuffled_solutions[2]) + '\n'
+               '\\item ' + str(shuffled_solutions[3]) + '\n'
                '\\end{enumEX}} \n'
                '\\end{ex}\n \\end{minipage}\n\n')
     return content

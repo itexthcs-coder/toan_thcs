@@ -125,34 +125,71 @@ def bt_dang5_p3_b3_c6_ds8(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        # D = 2/(x(x+2)) + 2/((x+2)(x+4)) + 2/((x+4)(x+6)) + 2/((x+6)(x+8)) = 1/x - 1/(x+8)
-        # Chọn x_val = 2 => 1/2 - 1/10 = 0,4
-        # Hoặc x_val = 4 => 1/4 - 1/12 = 1/6 (vô hạn); x_val = 12 => 1/12 - 1/20 = 1/30; x_val = 2 => 0,4;
-        # Hoặc tổng 3 số hạng: 1/x - 1/(x+6), chọn x_val = 2 => 1/2 - 1/8 = 0,375 (5 ký tự -> tránh), chọn x_val = 4 => 1/4 - 1/10 = 0,15 (4 ký tự!)
-        # Chọn x_val = 2 với 4 số hạng -> 0,4; x_val = 4 với 3 số hạng -> 0,15; x_val = 6 với 4 số hạng -> 1/6 - 1/14; x_val = 2 với 3 số hạng nhân 2 -> 0,75
         bo = [
-            (2, 4, '0,4', '\\dfrac{1}{2} - \\dfrac{1}{10} = \\dfrac{4}{10} = 0,4'),
-            (4, 3, '0,15', '\\dfrac{1}{4} - \\dfrac{1}{10} = \\dfrac{3}{20} = 0,15')
+            (2, 4, 1, 2),
+            (2, 3, 1, 4),
+            (1, 3, 1, 1),
+            (1, 3, 1, 2),
+            (1, 4, 1, 1),
+            (2, 3, 2, 2),
+            (2, 4, 2, 2),
+            (3, 3, 1, 1),
+            (2, 4, 3, 2),
+            (2, 4, 3, 12),
+            (2, 3, 3, 4),
+            (1, 3, 2, 2),
+            (1, 3, 2, 1),
+            (1, 4, 2, 1),
+            (1, 4, 2, 4),
+            (2, 4, 5, 2)
         ]
-        x_val, so_hang, kq_str, buoc_tinh = random.choice(bo)
-        
-        if so_hang == 4:
-            bt_str = '\\dfrac{2}{x(x + 2)} + \\dfrac{2}{(x + 2)(x + 4)} + \\dfrac{2}{(x + 4)(x + 6)} + \\dfrac{2}{(x + 6)(x + 8)}'
-            dk_str = 'x \\neq 0, -2, -4, -6, -8'
-            buoc_tach = '\\left(\\dfrac{1}{x} - \\dfrac{1}{x + 2}\\right) + \\left(\\dfrac{1}{x + 2} - \\dfrac{1}{x + 4}\\right) + \\left(\\dfrac{1}{x + 4} - \\dfrac{1}{x + 6}\\right) + \\left(\\dfrac{1}{x + 6} - \\dfrac{1}{x + 8}\\right) = \\dfrac{1}{x} - \\dfrac{1}{x + 8}'
+        d_step, so_hang, k_mul, x_val = random.choice(bo)
+        num_term = k_mul * d_step
+
+        def fmt_lin(offset):
+            return 'x' if offset == 0 else '(x + %d)' % offset
+
+        def fmt_lin_plain(offset):
+            return 'x' if offset == 0 else 'x + %d' % offset
+
+        terms = []
+        split_terms = []
+        dk_vals = []
+        for i in range(so_hang):
+            o1 = i * d_step
+            o2 = (i + 1) * d_step
+            terms.append('\\dfrac{%d}{%s%s}' % (num_term, fmt_lin(o1), fmt_lin(o2)))
+            split_terms.append('\\left(\\dfrac{%d}{%s} - \\dfrac{%d}{%s}\\right)' % (k_mul, fmt_lin_plain(o1), k_mul, fmt_lin_plain(o2)))
+            dk_vals.append(str(-o1))
+        dk_vals.append(str(-so_hang * d_step))
+
+        bt_str = ' + '.join(terms)
+        dk_str = 'x \\neq ' + ', '.join(dk_vals)
+        end_offset = so_hang * d_step
+        buoc_tach = ' + '.join(split_terms) + ' = \\dfrac{%d}{x} - \\dfrac{%d}{x + %d}' % (k_mul, k_mul, end_offset)
+
+        res_frac = Fraction(k_mul, x_val) - Fraction(k_mul, x_val + end_offset)
+        dec_val = Decimal(res_frac.numerator) / Decimal(res_frac.denominator)
+        s_dec = format(dec_val.normalize(), 'f')
+        if '.' in s_dec:
+            s_dec = s_dec.rstrip('0').rstrip('.')
+        kq_str = s_dec.replace('.', ',')
+
+        if res_frac.denominator == 1:
+            buoc_tinh = '\\dfrac{%d}{%d} - \\dfrac{%d}{%d} = %s' % (k_mul, x_val, k_mul, x_val + end_offset, kq_str)
         else:
-            bt_str = '\\dfrac{2}{x(x + 2)} + \\dfrac{2}{(x + 2)(x + 4)} + \\dfrac{2}{(x + 4)(x + 6)}'
-            dk_str = 'x \\neq 0, -2, -4, -6'
-            buoc_tach = '\\left(\\dfrac{1}{x} - \\dfrac{1}{x + 2}\\right) + \\left(\\dfrac{1}{x + 2} - \\dfrac{1}{x + 4}\\right) + \\left(\\dfrac{1}{x + 4} - \\dfrac{1}{x + 6}\\right) = \\dfrac{1}{x} - \\dfrac{1}{x + 6}'
-            
+            buoc_tinh = '\\dfrac{%d}{%d} - \\dfrac{%d}{%d} = \\dfrac{%d}{%d} = %s' % (
+                k_mul, x_val, k_mul, x_val + end_offset, res_frac.numerator, res_frac.denominator, kq_str
+            )
+
         noidungcauhoi = ('Tính giá trị của biểu thức $D = %s$ tại $x = %s$.' % (bt_str, x_val))
-        
+
         loigiai = ('Điều kiện xác định: $%s$.\\\\'
-                   'Sử dụng công thức tách $\\dfrac{2}{A(A + 2)} = \\dfrac{1}{A} - \\dfrac{1}{A + 2}$, ta có:\\\\'
+                   'Sử dụng công thức tách $\\dfrac{%d}{A(A + %d)} = \\dfrac{%d}{A} - \\dfrac{%d}{A + %d}$, ta có:\\\\'
                    '$$D = %s.$$\\\\'
                    'Thay $x = %s$ vào biểu thức rút gọn, ta được $D = %s$.'
-                   % (dk_str, buoc_tach, x_val, buoc_tinh))
-        
+                   % (dk_str, num_term, d_step, k_mul, k_mul, d_step, buoc_tach, x_val, buoc_tinh))
+
         dapan = '\\shortans[0]{$%s$}\n' % str(kq_str)
         
     content = ('\\begin{minipage}{\\textwidth} \n' +

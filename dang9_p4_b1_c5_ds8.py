@@ -128,24 +128,70 @@ from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
 
 
 def bt_dang9_p4_b1_c5_ds8(self):
-    # Dạng 9: Thiết kế khảo sát nhu cầu câu lạc bộ ngoại khóa sau giờ học
-    lisdang = ['1']
+    # Dạng 9: Thiết kế khảo sát nhu cầu câu lạc bộ và hoạt động nhà trường
+    lisdang = ['1', '2', '3', '4']
     dang = random.choice(lisdang)
+    pct_sample = random.choice([15, 20, 25])
 
     if dang == '1':
         noidungcauhoi = ('''Liên đội trường trung học cơ sở muốn thành lập các câu lạc bộ ngoại khóa (\\textit{Bóng rổ, Cờ vua, Mỹ thuật, Tin học, Nhảy hiện đại}) và khảo sát nhu cầu tham gia của học sinh toàn trường.\\\\
 a) Hãy xây dựng một quy trình thu thập dữ liệu gồm $3$ bước cụ thể để đảm bảo tính khách quan và đại diện cho tất cả học sinh.\\\\
-b) Nếu phiếu khảo sát gồm hai câu hỏi: \\textit{Câu 1: "Bạn muốn đăng kí tham gia câu lạc bộ nào?"} và \\textit{Câu 2: "Bạn có thể dành bao nhiêu giờ mỗi tuần để tham gia câu lạc bộ?"}, hãy phân loại dữ liệu thu được ở từng câu hỏi.''' % ())
+b) Nếu phiếu khảo sát gồm hai câu hỏi: \\textit{Câu 1: "Bạn muốn đăng kí tham gia câu lạc bộ nào?"} và \\textit{Câu 2: "Bạn có thể dành bao nhiêu giờ mỗi tuần để tham gia câu lạc bộ?"}, hãy phân loại dữ liệu thu được ở từng câu hỏi.''')
 
         loigiai = ('''\\begin{enumEX}[a)]{1}
 \\item Quy trình thu thập dữ liệu gồm $3$ bước cụ thể:\\\\
 - \\textbf{Bước 1 (Thiết kế công cụ):} Xây dựng phiếu khảo sát ngắn gọn, rõ ràng (trên giấy hoặc biểu mẫu trực tuyến) nêu rõ danh sách các câu lạc bộ dự kiến.\\\\
-- \\textbf{Bước 2 (Chọn mẫu đại diện):} Chọn ngẫu nhiên một tỉ lệ học sinh đồng đều (ví dụ $20\\%%$ sĩ số) ở tất cả các lớp thuộc cả $4$ khối $6, 7, 8, 9$ để đảm bảo mọi lứa tuổi đều được tham gia ý kiến.\\\\
+- \\textbf{Bước 2 (Chọn mẫu đại diện):} Chọn ngẫu nhiên một tỉ lệ học sinh đồng đều (ví dụ $%s\\%%$ sĩ số) ở tất cả các lớp thuộc cả $4$ khối $6, 7, 8, 9$ để đảm bảo mọi lứa tuổi đều được tham gia ý kiến.\\\\
 - \\textbf{Bước 3 (Thu thập và làm sạch dữ liệu):} Phát phiếu trực tiếp cho các học sinh được chọn, thu hồi đầy đủ và loại bỏ các phiếu bỏ trống hoặc ghi thông tin không hợp lí.
 \\item Phân loại dữ liệu:\\\\
 - Câu $1$ cho kết quả là tên câu lạc bộ yêu thích nên là \\textbf{dữ liệu không là số, không thể sắp thứ tự}.\\\\
 - Câu $2$ cho kết quả là thời gian (tính theo giờ) có thể nhận giá trị thực tùy ý trong một khoảng nên là \\textbf{số liệu liên tục}.
-\\end{enumEX}''' % ())
+\\end{enumEX}''' % pct_sample)
+
+    elif dang == '2':
+        noidungcauhoi = ('''Chi đoàn giáo viên và học sinh trường THCS dự kiến tổ chức ngày hội \\textit{"Đọc sách và STEM"} với các gian hàng trải nghiệm (\\textit{Robotics, Thí nghiệm Vật lí vui, Góc sách Khoa học, Thiết kế đồ họa}).\\\\
+a) Hãy xây dựng quy trình thu thập dữ liệu gồm $3$ bước để khảo sát mức độ quan tâm của học sinh toàn trường một cách khách quan.\\\\
+b) Phiếu khảo sát gồm hai câu hỏi: \\textit{Câu 1: "Bạn đánh giá mức độ hứng thú với ngày hội như thế nào? (Rất hứng thú / Hứng thú / Bình thường / Không hứng thú)"} và \\textit{Câu 2: "Bạn dự định mời thêm mấy người bạn cùng tham gia gian hàng?"}, hãy phân loại dữ liệu ở từng câu hỏi.''')
+
+        loigiai = ('''\\begin{enumEX}[a)]{1}
+\\item Quy trình thu thập dữ liệu gồm $3$ bước cụ thể:\\\\
+- \\textbf{Bước 1 (Chuẩn bị bảng hỏi):} Soạn phiếu khảo sát rõ ràng, mô tả ngắn gọn nội dung từng gian hàng trải nghiệm để học sinh dễ lựa chọn.\\\\
+- \\textbf{Bước 2 (Chọn mẫu đại diện):} Lấy mẫu ngẫu nhiên theo tỉ lệ đồng đều (khoảng $%s\\%%$ sĩ số mỗi lớp) ở cả $4$ khối $6, 7, 8, 9$ để phản ánh đúng nhu cầu chung.\\\\
+- \\textbf{Bước 3 (Thu hồi và xử lí dữ liệu):} Thu phiếu đúng hạn, kiểm tra và loại bỏ các phiếu điền thiếu thông tin hoặc ghi số lượng phi thực tế.
+\\item Phân loại dữ liệu:\\\\
+- Câu $1$ cho kết quả là các mức độ đánh giá có thứ bậc nên là \\textbf{dữ liệu không là số, có thể sắp thứ tự}.\\\\
+- Câu $2$ cho kết quả là số bạn đi cùng (thu được từ phép đếm) nên là \\textbf{số liệu rời rạc}.
+\\end{enumEX}''' % pct_sample)
+
+    elif dang == '3':
+        noidungcauhoi = ('''Nhà trường muốn khảo sát thói quen di chuyển đến trường của học sinh nhằm bố trí lại khu vực nhà xe và cổng trường hợp lí hơn.\\\\
+a) Hãy trình bày quy trình thu thập dữ liệu gồm $3$ bước cụ thể đảm bảo tính đại diện cho toàn thể học sinh nhà trường.\\\\
+b) Phiếu khảo sát gồm hai câu hỏi: \\textit{Câu 1: "Phương tiện chính bạn dùng để đi học là gì? (Đi bộ, Xe đạp, Xe đạp điện, Xe buýt, Phụ huynh đưa đón)"} và \\textit{Câu 2: "Quãng đường từ nhà bạn đến trường dài khoảng bao nhiêu ki-lô-mét?"}, hãy phân loại dữ liệu thu được ở từng câu hỏi.''')
+
+        loigiai = ('''\\begin{enumEX}[a)]{1}
+\\item Quy trình thu thập dữ liệu gồm $3$ bước cụ thể:\\\\
+- \\textbf{Bước 1 (Thiết kế phiếu khảo sát):} Lập danh mục các phương tiện phổ biến và ô ghi quãng đường ước lượng (theo đơn vị $\\text{km}$).\\\\
+- \\textbf{Bước 2 (Chọn mẫu đại diện):} Chọn ngẫu nhiên khoảng $%s\\%%$ học sinh tại mỗi lớp của tất cả các khối $6, 7, 8, 9$ (không chỉ phỏng vấn riêng học sinh gửi xe ở bãi).\\\\
+- \\textbf{Bước 3 (Thu thập và làm sạch dữ liệu):} Phát và thu phiếu đầy đủ, rà soát để loại bỏ các dữ liệu bất hợp lí (như quãng đường âm hoặc quá lớn so với địa bàn).
+\\item Phân loại dữ liệu:\\\\
+- Câu $1$ cho kết quả là tên loại phương tiện đi học nên là \\textbf{dữ liệu không là số, không thể sắp thứ tự}.\\\\
+- Câu $2$ cho kết quả là quãng đường (tính theo ki-lô-mét, thu được từ phép đo độ dài) nên là \\textbf{số liệu liên tục}.
+\\end{enumEX}''' % pct_sample)
+
+    else:
+        noidungcauhoi = ('''Ban chấp hành Đội trường THCS muốn tổ chức giải thể thao học đường với các môn thi đấu (\\textit{Bóng đá, Cầu lông, Bóng bàn, Kéo co, Điền kinh}).\\\\
+a) Hãy xây dựng quy trình thu thập dữ liệu gồm $3$ bước cụ thể để xác định môn thể thao phù hợp với số đông học sinh toàn trường.\\\\
+b) Nếu phiếu khảo sát gồm hai câu hỏi: \\textit{Câu 1: "Bạn đã tham gia thi đấu bao nhiêu giải thể thao cấp trường trong năm học trước?"} và \\textit{Câu 2: "Bạn đánh giá thể lực hiện tại của bản thân ở mức nào? (Rất tốt / Tốt / Trung bình / Yếu)"}, hãy phân loại dữ liệu thu được ở từng câu hỏi.''')
+
+        loigiai = ('''\\begin{enumEX}[a)]{1}
+\\item Quy trình thu thập dữ liệu gồm $3$ bước cụ thể:\\\\
+- \\textbf{Bước 1 (Thiết kế công cụ khảo sát):} Xây dựng phiếu hỏi nêu rõ tên các môn thể thao dự kiến và thời gian tổ chức.\\\\
+- \\textbf{Bước 2 (Chọn mẫu đại diện):} Chọn ngẫu nhiên khoảng $%s\\%%$ học sinh từ tất cả các lớp thuộc cả $4$ khối $6, 7, 8, 9$, bao gồm cả học sinh nam và nữ.\\\\
+- \\textbf{Bước 3 (Thu thập và kiểm tra dữ liệu):} Tổng hợp phiếu thu về, loại bỏ những phiếu trả lời thiếu hoặc không hợp lệ trước khi thống kê.
+\\item Phân loại dữ liệu:\\\\
+- Câu $1$ cho kết quả là số lượng giải đấu đã tham gia (thu được từ phép đếm) nên là \\textbf{số liệu rời rạc}.\\\\
+- Câu $2$ cho kết quả là mức độ đánh giá thể lực có thứ bậc nên là \\textbf{dữ liệu không là số, có thể sắp thứ tự}.
+\\end{enumEX}''' % pct_sample)
 
     content = ('\\begin{minipage}{\\textwidth} \n'
                '\\begin{ex}\n' + str(noidungcauhoi) + '\n\\loigiai{ \n' + str(loigiai) + '}\n'

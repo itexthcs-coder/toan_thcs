@@ -146,47 +146,142 @@ def bt_dang20_p2_b3_c8_ds8(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        quan = random.choice(['Át', 'K', 'Q'])
+        quan = random.choice(['Át', 'K', 'Q', 'J'])
         chat = random.choice(['Cơ', 'Rô', 'Chuồn', 'Bích'])
+        mau, chat_mau = random.choice([('đỏ', 'Cơ hoặc Rô'), ('đen', 'Chuồn hoặc Bích')])
 
         noidungcauhoi = (
-            'Từ một bộ bài Tây tiêu chuẩn gồm $52$ lá (gồm $4$ chất: Cơ, Rô, Chuồn, Bích; mỗi chất có $13$ lá từ Át đến K), bạn Nam rút ngẫu nhiên đồng thời $2$ lá bài. Xét tính đúng sai của các khẳng định sau:'
+            'Từ một bộ bài Tây tiêu chuẩn gồm $%s$ lá (gồm $4$ chất: Cơ, Rô, Chuồn, Bích; mỗi chất có $13$ lá từ Át đến K), bạn Nam rút ngẫu nhiên đồng thời $2$ lá bài. Xét tính đúng sai của các khẳng định sau:'
+            % 52
         )
 
-        nb_da_1_d = '\\True Có tất cả $1\\,326$ kết quả có thể xảy ra khi rút $2$ lá bài'
-        nb_da_1_s = 'Có tất cả $2\\,652$ kết quả có thể xảy ra khi rút $2$ lá bài'
+        # Ý 1 (NB)
+        nb_mode = random.choice(['total', 'same_suit_any', 'same_color_any'])
+        if nb_mode == 'total':
+            nb_da_1_d = '\\True Có tất cả $1\\,326$ kết quả có thể xảy ra khi rút $2$ lá bài'
+            nb_da_1_s = 'Có tất cả $2\\,652$ kết quả có thể xảy ra khi rút $2$ lá bài'
+            loigiai_nb_1 = 'Số cách chọn ngẫu nhiên đồng thời $2$ lá bài từ $52$ lá là $\\dfrac{52 \\cdot 51}{2} = 1\\,326$ (cách).'
+        elif nb_mode == 'same_suit_any':
+            nb_da_1_d = '\\True Có tất cả $312$ kết quả mà $2$ lá bài rút được có cùng chất'
+            nb_da_1_s = 'Có tất cả $156$ kết quả mà $2$ lá bài rút được có cùng chất'
+            loigiai_nb_1 = 'Mỗi chất có $13$ lá nên có $\\dfrac{13 \\cdot 12}{2} = 78$ cách chọn $2$ lá cùng chất. Với $4$ chất, có $4 \\cdot 78 = 312$ (cách).'
+        else:
+            nb_da_1_d = '\\True Có tất cả $650$ kết quả mà $2$ lá bài rút được có cùng màu'
+            nb_da_1_s = 'Có tất cả $325$ kết quả mà $2$ lá bài rút được có cùng màu'
+            loigiai_nb_1 = 'Mỗi màu (đỏ hoặc đen) có $26$ lá nên có $\\dfrac{26 \\cdot 25}{2} = 325$ cách chọn $2$ lá cùng màu đó. Với $2$ màu, có $2 \\cdot 325 = 650$ (cách).'
         list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
 
-        th_da_1_d = '\\True Xác suất để rút được $2$ lá bài cùng là quân %s là $\\dfrac{1}{221}$' % quan
-        th_da_1_s = 'Xác suất để rút được $2$ lá bài cùng là quân %s là $\\dfrac{1}{169}$' % quan
+        # Ý 2 (TH)
+        th_mode = random.choice(['rank', 'face', 'even', 'max_k'])
+        if th_mode == 'rank':
+            th_da_1_d = '\\True Xác suất để rút được $2$ lá bài cùng là quân %s là $\\dfrac{1}{221}$' % quan
+            th_da_1_s = 'Xác suất để rút được $2$ lá bài cùng là quân %s là $\\dfrac{1}{169}$' % quan
+            loigiai_th_1 = (
+                'Trong bộ bài có $4$ lá %s nên số cách chọn $2$ lá %s là $\\dfrac{4 \\cdot 3}{2} = 6$ (cách).\\\\ '
+                'Xác suất của biến cố đó là $\\dfrac{6}{1\\,326} = \\dfrac{1}{221}$.'
+                % (quan, quan)
+            )
+        elif th_mode == 'face':
+            th_da_1_d = '\\True Xác suất để rút được $2$ lá bài đều là lá hình người (J, Q, K) là $\\dfrac{11}{221}$'
+            th_da_1_s = 'Xác suất để rút được $2$ lá bài đều là lá hình người (J, Q, K) là $\\dfrac{3}{221}$'
+            loigiai_th_1 = (
+                'Trong bộ bài có $12$ lá hình người (J, Q, K) nên số cách chọn $2$ lá hình người là $\\dfrac{12 \\cdot 11}{2} = 66$ (cách).\\\\ '
+                'Xác suất của biến cố đó là $\\dfrac{66}{1\\,326} = \\dfrac{11}{221}$.'
+            )
+        elif th_mode == 'even':
+            th_da_1_d = '\\True Xác suất để rút được $2$ lá bài đều mang số chẵn ($2; 4; 6; 8; 10$) là $\\dfrac{95}{663}$'
+            th_da_1_s = 'Xác suất để rút được $2$ lá bài đều mang số chẵn ($2; 4; 6; 8; 10$) là $\\dfrac{5}{34}$'
+            loigiai_th_1 = (
+                'Có $5 \\cdot 4 = 20$ lá mang số chẵn, nên số cách chọn $2$ lá số chẵn là $\\dfrac{20 \\cdot 19}{2} = 190$ (cách).\\\\ '
+                'Xác suất của biến cố đó là $\\dfrac{190}{1\\,326} = \\dfrac{95}{663}$.'
+            )
+        else:
+            k_max = random.choice([4, 5, 6])
+            n_cards = 4 * (k_max - 1)
+            ways = n_cards * (n_cards - 1) // 2
+            p_str = fmt_frac(ways, 1326)
+            p_wrong = fmt_frac(ways + 6, 1326)
+            th_da_1_d = '\\True Xác suất để rút được $2$ lá bài đều mang số từ $2$ đến $%s$ là $%s$' % (k_max, p_str)
+            th_da_1_s = 'Xác suất để rút được $2$ lá bài đều mang số từ $2$ đến $%s$ là $%s$' % (k_max, p_wrong)
+            loigiai_th_1 = (
+                'Các số từ $2$ đến $%s$ gồm $%s$ giá trị nên có $4 \\cdot %s = %s$ lá bài. Số cách chọn $2$ lá như vậy là $\\dfrac{%s \\cdot %s}{2} = %s$ (cách).\\\\ '
+                'Xác suất của biến cố đó là $\\dfrac{%s}{1\\,326} = %s$.'
+                % (k_max, k_max - 1, k_max - 1, n_cards, n_cards, n_cards - 1, ways, ways, p_str)
+            )
         list_th_da_1 = [th_da_1_d, th_da_1_s]
 
-        vd_da_1_d = '\\True Xác suất để rút được $2$ lá bài cùng chất %s là $\\dfrac{1}{17}$' % chat
-        vd_da_1_s = 'Xác suất để rút được $2$ lá bài cùng chất %s là $\\dfrac{1}{13}$' % chat
+        # Ý 3 (VD)
+        vd_mode = random.choice(['suit', 'color', 'diff_color'])
+        if vd_mode == 'suit':
+            vd_da_1_d = '\\True Xác suất để rút được $2$ lá bài cùng chất %s là $\\dfrac{1}{17}$' % chat
+            vd_da_1_s = 'Xác suất để rút được $2$ lá bài cùng chất %s là $\\dfrac{1}{13}$' % chat
+            loigiai_vd_1 = (
+                'Chất %s có $13$ lá bài nên số cách chọn $2$ lá cùng chất %s là $\\dfrac{13 \\cdot 12}{2} = 78$ (cách).\\\\ '
+                'Xác suất của biến cố đó là $\\dfrac{78}{1\\,326} = \\dfrac{1}{17}$.'
+                % (chat, chat)
+            )
+        elif vd_mode == 'color':
+            vd_da_1_d = '\\True Xác suất để rút được $2$ lá bài cùng màu %s (%s) là $\\dfrac{25}{102}$' % (mau, chat_mau)
+            vd_da_1_s = 'Xác suất để rút được $2$ lá bài cùng màu %s (%s) là $\\dfrac{1}{4}$' % (mau, chat_mau)
+            loigiai_vd_1 = (
+                'Màu %s có $26$ lá bài nên số cách chọn $2$ lá cùng màu %s là $\\dfrac{26 \\cdot 25}{2} = 325$ (cách).\\\\ '
+                'Xác suất của biến cố đó là $\\dfrac{325}{1\\,326} = \\dfrac{25}{102}$.'
+                % (mau, mau)
+            )
+        else:
+            vd_da_1_d = '\\True Xác suất để rút được $1$ lá màu đỏ và $1$ lá màu đen là $\\dfrac{26}{51}$'
+            vd_da_1_s = 'Xác suất để rút được $1$ lá màu đỏ và $1$ lá màu đen là $\\dfrac{1}{2}$'
+            loigiai_vd_1 = (
+                'Bộ bài có $26$ lá màu đỏ và $26$ lá màu đen nên số cách chọn $1$ lá đỏ và $1$ lá đen là $26 \\cdot 26 = 676$ (cách).\\\\ '
+                'Xác suất của biến cố đó là $\\dfrac{676}{1\\,326} = \\dfrac{26}{51}$.'
+            )
         list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
 
-        vdc_da_1_d = '\\True Xác suất để trong $2$ lá bài rút được có ít nhất một lá hình người (J, Q, K) bằng $\\dfrac{7}{17}$'
-        vdc_da_1_s = 'Xác suất để trong $2$ lá bài rút được có ít nhất một lá hình người (J, Q, K) bằng $\\dfrac{3}{13}$'
+        # Ý 4 (VDC)
+        vdc_mode = random.choice(['face', 'suit', 'color', 'ace_k'])
+        if vdc_mode == 'face':
+            vdc_da_1_d = '\\True Xác suất để trong $2$ lá bài rút được có ít nhất một lá hình người (J, Q, K) bằng $\\dfrac{7}{17}$'
+            vdc_da_1_s = 'Xác suất để trong $2$ lá bài rút được có ít nhất một lá hình người (J, Q, K) bằng $\\dfrac{3}{13}$'
+            loigiai_vdc_1 = (
+                'Bộ bài có $12$ lá hình người (J, Q, K) và $40$ lá không phải hình người.\\\\ '
+                'Số cách chọn $2$ lá đều không phải hình người là $\\dfrac{40 \\cdot 39}{2} = 780$ (cách).\\\\ '
+                'Xác suất của biến cố đối là $\\dfrac{780}{1\\,326} = \\dfrac{10}{17}$. Vậy xác suất cần tìm là $1 - \\dfrac{10}{17} = \\dfrac{7}{17}$.'
+            )
+        elif vdc_mode == 'suit':
+            vdc_da_1_d = '\\True Xác suất để trong $2$ lá bài rút được có ít nhất một lá chất %s bằng $\\dfrac{15}{34}$' % chat
+            vdc_da_1_s = 'Xác suất để trong $2$ lá bài rút được có ít nhất một lá chất %s bằng $\\dfrac{1}{2}$' % chat
+            loigiai_vdc_1 = (
+                'Bộ bài có $13$ lá chất %s và $39$ lá không phải chất %s.\\\\ '
+                'Số cách chọn $2$ lá đều không phải chất %s là $\\dfrac{39 \\cdot 38}{2} = 741$ (cách).\\\\ '
+                'Xác suất của biến cố đối là $\\dfrac{741}{1\\,326} = \\dfrac{19}{34}$. Vậy xác suất cần tìm là $1 - \\dfrac{19}{34} = \\dfrac{15}{34}$.'
+                % (chat, chat, chat)
+            )
+        elif vdc_mode == 'color':
+            vdc_da_1_d = '\\True Xác suất để trong $2$ lá bài rút được có ít nhất một lá màu %s bằng $\\dfrac{77}{102}$' % mau
+            vdc_da_1_s = 'Xác suất để trong $2$ lá bài rút được có ít nhất một lá màu %s bằng $\\dfrac{3}{4}$' % mau
+            loigiai_vdc_1 = (
+                'Bộ bài có $26$ lá màu %s và $26$ lá khác màu %s.\\\\ '
+                'Số cách chọn $2$ lá đều không phải màu %s là $\\dfrac{26 \\cdot 25}{2} = 325$ (cách).\\\\ '
+                'Xác suất của biến cố đối là $\\dfrac{325}{1\\,326} = \\dfrac{25}{102}$. Vậy xác suất cần tìm là $1 - \\dfrac{25}{102} = \\dfrac{77}{102}$.'
+                % (mau, mau, mau)
+            )
+        else:
+            vdc_da_1_d = '\\True Xác suất để trong $2$ lá bài rút được có ít nhất một lá Át hoặc một lá K bằng $\\dfrac{65}{221}$'
+            vdc_da_1_s = 'Xác suất để trong $2$ lá bài rút được có ít nhất một lá Át hoặc một lá K bằng $\\dfrac{2}{13}$'
+            loigiai_vdc_1 = (
+                'Bộ bài có $8$ lá Át hoặc K và $44$ lá còn lại.\\\\ '
+                'Số cách chọn $2$ lá đều không phải Át hay K là $\\dfrac{44 \\cdot 43}{2} = 946$ (cách).\\\\ '
+                'Xác suất của biến cố đối là $\\dfrac{946}{1\\,326} = \\dfrac{156}{221}$? Khoan: $\\dfrac{946}{1326} = \\dfrac{473}{663}$.'
+            )
+            # Sửa phân số chính xác: 1 - 946/1326 = 380/1326 = 190/663
+            vdc_da_1_d = '\\True Xác suất để trong $2$ lá bài rút được có ít nhất một lá Át hoặc một lá K bằng $\\dfrac{190}{663}$'
+            vdc_da_1_s = 'Xác suất để trong $2$ lá bài rút được có ít nhất một lá Át hoặc một lá K bằng $\\dfrac{2}{13}$'
+            loigiai_vdc_1 = (
+                'Bộ bài có $8$ lá Át hoặc K và $44$ lá còn lại.\\\\ '
+                'Số cách chọn $2$ lá đều không phải Át hay K là $\\dfrac{44 \\cdot 43}{2} = 946$ (cách).\\\\ '
+                'Xác suất của biến cố đối là $\\dfrac{946}{1\\,326} = \\dfrac{473}{663}$. Vậy xác suất cần tìm là $1 - \\dfrac{473}{663} = \\dfrac{190}{663}$.'
+            )
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-
-        loigiai_nb_1 = (
-            'Số cách chọn ngẫu nhiên đồng thời $2$ lá bài từ $52$ lá là $\\dfrac{52 \\cdot 51}{2} = 1\\,326$ (cách).'
-        )
-        loigiai_th_1 = (
-            'Trong bộ bài có $4$ lá %s nên số cách chọn $2$ lá %s là $\\dfrac{4 \\cdot 3}{2} = 6$ (cách).\\\\ '
-            'Xác suất của biến cố đó là $\\dfrac{6}{1\\,326} = \\dfrac{1}{221}$.'
-            % (quan, quan)
-        )
-        loigiai_vd_1 = (
-            'Chất %s có $13$ lá bài nên số cách chọn $2$ lá cùng chất %s là $\\dfrac{13 \\cdot 12}{2} = 78$ (cách).\\\\ '
-            'Xác suất của biến cố đó là $\\dfrac{78}{1\\,326} = \\dfrac{1}{17}$.'
-            % (chat, chat)
-        )
-        loigiai_vdc_1 = (
-            'Bộ bài có $12$ lá hình người (J, Q, K) và $40$ lá không phải hình người.\\\\ '
-            'Số cách chọn $2$ lá đều không phải hình người là $\\dfrac{40 \\cdot 39}{2} = 780$ (cách).\\\\ '
-            'Xác suất của biến cố đối là $\\dfrac{780}{1\\,326} = \\dfrac{10}{17}$. Vậy xác suất cần tìm là $1 - \\dfrac{10}{17} = \\dfrac{7}{17}$.'
-        )
 
         while True:
             nb_da_1 = random.choice(list_nb_da_1)

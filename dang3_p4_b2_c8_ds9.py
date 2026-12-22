@@ -133,18 +133,66 @@ def bt_dang3_p4_b2_c8_ds9(self):
     dang = random.choice(lisdang)
 
     if dang == '1':
-        noidungcauhoi = ('''Trong buổi sinh hoạt lớp, ba tiết mục văn nghệ gồm Hát ($H$), Múa ($M$) và Kịch ($K$) được xếp ngẫu nhiên thứ tự biểu diễn từ tiết mục thứ nhất đến tiết mục thứ ba. Tính xác suất của các biến cố:\\\\
-a) $A$: ``Tiết mục Hát được biểu diễn đầu tiên'';\\\\
-b) $B$: ``Tiết mục Kịch biểu diễn sau tiết mục Múa''.''')
+        def fmt_frac(num, den):
+            f = Fraction(num, den)
+            if f.denominator == 1:
+                return str(f.numerator)
+            return '\\dfrac{%s}{%s}' % (f.numerator, f.denominator)
 
-        loigiai = ('''Không gian mẫu của phép thử gồm $6$ thứ tự biểu diễn đồng khả năng:\\\\
-$\\Omega = \\{HMK; HKM; MHK; MKH; KHM; KMH\\}$, suy ra $n(\\Omega) = 6$.
-\\begin{enumEX}[a)]{1}
-\\item Các kết quả thuận lợi cho biến cố $A$ là $HMK$ và $HKM$, suy ra $n(A) = 2$.\\\\
-Vậy xác suất của biến cố $A$ là $P(A) = \\dfrac{n(A)}{n(\\Omega)} = \\dfrac{2}{6} = \\dfrac{1}{3}$.
-\\item Các kết quả thuận lợi cho biến cố $B$ (chữ $K$ đứng sau chữ $M$) là $HMK; MHK; MKH$, suy ra $n(B) = 3$.\\\\
-Vậy xác suất của biến cố $B$ là $P(B) = \\dfrac{n(B)}{n(\\Omega)} = \\dfrac{3}{6} = \\dfrac{1}{2}$.
-\\end{enumEX}''')
+        n_acts = random.choice([3, 4])
+        if n_acts == 3:
+            acts = [('Hát', 'H'), ('Múa', 'M'), ('Kịch', 'K')]
+            n_word = 'ba'
+        else:
+            acts = [('Hát', 'H'), ('Múa', 'M'), ('Kịch', 'K'), ('Nhảy', 'N')]
+            n_word = 'bốn'
+
+        codes = [c for _, c in acts]
+        perms = [''.join(p) for p in itertools.permutations(codes)]
+        n_omega = len(perms)
+        omega_str = '; '.join(perms)
+        acts_desc = ', '.join('%s ($%s$)' % (name, code) for name, code in acts[:-1]) + ' và %s ($%s$)' % acts[-1]
+
+        # Câu a
+        act_a = random.choice(acts)
+        pos_text, pos_idx = random.choice([('đầu tiên', 0), ('cuối cùng', -1)])
+        fav_a = [p for p in perms if p[pos_idx] == act_a[1]]
+        pa_str = fmt_frac(len(fav_a), n_omega)
+        pa_step = '\\dfrac{%s}{%s} = %s' % (len(fav_a), n_omega, pa_str)
+
+        # Câu b
+        act_1, act_2 = random.sample(acts, 2)
+        mode_b = random.choice(['after', 'adjacent'])
+        if mode_b == 'after':
+            cond_b_text = 'Tiết mục %s biểu diễn sau tiết mục %s' % (act_1[0], act_2[0])
+            fav_b = [p for p in perms if p.index(act_1[1]) > p.index(act_2[1])]
+            note_b = 'chữ $%s$ đứng sau chữ $%s$' % (act_1[1], act_2[1])
+        else:
+            cond_b_text = 'Hai tiết mục %s và %s được biểu diễn liên tiếp nhau' % (act_1[0], act_2[0])
+            fav_b = [p for p in perms if abs(p.index(act_1[1]) - p.index(act_2[1])) == 1]
+            note_b = 'hai chữ $%s$ và $%s$ đứng cạnh nhau' % (act_1[1], act_2[1])
+        pb_str = fmt_frac(len(fav_b), n_omega)
+        pb_step = '\\dfrac{%s}{%s} = %s' % (len(fav_b), n_omega, pb_str)
+
+        noidungcauhoi = (
+            'Trong buổi sinh hoạt lớp, %s tiết mục văn nghệ gồm %s được xếp ngẫu nhiên thứ tự biểu diễn từ tiết mục thứ nhất đến tiết mục thứ %s. Tính xác suất của các biến cố:\\\\\n'
+            'a) $A$: ``Tiết mục %s được biểu diễn %s\'\';\\\\\n'
+            'b) $B$: ``%s\'\'.'
+            % (n_word, acts_desc, n_word, act_a[0], pos_text, cond_b_text)
+        )
+
+        loigiai = (
+            'Không gian mẫu của phép thử gồm $%s$ thứ tự biểu diễn đồng khả năng:\\\\\n'
+            '$\\Omega = \\{%s\\}$, suy ra $n(\\Omega) = %s$.\n'
+            '\\begin{enumEX}[a)]{1}\n'
+            '\\item Các kết quả thuận lợi cho biến cố $A$ là $%s$, suy ra $n(A) = %s$.\\\\\n'
+            'Vậy xác suất của biến cố $A$ là $P(A) = \\dfrac{n(A)}{n(\\Omega)} = %s$.\n'
+            '\\item Các kết quả thuận lợi cho biến cố $B$ (%s) là $%s$, suy ra $n(B) = %s$.\\\\\n'
+            'Vậy xác suất của biến cố $B$ là $P(B) = \\dfrac{n(B)}{n(\\Omega)} = %s$.\n'
+            '\\end{enumEX}'
+            % (n_omega, omega_str, n_omega, '; '.join(fav_a), len(fav_a), pa_step,
+               note_b, '; '.join(fav_b), len(fav_b), pb_step)
+        )
 
     content = ('\\begin{minipage}{\\textwidth} \n'
                '\\begin{ex}\n' + str(noidungcauhoi) + '\n'

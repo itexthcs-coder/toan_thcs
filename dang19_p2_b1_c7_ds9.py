@@ -131,17 +131,39 @@ def bt_dang19_p2_b1_c7_ds9(self):
     # Khai báo biến
     lisdang = ['1']
     dang = random.choice(lisdang)
-    
+
     if dang == '1':
-        fa1, fa2, fa3, fa4 = 4, 12, 6, 3
-        noidungcauhoi = ('''Kiểm tra thời gian hoàn thành một chi tiết máy (đơn vị: giây) của $25$ sản phẩm trên mỗi dây chuyền $A$ và $B$, thu được hai bảng tần số:
+        n = random.choice([20, 25, 50])
+        t0 = random.choice([15, 16, 17, 18, 19, 20])
+        t1, t2, t3 = t0 + 1, t0 + 2, t0 + 3
+
+        while True:
+            fa1 = random.randint(2, n // 4)
+            fa2 = random.randint(n // 4 + 2, n // 2 + 2)
+            fa3 = random.randint(2, n // 3)
+            fa4 = n - fa1 - fa2 - fa3
+
+            fb1 = random.randint(fa1 + 2, n // 2)
+            fb2 = random.randint(2, fa2 - 2)
+            fb3 = random.randint(2, n // 3)
+            fb4 = n - fb1 - fb2 - fb3
+
+            if fa4 >= 2 and fb4 >= 2 and (fa1 + fa2) != (fb1 + fb2):
+                break
+
+        pct_a1 = fa1 * (100 // n)
+        pct_b1 = fb1 * (100 // n)
+        diff_pct = pct_b1 - pct_a1
+        diff_cnt = fb1 - fa1
+
+        noidungcauhoi = ('''Kiểm tra thời gian hoàn thành một chi tiết máy (đơn vị: giây) của $%s$ sản phẩm trên mỗi dây chuyền $A$ và $B$, thu được hai bảng tần số:
 \\begin{center}
 \\textbf{Dây chuyền $A$:} \\quad
 \\begin{tabular}{|c|c|c|c|c|}
 \\hline
-Thời gian (giây) & $18$ & $19$ & $20$ & $21$ \\\\
+Thời gian (giây) & $%s$ & $%s$ & $%s$ & $%s$ \\\\
 \\hline
-Tần số & $4$ & $12$ & $6$ & $3$ \\\\
+Tần số & $%s$ & $%s$ & $%s$ & $%s$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}
@@ -149,36 +171,44 @@ Tần số & $4$ & $12$ & $6$ & $3$ \\\\
 \\textbf{Dây chuyền $B$:} \\quad
 \\begin{tabular}{|c|c|c|c|c|}
 \\hline
-Thời gian (giây) & $18$ & $19$ & $20$ & $21$ \\\\
+Thời gian (giây) & $%s$ & $%s$ & $%s$ & $%s$ \\\\
 \\hline
-Tần số & $7$ & $8$ & $7$ & $3$ \\\\
+Tần số & $%s$ & $%s$ & $%s$ & $%s$ \\\\
 \\hline
 \\end{tabular}
-\\end{center}''')
-        
-        ######################################################################## Mệnh đề a ############################################################################
-        nb_da_1_d = '\\True ' + ('Cả hai dây chuyền đều có cỡ mẫu kiểm tra bằng $25$')
-        nb_da_1_s = ('Dây chuyền $A$ có cỡ mẫu lớn hơn dây chuyền $B$')
+\\end{center}''' % (
+            n,
+            t0, t1, t2, t3, fa1, fa2, fa3, fa4,
+            t0, t1, t2, t3, fb1, fb2, fb3, fb4
+        ))
+
+        nb_da_1_d = '\\True ' + ('Cả hai dây chuyền đều có cỡ mẫu kiểm tra bằng $%s$' % n)
+        nb_da_1_s = 'Dây chuyền $A$ có cỡ mẫu lớn hơn dây chuyền $B$'
         list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-        
-        ######################################################################## Mệnh đề b ############################################################################
-        th_da_1_d = '\\True ' + ('Dây chuyền $A$ có mức độ tập trung cao hơn ở mốc $19$ giây so với dây chuyền $B$')
-        th_da_1_s = ('Dây chuyền $B$ có tần số ở mốc $19$ giây cao hơn dây chuyền $A$')
+
+        th_da_1_d = '\\True ' + ('Dây chuyền $A$ có mức độ tập trung cao hơn ở mốc $%s$ giây so với dây chuyền $B$' % t1)
+        th_da_1_s = 'Dây chuyền $B$ có tần số ở mốc $%s$ giây cao hơn dây chuyền $A$' % t1
         list_th_da_1 = [th_da_1_d, th_da_1_s]
-        
-        ######################################################################## Mệnh đề c ############################################################################
-        vd_da_1_d = '\\True ' + ('Tỉ lệ sản phẩm hoàn thành nhanh nhất ($18$ giây) ở dây chuyền $B$ cao hơn ở dây chuyền $A$ là $12\\%$')
-        vd_da_1_s = ('Tỉ lệ sản phẩm hoàn thành nhanh nhất ($18$ giây) ở dây chuyền $B$ cao hơn ở dây chuyền $A$ là $3\\%$')
+
+        vd_da_1_d = '\\True ' + ('Tỉ lệ sản phẩm hoàn thành nhanh nhất ($%s$ giây) ở dây chuyền $B$ cao hơn ở dây chuyền $A$ là $%s\\%%$' % (t0, diff_pct))
+        vd_da_1_s = 'Tỉ lệ sản phẩm hoàn thành nhanh nhất ($%s$ giây) ở dây chuyền $B$ cao hơn ở dây chuyền $A$ là $%s\\%%$' % (t0, diff_cnt)
         list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-        
-        ######################################################################## Mệnh đề d ############################################################################
-        vdc_da_1_d = '\\True ' + ('Nếu tiêu chuẩn đạt yêu cầu là thời gian hoàn thành không quá $19$ giây thì dây chuyền $A$ có nhiều sản phẩm đạt hơn dây chuyền $B$')
-        vdc_da_1_s = ('Nếu tiêu chuẩn đạt yêu cầu là thời gian hoàn thành không quá $19$ giây thì dây chuyền $B$ có nhiều sản phẩm đạt hơn dây chuyền $A$')
+
+        pass_a = fa1 + fa2
+        pass_b = fb1 + fb2
+        if pass_a > pass_b:
+            vdc_da_1_d = '\\True ' + ('Nếu tiêu chuẩn đạt yêu cầu là thời gian hoàn thành không quá $%s$ giây thì dây chuyền $A$ có nhiều sản phẩm đạt hơn dây chuyền $B$' % t1)
+            vdc_da_1_s = 'Nếu tiêu chuẩn đạt yêu cầu là thời gian hoàn thành không quá $%s$ giây thì dây chuyền $B$ có nhiều sản phẩm đạt hơn dây chuyền $A$' % t1
+            vdc_exp = 'Số sản phẩm hoàn thành trong $%s$ hoặc $%s$ giây ở dây chuyền $A$ là $%s + %s = %s$, nhiều hơn dây chuyền $B$ ($%s + %s = %s$).' % (t0, t1, fa1, fa2, pass_a, fb1, fb2, pass_b)
+        else:
+            vdc_da_1_d = '\\True ' + ('Nếu tiêu chuẩn đạt yêu cầu là thời gian hoàn thành không quá $%s$ giây thì dây chuyền $B$ có nhiều sản phẩm đạt hơn dây chuyền $A$' % t1)
+            vdc_da_1_s = 'Nếu tiêu chuẩn đạt yêu cầu là thời gian hoàn thành không quá $%s$ giây thì dây chuyền $A$ có nhiều sản phẩm đạt hơn dây chuyền $B$' % t1
+            vdc_exp = 'Số sản phẩm hoàn thành trong $%s$ hoặc $%s$ giây ở dây chuyền $B$ là $%s + %s = %s$, nhiều hơn dây chuyền $A$ ($%s + %s = %s$).' % (t0, t1, fb1, fb2, pass_b, fa1, fa2, pass_a)
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-        
+
         def count_true_answers(answers):
             return sum('\\True' in ans for ans in answers)
-        
+
         while True:
             nb_da_1 = random.choice(list_nb_da_1)
             th_da_1 = random.choice(list_th_da_1)
@@ -188,36 +218,42 @@ Tần số & $7$ & $8$ & $7$ & $3$ \\\\
             true_count = count_true_answers(answers)
             if 1 <= true_count <= 3:
                 break
-        
-        loigiai_nb_1 = ('Đúng. Tổng tần số ở dây chuyền $A$ là $4 + 12 + 6 + 3 = 25$ và ở dây chuyền $B$ là $7 + 8 + 7 + 3 = 25$.') if '\\True' in nb_da_1 else ('Sai. Cả hai bảng tần số đều có tổng tần số bằng $25$ sản phẩm.')
-        loigiai_th_1 = ('Đúng. Tại mốc $19$ giây, dây chuyền $A$ có tần số $12$, cao hơn dây chuyền $B$ (tần số $8$).') if '\\True' in th_da_1 else ('Sai. Tần số ở mốc $19$ giây của dây chuyền $A$ là $12$, lớn hơn của dây chuyền $B$ ($8$).')
-        loigiai_vd_1 = ('Đúng. Tỉ lệ ở dây chuyền $B$ là $\\dfrac{7}{25} = 28\\%$, ở dây chuyền $A$ là $\\dfrac{4}{25} = 16\\%$, chênh lệch $28\\% - 16\\% = 12\\%$.') if '\\True' in vd_da_1 else ('Sai. Chênh lệch là $3$ sản phẩm trên tổng số $25$ sản phẩm, tương ứng với $\\dfrac{3}{25} \\cdot 100\\% = 12\\%$.')
-        loigiai_vdc_1 = ('Đúng. Số sản phẩm hoàn thành trong $18$ hoặc $19$ giây ở dây chuyền $A$ là $4 + 12 = 16$, nhiều hơn dây chuyền $B$ ($7 + 8 = 15$).') if '\\True' in vdc_da_1 else ('Sai. Dây chuyền $A$ có $4 + 12 = 16$ sản phẩm đạt yêu cầu, nhiều hơn dây chuyền $B$ ($7 + 8 = 15$ sản phẩm).')
-        
-        list_nb_1 = [nb_da_1]
-        list_nb_2 = [loigiai_nb_1]
+
+        loigiai_nb_1 = ('Đúng. ' if '\\True' in nb_da_1 else 'Sai. ') + (
+            'Tổng tần số ở dây chuyền $A$ là $%s + %s + %s + %s = %s$ và ở dây chuyền $B$ là $%s + %s + %s + %s = %s$.' % (
+                fa1, fa2, fa3, fa4, n, fb1, fb2, fb3, fb4, n
+            )
+        )
+        loigiai_th_1 = ('Đúng. ' if '\\True' in th_da_1 else 'Sai. ') + (
+            'Tại mốc $%s$ giây, dây chuyền $A$ có tần số $%s$, cao hơn dây chuyền $B$ (tần số $%s$).' % (t1, fa2, fb2)
+        )
+        loigiai_vd_1 = ('Đúng. ' if '\\True' in vd_da_1 else 'Sai. ') + (
+            'Tỉ lệ ở dây chuyền $B$ là $\\dfrac{%s}{%s} = %s\\%%$, ở dây chuyền $A$ là $\\dfrac{%s}{%s} = %s\\%%$, chênh lệch $%s\\%% - %s\\%% = %s\\%%$.' % (
+                fb1, n, pct_b1, fa1, n, pct_a1, pct_b1, pct_a1, diff_pct
+            )
+        )
+        loigiai_vdc_1 = ('Đúng. ' if '\\True' in vdc_da_1 else 'Sai. ') + vdc_exp
+
+        list_nb_1, list_nb_2 = [nb_da_1], [loigiai_nb_1]
         combined_nb = list(zip(list_nb_1, list_nb_2))
         random.shuffle(combined_nb)
         shuffled_answers_nb, shuffled_solutions_nb = zip(*combined_nb)
-        
-        list_th_1 = [th_da_1]
-        list_th_2 = [loigiai_th_1]
+
+        list_th_1, list_th_2 = [th_da_1], [loigiai_th_1]
         combined_th = list(zip(list_th_1, list_th_2))
         random.shuffle(combined_th)
         shuffled_answers_th, shuffled_solutions_th = zip(*combined_th)
-        
-        list_vd_1 = [vd_da_1]
-        list_vd_2 = [loigiai_vd_1]
+
+        list_vd_1, list_vd_2 = [vd_da_1], [loigiai_vd_1]
         combined_vd = list(zip(list_vd_1, list_vd_2))
         random.shuffle(combined_vd)
         shuffled_answers_vd, shuffled_solutions_vd = zip(*combined_vd)
-        
-        list_vdc_1 = [vdc_da_1]
-        list_vdc_2 = [loigiai_vdc_1]
+
+        list_vdc_1, list_vdc_2 = [vdc_da_1], [loigiai_vdc_1]
         combined_vdc = list(zip(list_vdc_1, list_vdc_2))
         random.shuffle(combined_vdc)
         shuffled_answers_vdc, shuffled_solutions_vdc = zip(*combined_vdc)
-        
+
         content = ('\\begin{minipage}{\\textwidth} \n' +
                    '\\begin{ex}\n' +
                    str(noidungcauhoi) + '\n' +

@@ -128,13 +128,41 @@ from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
 
 
 def bt_dang20_p2_b1_c7_ds9(self):
+    def fmt_vn(val):
+        s = str(val)
+        if '.' in s:
+            s = s.rstrip('0').rstrip('.')
+        return s.replace('.', ',')
+
     # Khai báo biến
     lisdang = ['1']
     dang = random.choice(lisdang)
-    
+
     if dang == '1':
-        f1, f2, f3, f4, f5 = 5, 11, 14, 7, 3
-        noidungcauhoi = ('''Biểu đồ tần số dạng đoạn thẳng dưới đây thống kê quãng đường đi học từ nhà đến trường (đơn vị: $\\text{km}$, làm tròn đến hàng đơn vị) của toàn bộ học sinh lớp $9E$. Nhà trường dự kiến hỗ trợ vé xe buýt tháng cho những học sinh có nhà cách trường từ $4\\text{ km}$ trở lên:
+        lop = random.choice(['9A', '9B', '9C', '9D', '9E'])
+        n = random.choice([40, 50])
+        while True:
+            fs = [random.randint(3, 15) for _ in range(4)]
+            f5 = n - sum(fs)
+            if 2 <= f5 <= 15:
+                fs.append(f5)
+                max_f = max(fs)
+                if fs.count(max_f) == 1:
+                    break
+
+        f1, f2, f3, f4, f5 = fs
+        ys = [round(f / 5.0, 2) for f in fs]
+        d_max = fs.index(max_f) + 1
+        d_wrong = 2 if d_max != 2 else 3
+
+        bus_cnt = f4 + f5
+        wrong_bus = f4
+
+        under3_cnt = f1 + f2
+        pct_under3 = fmt_vn(Decimal(under3_cnt * 100) / Decimal(n))
+        wrong_pct_under3 = fmt_vn(Decimal(under3_cnt * 100) / Decimal(n) - Decimal('5'))
+
+        noidungcauhoi = ('''Biểu đồ tần số dạng đoạn thẳng dưới đây thống kê quãng đường đi học từ nhà đến trường (đơn vị: $\\text{km}$, làm tròn đến hàng đơn vị) của toàn bộ học sinh lớp %s. Nhà trường dự kiến hỗ trợ vé xe buýt tháng cho những học sinh có nhà cách trường từ $4\\text{ km}$ trở lên:
 \\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
 \\draw[line width=1pt, ->] (0,0) -- (6.2,0) node[below] {Quãng đường ($\\text{km}$)};
@@ -144,48 +172,48 @@ def bt_dang20_p2_b1_c7_ds9(self):
     \\draw[line width=1pt] (-0.08,\\y) -- (0.08,\\y) node[left=2pt] {$\\lbl$};
 }
 \\node[below left] at (0,0) {$0$};
-\\coordinate (P1) at (1,1.0);
-\\coordinate (P2) at (2,2.2);
-\\coordinate (P3) at (3,2.8);
-\\coordinate (P4) at (4,1.4);
-\\coordinate (P5) at (5,0.6);
+\\coordinate (P1) at (1,%s);
+\\coordinate (P2) at (2,%s);
+\\coordinate (P3) at (3,%s);
+\\coordinate (P4) at (4,%s);
+\\coordinate (P5) at (5,%s);
 \\draw[line width=1pt] (P1) -- (P2) -- (P3) -- (P4) -- (P5);
-\\fill (P1) circle (1pt) node[above] {$5$};
-\\fill (P2) circle (1pt) node[above] {$11$};
-\\fill (P3) circle (1pt) node[above] {$14$};
-\\fill (P4) circle (1pt) node[above] {$7$};
-\\fill (P5) circle (1pt) node[above] {$3$};
+\\fill (P1) circle (1pt) node[above] {$%s$};
+\\fill (P2) circle (1pt) node[above] {$%s$};
+\\fill (P3) circle (1pt) node[above] {$%s$};
+\\fill (P4) circle (1pt) node[above] {$%s$};
+\\fill (P5) circle (1pt) node[above] {$%s$};
 \\node[below] at (1,0) {$1$};
 \\node[below] at (2,0) {$2$};
 \\node[below] at (3,0) {$3$};
 \\node[below] at (4,0) {$4$};
 \\node[below] at (5,0) {$5$};
 \\end{tikzpicture}
-\\end{center}''')
-        
-        ######################################################################## Mệnh đề a ############################################################################
-        nb_da_1_d = '\\True ' + ('Sĩ số của lớp $9E$ là $40$ học sinh')
-        nb_da_1_s = ('Sĩ số của lớp $9E$ là $38$ học sinh')
+\\end{center}''' % (
+            lop,
+            ys[0], ys[1], ys[2], ys[3], ys[4],
+            f1, f2, f3, f4, f5
+        ))
+
+        nb_da_1_d = '\\True ' + ('Sĩ số của lớp %s là $%s$ học sinh' % (lop, n))
+        nb_da_1_s = ('Sĩ số của lớp %s là $%s$ học sinh' % (lop, n - 2))
         list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-        
-        ######################################################################## Mệnh đề b ############################################################################
-        th_da_1_d = '\\True ' + ('Quãng đường đi học phổ biến nhất của học sinh lớp $9E$ là $3\\text{ km}$')
-        th_da_1_s = ('Quãng đường đi học phổ biến nhất của học sinh lớp $9E$ là $2\\text{ km}$')
+
+        th_da_1_d = '\\True ' + ('Quãng đường đi học phổ biến nhất của học sinh lớp %s là $%s\\text{ km}$' % (lop, d_max))
+        th_da_1_s = ('Quãng đường đi học phổ biến nhất của học sinh lớp %s là $%s\\text{ km}$' % (lop, d_wrong))
         list_th_da_1 = [th_da_1_d, th_da_1_s]
-        
-        ######################################################################## Mệnh đề c ############################################################################
-        vd_da_1_d = '\\True ' + ('Có $10$ học sinh của lớp $9E$ thuộc diện được nhà trường hỗ trợ vé xe buýt tháng')
-        vd_da_1_s = ('Có $7$ học sinh của lớp $9E$ thuộc diện được nhà trường hỗ trợ vé xe buýt tháng')
+
+        vd_da_1_d = '\\True ' + ('Có $%s$ học sinh của lớp %s thuộc diện được nhà trường hỗ trợ vé xe buýt tháng' % (bus_cnt, lop))
+        vd_da_1_s = ('Có $%s$ học sinh của lớp %s thuộc diện được nhà trường hỗ trợ vé xe buýt tháng' % (wrong_bus, lop))
         list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-        
-        ######################################################################## Mệnh đề d ############################################################################
-        vdc_da_1_d = '\\True ' + ('Số học sinh có nhà cách trường dưới $3\\text{ km}$ chiếm $40\\%$ sĩ số cả lớp')
-        vdc_da_1_s = ('Số học sinh có nhà cách trường dưới $3\\text{ km}$ chiếm $35\\%$ sĩ số cả lớp')
+
+        vdc_da_1_d = '\\True ' + ('Số học sinh có nhà cách trường dưới $3\\text{ km}$ chiếm $%s\\%%$ sĩ số cả lớp' % pct_under3)
+        vdc_da_1_s = ('Số học sinh có nhà cách trường dưới $3\\text{ km}$ chiếm $%s\\%%$ sĩ số cả lớp' % wrong_pct_under3)
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-        
+
         def count_true_answers(answers):
             return sum('\\True' in ans for ans in answers)
-        
+
         while True:
             nb_da_1 = random.choice(list_nb_da_1)
             th_da_1 = random.choice(list_th_da_1)
@@ -195,36 +223,40 @@ def bt_dang20_p2_b1_c7_ds9(self):
             true_count = count_true_answers(answers)
             if 1 <= true_count <= 3:
                 break
-        
-        loigiai_nb_1 = ('Đúng. Sĩ số lớp $9E$ bằng cỡ mẫu: $5 + 11 + 14 + 7 + 3 = 40$ (học sinh).') if '\\True' in nb_da_1 else ('Sai. Cộng tần số tại $5$ mốc quãng đường ta được $5 + 11 + 14 + 7 + 3 = 40$ (học sinh).')
-        loigiai_th_1 = ('Đúng. Giá trị $3\\text{ km}$ có tần số lớn nhất ($14$ học sinh) nên phổ biến nhất.') if '\\True' in th_da_1 else ('Sai. Đỉnh cao nhất của đa giác tần số nằm tại hoành độ $3\\text{ km}$ với tần số là $14$.')
-        loigiai_vd_1 = ('Đúng. Học sinh có nhà cách trường từ $4\\text{ km}$ trở lên gồm mức $4\\text{ km}$ ($7$ học sinh) và $5\\text{ km}$ ($3$ học sinh), tổng là $7 + 3 = 10$ (học sinh).') if '\\True' in vd_da_1 else ('Sai. Cần tính cả học sinh cách trường $4\\text{ km}$ và $5\\text{ km}$: $7 + 3 = 10$ (học sinh).')
-        loigiai_vdc_1 = ('Đúng. Số học sinh có nhà cách trường dưới $3\\text{ km}$ gồm mức $1\\text{ km}$ ($5$) và $2\\text{ km}$ ($11$), tổng là $16$ học sinh, chiếm $\\dfrac{16}{40} \\cdot 100\\% = 40\\%$.') if '\\True' in vdc_da_1 else ('Sai. Có $5 + 11 = 16$ học sinh có nhà cách trường dưới $3\\text{ km}$, chiếm $\\dfrac{16}{40} \\cdot 100\\% = 40\\%$.')
-        
-        list_nb_1 = [nb_da_1]
-        list_nb_2 = [loigiai_nb_1]
+
+        loigiai_nb_1 = ('Đúng. ' if '\\True' in nb_da_1 else 'Sai. ') + (
+            'Sĩ số lớp %s bằng cỡ mẫu: $%s + %s + %s + %s + %s = %s$ (học sinh).' % (lop, f1, f2, f3, f4, f5, n)
+        )
+        loigiai_th_1 = ('Đúng. ' if '\\True' in th_da_1 else 'Sai. ') + (
+            'Giá trị $%s\\text{ km}$ có tần số lớn nhất ($%s$ học sinh) nên phổ biến nhất.' % (d_max, max_f)
+        )
+        loigiai_vd_1 = ('Đúng. ' if '\\True' in vd_da_1 else 'Sai. ') + (
+            'Học sinh có nhà cách trường từ $4\\text{ km}$ trở lên gồm mức $4\\text{ km}$ ($%s$ học sinh) và $5\\text{ km}$ ($%s$ học sinh), tổng là $%s + %s = %s$ (học sinh).' % (f4, f5, f4, f5, bus_cnt)
+        )
+        loigiai_vdc_1 = ('Đúng. ' if '\\True' in vdc_da_1 else 'Sai. ') + (
+            'Số học sinh có nhà cách trường dưới $3\\text{ km}$ gồm mức $1\\text{ km}$ ($%s$) và $2\\text{ km}$ ($%s$), tổng là $%s$ học sinh, chiếm $\\dfrac{%s}{%s} \\cdot 100\\%% = %s\\%%$.' % (f1, f2, under3_cnt, under3_cnt, n, pct_under3)
+        )
+
+        list_nb_1, list_nb_2 = [nb_da_1], [loigiai_nb_1]
         combined_nb = list(zip(list_nb_1, list_nb_2))
         random.shuffle(combined_nb)
         shuffled_answers_nb, shuffled_solutions_nb = zip(*combined_nb)
-        
-        list_th_1 = [th_da_1]
-        list_th_2 = [loigiai_th_1]
+
+        list_th_1, list_th_2 = [th_da_1], [loigiai_th_1]
         combined_th = list(zip(list_th_1, list_th_2))
         random.shuffle(combined_th)
         shuffled_answers_th, shuffled_solutions_th = zip(*combined_th)
-        
-        list_vd_1 = [vd_da_1]
-        list_vd_2 = [loigiai_vd_1]
+
+        list_vd_1, list_vd_2 = [vd_da_1], [loigiai_vd_1]
         combined_vd = list(zip(list_vd_1, list_vd_2))
         random.shuffle(combined_vd)
         shuffled_answers_vd, shuffled_solutions_vd = zip(*combined_vd)
-        
-        list_vdc_1 = [vdc_da_1]
-        list_vdc_2 = [loigiai_vdc_1]
+
+        list_vdc_1, list_vdc_2 = [vdc_da_1], [loigiai_vdc_1]
         combined_vdc = list(zip(list_vdc_1, list_vdc_2))
         random.shuffle(combined_vdc)
         shuffled_answers_vdc, shuffled_solutions_vdc = zip(*combined_vdc)
-        
+
         content = ('\\begin{minipage}{\\textwidth} \n' +
                    '\\begin{ex}\n' +
                    str(noidungcauhoi) + '\n' +

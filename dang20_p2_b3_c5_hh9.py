@@ -125,58 +125,71 @@ from mpl_toolkits.mplot3d import Axes3D
 
 
 def bt_dang20_p2_b3_c5_hh9(self):
-    R_m = Rational(8, 10)
-    day_ab = R_m * sqrt(2)
-    l_khung = Rational(1, 2) * R_m * pi
-    Sq_kinh = Rational(1, 4) * (R_m**2) * pi
-    St_kinh = Rational(1, 2) * (R_m**2)
-    S_kinh = Sq_kinh - St_kinh
-    S_kinh_tron = round(float(Rational(1, 4) * (0.8**2) * 3.14 - 0.5 * (0.8**2)), 2)
+    def fmt_dec(d):
+        s = format(d.normalize(), 'f')
+        if '.' in s:
+            s = s.rstrip('0').rstrip('.')
+        return s.replace('.', ',')
 
-    hinh_ve = (r"""\begin{center}
-    \begin{tikzpicture}[scale=0.85]
-        \fill[cyan!20] (45:2.2cm) arc (45:135:2.2cm) -- cycle;
-        \draw[very thick] (45:2.2cm) arc (45:135:2.2cm);
-        \draw[very thick] (45:2.2cm) -- (135:2.2cm);
-        \draw[dashed] (0,0) -- (45:2.2cm);
-        \draw[dashed] (0,0) -- (135:2.2cm);
-        \fill (0,0) circle (1.5pt) node[below] {$O$};
-    \end{tikzpicture}
-    \end{center}""")
+    R_10 = random.choice([4, 6, 8, 12, 14, 16])
+    R_dec = Decimal(R_10) / Decimal(10)
+    R_str = fmt_dec(R_dec)
+    R2_str = fmt_dec(2 * R_dec)
 
-    noidungcauhoi = (r"""Một ô thoáng cửa sổ phía trên có dạng hình viên phân được giới hạn bởi một cung tròn có số đo $90^\circ$ của đường tròn bán kính $R = 0,8\text{ m}$ và một thanh ngang (dây căng cung đó, như hình vẽ). Xét tính đúng sai của các khẳng định sau:
-    %s""" % hinh_ve)
+    half_R_dec = R_dec / Decimal(2)
+    half_R_str = fmt_dec(half_R_dec)
 
-    nb_da_1_d = '\\True Chiều dài thanh ngang (dây cung) của ô thoáng bằng $0,8\\sqrt{2}\\text{ m}$'
-    nb_da_1_s = 'Chiều dài thanh ngang (dây cung) của ô thoáng bằng $1,6\text{ m}$'
+    q_R2_dec = (R_dec**2) / Decimal(4)
+    h_R2_dec = (R_dec**2) / Decimal(2)
+    R2_sq_dec = R_dec**2
+    q_R2_str = fmt_dec(q_R2_dec)
+    h_R2_str = fmt_dec(h_R2_dec)
+    R2_sq_str = fmt_dec(R2_sq_dec)
+
+    S_pi_part_dec = q_R2_dec * Decimal('3.14')
+    S_exact_dec = S_pi_part_dec - h_R2_dec
+    S_tron_dec = S_exact_dec.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+    S_sai_dec = S_tron_dec + Decimal('0.14')
+
+    S_pi_part_str = fmt_dec(S_pi_part_dec)
+    S_exact_str = fmt_dec(S_exact_dec)
+    S_tron_str = str(S_tron_dec).replace('.', ',')
+    S_sai_str = str(S_sai_dec).replace('.', ',')
+
+    hinh_ve = ('\\begin{center}\n'
+               '    \\begin{tikzpicture}[scale=0.85, font=\\footnotesize, line join=round, line cap=round, >=stealth]\n'
+               '        \\draw[line width=1pt] (45:2.2cm) arc (45:135:2.2cm);\n'
+               '        \\draw[line width=1pt] (45:2.2cm) -- (135:2.2cm);\n'
+               '        \\draw[line width=1pt, dashed] (0,0) -- (45:2.2cm);\n'
+               '        \\draw[line width=1pt, dashed] (0,0) -- (135:2.2cm);\n'
+               '        \\fill (0,0) circle (1pt) node[below] {$O$};\n'
+               '    \\end{tikzpicture}\n'
+               '    \\end{center}')
+
+    noidungcauhoi = ('Một ô thoáng cửa sổ phía trên có dạng hình viên phân được giới hạn bởi một cung tròn có số đo $90^\\circ$ của đường tròn bán kính $R = %s\\text{ m}$ và một thanh ngang (dây căng cung đó, như hình vẽ). Xét tính đúng sai của các khẳng định sau:\n    %s' % (R_str, hinh_ve))
+
+    nb_da_1_d = '\\True Chiều dài thanh ngang (dây cung) của ô thoáng bằng $%s\\sqrt{2}\\text{ m}$' % R_str
+    nb_da_1_s = 'Chiều dài thanh ngang (dây cung) của ô thoáng bằng $%s\\text{ m}$' % R2_str
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-    nb_da_1 = random.choice(list_nb_da_1)
-    list_nb_1 = [nb_da_1]
-    loigiai_nb_1 = (r"""Dây cung căng cung $90^\circ$ là cạnh huyền của tam giác vuông cân có cạnh góc vuông bằng $R = 0,8\text{ m}$ nên có độ dài bằng $0,8\sqrt{2}\text{ m}$.""" )
+    loigiai_nb_1 = ('Dây cung căng cung $90^\\circ$ là cạnh huyền của tam giác vuông cân có cạnh góc vuông bằng $R = %s\\text{ m}$ nên có độ dài bằng $%s\\sqrt{2}\\text{ m}$.' % (R_str, R_str))
     list_nb_2 = [loigiai_nb_1]
 
-    th_da_1_d = '\\True Chiều dài phần khung uốn cong (cung tròn $90^\\circ$) của ô thoáng bằng $0,4\\pi\text{ m}$'
-    th_da_1_s = 'Chiều dài phần khung uốn cong (cung tròn $90^\\circ$) của ô thoáng bằng $0,8\\pi\\text{ m}$'
+    th_da_1_d = '\\True Chiều dài phần khung uốn cong (cung tròn $90^\\circ$) của ô thoáng bằng $%s\\pi\\text{ m}$' % half_R_str
+    th_da_1_s = 'Chiều dài phần khung uốn cong (cung tròn $90^\\circ$) của ô thoáng bằng $%s\\pi\\text{ m}$' % R_str
     list_th_da_1 = [th_da_1_d, th_da_1_s]
-    th_da_1 = random.choice(list_th_da_1)
-    list_th_1 = [th_da_1]
-    loigiai_th_1 = (r"""Độ dài cung tròn $90^\circ$ bán kính $0,8\text{ m}$ là $l = \dfrac{90}{180}\pi \cdot 0,8 = 0,4\pi\text{ (m)}$.""" )
+    loigiai_th_1 = ('Độ dài cung tròn $90^\\circ$ bán kính $%s\\text{ m}$ là $l = \\dfrac{90}{180}\\pi \\cdot %s = %s\\pi\\text{ (m)}$.' % (R_str, R_str, half_R_str))
     list_th_2 = [loigiai_th_1]
 
-    vd_da_1_d = '\\True Diện tích phần kính cần lắp cho ô thoáng (hình viên phân) bằng $0,16\\pi - 0,32\text{ (m}^2\\text{)}$'
-    vd_da_1_s = 'Diện tích phần kính cần lắp cho ô thoáng (hình viên phân) bằng $0,16\\pi - 0,64\\text{ (m}^2\\text{)}$'
+    vd_da_1_d = '\\True Diện tích phần kính cần lắp cho ô thoáng (hình viên phân) bằng $%s\\pi - %s\\text{ (m}^2\\text{)}$' % (q_R2_str, h_R2_str)
+    vd_da_1_s = 'Diện tích phần kính cần lắp cho ô thoáng (hình viên phân) bằng $%s\\pi - %s\\text{ (m}^2\\text{)}$' % (q_R2_str, R2_sq_str)
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-    vd_da_1 = random.choice(list_vd_da_1)
-    list_vd_1 = [vd_da_1]
-    loigiai_vd_1 = (r"""Diện tích hình viên phân là $S = \dfrac{1}{4}\pi \cdot 0,8^2 - \dfrac{1}{2} \cdot 0,8^2 = 0,16\pi - 0,32\text{ (m}^2\text{)}$.""" )
+    loigiai_vd_1 = ('Diện tích hình viên phân là $S = \\dfrac{1}{4}\\pi \\cdot %s^2 - \\dfrac{1}{2} \\cdot %s^2 = %s\\pi - %s\\text{ (m}^2\\text{)}$.' % (R_str, R_str, q_R2_str, h_R2_str))
     list_vd_2 = [loigiai_vd_1]
 
-    vdc_da_1_d = '\\True Nếu lấy $\\pi \\approx 3,14$ thì diện tích phần kính của ô thoáng (làm tròn đến hàng phần trăm) là $%.2f\\text{ m}^2$' % S_kinh_tron
-    vdc_da_1_s = 'Nếu lấy $\\pi \\approx 3,14$ thì diện tích phần kính của ô thoáng (làm tròn đến hàng phần trăm) là $%.2f\\text{ m}^2$' % (S_kinh_tron + 0.14)
+    vdc_da_1_d = '\\True Nếu lấy $\\pi \\approx 3,14$ thì diện tích phần kính của ô thoáng (làm tròn đến hàng phần trăm) là $%s\\text{ m}^2$' % S_tron_str
+    vdc_da_1_s = 'Nếu lấy $\\pi \\approx 3,14$ thì diện tích phần kính của ô thoáng (làm tròn đến hàng phần trăm) là $%s\\text{ m}^2$' % S_sai_str
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    vdc_da_1 = random.choice(list_vdc_da_1)
-    list_vdc_1 = [vdc_da_1]
-    loigiai_vdc_1 = (r"""Thay $\pi \approx 3,14$, ta được $S \approx 0,16 \cdot 3,14 - 0,32 = 0,5024 - 0,32 = 0,1824 \approx %.2f\text{ (m}^2\text{)}$.""" % S_kinh_tron)
+    loigiai_vdc_1 = ('Thay $\\pi \\approx 3,14$, ta được $S \\approx %s \\cdot 3,14 - %s = %s - %s = %s \\approx %s\\text{ (m}^2\\text{)}$.' % (q_R2_str, h_R2_str, S_pi_part_str, h_R2_str, S_exact_str, S_tron_str))
     list_vdc_2 = [loigiai_vdc_1]
 
     def count_true_answers(answers):

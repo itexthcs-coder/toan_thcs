@@ -133,30 +133,99 @@ def bt_dang9_p2_b2_c8_ds9(self):
     dang = random.choice(lisdang)
 
     if dang == '1':
-        noidungcauhoi = ('''Có hai túi đựng các tấm thẻ. Túi I đựng $4$ tấm thẻ ghi các chữ cái $TT, TH, HT$ và $HH$. Túi II đựng $2$ tấm thẻ ghi các chữ cái $T$ và $H$. Từ mỗi túi rút ngẫu nhiên ra một tấm thẻ rồi ghép hai thẻ lại với nhau để được ba chữ cái, trong đó thẻ hai chữ cái đặt trước.''')
+        def fmt_frac(num, den):
+            f = Fraction(num, den)
+            if f.denominator == 1:
+                return str(f.numerator)
+            return '\\dfrac{%s}{%s}' % (f.numerator, f.denominator)
 
-        nb_da_1_d = '\\True Không gian mẫu của phép thử có $8$ kết quả đồng khả năng'
-        nb_da_1_s = 'Không gian mẫu của phép thử có $6$ kết quả đồng khả năng'
+        def pick_wrong_frac(num, den):
+            cands = []
+            for d2 in [2, 3, 4, 6, 8]:
+                for k in range(1, d2):
+                    if Fraction(k, d2) != Fraction(num, den):
+                        cands.append(fmt_frac(k, d2))
+            return random.choice(list(dict.fromkeys(cands)))
+
+        L1, L2 = random.choice([('T', 'H'), ('A', 'B'), ('S', 'N')])
+        all_two = [L1 + L1, L1 + L2, L2 + L1, L2 + L2]
+        k_two = random.choice([3, 4])
+        if k_two == 4:
+            bag_two = all_two
+        else:
+            drop_card = random.choice([L1 + L1, L2 + L2])
+            bag_two = [c for c in all_two if c != drop_card]
+        bag_one = [L1, L2]
+        two_first = random.choice([True, False])
+
+        if two_first:
+            bag1, bag2 = bag_two, bag_one
+            order_desc = 'trong đó thẻ hai chữ cái đặt trước'
+        else:
+            bag1, bag2 = bag_one, bag_two
+            order_desc = 'trong đó thẻ một chữ cái đặt trước'
+
+        omega = [x_c + y_c for x_c in bag1 for y_c in bag2]
+        total = len(omega)
+        wrong_total = len(bag1) + len(bag2)
+
+        def fmt_cards(lst):
+            return ', '.join(['$' + x_l + '$' for x_l in lst[:-1]]) + ' và $' + lst[-1] + '$'
+
+        noidungcauhoi = (
+            'Có hai túi đựng các tấm thẻ. Túi I đựng $%s$ tấm thẻ ghi các chữ cái %s. Túi II đựng $%s$ tấm thẻ ghi các chữ cái %s. Từ mỗi túi rút ngẫu nhiên ra một tấm thẻ rồi ghép hai thẻ lại với nhau để được ba chữ cái, %s.'
+            % (len(bag1), fmt_cards(bag1), len(bag2), fmt_cards(bag2), order_desc)
+        )
+
+        nb_da_1_d = '\\True Không gian mẫu của phép thử có $%s$ kết quả đồng khả năng' % total
+        nb_da_1_s = 'Không gian mẫu của phép thử có $%s$ kết quả đồng khả năng' % wrong_total
         list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-        loigiai_nb_1 = ('''Không gian mẫu là $\\Omega = \\{TTT; TTH; THT; THH; HTT; HTH; HHT; HHH\\}$, gồm $8$ kết quả đồng khả năng.''')
+        loigiai_nb_1 = 'Không gian mẫu là $\\Omega = \\{%s\\}$, gồm $%s \\cdot %s = %s$ kết quả đồng khả năng.' % ('; '.join(omega), len(bag1), len(bag2), total)
 
-        th_da_1_d = '\\True Xác suất của biến cố $E$: ``Trong ba chữ cái, có hai chữ $H$ và một chữ $T$'' là $\\dfrac{3}{8}$'
-        th_da_1_s = 'Xác suất của biến cố $E$: ``Trong ba chữ cái, có hai chữ $H$ và một chữ $T$'' là $\\dfrac{1}{4}$'
+        # TH: có hai chữ X và một chữ Y
+        X_ch, Y_ch = random.choice([(L2, L1), (L1, L2)])
+        fav_e = [w for w in omega if w.count(X_ch) == 2 and w.count(Y_ch) == 1]
+        pe = fmt_frac(len(fav_e), total)
+        pe_w = pick_wrong_frac(len(fav_e), total)
+        pe_step = '\\dfrac{%s}{%s}' % (len(fav_e), total) if pe == '\\dfrac{%s}{%s}' % (len(fav_e), total) else '\\dfrac{%s}{%s} = %s' % (len(fav_e), total, pe)
+        th_da_1_d = '\\True Xác suất của biến cố $E$: ``Trong ba chữ cái, có hai chữ $%s$ và một chữ $%s$\'\' là $%s$' % (X_ch, Y_ch, pe)
+        th_da_1_s = 'Xác suất của biến cố $E$: ``Trong ba chữ cái, có hai chữ $%s$ và một chữ $%s$\'\' là $%s$' % (X_ch, Y_ch, pe_w)
         list_th_da_1 = [th_da_1_d, th_da_1_s]
-        loigiai_th_1 = ('''Các kết quả thuận lợi cho biến cố $E$ là $THH; HTH; HHT$, suy ra $n(E) = 3$.\\\\
-Vậy $P(E) = \\dfrac{3}{8}$.''')
+        loigiai_th_1 = (
+            'Các kết quả thuận lợi cho biến cố $E$ là $%s$, suy ra $n(E) = %s$.\\\\\n'
+            'Vậy $P(E) = %s$.'
+            % ('; '.join(fav_e), len(fav_e), pe_step)
+        )
 
-        vd_da_1_d = '\\True Xác suất của biến cố $F$: ``Trong ba chữ cái, có nhiều nhất hai chữ $T$'' là $\\dfrac{7}{8}$'
-        vd_da_1_s = 'Xác suất của biến cố $F$: ``Trong ba chữ cái, có nhiều nhất hai chữ $T$'' là $\\dfrac{3}{4}$'
+        # VD: có nhiều nhất hai chữ Z (chọn chữ Z sao cho 0 < n(F) < total)
+        z_cands = [ch for ch in [L1, L2] if 0 < len([w for w in omega if w.count(ch) <= 2]) < total]
+        Z_ch = random.choice(z_cands) if z_cands else L1
+        fav_f = [w for w in omega if w.count(Z_ch) <= 2]
+        pf = fmt_frac(len(fav_f), total)
+        pf_w = pick_wrong_frac(len(fav_f), total)
+        pf_step = '\\dfrac{%s}{%s}' % (len(fav_f), total) if pf == '\\dfrac{%s}{%s}' % (len(fav_f), total) else '\\dfrac{%s}{%s} = %s' % (len(fav_f), total, pf)
+        vd_da_1_d = '\\True Xác suất của biến cố $F$: ``Trong ba chữ cái, có nhiều nhất hai chữ $%s$\'\' là $%s$' % (Z_ch, pf)
+        vd_da_1_s = 'Xác suất của biến cố $F$: ``Trong ba chữ cái, có nhiều nhất hai chữ $%s$\'\' là $%s$' % (Z_ch, pf_w)
         list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-        loigiai_vd_1 = ('''Có $7$ kết quả thuận lợi cho biến cố $F$ (tất cả các phần tử của $\\Omega$ trừ $TTT$).\\\\
-Vậy $P(F) = \\dfrac{7}{8}$.''')
+        loigiai_vd_1 = (
+            'Có $%s$ kết quả thuận lợi cho biến cố $F$ là $%s$.\\\\\n'
+            'Vậy $P(F) = %s$.'
+            % (len(fav_f), '; '.join(fav_f), pf_step)
+        )
 
-        vdc_da_1_d = '\\True Xác suất của biến cố $G$: ``Ba chữ cái ghép được đều giống nhau'' là $\\dfrac{1}{4}$'
-        vdc_da_1_s = 'Xác suất của biến cố $G$: ``Ba chữ cái ghép được đều giống nhau'' là $\\dfrac{1}{8}$'
+        # VDC: ba chữ cái ghép được đều giống nhau (hoặc chữ cái đầu là L1)
+        fav_g = [w for w in omega if len(set(w)) == 1]
+        pg = fmt_frac(len(fav_g), total)
+        pg_w = pick_wrong_frac(len(fav_g), total)
+        pg_step = '\\dfrac{%s}{%s}' % (len(fav_g), total) if pg == '\\dfrac{%s}{%s}' % (len(fav_g), total) else '\\dfrac{%s}{%s} = %s' % (len(fav_g), total, pg)
+        vdc_da_1_d = '\\True Xác suất của biến cố $G$: ``Ba chữ cái ghép được đều giống nhau\'\' là $%s$' % pg
+        vdc_da_1_s = 'Xác suất của biến cố $G$: ``Ba chữ cái ghép được đều giống nhau\'\' là $%s$' % pg_w
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-        loigiai_vdc_1 = ('''Các kết quả thuận lợi cho biến cố $G$ là $TTT$ và $HHH$, suy ra $n(G) = 2$.\\\\
-Vậy $P(G) = \\dfrac{2}{8} = \\dfrac{1}{4}$.''')
+        loigiai_vdc_1 = (
+            'Các kết quả thuận lợi cho biến cố $G$ là $%s$, suy ra $n(G) = %s$.\\\\\n'
+            'Vậy $P(G) = %s$.'
+            % ('; '.join(fav_g), len(fav_g), pg_step)
+        )
 
         def count_true_answers(answers):
             return sum('\\True' in ans for ans in answers)

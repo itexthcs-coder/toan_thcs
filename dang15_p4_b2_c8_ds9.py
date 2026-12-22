@@ -132,19 +132,61 @@ def bt_dang15_p4_b2_c8_ds9(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
 
-    if dang == '1':
-        noidungcauhoi = ('''Nhóm học tập có $5$ học sinh gồm $3$ bạn nam là An, Bình, Cường và $2$ bạn nữ là Dung, Hoa. Cô giáo chọn ngẫu nhiên $2$ bạn trong nhóm để tham gia hội thảo. Tính xác suất của các biến cố:\\\\
-a) $E$: ``Cả hai bạn được chọn đều là nam'';\\\\
-b) $F$: ``Trong hai bạn được chọn có cả nam và nữ''.''')
+    def fmt_frac(num, den):
+        fr = Fraction(num, den)
+        if fr.denominator == 1:
+            return str(fr.numerator)
+        return '\\dfrac{%s}{%s}' % (fr.numerator, fr.denominator)
 
-        loigiai = ('''Không gian mẫu $\\Omega$ gồm $10$ cặp học sinh đồng khả năng:\\\\
-$\\Omega = \\{\\{\\text{An}, \\text{Bình}\\}; \\{\\text{An}, \\text{Cường}\\}; \\{\\text{An}, \\text{Dung}\\}; \\{\\text{An}, \\text{Hoa}\\}; \\{\\text{Bình}, \\text{Cường}\\}; \\{\\text{Bình}, \\text{Dung}\\}; \\{\\text{Bình}, \\text{Hoa}\\}; \\{\\text{Cường}, \\text{Dung}\\}; \\{\\text{Cường}, \\text{Hoa}\\}; \\{\\text{Dung}, \\text{Hoa}\\}\\}$, suy ra $n(\\Omega) = 10$.
-\\begin{enumEX}[a)]{1}
-\\item Các kết quả thuận lợi cho biến cố $E$ là $\\{\\text{An}, \\text{Bình}\\}; \\{\\text{An}, \\text{Cường}\\}; \\{\\text{Bình}, \\text{Cường}\\}$, suy ra $n(E) = 3$.\\\\
-Vậy xác suất của biến cố $E$ là $P(E) = \\dfrac{3}{10}$.
-\\item Có $3 \\cdot 2 = 6$ cặp gồm một bạn nam và một bạn nữ, suy ra $n(F) = 6$.\\\\
-Vậy xác suất của biến cố $F$ là $P(F) = \\dfrac{6}{10} = \\dfrac{3}{5}$.
-\\end{enumEX}''')
+    if dang == '1':
+        boy_pool = ['An', 'Bình', 'Cường', 'Dũng']
+        girl_pool = ['Dung', 'Hoa', 'Lan', 'Mai']
+        n_boy, n_girl = random.choice([(3, 2), (2, 3), (4, 2), (2, 4), (3, 3)])
+        boys = boy_pool[:n_boy]
+        girls = girl_pool[:n_girl]
+        students = [(name, 'M') for name in boys] + [(name, 'F') for name in girls]
+        total = len(students)
+
+        pairs = list(itertools.combinations(students, 2))
+        n_omega = len(pairs)
+        omega_str = '; '.join('\\{\\text{%s}, \\text{%s}\\}' % (p[0][0], p[1][0]) for p in pairs)
+
+        target_gender = random.choice(['nam', 'nữ'])
+        if target_gender == 'nam':
+            e_pairs = [p for p in pairs if p[0][1] == 'M' and p[1][1] == 'M']
+        else:
+            e_pairs = [p for p in pairs if p[0][1] == 'F' and p[1][1] == 'F']
+        nE = len(e_pairs)
+        e_str = '; '.join('\\{\\text{%s}, \\text{%s}\\}' % (p[0][0], p[1][0]) for p in e_pairs)
+        pE_raw = '\\dfrac{%s}{%s}' % (nE, n_omega)
+        pE_simp = fmt_frac(nE, n_omega)
+        pE_tex = pE_raw if pE_raw == pE_simp else '%s = %s' % (pE_raw, pE_simp)
+
+        nF = n_boy * n_girl
+        pF_raw = '\\dfrac{%s}{%s}' % (nF, n_omega)
+        pF_simp = fmt_frac(nF, n_omega)
+        pF_tex = pF_raw if pF_raw == pF_simp else '%s = %s' % (pF_raw, pF_simp)
+
+        boys_str = ', '.join(boys)
+        girls_str = ', '.join(girls)
+
+        noidungcauhoi = (
+            'Nhóm học tập có $%s$ học sinh gồm $%s$ bạn nam là %s và $%s$ bạn nữ là %s. '
+            'Cô giáo chọn ngẫu nhiên $2$ bạn trong nhóm để tham gia hội thảo. Tính xác suất của các biến cố:\\\\\n'
+            'a) $E$: ``Cả hai bạn được chọn đều là %s\'\';\\\\\n'
+            'b) $F$: ``Trong hai bạn được chọn có cả nam và nữ\'\'.'
+        ) % (total, n_boy, boys_str, n_girl, girls_str, target_gender)
+
+        loigiai = (
+            'Không gian mẫu $\\Omega$ gồm $%s$ cặp học sinh đồng khả năng:\\\\\n'
+            '$\\Omega = \\{%s\\}$, suy ra $n(\\Omega) = %s$.\n'
+            '\\begin{enumEX}[a)]{1}\n'
+            '\\item Các kết quả thuận lợi cho biến cố $E$ là $%s$, suy ra $n(E) = %s$.\\\\\n'
+            'Vậy xác suất của biến cố $E$ là $P(E) = %s$.\n'
+            '\\item Có $%s \\cdot %s = %s$ cặp gồm một bạn nam và một bạn nữ, suy ra $n(F) = %s$.\\\\\n'
+            'Vậy xác suất của biến cố $F$ là $P(F) = %s$.\n'
+            '\\end{enumEX}'
+        ) % (n_omega, omega_str, n_omega, e_str, nE, pE_tex, n_boy, n_girl, nF, nF, pF_tex)
 
     content = ('\\begin{minipage}{\\textwidth} \n'
                '\\begin{ex}\n' + str(noidungcauhoi) + '\n'

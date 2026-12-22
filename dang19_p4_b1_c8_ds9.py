@@ -134,19 +134,50 @@ def bt_dang19_p4_b1_c8_ds9(self):
     dang = random.choice(lisdang)
     if dang == '1':
         # Dạng 19: Tung đồng xu dịch chuyển điểm trên trục số Ox
-        noidungcauhoi = ('''Một quân cờ đang đứng tại vị trí điểm $0$ trên trục số nằm ngang. Người chơi gieo một đồng xu cân đối ba lần liên tiếp: mỗi lần đồng xu xuất hiện mặt ngửa ($N$) thì di chuyển quân cờ sang phải $1$ đơn vị ($+1$), mỗi lần xuất hiện mặt sấp ($S$) thì di chuyển quân cờ sang trái $1$ đơn vị ($-1$).\\\\
-a) Liệt kê tất cả các chuỗi kết quả có thể xảy ra sau ba lần gieo đồng xu.\\\\
-b) Xác định tọa độ cuối cùng của quân cờ trên trục số ứng với mỗi kết quả ở câu a, từ đó cho biết quân cờ có thể dừng lại ở những tọa độ nào.''')
-        loigiai = ('''\\begin{enumEX}[a)]{1}
-\\item Không gian mẫu về chuỗi kết quả sau ba lần gieo đồng xu gồm $8$ phần tử:\\\\
-$\\Omega = \\{(N, N, N); (N, N, S); (N, S, N); (S, N, N); (N, S, S); (S, N, S); (S, S, N); (S, S, S)\\}$.
-\\item Tính tọa độ cuối cùng của quân cờ cho từng trường hợp:\\\\
-- $(N, N, N)$: tọa độ là $1 + 1 + 1 = 3$.\\\\
-- $(N, N, S); (N, S, N); (S, N, N)$: tọa độ là $1 + 1 - 1 = 1$.\\\\
-- $(N, S, S); (S, N, S); (S, S, N)$: tọa độ là $1 - 1 - 1 = -1$.\\\\
-- $(S, S, S)$: tọa độ là $-1 - 1 - 1 = -3$.\\\\
-Vậy sau ba lần gieo, quân cờ chỉ có thể dừng lại ở một trong các tọa độ: $-3; -1; 1; 3$.
-\\end{enumEX}''')
+        x0 = random.choice([-2, -1, 0, 1, 2])
+        n_toss = random.choice([2, 3])
+        d_N = random.choice([1, 2])
+        d_S = random.choice([1, 2])
+        n_words = 'hai' if n_toss == 2 else 'ba'
+
+        outcomes = list(itertools.product(['N', 'S'], repeat=n_toss))
+        omega_str = '; '.join('(' + ', '.join(o) + ')' for o in outcomes)
+
+        groups_lines = []
+        coords_set = set()
+        for k in range(n_toss, -1, -1):
+            group = [o for o in outcomes if o.count('N') == k]
+            group_str = '; '.join('(' + ', '.join(o) + ')' for o in group)
+            terms = [str(x0)] if x0 != 0 else []
+            for o_elem in group[0]:
+                if o_elem == 'N':
+                    terms.append(('+ %s' % d_N) if terms else str(d_N))
+                else:
+                    terms.append('- %s' % d_S)
+            expr_str = ' '.join(terms)
+            coord = x0 + k * d_N - (n_toss - k) * d_S
+            coords_set.add(coord)
+            groups_lines.append('- %s: tọa độ là $%s = %s$.' % (group_str, expr_str, coord))
+
+        coords_sorted = sorted(coords_set)
+        coords_str = '; '.join(str(c) for c in coords_sorted)
+
+        noidungcauhoi = (
+            'Một quân cờ đang đứng tại vị trí điểm $%s$ trên trục số nằm ngang. Người chơi gieo một đồng xu cân đối %s lần liên tiếp: mỗi lần đồng xu xuất hiện mặt ngửa ($N$) thì di chuyển quân cờ sang phải $%s$ đơn vị ($+%s$), mỗi lần xuất hiện mặt sấp ($S$) thì di chuyển quân cờ sang trái $%s$ đơn vị ($-%s$).\\\\\n'
+            'a) Liệt kê tất cả các chuỗi kết quả có thể xảy ra sau %s lần gieo đồng xu.\\\\\n'
+            'b) Xác định tọa độ cuối cùng của quân cờ trên trục số ứng với mỗi kết quả ở câu a, từ đó cho biết quân cờ có thể dừng lại ở những tọa độ nào.'
+            % (x0, n_words, d_N, d_N, d_S, d_S, n_words)
+        )
+        loigiai = (
+            '\\begin{enumEX}[a)]{1}\n'
+            '\\item Không gian mẫu về chuỗi kết quả sau %s lần gieo đồng xu gồm $%s$ phần tử:\\\\\n'
+            '$\\Omega = \\{%s\\}$.\n'
+            '\\item Tính tọa độ cuối cùng của quân cờ cho từng trường hợp:\\\\\n'
+            '%s\\\\\n'
+            'Vậy sau %s lần gieo, quân cờ chỉ có thể dừng lại ở một trong các tọa độ: $%s$.\n'
+            '\\end{enumEX}'
+            % (n_words, len(outcomes), omega_str, '\\\\\n'.join(groups_lines), n_words, coords_str)
+        )
 
     # Xuất câu hỏi với đáp án và lời giải
     content = ('\\begin{minipage}{\\textwidth} \n' +

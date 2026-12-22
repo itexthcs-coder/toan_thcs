@@ -153,55 +153,65 @@ def fmt_int_space(n):
     return '\\,'.join(reversed(res))
 
 def bt_dang13_p2_b6_c1_ds6(self):
-    mode = random.choice(["base2", "base3"])
-    if mode == "base2":
-        # B = 2 + 2^2 + 2^3 + 2^4 = 30
-        val = 2 + 4 + 8 + 16
-        noidungcauhoi = "Cho tổng $B = 2 + 2^2 + 2^3 + 2^4$. Xét tính đúng, sai của các khẳng định sau:"
-        list_nb_da_1 = [
-            "\\True Giá trị của bốn lũy thừa trong $B$ lần lượt là $2; 4; 8; 16$",
-            "Giá trị của $2^4$ bằng $8$",
-        ]
-        loigiai_nb_1 = "Ta có $2^1 = 2; 2^2 = 4; 2^3 = 8; 2^4 = 16$."
-        list_th_da_1 = [
-            "\\True Giá trị của tổng $B$ bằng $30$",
-            "Giá trị của tổng $B$ bằng $32$",
-        ]
-        loigiai_th_1 = "Ta có $B = 2 + 4 + 8 + 16 = 30$."
-        list_vd_da_1 = [
-            "\\True Nhóm hai số hạng liên tiếp: $B = (2 + 2^2) + (2^3 + 2^4) = 2(1 + 2) + 2^3(1 + 2) = 3 \\cdot (2 + 2^3)$, suy ra $B$ chia hết cho $3$",
-            "Tổng $B$ không chia hết cho $3$",
-        ]
-        loigiai_vd_1 = "Ta thấy $B = 30 = 3 \\cdot 10 \\vdots 3$, hoặc nhóm thừa số chung thấy $B = 3 \\cdot (2 + 2^3) \\vdots 3$."
-        list_vdc_da_1 = [
-            "\\True Nếu cộng thêm $2$ vào $B$ thì thu được $B + 2 = 32 = 2^5$",
-            "Tổng $B$ chia hết cho $4$",
-        ]
-        loigiai_vdc_1 = "Ta có $B + 2 = 30 + 2 = 32 = 2^5$; còn $30$ chia $4$ dư $2$ nên $B$ không chia hết cho $4$."
-    else:
-        # B = 3 + 3^2 + 3^3 + 3^4 = 120
-        val = 3 + 9 + 27 + 81
-        noidungcauhoi = "Cho tổng $B = 3 + 3^2 + 3^3 + 3^4$. Xét tính đúng, sai của các khẳng định sau:"
-        list_nb_da_1 = [
-            "\\True Giá trị của bốn số hạng trong $B$ lần lượt là $3; 9; 27; 81$",
-            "Giá trị của $3^4$ bằng $64$",
-        ]
-        loigiai_nb_1 = "Ta có $3^1 = 3; 3^2 = 9; 3^3 = 27; 3^4 = 81$."
-        list_th_da_1 = [
-            "\\True Giá trị của tổng $B$ bằng $120$",
-            "Giá trị của tổng $B$ bằng $117$",
-        ]
-        loigiai_th_1 = "Ta có $B = 3 + 9 + 27 + 81 = 120$."
-        list_vd_da_1 = [
-            "\\True Nhóm hai số hạng liên tiếp: $B = 3(1 + 3) + 3^3(1 + 3) = 4 \\cdot (3 + 3^3)$, suy ra $B$ chia hết cho $4$",
-            "Tổng $B$ không chia hết cho $4$",
-        ]
-        loigiai_vd_1 = "Ta thấy $B = 120 = 4 \\cdot 30 \\vdots 4$ (hoặc nhóm được $4$ làm thừa số chung)."
-        list_vdc_da_1 = [
-            "\\True Tổng $B$ chia hết cho cả $3$ và $10$",
-            "Tổng $B$ chia hết cho $9$",
-        ]
-        loigiai_vdc_1 = "Ta có $B = 120 = 3 \\cdot 40 = 10 \\cdot 12$, nên $B$ chia hết cho $3$ và $10$ (còn $120 : 9$ dư $3$)."
+    base = random.choice([2, 3, 4, 5, 6])
+    k0 = random.choice([1, 2])
+    exps = [k0, k0 + 1, k0 + 2, k0 + 3]
+    vals = [base ** e for e in exps]
+    val = sum(vals)
+
+    def fmt_pow(b, e):
+        return str(b) if e == 1 else "%s^{%s}" % (b, e)
+
+    terms_str = " + ".join(fmt_pow(base, e) for e in exps)
+    t1_s = fmt_pow(base, exps[0])
+    t2_s = fmt_pow(base, exps[1])
+    t3_s = fmt_pow(base, exps[2])
+    t4_s = fmt_pow(base, exps[3])
+    vals_list_str = "; ".join(fmt_int_space(v) for v in vals)
+    vals_sum_str = " + ".join(fmt_int_space(v) for v in vals)
+
+    wrong_last = base * exps[3]
+    if wrong_last == vals[3]:
+        wrong_last = vals[3] + base
+    wrong_sum = val + random.choice([-4, -2, 2, 4, 6])
+
+    d1 = 1 + base
+    d2 = 1 + base ** 2
+    bad_d = next(d for d in [4, 7, 8, 9, 11, 13] if val % d != 0)
+
+    noidungcauhoi = "Cho tổng $B = %s$. Xét tính đúng, sai của các khẳng định sau:" % terms_str
+    list_nb_da_1 = [
+        "\\True Giá trị của bốn lũy thừa trong $B$ lần lượt là $%s$" % vals_list_str,
+        "Giá trị của $%s$ bằng $%s$" % (t4_s, fmt_int_space(wrong_last)),
+    ]
+    loigiai_nb_1 = "Ta có $%s^{%s} = %s$; $%s^{%s} = %s$; $%s^{%s} = %s$; $%s^{%s} = %s$." % (
+        base, exps[0], fmt_int_space(vals[0]),
+        base, exps[1], fmt_int_space(vals[1]),
+        base, exps[2], fmt_int_space(vals[2]),
+        base, exps[3], fmt_int_space(vals[3]),
+    )
+    list_th_da_1 = [
+        "\\True Giá trị của tổng $B$ bằng $%s$" % fmt_int_space(val),
+        "Giá trị của tổng $B$ bằng $%s$" % fmt_int_space(wrong_sum),
+    ]
+    loigiai_th_1 = "Ta có $B = %s = %s$." % (vals_sum_str, fmt_int_space(val))
+    list_vd_da_1 = [
+        "\\True Nhóm hai số hạng liên tiếp: $B = (%s + %s) + (%s + %s) = %s(1 + %s) + %s(1 + %s) = %s \\cdot (%s + %s)$, suy ra $B$ chia hết cho $%s$" % (
+            t1_s, t2_s, t3_s, t4_s, t1_s, base, t3_s, base, d1, t1_s, t3_s, d1
+        ),
+        "Tổng $B$ không chia hết cho $%s$" % d1,
+    ]
+    loigiai_vd_1 = "Ta thấy $B = %s = %s \\cdot %s \\vdots %s$ (hoặc nhóm được $%s$ làm thừa số chung)." % (
+        fmt_int_space(val), d1, fmt_int_space(val // d1), d1, d1
+    )
+    list_vdc_da_1 = [
+        "\\True Tổng $B$ chia hết cho cả $%s$ và $%s$" % (base, d2),
+        "Tổng $B$ chia hết cho $%s$" % bad_d,
+    ]
+    loigiai_vdc_1 = "Ta có $B = (%s + %s) + (%s + %s) = %s(1 + %s^2) + %s(1 + %s^2) = %s \\cdot (%s + %s)$, nên $B$ chia hết cho cả $%s$ và $%s$; còn $%s$ chia $%s$ dư $%s$ nên không chia hết cho $%s$." % (
+        t1_s, t3_s, t2_s, t4_s, t1_s, base, t2_s, base, d2, t1_s, t2_s, base, d2,
+        fmt_int_space(val), bad_d, val % bad_d, bad_d
+    )
 
     def count_true_answers(answers):
         return sum('\\True' in ans for ans in answers)

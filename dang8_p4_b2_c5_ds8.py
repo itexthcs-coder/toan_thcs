@@ -127,46 +127,71 @@ def bt_dang8_p4_b2_c5_ds8(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        nam6, nu6 = 22, 18
-        nam7, nu7 = 25, 20
-        nam8, nu8 = 28, 24
-        nam9, nu9 = 30, 22
+        nam6 = random.randint(18, 26)
+        nam7 = random.randint(20, 28)
+        nam8 = random.randint(22, 30)
+        nam9 = random.randint(24, 32)
+        nu6 = random.randint(15, 22)
+        nu7 = random.randint(17, 24)
+        nu8 = random.randint(19, 27)
+        nu9 = random.randint(18, 26)
+
+        tong_nam = nam6 + nam7 + nam8 + nam9
         tong_nu = nu6 + nu7 + nu8 + nu9
-        tong_all = (nam6 + nam7 + nam8 + nam9) + tong_nu
+        tong_all = tong_nam + tong_nu
         pct_nu = (Decimal(str(tong_nu * 100)) / Decimal(str(tong_all))).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)
         s_pct_nu = str(pct_nu).replace(".", ",")
-        
+
+        max_all = max(nam6, nam7, nam8, nam9, nu6, nu7, nu8, nu9)
+        hm = [round(v * 2.0 / max_all, 2) for v in (nam6, nam7, nam8, nam9)]
+        hf = [round(v * 2.0 / max_all, 2) for v in (nu6, nu7, nu8, nu9)]
+
+        max_nu = max(nu6, nu7, nu8, nu9)
+        ha = [round(v * 1.6 / max_nu, 2) for v in (nu6, nu7, nu8, nu9)]
+
         tikz_q = ("""\\begin{center}
         \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
         \\draw[line width=1pt, ->] (0,0) -- (0,2.5) node[above] {Số học sinh};
         \\draw[line width=1pt, ->] (0,0) -- (6.2,0) node[right] {Khối};
-        \\draw[line width=1pt, fill=black!35] (0.5,0) rectangle (0.95,1.4) (1.9,0) rectangle (2.35,1.6) (3.3,0) rectangle (3.75,1.8) (4.7,0) rectangle (5.15,2.0);
-        \\draw[line width=1pt, fill=white] (0.95,0) rectangle (1.4,1.1) (2.35,0) rectangle (2.8,1.3) (3.75,0) rectangle (4.2,1.5) (5.15,0) rectangle (5.6,1.4);
-        \\node[above] at (0.72,1.4) {$22$}; \\node[above] at (1.18,1.1) {$18$};
-        \\node[above] at (2.12,1.6) {$25$}; \\node[above] at (2.58,1.3) {$20$};
-        \\node[above] at (3.52,1.8) {$28$}; \\node[above] at (3.98,1.5) {$24$};
-        \\node[above] at (4.92,2.0) {$30$}; \\node[above] at (5.38,1.4) {$22$};
+        \\draw[line width=1pt, fill=black!35] (0.5,0) rectangle (0.95,%s) (1.9,0) rectangle (2.35,%s) (3.3,0) rectangle (3.75,%s) (4.7,0) rectangle (5.15,%s);
+        \\draw[line width=1pt, fill=white] (0.95,0) rectangle (1.4,%s) (2.35,0) rectangle (2.8,%s) (3.75,0) rectangle (4.2,%s) (5.15,0) rectangle (5.6,%s);
+        \\node[above] at (0.72,%s) {$%s$}; \\node[above] at (1.18,%s) {$%s$};
+        \\node[above] at (2.12,%s) {$%s$}; \\node[above] at (2.58,%s) {$%s$};
+        \\node[above] at (3.52,%s) {$%s$}; \\node[above] at (3.98,%s) {$%s$};
+        \\node[above] at (4.92,%s) {$%s$}; \\node[above] at (5.38,%s) {$%s$};
         \\node[below] at (0.95,0) {Khối 6}; \\node[below] at (2.35,0) {Khối 7};
         \\node[below] at (3.75,0) {Khối 8}; \\node[below] at (5.15,0) {Khối 9};
         \\draw[line width=1pt, fill=black!35] (6.0,1.7) rectangle (6.3,2.0); \\node[right] at (6.3,1.85) {Nam};
         \\draw[line width=1pt, fill=white] (6.0,1.2) rectangle (6.3,1.5); \\node[right] at (6.3,1.35) {Nữ};
         \\end{tikzpicture}
-        \\end{center}""" )
-        
+        \\end{center}""" % (
+            hm[0], hm[1], hm[2], hm[3],
+            hf[0], hf[1], hf[2], hf[3],
+            hm[0], nam6, hf[0], nu6,
+            hm[1], nam7, hf[1], nu7,
+            hm[2], nam8, hf[2], nu8,
+            hm[3], nam9, hf[3], nu9
+        ))
+
         tikz_a = ("""\\begin{center}
         \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
         \\draw[line width=1pt, ->] (0,0) -- (0,2.4) node[above] {Số học sinh nữ};
         \\draw[line width=1pt, ->] (0,0) -- (5.8,0) node[right] {Khối};
-        \\draw[line width=1pt, fill=black!25] (0.5,0) rectangle (1.2,1.2); \\node[above] at (0.85,1.2) {$18$}; \\node[below] at (0.85,0) {Khối 6};
-        \\draw[line width=1pt, fill=black!25] (1.7,0) rectangle (2.4,1.35); \\node[above] at (2.05,1.35) {$20$}; \\node[below] at (2.05,0) {Khối 7};
-        \\draw[line width=1pt, fill=black!25] (2.9,0) rectangle (3.6,1.6); \\node[above] at (3.25,1.6) {$24$}; \\node[below] at (3.25,0) {Khối 8};
-        \\draw[line width=1pt, fill=black!25] (4.1,0) rectangle (4.8,1.45); \\node[above] at (4.45,1.45) {$22$}; \\node[below] at (4.45,0) {Khối 9};
+        \\draw[line width=1pt, fill=black!25] (0.5,0) rectangle (1.2,%s); \\node[above] at (0.85,%s) {$%s$}; \\node[below] at (0.85,0) {Khối 6};
+        \\draw[line width=1pt, fill=black!25] (1.7,0) rectangle (2.4,%s); \\node[above] at (2.05,%s) {$%s$}; \\node[below] at (2.05,0) {Khối 7};
+        \\draw[line width=1pt, fill=black!25] (2.9,0) rectangle (3.6,%s); \\node[above] at (3.25,%s) {$%s$}; \\node[below] at (3.25,0) {Khối 8};
+        \\draw[line width=1pt, fill=black!25] (4.1,0) rectangle (4.8,%s); \\node[above] at (4.45,%s) {$%s$}; \\node[below] at (4.45,0) {Khối 9};
         \\end{tikzpicture}
-        \\end{center}""" )
-        
-        noidungcauhoi = ("""Cho biểu đồ cột kép thống kê số lượng học sinh nam và học sinh nữ tham gia giải chạy việt dã của bốn khối lớp:%sa) Hãy lập bảng thống kê riêng cho số lượng \textbf{học sinh nữ} tham gia giải chạy ở bốn khối và vẽ biểu đồ cột đơn biểu diễn bảng thống kê đó.\\\\
+        \\end{center}""" % (
+            ha[0], ha[0], nu6,
+            ha[1], ha[1], nu7,
+            ha[2], ha[2], nu8,
+            ha[3], ha[3], nu9
+        ))
+
+        noidungcauhoi = ("""Cho biểu đồ cột kép thống kê số lượng học sinh nam và học sinh nữ tham gia giải chạy việt dã của bốn khối lớp:%sa) Hãy lập bảng thống kê riêng cho số lượng \\textbf{học sinh nữ} tham gia giải chạy ở bốn khối và vẽ biểu đồ cột đơn biểu diễn bảng thống kê đó.\\\\
         b) Tính tỉ lệ phần trăm số học sinh nữ tham gia giải chạy so với tổng số học sinh toàn trường tham gia giải (làm tròn kết quả đến chữ số thập phân thứ nhất).""" % tikz_q)
-        
+
         loigiai = ("""\\begin{enumEX}[a)]{1}
         \\item Bảng thống kê số lượng học sinh nữ tham gia giải chạy ở bốn khối:\\\\
         \\begin{center}
@@ -174,16 +199,22 @@ def bt_dang8_p4_b2_c5_ds8(self):
         \\hline
         \\textbf{Khối} & Khối $6$ & Khối $7$ & Khối $8$ & Khối $9$ \\\\
         \\hline
-        \\textbf{Số học sinh nữ} & $18$ & $20$ & $24$ & $22$ \\\\
+        \\textbf{Số học sinh nữ} & $%s$ & $%s$ & $%s$ & $%s$ \\\\
         \\hline
         \\end{tabular}
         \\end{center}
         Biểu đồ cột đơn biểu diễn số lượng học sinh nữ:%s
-        \\item Tổng số học sinh nữ tham gia giải chạy là: $18 + 20 + 24 + 22 = %s$ (học sinh).\\\\
-        Tổng số học sinh toàn trường tham gia giải chạy là: $(22 + 25 + 28 + 30) + %s = %s$ (học sinh).\\\\
+        \\item Tổng số học sinh nữ tham gia giải chạy là: $%s + %s + %s + %s = %s$ (học sinh).\\\\
+        Tổng số học sinh toàn trường tham gia giải chạy là: $(%s + %s + %s + %s) + %s = %s$ (học sinh).\\\\
         Tỉ lệ phần trăm số học sinh nữ tham gia giải chạy so với toàn trường là:
         $$\\dfrac{%s}{%s} \\cdot 100\\%% \\approx %s\\%%.$$
-        \\end{enumEX}""" % (tikz_a, tong_nu, tong_nu, tong_all, tong_nu, tong_all, s_pct_nu))
+        \\end{enumEX}""" % (
+            nu6, nu7, nu8, nu9,
+            tikz_a,
+            nu6, nu7, nu8, nu9, tong_nu,
+            nam6, nam7, nam8, nam9, tong_nu, tong_all,
+            tong_nu, tong_all, s_pct_nu
+        ))
 
     # Xuất câu tự luận
     content = ('\\begin{minipage}{\\textwidth} \n' +

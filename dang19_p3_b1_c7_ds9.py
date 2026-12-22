@@ -128,25 +128,51 @@ from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
 from decimal import Decimal, ROUND_HALF_UP
 
 def bt_dang19_p3_b1_c7_ds9(self):
+    def fmt_vn(val):
+        s = str(val)
+        if '.' in s:
+            s = s.rstrip('0').rstrip('.')
+        return s.replace('.', ',')
+
     # Khai báo biến
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        # Ca sáng (40 gói): 200g (22), 201g (6) => đạt chuẩn 28/40 = 70%
-        # Ca chiều (40 gói): 200g (16), 201g (7) => đạt chuẩn 23/40 = 57,5%
-        # Chênh lệch: 12,5%
-        number = Decimal(5 * 100) / Decimal(40)
-        kq = number.quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)
-        kq_str = str(kq).replace('.', ',')
+        n = random.choice([20, 25, 40, 50])
+        w0 = random.choice([200, 250, 500])
+        ws = [w0 - 2, w0 - 1, w0, w0 + 1]
+
+        while True:
+            s1 = random.randint(2, n // 4)
+            s2 = random.randint(3, n // 3)
+            s3 = random.randint(n // 3, n // 2 + 4)
+            s4 = n - s1 - s2 - s3
+
+            c1 = random.randint(2, n // 4)
+            c2 = random.randint(3, n // 3)
+            c3 = random.randint(n // 4, n // 2)
+            c4 = n - c1 - c2 - c3
+
+            pass_s = s3 + s4
+            pass_c = c3 + c4
+            if s4 >= 2 and c4 >= 2 and pass_s > pass_c:
+                diff = Decimal((pass_s - pass_c) * 100) / Decimal(n)
+                kq_str = fmt_vn(diff.quantize(Decimal('0.1'), rounding=ROUND_HALF_UP))
+                if len(kq_str) <= 4:
+                    break
+
+        pct_s = fmt_vn(Decimal(pass_s * 100) / Decimal(n))
+        pct_c = fmt_vn(Decimal(pass_c * 100) / Decimal(n))
+
         # Nội dung câu hỏi
-        noidungcauhoi = ('''Kiểm tra khối lượng gói bánh (chuẩn $200\\text{ g}$) trên hai ca sản xuất sáng và chiều, mỗi ca lấy mẫu $40$ gói, thu được hai bảng tần số:
+        noidungcauhoi = ('''Kiểm tra khối lượng gói bánh (chuẩn $%s\\text{ g}$) trên hai ca sản xuất sáng và chiều, mỗi ca lấy mẫu $%s$ gói, thu được hai bảng tần số:
     \\begin{center}
     \\textbf{Ca sáng:} \\quad
     \\begin{tabular}{|c|c|c|c|c|}
     \\hline
-    Khối lượng ($\\text{g}$) & $198$ & $199$ & $200$ & $201$ \\\\
+    Khối lượng ($\\text{g}$) & $%s$ & $%s$ & $%s$ & $%s$ \\\\
     \\hline
-    Tần số & $4$ & $8$ & $22$ & $6$ \\\\
+    Tần số & $%s$ & $%s$ & $%s$ & $%s$ \\\\
     \\hline
     \\end{tabular}
     \\end{center}
@@ -154,29 +180,38 @@ def bt_dang19_p3_b1_c7_ds9(self):
     \\textbf{Ca chiều:} \\quad
     \\begin{tabular}{|c|c|c|c|c|}
     \\hline
-    Khối lượng ($\\text{g}$) & $198$ & $199$ & $200$ & $201$ \\\\
+    Khối lượng ($\\text{g}$) & $%s$ & $%s$ & $%s$ & $%s$ \\\\
     \\hline
-    Tần số & $6$ & $11$ & $16$ & $7$ \\\\
+    Tần số & $%s$ & $%s$ & $%s$ & $%s$ \\\\
     \\hline
     \\end{tabular}
     \\end{center}
-    Nếu gói bánh đạt chuẩn là gói có khối lượng từ $200\\text{ g}$ trở lên thì tỉ lệ gói bánh đạt chuẩn của Ca sáng cao hơn Ca chiều bao nhiêu phần trăm?''')
-        
+    Nếu gói bánh đạt chuẩn là gói có khối lượng từ $%s\\text{ g}$ trở lên thì tỉ lệ gói bánh đạt chuẩn của Ca sáng cao hơn Ca chiều bao nhiêu phần trăm?''' % (
+            w0, n,
+            ws[0], ws[1], ws[2], ws[3], s1, s2, s3, s4,
+            ws[0], ws[1], ws[2], ws[3], c1, c2, c3, c4,
+            w0
+        ))
+
         # Nội dung lời giải
-        loigiai = ('''- Số gói bánh đạt chuẩn (từ $200\\text{ g}$ trở lên) ở Ca sáng là $22 + 6 = 28$ (gói), chiếm tỉ lệ $\\dfrac{28}{40} \\cdot 100\\% = 70\\%$.\\\\
-    - Số gói bánh đạt chuẩn ở Ca chiều là $16 + 7 = 23$ (gói), chiếm tỉ lệ $\\dfrac{23}{40} \\cdot 100\\% = 57,5\\%$.\\\\
-    Tỉ lệ gói bánh đạt chuẩn của Ca sáng cao hơn Ca chiều là: $70\\% - 57,5\\% = 12,5\\%$.\\\\
-    Vậy kết quả là $12,5$.''')
-        
+        loigiai = ('''- Số gói bánh đạt chuẩn (từ $%s\\text{ g}$ trở lên) ở Ca sáng là $%s + %s = %s$ (gói), chiếm tỉ lệ $\\dfrac{%s}{%s} \\cdot 100\\%% = %s\\%%$.\\\\
+    - Số gói bánh đạt chuẩn ở Ca chiều là $%s + %s = %s$ (gói), chiếm tỉ lệ $\\dfrac{%s}{%s} \\cdot 100\\%% = %s\\%%$.\\\\
+    Tỉ lệ gói bánh đạt chuẩn của Ca sáng cao hơn Ca chiều là: $%s\\%% - %s\\%% = %s\\%%$.\\\\
+    Vậy kết quả là $%s$.''' % (
+            w0, s3, s4, pass_s, pass_s, n, pct_s,
+            c3, c4, pass_c, pass_c, n, pct_c,
+            pct_s, pct_c, kq_str, kq_str
+        ))
+
         # Đáp án
         dapan = '\\shortans[0]{$%s$}\n' % (str(kq_str))
-        
+
         # Xuất câu hỏi
         content = ('\\begin{minipage}{\\textwidth} \n' +
-                '\\begin{ex}\n' +
-                str(noidungcauhoi) + '\n' +
-                str(dapan) +
-                '\\loigiai{ \n' +
-                str(loigiai) + '}\n' +
-                '\\end{ex}\n \\end{minipage} \n\n')
+                   '\\begin{ex}\n' +
+                   str(noidungcauhoi) + '\n' +
+                   str(dapan) +
+                   '\\loigiai{ \n' +
+                   str(loigiai) + '}\n' +
+                   '\\end{ex}\n \\end{minipage} \n\n')
         return content

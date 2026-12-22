@@ -133,21 +133,56 @@ def bt_dang10_p4_b2_c6_ds8(self):
     dang = random.choice(lisdang)
 
     if dang == '1':
-        noidungcauhoi = ('Cho phân thức $S = \\dfrac{2x^2 + 4x + 5}{x^2 + 1}$.\\\n'
-                         'a) Chứng minh rằng $S \\ge 1$ với mọi $x \\in \\mathbb{R}$. Dấu đẳng thức xảy ra khi nào?\\\n'
-                         'b) Chứng minh rằng $S \\le 6$ với mọi $x \\in \\mathbb{R}$ bằng cách xét hiệu $6 - S$. Từ đó kết luận giá trị lớn nhất của $S$.')
+        m = random.choice([1, 2, 3, 4, 5])
+        r = random.choice([-4, -3, -2, 2, 3, 4])
+        a = m + 1
+        b = 2 * r
+        c = m + r * r
+        M = m + r * r + 1
+
+        b_str = '+ %sx' % b if b > 0 else '- %sx' % abs(b)
+        num_str = '%sx^2 %s + %s' % (a, b_str, c)
+
+        r_abs = abs(r)
+        r_sq = r * r
+        sq1_inner = 'x + %s' % r_abs if r > 0 else 'x - %s' % r_abs
+        sq1_exp = 'x^2 + %sx + %s' % (2 * r_abs, r_sq) if r > 0 else 'x^2 - %sx + %s' % (2 * r_abs, r_sq)
+        x_min = -r
+
+        sq2_inner = '%sx - 1' % r_abs if r > 0 else '%sx + 1' % r_abs
+        sq2_exp = '%sx^2 - %sx + 1' % (r_sq, 2 * r_abs) if r > 0 else '%sx^2 + %sx + 1' % (r_sq, 2 * r_abs)
+        x_max_tex = '\\dfrac{1}{%s}' % r_abs if r > 0 else '-\\dfrac{1}{%s}' % r_abs
+
+        if m == 1:
+            m_sq_part = '(x^2 + 1)'
+            m_term = 'x^2 + 1'
+        else:
+            m_sq_part = '%s(x^2 + 1)' % m
+            m_term = '%sx^2 + %s' % (m, m)
+
+        noidungcauhoi = ('Cho phân thức $S = \\dfrac{%s}{x^2 + 1}$.\\\\\n'
+                         'a) Chứng minh rằng $S \\ge %s$ với mọi $x \\in \\mathbb{R}$. Dấu đẳng thức xảy ra khi nào?\\\\\n'
+                         'b) Chứng minh rằng $S \\le %s$ với mọi $x \\in \\mathbb{R}$ bằng cách xét hiệu $%s - S$. Từ đó kết luận giá trị lớn nhất của $S$.'
+                         % (num_str, m, M, M))
 
         loigiai = ('\\begin{enumEX}[a)]{1}\n'
-                   '\\item Vì $x^2 + 1 > 0$ với mọi $x \\in \\mathbb{R}$ nên phân thức $S$ xác định với mọi $x \\in \\mathbb{R}$.\\\n'
-                   'Ta tách tử thức như sau: $2x^2 + 4x + 5 = (x^2 + 1) + (x^2 + 4x + 4) = (x^2 + 1) + (x + 2)^2$.\\\n'
-                   'Do đó $S = \\dfrac{(x^2 + 1) + (x + 2)^2}{x^2 + 1} = 1 + \\dfrac{(x + 2)^2}{x^2 + 1}$.\\\n'
-                   'Vì $(x + 2)^2 \\ge 0$ và $x^2 + 1 > 0$ với mọi $x \\in \\mathbb{R}$ nên $\\dfrac{(x + 2)^2}{x^2 + 1} \\ge 0$, suy ra $S \\ge 1$ với mọi $x \\in \\mathbb{R}$.\\\n'
-                   'Dấu đẳng thức xảy ra khi $x + 2 = 0 \\Leftrightarrow x = -2$.\n'
-                   '\\item Xét hiệu $6 - S$:\\\n'
-                   '$6 - S = 6 - \\dfrac{2x^2 + 4x + 5}{x^2 + 1} = \\dfrac{6(x^2 + 1) - (2x^2 + 4x + 5)}{x^2 + 1} = \\dfrac{4x^2 - 4x + 1}{x^2 + 1} = \\dfrac{(2x - 1)^2}{x^2 + 1}$.\\\n'
-                   'Vì $(2x - 1)^2 \\ge 0$ và $x^2 + 1 > 0$ với mọi $x \\in \\mathbb{R}$ nên $6 - S \\ge 0 \\Leftrightarrow S \\le 6$ với mọi $x \\in \\mathbb{R}$.\\\n'
-                   'Dấu đẳng thức xảy ra khi $2x - 1 = 0 \\Leftrightarrow x = \\dfrac{1}{2}$. Vậy giá trị lớn nhất của $S$ là $6$.\n'
-                   '\\end{enumEX}')
+                   '\\item Vì $x^2 + 1 > 0$ với mọi $x \\in \\mathbb{R}$ nên phân thức $S$ xác định với mọi $x \\in \\mathbb{R}$.\\\\\n'
+                   'Ta tách tử thức như sau: $%s = (%s) + (%s) = %s + (%s)^2$.\\\\\n'
+                   'Do đó $S = \\dfrac{%s + (%s)^2}{x^2 + 1} = %s + \\dfrac{(%s)^2}{x^2 + 1}$.\\\\\n'
+                   'Vì $(%s)^2 \\ge 0$ và $x^2 + 1 > 0$ với mọi $x \\in \\mathbb{R}$ nên $\\dfrac{(%s)^2}{x^2 + 1} \\ge 0$, suy ra $S \\ge %s$ với mọi $x \\in \\mathbb{R}$.\\\\\n'
+                   'Dấu đẳng thức xảy ra khi $%s = 0 \\Leftrightarrow x = %s$.\n'
+                   '\\item Xét hiệu $%s - S$:\\\\\n'
+                   '$%s - S = %s - \\dfrac{%s}{x^2 + 1} = \\dfrac{%s(x^2 + 1) - (%s)}{x^2 + 1} = \\dfrac{%s}{x^2 + 1} = \\dfrac{(%s)^2}{x^2 + 1}$.\\\\\n'
+                   'Vì $(%s)^2 \\ge 0$ và $x^2 + 1 > 0$ với mọi $x \\in \\mathbb{R}$ nên $%s - S \\ge 0 \\Leftrightarrow S \\le %s$ với mọi $x \\in \\mathbb{R}$.\\\\\n'
+                   'Dấu đẳng thức xảy ra khi $%s = 0 \\Leftrightarrow x = %s$. Vậy giá trị lớn nhất của $S$ là $%s$.\n'
+                   '\\end{enumEX}'
+                   % (num_str, m_term, sq1_exp, m_sq_part, sq1_inner,
+                      m_sq_part, sq1_inner, m, sq1_inner,
+                      sq1_inner, sq1_inner, m,
+                      sq1_inner, x_min,
+                      M, M, M, num_str, M, num_str, sq2_exp, sq2_inner,
+                      sq2_inner, M, M,
+                      sq2_inner, x_max_tex, M))
 
     # Xuất câu tự luận
     content = ('\\begin{minipage}{\\textwidth} \n' +

@@ -133,18 +133,61 @@ def bt_dang20_p4_b2_c8_ds9(self):
     dang = random.choice(lisdang)
 
     if dang == '1':
-        noidungcauhoi = ('''Trong một chương trình tri ân khách hàng, hộp quà có $4$ phiếu ưu đãi cùng kích thước gồm: $1$ phiếu giảm $50\\%$, $1$ phiếu giảm $30\\%$ và $2$ phiếu giảm $10\\%$. Một khách hàng được bốc ngẫu nhiên đồng thời $2$ phiếu từ hộp quà đó. Tính xác suất để tổng mức giảm giá trên hai phiếu mà khách hàng bốc được ít nhất là $60\\%$.''')
+        def fmt_frac(num, den):
+            f = Fraction(num, den)
+            if f.denominator == 1:
+                return str(f.numerator)
+            return '\\dfrac{%s}{%s}' % (f.numerator, f.denominator)
 
-        loigiai = ('''Kí hiệu $4$ phiếu ưu đãi là $P_{50}$ (giảm $50\\%$), $P_{30}$ (giảm $30\\%$), $P_{10}^{(1)}$ (giảm $10\\%$) và $P_{10}^{(2)}$ (giảm $10\\%$).\\\\
-Vì bốc đồng thời $2$ phiếu nên không phân biệt thứ tự. Không gian mẫu $\\Omega$ gồm $6$ kết quả đồng khả năng:\\\\
-$\\Omega = \\{\\{P_{50}, P_{30}\\}; \\{P_{50}, P_{10}^{(1)}\\}; \\{P_{50}, P_{10}^{(2)}\\}; \\{P_{30}, P_{10}^{(1)}\\}; \\{P_{30}, P_{10}^{(2)}\\}; \\{P_{10}^{(1)}, P_{10}^{(2)}\\}\\}$, suy ra $n(\\Omega) = 6$.\\\\
-Ta tính tổng mức giảm giá của từng cặp phiếu:\\\\
-- $\\{P_{50}, P_{30}\\}$: $50\\% + 30\\% = 80\\% \\ge 60\\%$ (thỏa mãn).\\\\
-- $\\{P_{50}, P_{10}^{(1)}\\}$: $50\\% + 10\\% = 60\\% \\ge 60\\%$ (thỏa mãn).\\\\
-- $\\{P_{50}, P_{10}^{(2)}\\}$: $50\\% + 10\\% = 60\\% \\ge 60\\%$ (thỏa mãn).\\\\
-- $\\{P_{30}, P_{10}^{(1)}\\}$ và $\\{P_{30}, P_{10}^{(2)}\\}$: đều bằng $30\\% + 10\\% = 40\\% < 60\\%$.\\\\
-- $\\{P_{10}^{(1)}, P_{10}^{(2)}\\}$: $10\\% + 10\\% = 20\\% < 60\\%$.\\\\
-Vậy có $3$ kết quả thuận lợi. Xác suất cần tìm là $P = \\dfrac{3}{6} = \\dfrac{1}{2}$.''')
+        p1 = random.choice([40, 50, 60])
+        p2 = random.choice([25, 30])
+        p3 = random.choice([10, 15, 20])
+        n1, n2, n3 = random.choice([(1, 1, 2), (1, 2, 1), (1, 1, 3), (1, 2, 2), (2, 1, 2)])
+        total_v = n1 + n2 + n3
+
+        vouchers = []
+        for p, cnt in [(p1, n1), (p2, n2), (p3, n3)]:
+            if cnt == 1:
+                vouchers.append(('P_{%s}' % p, p))
+            else:
+                for idx in range(1, cnt + 1):
+                    vouchers.append(('P_{%s}^{(%s)}' % (p, idx), p))
+
+        pairs = list(combinations(vouchers, 2))
+        n_omega = len(pairs)
+        sums = sorted(set(v_a[1] + v_b[1] for v_a, v_b in pairs))
+        T = random.choice(sums[1:])
+
+        v_desc = ', '.join('$%s$ (giảm $%s\\%%$)' % (v[0], v[1]) for v in vouchers)
+        omega_str = '; '.join('\\{%s, %s\\}' % (v_a[0], v_b[0]) for v_a, v_b in pairs)
+
+        lines = []
+        fav_count = 0
+        for v_a, v_b in pairs:
+            s = v_a[1] + v_b[1]
+            if s >= T:
+                fav_count += 1
+                lines.append('- $\\{%s, %s\\}$: $%s\\%% + %s\\%% = %s\\%% \\ge %s\\%%$ (thỏa mãn).' % (v_a[0], v_b[0], v_a[1], v_b[1], s, T))
+            else:
+                lines.append('- $\\{%s, %s\\}$: $%s\\%% + %s\\%% = %s\\%% < %s\\%%$.' % (v_a[0], v_b[0], v_a[1], v_b[1], s, T))
+
+        p_str = fmt_frac(fav_count, n_omega)
+        p_step = '\\dfrac{%s}{%s}' % (fav_count, n_omega) if p_str == '\\dfrac{%s}{%s}' % (fav_count, n_omega) else '\\dfrac{%s}{%s} = %s' % (fav_count, n_omega, p_str)
+
+        noidungcauhoi = (
+            'Trong một chương trình tri ân khách hàng, hộp quà có $%s$ phiếu ưu đãi cùng kích thước gồm: $%s$ phiếu giảm $%s\\%%$, $%s$ phiếu giảm $%s\\%%$ và $%s$ phiếu giảm $%s\\%%$. Một khách hàng được bốc ngẫu nhiên đồng thời $2$ phiếu từ hộp quà đó. Tính xác suất để tổng mức giảm giá trên hai phiếu mà khách hàng bốc được ít nhất là $%s\\%%$.'
+            % (total_v, n1, p1, n2, p2, n3, p3, T)
+        )
+
+        loigiai = (
+            'Kí hiệu $%s$ phiếu ưu đãi là: %s.\\\\\n'
+            'Vì bốc đồng thời $2$ phiếu nên không phân biệt thứ tự. Không gian mẫu $\\Omega$ gồm $%s$ kết quả đồng khả năng:\\\\\n'
+            '$\\Omega = \\{%s\\}$, suy ra $n(\\Omega) = %s$.\\\\\n'
+            'Ta tính tổng mức giảm giá của từng cặp phiếu:\\\\\n'
+            '%s\\\\\n'
+            'Vậy có $%s$ kết quả thuận lợi. Xác suất cần tìm là $P = %s$.'
+            % (total_v, v_desc, n_omega, omega_str, n_omega, '\\\\\n'.join(lines), fav_count, p_step)
+        )
 
     content = ('\\begin{minipage}{\\textwidth} \n'
                '\\begin{ex}\n' + str(noidungcauhoi) + '\n'

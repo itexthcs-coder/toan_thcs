@@ -124,23 +124,74 @@ from mpl_toolkits.mplot3d import Axes3D
 
 
 def bt_dang18_p4_b2_c7_ds9(self):
+    def fmt_vn(val):
+        s = str(val)
+        if '.' in s:
+            s = s.rstrip('0').rstrip('.')
+        return s.replace('.', ',')
+
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
+        n = random.choice([80, 100, 120, 160, 200])
+        pct_presets = [
+            (45, 40, 15),
+            (50, 35, 15),
+            (40, 35, 25),
+            (55, 30, 15),
+            (45, 35, 20),
+            (50, 30, 20),
+        ]
+        p1, p2, p3 = random.choice(pct_presets)
+        c1 = n * p1 // 100
+        c2 = n * p2 // 100
+        c3 = n - c1 - c2
+
+        ang1 = fmt_vn(Decimal(p1 * 360) / Decimal(100))
+        ang2 = fmt_vn(Decimal(p2 * 360) / Decimal(100))
+        ang3 = fmt_vn(Decimal(p3 * 360) / Decimal(100))
+
+        is_accurate = random.choice([True, False])
+        if is_accurate:
+            sp1, sp2, sp3 = p1, p2, p3
+            sang1, sang2, sang3 = ang1, ang2, ang3
+            ket_luan = (
+                'Vậy biểu đồ hình quạt tròn đã biểu diễn \\textbf{hoàn toàn chính xác} dữ liệu từ biểu đồ cột.'
+            )
+        else:
+            # Introduce a plausible mistake in percentage/angle for Mức Đạt & Mức Chưa đạt
+            sp1, sp2, sp3 = p1, p2 - 5, p3 + 5
+            sang1 = ang1
+            sang2 = fmt_vn(Decimal(sp2 * 360) / Decimal(100))
+            sang3 = fmt_vn(Decimal(sp3 * 360) / Decimal(100))
+            ket_luan = (
+                'Đối chiếu với chú giải trên biểu đồ hình quạt tròn ($%s\\%%$; $%s\\%%$; $%s\\%%$ và số đo cung $%s^\\circ$; $%s^\\circ$; $%s^\\circ$), ta thấy số liệu của Mức Đạt và Mức Chưa đạt bị sai lệch. Vậy biểu đồ hình quạt tròn biểu diễn \\textbf{chưa chính xác} dữ liệu từ biểu đồ cột.' % (
+                    sp1, sp2, sp3, sang1, sang2, sang3
+                )
+            )
+
         noidungcauhoi = (
-            'Một báo cáo thống kê về kết quả kiểm tra thể lực của $120$ học sinh khối 9 đưa ra hai biểu diễn:\\\\ '
-            '- Biểu đồ cột tần số ghi nhận: Mức Tốt ($54$ em), Mức Đạt ($48$ em), Mức Chưa đạt ($18$ em).\\\\ '
-            '- Biểu đồ hình quạt tròn đi kèm ghi chú giải: Mức Tốt ($45\\%$), Mức Đạt ($40\\%$), Mức Chưa đạt ($15\\%$), với số đo cung lần lượt là $162^\\circ$, $144^\\circ$ và $54^\\circ$.\\\\ '
-            'Hãy kiểm tra xem biểu đồ hình quạt tròn có biểu diễn chính xác dữ liệu từ biểu đồ cột hay không. Giải thích rõ bằng phép tính.'
+            'Một báo cáo thống kê về kết quả kiểm tra thể lực của $%s$ học sinh khối $9$ đưa ra hai biểu diễn:\\\\ '
+            '- Biểu đồ cột tần số ghi nhận: Mức Tốt ($%s$ em), Mức Đạt ($%s$ em), Mức Chưa đạt ($%s$ em).\\\\ '
+            '- Biểu đồ hình quạt tròn đi kèm ghi chú giải: Mức Tốt ($%s\\%%$), Mức Đạt ($%s\\%%$), Mức Chưa đạt ($%s\\%%$), với số đo cung lần lượt là $%s^\\circ$, $%s^\\circ$ và $%s^\\circ$.\\\\ '
+            'Hãy kiểm tra xem biểu đồ hình quạt tròn có biểu diễn chính xác dữ liệu từ biểu đồ cột hay không. Giải thích rõ bằng phép tính.' % (
+                n, c1, c2, c3, sp1, sp2, sp3, sang1, sang2, sang3
+            )
         )
 
         loigiai = (
-            'Tổng số học sinh được kiểm tra là $n = 54 + 48 + 18 = 120$ (em).\\\\ '
+            'Tổng số học sinh được kiểm tra là $n = %s + %s + %s = %s$ (em).\\\\ '
             'Tần số tương đối thực tế của từng mức là:\\\\ '
-            '- Mức Tốt: $\\frac{54}{120} \\cdot 100\\% = 45\\%$, số đo cung tương ứng là $360^\\circ \\cdot 45\\% = 162^\\circ$.\\\\ '
-            '- Mức Đạt: $\\frac{48}{120} \\cdot 100\\% = 40\\%$, số đo cung tương ứng là $360^\\circ \\cdot 40\\% = 144^\\circ$.\\\\ '
-            '- Mức Chưa đạt: $\\frac{18}{120} \\cdot 100\\% = 15\\%$, số đo cung tương ứng là $360^\\circ \\cdot 15\\% = 54^\\circ$.\\\\ '
-            'Vậy biểu đồ hình quạt tròn đã biểu diễn \\textbf{hoàn toàn chính xác} dữ liệu từ biểu đồ cột.'
+            '- Mức Tốt: $\\dfrac{%s}{%s} \\cdot 100\\%% = %s\\%%$, số đo cung tương ứng là $360^\\circ \\cdot %s\\%% = %s^\\circ$.\\\\ '
+            '- Mức Đạt: $\\dfrac{%s}{%s} \\cdot 100\\%% = %s\\%%$, số đo cung tương ứng là $360^\\circ \\cdot %s\\%% = %s^\\circ$.\\\\ '
+            '- Mức Chưa đạt: $\\dfrac{%s}{%s} \\cdot 100\\%% = %s\\%%$, số đo cung tương ứng là $360^\\circ \\cdot %s\\%% = %s^\\circ$.\\\\ '
+            '%s' % (
+                c1, c2, c3, n,
+                c1, n, p1, p1, ang1,
+                c2, n, p2, p2, ang2,
+                c3, n, p3, p3, ang3,
+                ket_luan
+            )
         )
     content = ('\\begin{minipage}{\\textwidth} \n' +
                '\\begin{ex}\n' +

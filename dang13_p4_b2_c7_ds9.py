@@ -127,28 +127,55 @@ def bt_dang13_p4_b2_c7_ds9(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
+        while True:
+            n_hs = random.choice([32, 36, 40, 44, 48])
+            pT, pK, pD = random.choice([(25, 50, 25), (25, 45, 30), (20, 50, 30), (30, 50, 20), (25, 55, 20)])
+            if (n_hs * pT) % 100 == 0 and (n_hs * pK) % 100 == 0 and (n_hs * pD) % 100 == 0:
+                break
+
+        nT = (n_hs * pT) // 100
+        nK = (n_hs * pK) // 100
+        nD = (n_hs * pD) // 100
+
+        upT = random.randint(2, min(5, nK - 2))
+        upK = random.randint(1, min(4, nD - 2))
+
+        mT = nT + upT
+        mK = nK - upT + upK
+        mD = nD - upK
+
+        def fmt_pct(m, n):
+            exact = Decimal(m * 100) / Decimal(n)
+            rounded = exact.quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)
+            op = '=' if exact == rounded else '\\approx'
+            return op, str(rounded).replace('.', ',')
+
+        opT, sT = fmt_pct(mT, n_hs)
+        opK, sK = fmt_pct(mK, n_hs)
+        opD, sD = fmt_pct(mD, n_hs)
+
         noidungcauhoi = (
-            'Thống kê xếp loại thi đua cuối tháng 10 của $36$ học sinh lớp 9B cho thấy: loại Tốt chiếm $25\\%$, loại Khá chiếm $50\\%$, loại Đạt chiếm $25\\%$. Sang tháng 11, có $3$ học sinh từ loại Khá vươn lên đạt loại Tốt và $2$ học sinh từ loại Đạt vươn lên đạt loại Khá (sĩ số lớp không đổi).\\\\ '
-            'a) Tính số học sinh mỗi loại của lớp 9B trong tháng 10 và tháng 11.\\\\ '
-            'b) Lập bảng tần số tương đối xếp loại thi đua của lớp 9B trong tháng 11 (làm tròn đến hàng phần mười).'
-        )
+            'Thống kê xếp loại thi đua cuối tháng $10$ của $%s$ học sinh lớp $9\\text{B}$ cho thấy: loại Tốt chiếm $%s\\%%$, loại Khá chiếm $%s\\%%$, loại Đạt chiếm $%s\\%%$. Sang tháng $11$, có $%s$ học sinh từ loại Khá vươn lên đạt loại Tốt và $%s$ học sinh từ loại Đạt vươn lên đạt loại Khá (sĩ số lớp không đổi).\\\\ '
+            'a) Tính số học sinh mỗi loại của lớp $9\\text{B}$ trong tháng $10$ và tháng $11$.\\\\ '
+            'b) Lập bảng tần số tương đối xếp loại thi đua của lớp $9\\text{B}$ trong tháng $11$ (làm tròn đến hàng phần mười).'
+        ) % (n_hs, pT, pK, pD, upT, upK)
 
         loigiai = (
             '\\begin{enumEX}[a)]{1}\n'
-            '\\item Trong tháng 10, số học sinh mỗi loại là: Tốt có $36 \\cdot 25\\% = 9$ (em); Khá có $36 \\cdot 50\\% = 18$ (em); Đạt có $36 \\cdot 25\\% = 9$ (em).\\\\ '
-            'Sang tháng 11, số học sinh mỗi loại là: Tốt có $9 + 3 = 12$ (em); Khá có $18 - 3 + 2 = 17$ (em); Đạt có $9 - 2 = 7$ (em).\n'
-            '\\item Tần số tương đối của từng loại trong tháng 11 là: Tốt chiếm $\\frac{12}{36} \\cdot 100\\% \\approx 33,3\\%$; Khá chiếm $\\frac{17}{36} \\cdot 100\\% \\approx 47,2\\%$; Đạt chiếm $\\frac{7}{36} \\cdot 100\\% \\approx 19,4\\%$.\\\\ '
+            '\\item Trong tháng $10$, số học sinh mỗi loại là: Tốt có $%s \\cdot %s\\%% = %s$ (em); Khá có $%s \\cdot %s\\%% = %s$ (em); Đạt có $%s \\cdot %s\\%% = %s$ (em).\\\\ '
+            'Sang tháng $11$, số học sinh mỗi loại là: Tốt có $%s + %s = %s$ (em); Khá có $%s - %s + %s = %s$ (em); Đạt có $%s - %s = %s$ (em).\n'
+            '\\item Tần số tương đối của từng loại trong tháng $11$ là: Tốt chiếm $\\dfrac{%s}{%s} \\cdot 100\\%% %s %s\\%%$; Khá chiếm $\\dfrac{%s}{%s} \\cdot 100\\%% %s %s\\%%$; Đạt chiếm $\\dfrac{%s}{%s} \\cdot 100\\%% %s %s\\%%$.\\\\ '
             '\\begin{center}\n'
             '\\begin{tabular}{|l|c|c|c|}\n'
             '\\hline\n'
             'Xếp loại & Tốt & Khá & Đạt \\\\ \n'
             '\\hline\n'
-            'Tần số tương đối & $33,3\\%$ & $47,2\\%$ & $19,4\\%$ \\\\ \n'
+            'Tần số tương đối & $%s\\%%$ & $%s\\%%$ & $%s\\%%$ \\\\ \n'
             '\\hline\n'
             '\\end{tabular}\n'
             '\\end{center}\n'
             '\\end{enumEX}'
-        )
+        ) % (n_hs, pT, nT, n_hs, pK, nK, n_hs, pD, nD, nT, upT, mT, nK, upT, upK, mK, nD, upK, mD, mT, n_hs, opT, sT, mK, n_hs, opK, sK, mD, n_hs, opD, sD, sT, sK, sD)
     content = ('\\begin{minipage}{\\textwidth} \n' +
                '\\begin{ex}\n' +
                str(noidungcauhoi) +

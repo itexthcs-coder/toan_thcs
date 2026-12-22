@@ -123,31 +123,66 @@ from mpl_toolkits.mplot3d import Axes3D
 
 
 def bt_dang11_p2_b1_c8_ds9(self):
-    ans = 20
-    noidungcauhoi = ("""Một hộp đựng $5$ tấm thẻ được đánh số $1; 2; 3; 4; 5$. Rút ngẫu nhiên lần lượt hai tấm thẻ từ hộp, tấm thẻ rút ra lần đầu không trả lại vào hộp. Quan sát hai số ghi trên hai tấm thẻ rút ra theo thứ tự $(a, b)$.""" % ())
-    # Ý 1
-    st_1_d = '\\True ' + ('Không gian mẫu $\\Omega$ của phép thử có $20$ phần tử')
-    st_1_s = ('Không gian mẫu $\\Omega$ của phép thử có $25$ phần tử')
-    sol_1_d = ('Đúng. Lần $1$ có $5$ cách rút, lần $2$ có $4$ cách rút (do không hoàn lại) nên không gian mẫu có $5 \\cdot 4 = 20$ phần tử.')
-    sol_1_s = ('Sai. Vì không trả lại thẻ nên không gian mẫu có $5 \\cdot 4 = 20$ phần tử.')
+    n = random.choice([4, 5, 6, 7])
+    cards = list(range(1, n + 1))
+    cards_str = '; '.join(str(c) for c in cards)
+    omega = [(a, b) for a in cards for b in cards if a != b]
+    n_omega = len(omega)
+    wrong_omega = n * n
+
+    noidungcauhoi = (
+        'Một hộp đựng $%s$ tấm thẻ được đánh số $%s$. Rút ngẫu nhiên lần lượt hai tấm thẻ từ hộp, '
+        'tấm thẻ rút ra lần đầu không trả lại vào hộp. Quan sát hai số ghi trên hai tấm thẻ rút ra theo thứ tự $(a, b)$.'
+    ) % (n, cards_str)
+
+    # Ý 1: Kích thước không gian mẫu
+    st_1_d = '\\True ' + ('Không gian mẫu $\\Omega$ của phép thử có $%s$ phần tử' % n_omega)
+    st_1_s = ('Không gian mẫu $\\Omega$ của phép thử có $%s$ phần tử' % wrong_omega)
+    sol_1_d = ('Đúng. Lần $1$ có $%s$ cách rút, lần $2$ có $%s$ cách rút (do không hoàn lại) nên không gian mẫu có $%s \\cdot %s = %s$ phần tử.' % (n, n - 1, n, n - 1, n_omega))
+    sol_1_s = ('Sai. Vì không trả lại thẻ nên không gian mẫu có $%s \\cdot %s = %s$ phần tử.' % (n, n - 1, n_omega))
     pair_1 = [(st_1_d, sol_1_d), (st_1_s, sol_1_s)]
-    # Ý 2
-    st_2_d = '\\True ' + ('Số kết quả mà tổng hai số ghi trên hai tấm thẻ bằng $6$ là $4$')
-    st_2_s = ('Số kết quả mà tổng hai số ghi trên hai tấm thẻ bằng $6$ là $2$')
-    sol_2_d = ('Đúng. Các cặp có thứ tự thỏa mãn $a + b = 6$ và $a \\neq b$ là $(1, 5); (5, 1); (2, 4); (4, 2)$, gồm $4$ kết quả.')
-    sol_2_s = ('Sai. Vì rút lần lượt nên có $4$ kết quả là $(1, 5); (5, 1); (2, 4); (4, 2)$ (lưu ý $(3, 3)$ bị loại).')
+
+    # Ý 2: Tổng hai số bằng S
+    target_sum = random.choice([n, n + 1, n + 2])
+    sum_pairs = [(a, b) for a, b in omega if a + b == target_sum]
+    cnt_sum = len(sum_pairs)
+    wrong_sum = cnt_sum + 1 if cnt_sum % 2 == 1 else max(1, cnt_sum // 2)
+    if wrong_sum == cnt_sum:
+        wrong_sum = cnt_sum + 2
+    sum_list_str = '; '.join('(%s, %s)' % (a, b) for a, b in sum_pairs)
+    st_2_d = '\\True ' + ('Số kết quả mà tổng hai số ghi trên hai tấm thẻ bằng $%s$ là $%s$' % (target_sum, cnt_sum))
+    st_2_s = ('Số kết quả mà tổng hai số ghi trên hai tấm thẻ bằng $%s$ là $%s$' % (target_sum, wrong_sum))
+    sol_2_d = ('Đúng. Các cặp có thứ tự thỏa mãn $a + b = %s$ và $a \\neq b$ là %s, gồm $%s$ kết quả.' % (target_sum, sum_list_str, cnt_sum))
+    sol_2_s = ('Sai. Các cặp có thứ tự thỏa mãn $a + b = %s$ và $a \\neq b$ là %s, gồm $%s$ kết quả.' % (target_sum, sum_list_str, cnt_sum))
     pair_2 = [(st_2_d, sol_2_d), (st_2_s, sol_2_s)]
-    # Ý 3
-    st_3_d = '\\True ' + ('Số kết quả mà cả hai tấm thẻ rút ra đều ghi số lẻ là $6$')
-    st_3_s = ('Số kết quả mà cả hai tấm thẻ rút ra đều ghi số lẻ là $9$')
-    sol_3_d = ('Đúng. Có $3$ số lẻ là $1; 3; 5$. Rút $2$ thẻ lẻ khác nhau theo thứ tự có $3 \\cdot 2 = 6$ kết quả: $(1, 3); (3, 1); (1, 5); (5, 1); (3, 5); (5, 3)$.')
-    sol_3_s = ('Sai. Vì rút không hoàn lại nên hai số lẻ phải khác nhau, do đó chỉ có $3 \\cdot 2 = 6$ kết quả.')
+
+    # Ý 3: Cả hai tấm thẻ đều ghi số lẻ hoặc đều ghi số chẵn
+    parity = random.choice(['lẻ', 'chẵn'])
+    if parity == 'lẻ':
+        par_nums = [x for x in cards if x % 2 == 1]
+    else:
+        par_nums = [x for x in cards if x % 2 == 0]
+    k_par = len(par_nums)
+    par_pairs = [(a, b) for a, b in omega if a in par_nums and b in par_nums]
+    cnt_par = len(par_pairs)
+    wrong_par = k_par * k_par
+    if wrong_par == cnt_par:
+        wrong_par = cnt_par + 2
+    par_nums_str = '; '.join(str(x) for x in par_nums)
+    st_3_d = '\\True ' + ('Số kết quả mà cả hai tấm thẻ rút ra đều ghi số %s là $%s$' % (parity, cnt_par))
+    st_3_s = ('Số kết quả mà cả hai tấm thẻ rút ra đều ghi số %s là $%s$' % (parity, wrong_par))
+    sol_3_d = ('Đúng. Có $%s$ số %s là $%s$. Rút $2$ thẻ %s khác nhau theo thứ tự có $%s \\cdot %s = %s$ kết quả.' % (k_par, parity, par_nums_str, parity, k_par, k_par - 1, cnt_par))
+    sol_3_s = ('Sai. Vì rút không hoàn lại nên hai số %s phải khác nhau, do đó chỉ có $%s \\cdot %s = %s$ kết quả.' % (parity, k_par, k_par - 1, cnt_par))
     pair_3 = [(st_3_d, sol_3_d), (st_3_s, sol_3_s)]
-    # Ý 4
-    st_4_d = '\\True ' + ('Số kết quả mà số ở thẻ rút lần thứ hai lớn hơn số ở thẻ rút lần thứ nhất là $10$')
-    st_4_s = ('Số kết quả mà số ở thẻ rút lần thứ hai lớn hơn số ở thẻ rút lần thứ nhất là $8$')
-    sol_4_d = ('Đúng. Trong $20$ cặp $(a, b)$ với $a \\neq b$, số cặp có $a < b$ bằng số cặp có $a > b$ và bằng $\\dfrac{20}{2} = 10$.')
-    sol_4_s = ('Sai. Các cặp có $a < b$ gồm $(1, 2); (1, 3); (1, 4); (1, 5); (2, 3); (2, 4); (2, 5); (3, 4); (3, 5); (4, 5)$, gồm $10$ kết quả.')
+
+    # Ý 4: Số lần thứ hai lớn hơn (hoặc nhỏ hơn) số lần thứ nhất
+    cmp_text = random.choice(['lớn hơn', 'nhỏ hơn'])
+    cnt_cmp = n_omega // 2
+    wrong_cmp = cnt_cmp - 2 if cnt_cmp > 3 else cnt_cmp + 2
+    st_4_d = '\\True ' + ('Số kết quả mà số ở thẻ rút lần thứ hai %s số ở thẻ rút lần thứ nhất là $%s$' % (cmp_text, cnt_cmp))
+    st_4_s = ('Số kết quả mà số ở thẻ rút lần thứ hai %s số ở thẻ rút lần thứ nhất là $%s$' % (cmp_text, wrong_cmp))
+    sol_4_d = ('Đúng. Trong $%s$ cặp $(a, b)$ với $a \\neq b$, số cặp có $a < b$ bằng số cặp có $a > b$ và bằng $\\dfrac{%s}{2} = %s$.' % (n_omega, n_omega, cnt_cmp))
+    sol_4_s = ('Sai. Do tính đối xứng của các cặp $(a, b)$ với $a \\neq b$, số kết quả thỏa mãn là $\\dfrac{%s}{2} = %s$.' % (n_omega, cnt_cmp))
     pair_4 = [(st_4_d, sol_4_d), (st_4_s, sol_4_s)]
 
     def count_true_answers(answers):
@@ -162,29 +197,24 @@ def bt_dang11_p2_b1_c8_ds9(self):
         if 1 <= count_true_answers(answers) <= 3:
             break
 
-    shuffled_answers_nb = [c1[0]]
-    shuffled_solutions_nb = [c1[1]]
-    shuffled_answers_th = [c2[0]]
-    shuffled_solutions_th = [c2[1]]
-    shuffled_answers_vd = [c3[0]]
-    shuffled_solutions_vd = [c3[1]]
-    shuffled_answers_vdc = [c4[0]]
-    shuffled_solutions_vdc = [c4[1]]
+    combined = [c1, c2, c3, c4]
+    random.shuffle(combined)
+    shuffled_answers, shuffled_solutions = zip(*combined)
 
     content = ('\\begin{minipage}{\\textwidth} \n' +
                '\\begin{ex}\n' +
                str(noidungcauhoi) + '\n' +
                '\\choiceTFn \n' +
-               '{' + str(shuffled_answers_nb[0]) + '}\n' +
-               '{' + str(shuffled_answers_th[0]) + '}\n' +
-               '{' + str(shuffled_answers_vd[0]) + '}\n' +
-               '{' + str(shuffled_answers_vdc[0]) + '}\n' +
+               '{' + str(shuffled_answers[0]) + '}\n' +
+               '{' + str(shuffled_answers[1]) + '}\n' +
+               '{' + str(shuffled_answers[2]) + '}\n' +
+               '{' + str(shuffled_answers[3]) + '}\n' +
                '\\loigiai{ \n' +
                '\\begin{enumEX}[a)]{1} \n' +
-               '\\item ' + str(shuffled_solutions_nb[0]) + '\n' +
-               '\\item ' + str(shuffled_solutions_th[0]) + '\n' +
-               '\\item ' + str(shuffled_solutions_vd[0]) + '\n' +
-               '\\item ' + str(shuffled_solutions_vdc[0]) + '\n' +
+               '\\item ' + str(shuffled_solutions[0]) + '\n' +
+               '\\item ' + str(shuffled_solutions[1]) + '\n' +
+               '\\item ' + str(shuffled_solutions[2]) + '\n' +
+               '\\item ' + str(shuffled_solutions[3]) + '\n' +
                '\\end{enumEX}} \n' +
                '\\end{ex}\n \\end{minipage}\n\n')
     return content

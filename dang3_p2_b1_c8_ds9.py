@@ -123,31 +123,66 @@ from mpl_toolkits.mplot3d import Axes3D
 
 
 def bt_dang3_p2_b1_c8_ds9(self):
-    ans = 8
-    noidungcauhoi = ("""Một cặp vợ chồng dự định sinh ba người con. Quan sát giới tính của ba người con đó theo thứ tự sinh từ con đầu lòng đến con út (kí hiệu $T$ là con trai, $G$ là con gái).""" % ())
+    n_child = random.choice([2, 3, 4])
+    n_words = {2: 'hai', 3: 'ba', 4: 'bốn'}[n_child]
+    bo_words = {2: 'cặp đôi', 3: 'bộ ba', 4: 'bộ bốn'}[n_child]
+    vars_list = ['x', 'y', 'z', 't'][:n_child]
+    vars_tuple = '(' + ', '.join(vars_list) + ')'
+    vars_comma = ', '.join(vars_list)
+
+    total = 2 ** n_child
+    wrong_total = 3 if n_child == 2 else 2 * n_child
+    prod_expr = ' \\cdot '.join(['2'] * n_child)
+
+    outcomes = list(itertools.product(['T', 'G'], repeat=n_child))
+    k_boys = random.randint(1, n_child - 1)
+    k_girls = n_child - k_boys
+    fav_k_list = ['(' + ', '.join(o) + ')' for o in outcomes if o.count('T') == k_boys]
+    fav_k = len(fav_k_list)
+    fav_k_str = '; '.join(fav_k_list)
+    wrong_k = 1 if fav_k != 1 else 2
+
+    same_t = '(' + ', '.join(['T'] * n_child) + ')'
+    same_g = '(' + ', '.join(['G'] * n_child) + ')'
+    same_mode = random.choice(['same', 'mixed'])
+
+    noidungcauhoi = (
+        'Một cặp vợ chồng dự định sinh %s người con. Quan sát giới tính của %s người con đó theo thứ tự sinh từ con đầu lòng đến con út (kí hiệu $T$ là con trai, $G$ là con gái).'
+        % (n_words, n_words)
+    )
     # Ý 1
-    st_1_d = '\\True ' + ('Mỗi kết quả của phép thử được biểu diễn bởi một bộ ba $(x, y, z)$ với $x, y, z \\in \\{T; G\\}$')
-    st_1_s = ('Mỗi kết quả của phép thử chỉ cần ghi số con trai và số con gái mà không phân biệt thứ tự sinh')
-    sol_1_d = ('Đúng. Vì quan sát theo thứ tự sinh từ con đầu lòng đến con út nên mỗi kết quả là bộ ba có thứ tự $(x, y, z)$.')
-    sol_1_s = ('Sai. Thứ tự sinh khác nhau tạo ra các kết quả khác nhau, ví dụ $(T, G, G)$ khác với $(G, T, G)$.')
+    st_1_d = '\\True Mỗi kết quả của phép thử được biểu diễn bởi một %s $%s$ với $%s \\in \\{T; G\\}$' % (bo_words, vars_tuple, vars_comma)
+    st_1_s = 'Mỗi kết quả của phép thử chỉ cần ghi số con trai và số con gái mà không phân biệt thứ tự sinh'
+    sol_1_d = 'Đúng. Vì quan sát theo thứ tự sinh từ con đầu lòng đến con út nên mỗi kết quả là %s có thứ tự $%s$.' % (bo_words, vars_tuple)
+    ex1 = '(' + ', '.join(['T'] + ['G'] * (n_child - 1)) + ')'
+    ex2 = '(' + ', '.join(['G'] * (n_child - 1) + ['T']) + ')'
+    sol_1_s = 'Sai. Thứ tự sinh khác nhau tạo ra các kết quả khác nhau, ví dụ $%s$ khác với $%s$.' % (ex1, ex2)
     pair_1 = [(st_1_d, sol_1_d), (st_1_s, sol_1_s)]
     # Ý 2
-    st_2_d = '\\True ' + ('Không gian mẫu của phép thử có $8$ phần tử')
-    st_2_s = ('Không gian mẫu của phép thử có $6$ phần tử')
-    sol_2_d = ('Đúng. Mỗi lần sinh có $2$ khả năng ($T$ hoặc $G$) nên với $3$ người con có $2 \\cdot 2 \\cdot 2 = 8$ kết quả.')
-    sol_2_s = ('Sai. Số phần tử của không gian mẫu là $2 \\cdot 2 \\cdot 2 = 8$ phần tử.')
+    st_2_d = '\\True Không gian mẫu của phép thử có $%s$ phần tử' % total
+    st_2_s = 'Không gian mẫu của phép thử có $%s$ phần tử' % wrong_total
+    sol_2_d = 'Đúng. Mỗi lần sinh có $2$ khả năng ($T$ hoặc $G$) nên với $%s$ người con có $%s = %s$ kết quả.' % (n_child, prod_expr, total)
+    sol_2_s = 'Sai. Số phần tử của không gian mẫu là $%s = %s$ phần tử.' % (prod_expr, total)
     pair_2 = [(st_2_d, sol_2_d), (st_2_s, sol_2_s)]
     # Ý 3
-    st_3_d = '\\True ' + ('Trong không gian mẫu có đúng $3$ kết quả mà gia đình có hai con trai và một con gái')
-    st_3_s = ('Trong không gian mẫu chỉ có $1$ kết quả mà gia đình có hai con trai và một con gái')
-    sol_3_d = ('Đúng. Ba kết quả đó là $(T, T, G); (T, G, T); (G, T, T)$.')
-    sol_3_s = ('Sai. Có $3$ kết quả thỏa mãn là $(T, T, G); (T, G, T); (G, T, T)$.')
+    st_3_d = '\\True Trong không gian mẫu có đúng $%s$ kết quả mà gia đình có $%s$ con trai và $%s$ con gái' % (fav_k, k_boys, k_girls)
+    st_3_s = 'Trong không gian mẫu chỉ có $%s$ kết quả mà gia đình có $%s$ con trai và $%s$ con gái' % (wrong_k, k_boys, k_girls)
+    sol_3_d = 'Đúng. Các kết quả đó là $%s$, gồm $%s$ kết quả.' % (fav_k_str, fav_k)
+    sol_3_s = 'Sai. Có $%s$ kết quả thỏa mãn là $%s$.' % (fav_k, fav_k_str)
     pair_3 = [(st_3_d, sol_3_d), (st_3_s, sol_3_s)]
     # Ý 4
-    st_4_d = '\\True ' + ('Trong không gian mẫu có đúng $2$ kết quả mà cả ba người con có cùng giới tính')
-    st_4_s = ('Trong không gian mẫu có $3$ kết quả mà cả ba người con có cùng giới tính')
-    sol_4_d = ('Đúng. Hai kết quả đó là $(T, T, T)$ (cả ba con trai) và $(G, G, G)$ (cả ba con gái).')
-    sol_4_s = ('Sai. Chỉ có $2$ kết quả cùng giới tính là $(T, T, T)$ và $(G, G, G)$.')
+    if same_mode == 'same':
+        st_4_d = '\\True Trong không gian mẫu có đúng $2$ kết quả mà cả %s người con có cùng giới tính' % n_words
+        st_4_s = 'Trong không gian mẫu có $3$ kết quả mà cả %s người con có cùng giới tính' % n_words
+        sol_4_d = 'Đúng. Hai kết quả đó là $%s$ (cả %s con trai) và $%s$ (cả %s con gái).' % (same_t, n_words, same_g, n_words)
+        sol_4_s = 'Sai. Chỉ có $2$ kết quả cùng giới tính là $%s$ và $%s$.' % (same_t, same_g)
+    else:
+        n_mixed = total - 2
+        wrong_mixed = total - 1
+        st_4_d = '\\True Trong không gian mẫu có đúng $%s$ kết quả mà gia đình có cả con trai và con gái' % n_mixed
+        st_4_s = 'Trong không gian mẫu có $%s$ kết quả mà gia đình có cả con trai và con gái' % wrong_mixed
+        sol_4_d = 'Đúng. Trừ $2$ kết quả cùng giới tính là $%s$ và $%s$, còn lại $%s - 2 = %s$ kết quả có cả con trai và con gái.' % (same_t, same_g, total, n_mixed)
+        sol_4_s = 'Sai. Trừ $2$ kết quả $%s$ và $%s$, có $%s - 2 = %s$ kết quả thỏa mãn.' % (same_t, same_g, total, n_mixed)
     pair_4 = [(st_4_d, sol_4_d), (st_4_s, sol_4_s)]
 
     def count_true_answers(answers):

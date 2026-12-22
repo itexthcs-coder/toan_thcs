@@ -140,13 +140,45 @@ from PyQt5.QtWidgets import QDialog, QVBoxLayout, QLabel, QLineEdit, QPushButton
 from decimal import Decimal, ROUND_HALF_UP
 
 def bt_dang19_p2_b1_c7_ds7(self):
-    # Dạng 19: Bài toán thực tế tính chỉ số khối cơ thể BMI
-    # Người 1: h1 = 1.6m -> h1^2 = 2.56; m1 = 64kg -> BMI = 25
-    # Người 2: h2 = 1.8m -> h2^2 = 3.24; m2 = 72.9kg -> BMI = 22.5
-    m1_list = [(64, '1,6', 25), (51.2, '1,6', 20), (57.6, '1,6', 22.5)]
-    m1_val, h1_str, bmi1_val = random.choice(m1_list)
-    str_m1 = str(m1_val).replace('.', ',').replace(',0', '')
-    str_bmi1 = str(bmi1_val).replace('.', ',').replace(',0', '')
+    def fmt_vn(val):
+        s = str(val)
+        if '.' in s:
+            s = s.rstrip('0').rstrip('.')
+        return s.replace('.', ',')
+
+    # Người 1
+    p1_choices = [
+        (Decimal('1.6'), Decimal('25')),
+        (Decimal('1.6'), Decimal('20')),
+        (Decimal('1.6'), Decimal('22.5')),
+        (Decimal('1.5'), Decimal('20')),
+        (Decimal('1.5'), Decimal('24')),
+        (Decimal('1.7'), Decimal('20')),
+    ]
+    h1_dec, bmi1_dec = random.choice(p1_choices)
+    h1_sq = h1_dec * h1_dec
+    m1_dec = bmi1_dec * h1_sq
+    str_m1 = fmt_vn(m1_dec)
+    str_h1 = fmt_vn(h1_dec)
+    str_h1_sq = fmt_vn(h1_sq)
+    str_bmi1 = fmt_vn(bmi1_dec)
+    wrong_bmi1 = fmt_vn(bmi1_dec + Decimal('5'))
+
+    # Người 2 (Vận động viên)
+    p2_choices = [
+        (Decimal('1.8'), Decimal('22.5'), 'bình thường', 'thừa cân'),
+        (Decimal('1.75'), Decimal('24'), 'bình thường', 'thừa cân'),
+        (Decimal('1.6'), Decimal('17.5'), 'gầy (thiếu cân)', 'bình thường'),
+        (Decimal('1.7'), Decimal('26'), 'thừa cân', 'bình thường'),
+        (Decimal('1.8'), Decimal('20'), 'bình thường', 'gầy (thiếu cân)'),
+    ]
+    h2_dec, bmi2_dec, cat2_true, cat2_false = random.choice(p2_choices)
+    h2_sq = h2_dec * h2_dec
+    m2_dec = bmi2_dec * h2_sq
+    str_m2 = fmt_vn(m2_dec)
+    str_h2 = fmt_vn(h2_dec)
+    str_h2_sq = fmt_vn(h2_sq)
+    str_bmi2 = fmt_vn(bmi2_dec)
 
     bang_bmi = (
         '\\begin{center}\n'
@@ -160,31 +192,23 @@ def bt_dang19_p2_b1_c7_ds7(self):
         '\\end{center}'
     )
 
-    noidungcauhoi = ('Trong y học, chỉ số khối cơ thể $\\text{BMI}$ dùng để đánh giá tình trạng thể trạng của người trưởng thành, được tính bởi biểu thức $\\text{BMI} = \\frac{m}{h^2}$, trong đó $m$ là cân nặng ($\\text{kg}$) và $h$ là chiều cao ($\\text{m}$). Cho bảng phân loại sau:\\*' + bang_bmi)
+    noidungcauhoi = ('Trong y học, chỉ số khối cơ thể $\\text{BMI}$ dùng để đánh giá tình trạng thể trạng của người trưởng thành, được tính bởi biểu thức $\\text{BMI} = \\dfrac{m}{h^2}$, trong đó $m$ là cân nặng ($\\text{kg}$) và $h$ là chiều cao ($\\text{m}$). Cho bảng phân loại sau:%s' % bang_bmi)
 
     nb_da_1_d = '\\True Biểu thức tính $\\text{BMI}$ là một biểu thức đại số gồm hai biến là $m$ và $h$'
     nb_da_1_s = 'Biểu thức tính $\\text{BMI}$ là một biểu thức số'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-    loigiai_nb_1 = ('Biểu thức $\\frac{m}{h^2}$ chứa hai chữ $m$ và $h$ đại diện cho cân nặng và chiều cao nên là biểu thức đại số gồm hai biến $m$ và $h$.')
-    list_nb_2 = [loigiai_nb_1]
 
-    th_da_1_d = '\\True Một người nặng $%s\\text{ kg}$ và cao $%s\\text{ m}$ thì có chỉ số $\\text{BMI}$ bằng $%s$' % (str_m1, h1_str, str_bmi1)
-    th_da_1_s = 'Một người nặng $%s\\text{ kg}$ và cao $%s\\text{ m}$ thì có chỉ số $\\text{BMI}$ bằng $40$' % (str_m1, h1_str)
+    th_da_1_d = '\\True Một người nặng $%s\\text{ kg}$ và cao $%s\\text{ m}$ thì có chỉ số $\\text{BMI}$ bằng $%s$' % (str_m1, str_h1, str_bmi1)
+    th_da_1_s = 'Một người nặng $%s\\text{ kg}$ và cao $%s\\text{ m}$ thì có chỉ số $\\text{BMI}$ bằng $%s$' % (str_m1, str_h1, wrong_bmi1)
     list_th_da_1 = [th_da_1_d, th_da_1_s]
-    loigiai_th_1 = ('Thay $m = %s$ và $h = %s$ vào biểu thức, ta được: $\\text{BMI} = \\frac{%s}{%s^2} = \\frac{%s}{2,56} = %s$.' % (str_m1, h1_str, str_m1, h1_str, str_m1, str_bmi1))
-    list_th_2 = [loigiai_th_1]
 
     vd_da_1_d = '\\True Nếu hai người có cùng chiều cao $h$, người nào có cân nặng $m$ lớn hơn thì chỉ số $\\text{BMI}$ lớn hơn'
     vd_da_1_s = 'Nếu hai người có cùng chiều cao $h$, người nào có cân nặng $m$ lớn hơn thì chỉ số $\\text{BMI}$ nhỏ hơn'
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-    loigiai_vd_1 = ('Khi cùng mẫu số dương $h^2$, phân số $\\frac{m}{h^2}$ có tử số $m$ càng lớn thì giá trị của biểu thức càng lớn.')
-    list_vd_2 = [loigiai_vd_1]
 
-    vdc_da_1_d = '\\True Một vận động viên cao $1,8\\text{ m}$ và nặng $72,9\\text{ kg}$ có chỉ số $\\text{BMI}$ bằng $22,5$ (thuộc mức bình thường)'
-    vdc_da_1_s = 'Một vận động viên cao $1,8\\text{ m}$ và nặng $72,9\\text{ kg}$ thuộc mức thừa cân'
+    vdc_da_1_d = '\\True Một vận động viên cao $%s\\text{ m}$ và nặng $%s\\text{ kg}$ có chỉ số $\\text{BMI}$ bằng $%s$ (thuộc mức %s)' % (str_h2, str_m2, str_bmi2, cat2_true)
+    vdc_da_1_s = 'Một vận động viên cao $%s\\text{ m}$ và nặng $%s\\text{ kg}$ thuộc mức %s' % (str_h2, str_m2, cat2_false)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    loigiai_vdc_1 = ('Thay $m = 72,9$ và $h = 1,8$ vào biểu thức, ta được: $\\text{BMI} = \\frac{72,9}{1,8^2} = \\frac{72,9}{3,24} = 22,5$, nằm trong khoảng $18,5 \\le \\text{BMI} < 25$ nên thuộc mức bình thường.')
-    list_vdc_2 = [loigiai_vdc_1]
 
     def count_true_answers(answers):
         return sum('\\True' in ans for ans in answers)
@@ -201,10 +225,15 @@ def bt_dang19_p2_b1_c7_ds7(self):
         if 1 <= true_count <= 3:
             break
 
-    list_nb_1 = [nb_da_1]
-    list_th_1 = [th_da_1]
-    list_vd_1 = [vd_da_1]
-    list_vdc_1 = [vdc_da_1]
+    loigiai_nb_1 = ('Đúng. ' if '\\True' in nb_da_1 else 'Sai. ') + ('Biểu thức $\\dfrac{m}{h^2}$ chứa hai chữ $m$ và $h$ đại diện cho cân nặng và chiều cao nên là biểu thức đại số gồm hai biến $m$ và $h$.')
+    loigiai_th_1 = ('Đúng. ' if '\\True' in th_da_1 else 'Sai. ') + ('Thay $m = %s$ và $h = %s$ vào biểu thức, ta được: $\\text{BMI} = \\dfrac{%s}{%s^2} = \\dfrac{%s}{%s} = %s$.' % (str_m1, str_h1, str_m1, str_h1, str_m1, str_h1_sq, str_bmi1))
+    loigiai_vd_1 = ('Đúng. ' if '\\True' in vd_da_1 else 'Sai. ') + ('Khi cùng mẫu số dương $h^2$, phân số $\\dfrac{m}{h^2}$ có tử số $m$ càng lớn thì giá trị của biểu thức càng lớn.')
+    loigiai_vdc_1 = ('Đúng. ' if '\\True' in vdc_da_1 else 'Sai. ') + ('Thay $m = %s$ và $h = %s$ vào biểu thức, ta được: $\\text{BMI} = \\dfrac{%s}{%s^2} = \\dfrac{%s}{%s} = %s$, thuộc mức %s.' % (str_m2, str_h2, str_m2, str_h2, str_m2, str_h2_sq, str_bmi2, cat2_true))
+
+    list_nb_1, list_nb_2 = [nb_da_1], [loigiai_nb_1]
+    list_th_1, list_th_2 = [th_da_1], [loigiai_th_1]
+    list_vd_1, list_vd_2 = [vd_da_1], [loigiai_vd_1]
+    list_vdc_1, list_vdc_2 = [vdc_da_1], [loigiai_vdc_1]
 
     combined_nb = list(zip(list_nb_1, list_nb_2))
     combined_th = list(zip(list_th_1, list_th_2))

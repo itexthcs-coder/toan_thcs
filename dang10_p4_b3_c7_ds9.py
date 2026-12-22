@@ -126,36 +126,49 @@ def bt_dang10_p4_b3_c7_ds9(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        nA = 40
-        nB = 40
-        hs_A = (nA * 60) // 100
-        hs_B = (nB * 45) // 100
+        n_hs = random.choice([40, 60])
+        while True:
+            a1 = random.randrange(5, 21, 5)
+            a2 = random.randrange(20, 36, 5)
+            a3 = random.randrange(30, 46, 5)
+            a4 = 100 - (a1 + a2 + a3)
+            b1 = random.randrange(a1 + 5, 31, 5)
+            b2 = random.randrange(25, 41, 5)
+            b3 = random.randrange(20, 36, 5)
+            b4 = 100 - (b1 + b2 + b3)
+            if 10 <= a4 <= 30 and 10 <= b4 <= 25 and (a3 + a4) > (b3 + b4):
+                break
 
-        noidungcauhoi = ('''Cho hai bảng tần số tương đối ghép nhóm về điểm thi môn Lịch sử (thang điểm $10$) của hai lớp $9\\text{A}$ và $9\\text{B}$ (mỗi lớp đều có $40$ học sinh):
+        pct_A = a3 + a4
+        pct_B = b3 + b4
+        hs_A = (n_hs * pct_A) // 100
+        hs_B = (n_hs * pct_B) // 100
+
+        noidungcauhoi = ('''Cho hai bảng tần số tương đối ghép nhóm về điểm thi môn Lịch sử (thang điểm $10$) của hai lớp $9\\text{A}$ và $9\\text{B}$ (mỗi lớp đều có $%s$ học sinh):
 \\begin{center}
 \\begin{tabular}{|l|c|c|c|c|}
 \\hline
 Điểm thi & $[4; 5,5)$ & $[5,5; 7)$ & $[7; 8,5)$ & $[8,5; 10]$ \\\\
 \\hline
-Lớp $9\\text{A}$ & $10\\%%$ & $30\\%%$ & $40\\%%$ & $20\\%%$ \\\\
+Lớp $9\\text{A}$ & $%s\\%%$ & $%s\\%%$ & $%s\\%%$ & $%s\\%%$ \\\\
 \\hline
-Lớp $9\\text{B}$ & $20\\%%$ & $35\\%%$ & $30\\%%$ & $15\\%%$ \\\\
+Lớp $9\\text{B}$ & $%s\\%%$ & $%s\\%%$ & $%s\\%%$ & $%s\\%%$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}
-a) Tính số học sinh đạt điểm từ $7$ trở lên ở mỗi lớp.\\
-b) Nhận xét và so sánh kết quả thi môn Lịch sử của hai lớp dựa trên bảng tần số tương đối trên.''')
+a) Tính số học sinh đạt điểm từ $7$ trở lên ở mỗi lớp.\\\\
+b) Nhận xét và so sánh kết quả thi môn Lịch sử của hai lớp dựa trên bảng tần số tương đối trên.''' % (n_hs, a1, a2, a3, a4, b1, b2, b3, b4))
 
         loigiai = ('''\\begin{enumEX}[a)]{1}
-\\item Ở lớp $9\\text{A}$, tỉ lệ học sinh đạt điểm từ $7$ trở lên là $40\\%% + 20\\%% = 60\\%%$, tương ứng $40 \\cdot 60\\%% = %s$ (học sinh).\\
-Ở lớp $9\\text{B}$, tỉ lệ học sinh đạt điểm từ $7$ trở lên là $30\\%% + 15\\%% = 45\\%%$, tương ứng $40 \\cdot 45\\%% = %s$ (học sinh).
+\\item Ở lớp $9\\text{A}$, tỉ lệ học sinh đạt điểm từ $7$ trở lên là $%s\\%% + %s\\%% = %s\\%%$, tương ứng $%s \\cdot %s\\%% = %s$ (học sinh).\\\\
+Ở lớp $9\\text{B}$, tỉ lệ học sinh đạt điểm từ $7$ trở lên là $%s\\%% + %s\\%% = %s\\%%$, tương ứng $%s \\cdot %s\\%% = %s$ (học sinh).
 \\item Nhận xét và so sánh:
 \\begin{itemize}
-\\item Tỉ lệ học sinh đạt điểm khá, giỏi (từ $7$ trở lên) của lớp $9\\text{A}$ ($60\\%%$) cao hơn lớp $9\\text{B}$ ($45\\%%$).
-\\item Tỉ lệ học sinh có điểm dưới trung bình hoặc trung bình thấp ($[4; 5,5)$) của lớp $9\\text{A}$ ($10\\%%$) thấp hơn một nửa so với lớp $9\\text{B}$ ($20\\%%$).
+\\item Tỉ lệ học sinh đạt điểm khá, giỏi (từ $7$ trở lên) của lớp $9\\text{A}$ ($%s\\%%$) cao hơn lớp $9\\text{B}$ ($%s\\%%$).
+\\item Tỉ lệ học sinh có điểm thuộc nhóm thấp nhất ($[4; 5,5)$) của lớp $9\\text{A}$ ($%s\\%%$) thấp hơn so với lớp $9\\text{B}$ ($%s\\%%$).
 \\item Nhìn chung, kết quả thi môn Lịch sử của lớp $9\\text{A}$ tốt và đồng đều ở mức cao hơn lớp $9\\text{B}$.
 \\end{itemize}
-\\end{enumEX}''' % (hs_A, hs_B))
+\\end{enumEX}''' % (a3, a4, pct_A, n_hs, pct_A, hs_A, b3, b4, pct_B, n_hs, pct_B, hs_B, pct_A, pct_B, a1, b1))
 
     content = ('\\begin{minipage}{\\textwidth} \n'
                '\\begin{ex}\n' + str(noidungcauhoi) + '\n\\loigiai{ \n' + str(loigiai) + '}\n'

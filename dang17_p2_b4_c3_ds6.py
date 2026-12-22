@@ -53,20 +53,30 @@ def fmt_p(n):
 
 def bt_dang17_p2_b4_c3_ds6(self):
     # Rings: 10, 7, 3, -1, -3
-    # An, Binh, Cuong hit counts summing to 5 arrows each
-    an = [1, 2, 0, 1, 1]
-    binh = [2, 0, 1, 0, 2]
-    cuong = [0, 3, 1, 1, 0]
-    if random.choice([True, False]):
-        an = [2, 1, 0, 1, 1]
-        binh = [1, 1, 1, 1, 1]
-        cuong = [0, 3, 1, 0, 1]
     scores = [10, 7, 3, -1, -3]
-    s_an = sum(c * s for c, s in zip(an, scores))
-    s_binh = sum(c * s for c, s in zip(binh, scores))
-    s_cuong = sum(c * s for c, s in zip(cuong, scores))
+    n_darts = random.choice([5, 6])
+
+    def rand_counts(total):
+        c = [0, 0, 0, 0, 0]
+        for _ in range(total):
+            c[random.randint(0, 4)] += 1
+        return c
+
+    while True:
+        an = rand_counts(n_darts)
+        binh = rand_counts(n_darts)
+        cuong = rand_counts(n_darts)
+        s_an = sum(c * s for c, s in zip(an, scores))
+        s_binh = sum(c * s for c, s in zip(binh, scores))
+        s_cuong = sum(c * s for c, s in zip(cuong, scores))
+        if len({s_an, s_binh, s_cuong}) == 3 and (s_an + s_binh + s_cuong) > 0:
+            break
+
     best_score = max(s_an, s_binh, s_cuong)
     best_name = "An" if s_an == best_score else ("Bình" if s_binh == best_score else "Cường")
+    min_s = min(s_an, s_binh, s_cuong)
+    min_name = "An" if s_an == min_s else ("Bình" if s_binh == min_s else "Cường")
+    not_min_name, not_min_s = random.choice([p for p in [("An", s_an), ("Bình", s_binh), ("Cường", s_cuong)] if p[0] != min_name])
 
     tbl = (
         "\\begin{center}\n"
@@ -89,7 +99,7 @@ def bt_dang17_p2_b4_c3_ds6(self):
         ("\\True Tổng số điểm đạt được của bạn An là $%s$ điểm" % s_an,
          "Điểm của An là: $%s \\cdot 10 + %s \\cdot 7 + %s \\cdot 3 + %s \\cdot (-1) + %s \\cdot (-3) = %s$ (điểm)." % (an[0], an[1], an[2], an[3], an[4], s_an)),
         ("Tổng số điểm đạt được của bạn An là $%s$ điểm" % (s_an + 6),
-         "Sai vì các mũi tiêu vào vòng $-1$ và $-3$ bị trừ điểm, nên An chỉ đạt $%s$ điểm." % s_an)
+         "Sai vì điểm của An là $%s \\cdot 10 + %s \\cdot 7 + %s \\cdot 3 + %s \\cdot (-1) + %s \\cdot (-3) = %s$ (điểm)." % (an[0], an[1], an[2], an[3], an[4], s_an))
     ]
     list_th = [
         ("\\True Tổng số điểm đạt được của bạn Bình là $%s$ điểm" % s_binh,
@@ -100,17 +110,14 @@ def bt_dang17_p2_b4_c3_ds6(self):
     list_vd = [
         ("\\True Trong ba bạn, bạn %s đạt điểm cao nhất với $%s$ điểm" % (best_name, best_score),
          "So sánh điểm: An được $%s$, Bình được $%s$, Cường được $%s$. Vậy %s cao điểm nhất." % (s_an, s_binh, s_cuong, best_name)),
-        ("Trong ba bạn, bạn Cường đạt ít điểm nhất",
-         "Sai vì Cường được $%s$ điểm." % s_cuong)
+        ("Trong ba bạn, bạn %s đạt ít điểm nhất" % not_min_name,
+         "Sai vì %s được $%s$ điểm, còn %s mới là người ít điểm nhất với $%s$ điểm." % (not_min_name, not_min_s, min_name, min_s))
     ]
-    if s_cuong == min(s_an, s_binh, s_cuong):
-        list_vd[1] = ("Trong ba bạn, bạn An đạt ít điểm nhất", "Sai vì An được $%s$ điểm." % s_an)
-    min_s = min(s_an, s_binh, s_cuong)
     list_vdc = [
         ("\\True Chênh lệch giữa bạn có điểm cao nhất và bạn có điểm thấp nhất là $%s$ điểm" % (best_score - min_s),
-         "Chênh lệch điểm là $%s - %s = %s$ (điểm)." % (best_score, min_s, best_score - min_s)),
+         "Chênh lệch điểm là $%s - %s = %s$ (điểm)." % (best_score, fmt_p(min_s), best_score - min_s)),
         ("Tổng số điểm của cả ba bạn là số nguyên âm",
-         "Sai vì $%s + %s + %s = %s > 0$." % (s_an, s_binh, s_cuong, s_an + s_binh + s_cuong))
+         "Sai vì $%s + %s + %s = %s > 0$." % (fmt_p(s_an), fmt_p(s_binh), fmt_p(s_cuong), s_an + s_binh + s_cuong))
     ]
 
     def count_true_answers(answers):

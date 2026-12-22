@@ -133,40 +133,61 @@ def bt_dang20_p4_b2_c6_ds8(self):
     dang = random.choice(lisdang)
 
     if dang == '1':
-        cp_cd = 36
-        cp_bd = Decimal('0.12')
-        gia_ban = Decimal('0.20')
-        x1 = 150
-        x2 = 600
-        c1 = (Decimal(cp_cd) / Decimal(x1) + cp_bd).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
-        c2 = (Decimal(cp_cd) / Decimal(x2) + cp_bd).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
-        sp_hoa_von = int(Decimal(cp_cd) / (gia_ban - cp_bd))
+        def fmt_dec(d):
+            s = format(d.normalize(), 'f')
+            if '.' in s:
+                s = s.rstrip('0').rstrip('.')
+            return s.replace('.', ',')
 
-        cp_bd_str = str(cp_bd).replace('.', ',')
-        gia_ban_str = str(gia_ban).replace('.', ',')
-        c1_str = str(c1).replace('.', ',')
-        c2_str = str(c2).replace('.', ',')
-        chenh_str = str(gia_ban - cp_bd).replace('.', ',')
+        valid_cases = []
+        for cp_bd in [Decimal('0.10'), Decimal('0.12'), Decimal('0.15'), Decimal('0.18'), Decimal('0.20')]:
+            for margin in [Decimal('0.05'), Decimal('0.06'), Decimal('0.08'), Decimal('0.10'), Decimal('0.12')]:
+                gia_ban = cp_bd + margin
+                for sp_hv in [300, 350, 400, 450, 500, 600]:
+                    cp_cd_dec = Decimal(sp_hv) * margin
+                    if cp_cd_dec != int(cp_cd_dec):
+                        continue
+                    cp_cd = int(cp_cd_dec)
+                    x1_opts = [v for v in [100, 120, 150, 200, 250] if v < sp_hv and (cp_cd * 100) % v == 0]
+                    x2_opts = [v for v in [500, 600, 750, 800, 1000] if v > sp_hv and (cp_cd * 100) % v == 0]
+                    if x1_opts and x2_opts:
+                        valid_cases.append((cp_cd, cp_bd, gia_ban, margin, sp_hv, x1_opts, x2_opts))
 
-        noidungcauhoi = ('Một xưởng thủ công mỹ nghệ đầu tư chi phí cố định ban đầu (máy móc, mặt bằng) là $%s$ triệu đồng. Chi phí nguyên vật liệu và nhân công trực tiếp để làm ra mỗi sản phẩm là $%s$ triệu đồng.\\\n'
-                         'a) Viết phân thức biểu thị chi phí trung bình $\\overline{C}(x)$ (tính theo triệu đồng) để sản xuất một sản phẩm khi xưởng làm ra $x$ sản phẩm ($x \\in \\mathbb{N}^*$).\\\n'
-                         'b) Tính chi phí trung bình trên một sản phẩm khi xưởng sản xuất được $%s$ sản phẩm và khi sản xuất được $%s$ sản phẩm.\\\n'
+        cp_cd, cp_bd, gia_ban, margin, sp_hoa_von, x1_opts, x2_opts = random.choice(valid_cases)
+        x1 = random.choice(x1_opts)
+        x2 = random.choice(x2_opts)
+        tong1 = Decimal(cp_cd) + cp_bd * Decimal(x1)
+        tong2 = Decimal(cp_cd) + cp_bd * Decimal(x2)
+        c1 = tong1 / Decimal(x1)
+        c2 = tong2 / Decimal(x2)
+
+        cp_bd_str = fmt_dec(cp_bd)
+        gia_ban_str = fmt_dec(gia_ban)
+        c1_str = fmt_dec(c1)
+        c2_str = fmt_dec(c2)
+        tong1_str = fmt_dec(tong1)
+        tong2_str = fmt_dec(tong2)
+        chenh_str = fmt_dec(margin)
+
+        noidungcauhoi = ('Một xưởng thủ công mỹ nghệ đầu tư chi phí cố định ban đầu (máy móc, mặt bằng) là $%s$ triệu đồng. Chi phí nguyên vật liệu và nhân công trực tiếp để làm ra mỗi sản phẩm là $%s$ triệu đồng.\\\\\n'
+                         'a) Viết phân thức biểu thị chi phí trung bình $\\overline{C}(x)$ (tính theo triệu đồng) để sản xuất một sản phẩm khi xưởng làm ra $x$ sản phẩm ($x \\in \\mathbb{N}^*$).\\\\\n'
+                         'b) Tính chi phí trung bình trên một sản phẩm khi xưởng sản xuất được $%s$ sản phẩm và khi sản xuất được $%s$ sản phẩm.\\\\\n'
                          'c) Xưởng bán mỗi sản phẩm ra thị trường với giá $%s$ triệu đồng. Hỏi xưởng cần sản xuất và bán được ít nhất bao nhiêu sản phẩm để bắt đầu thu được lợi nhuận (tức là chi phí trung bình thấp hơn giá bán)?'
                          % (cp_cd, cp_bd_str, x1, x2, gia_ban_str))
 
         loigiai = ('\\begin{enumEX}[a)]{1}\n'
-                   '\\item Tổng chi phí để sản xuất $x$ sản phẩm là $(%s + %sx)$ triệu đồng.\\\n'
+                   '\\item Tổng chi phí để sản xuất $x$ sản phẩm là $(%s + %sx)$ triệu đồng.\\\\\n'
                    'Phân thức biểu thị chi phí trung bình để sản xuất một sản phẩm là $\\overline{C}(x) = \\dfrac{%s + %sx}{x}$ (triệu đồng).\n'
-                   '\\item Thay lần lượt $x = %s$ và $x = %s$ vào phân thức $\\overline{C}(x)$:\\\n'
-                   '- Khi $x = %s$: $\\overline{C}(%s) = \\dfrac{%s + %s \\cdot %s}{%s} = \\dfrac{54}{%s} = %s$ (triệu đồng).\\\n'
-                   '- Khi $x = %s$: $\\overline{C}(%s) = \\dfrac{%s + %s \\cdot %s}{%s} = \\dfrac{108}{%s} = %s$ (triệu đồng).\n'
-                   '\\item Để xưởng thu được lợi nhuận thì chi phí trung bình phải thấp hơn giá bán, tức là $\\overline{C}(x) < %s$.\\\n'
-                   'Với $x \\in \\mathbb{N}^*$, ta có $\\dfrac{%s + %sx}{x} < %s \\Leftrightarrow %s + %sx < %sx \\Leftrightarrow %sx > %s \\Leftrightarrow x > %s$.\\\n'
+                   '\\item Thay lần lượt $x = %s$ và $x = %s$ vào phân thức $\\overline{C}(x)$:\\\\\n'
+                   '- Khi $x = %s$: $\\overline{C}(%s) = \\dfrac{%s + %s \\cdot %s}{%s} = \\dfrac{%s}{%s} = %s$ (triệu đồng).\\\\\n'
+                   '- Khi $x = %s$: $\\overline{C}(%s) = \\dfrac{%s + %s \\cdot %s}{%s} = \\dfrac{%s}{%s} = %s$ (triệu đồng).\n'
+                   '\\item Để xưởng thu được lợi nhuận thì chi phí trung bình phải thấp hơn giá bán, tức là $\\overline{C}(x) < %s$.\\\\\n'
+                   'Với $x \\in \\mathbb{N}^*$, ta có $\\dfrac{%s + %sx}{x} < %s \\Leftrightarrow %s + %sx < %sx \\Leftrightarrow %sx > %s \\Leftrightarrow x > %s$.\\\\\n'
                    'Vì $x \\in \\mathbb{N}^*$ nên giá trị nhỏ nhất của $x$ là $%s$. Vậy xưởng cần sản xuất và bán được ít nhất $%s$ sản phẩm để bắt đầu có lãi.\n'
                    '\\end{enumEX}'
                    % (cp_cd, cp_bd_str, cp_cd, cp_bd_str,
-                      x1, x2, x1, x1, cp_cd, cp_bd_str, x1, x1, x1, c1_str,
-                      x2, x2, cp_cd, cp_bd_str, x2, x2, x2, c2_str,
+                      x1, x2, x1, x1, cp_cd, cp_bd_str, x1, x1, tong1_str, x1, c1_str,
+                      x2, x2, cp_cd, cp_bd_str, x2, x2, tong2_str, x2, c2_str,
                       gia_ban_str, cp_cd, cp_bd_str, gia_ban_str, cp_cd, cp_bd_str, gia_ban_str, chenh_str, cp_cd, sp_hoa_von,
                       sp_hoa_von + 1, sp_hoa_von + 1))
 

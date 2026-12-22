@@ -133,18 +133,39 @@ def bt_dang13_p2_b1_c7_ds9(self):
     dang = random.choice(lisdang)
     
     if dang == '1':
-        fS = 12
-        fM = 35
-        fL = 28
-        fXL = 15
-        fXXL = 10
-        yS, yM, yL, yXL, yXXL = 1.2, 3.5, 2.8, 1.5, 1.0
+        tong_ao = random.choice([100, 200])
+        mult = tong_ao // 100
+        while True:
+            pM = random.randint(30, 38)
+            pL = random.randint(23, pM - 2)
+            pXL = random.randint(12, 19)
+            pS = random.randint(10, 18)
+            pXXL = 100 - (pM + pL + pXL + pS)
+            if 5 <= pXXL < min(pS, pXL):
+                break
+        fS, fM, fL, fXL, fXXL = pS * mult, pM * mult, pL * mult, pXL * mult, pXXL * mult
+        scale_unit = 10.0 * mult
+        yS = round(fS / scale_unit, 2)
+        yM = round(fM / scale_unit, 2)
+        yL = round(fL / scale_unit, 2)
+        yXL = round(fXL / scale_unit, 2)
+        yXXL = round(fXXL / scale_unit, 2)
+        y_ticks = '{1/10, 2/20, 3/30, 4/40}' if mult == 1 else '{1/20, 2/40, 3/60, 4/80}'
+
+        pct_top2 = pM + pL
+        nhap_them = random.choice([200, 300, 400, 500])
+        nhap_L = (nhap_them * pL) // 100
+
+        tong_sai = tong_ao + random.choice([-10, 10, 20])
+        pct_top2_sai = pct_top2 + random.choice([-8, -5, 5, 8])
+        nhap_L_sai = nhap_L + random.choice([-12, -6, 6, 12])
+
         noidungcauhoi = ('''Một cửa hàng kinh doanh áo phông thống kê số lượng áo bán ra trong tuần qua theo các cỡ và biểu diễn bằng biểu đồ tần số dạng cột:
 \\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
 \\draw[line width=1pt, ->] (0,0) -- (6.5,0) node[below] {Cỡ áo};
 \\draw[line width=1pt, ->] (0,0) -- (0,4.2) node[left] {Số áo (chiếc)};
-\\foreach \\y/\\lbl in {1/10, 2/20, 3/30, 4/40}{
+\\foreach \\y/\\lbl in %s{
     \\draw[line width=1pt, dashed] (0,\\y) -- (6.0,\\y);
     \\draw[line width=1pt] (-0.08,\\y) -- (0.08,\\y) node[left=2pt] {$\\lbl$};
 }
@@ -165,31 +186,31 @@ def bt_dang13_p2_b1_c7_ds9(self):
 \\node[above] at (5.4,%s) {$%s$};
 \\node[below] at (5.4,0) {$XXL$};
 \\end{tikzpicture}
-\\end{center}''' % (yS, yS, fS, yM, yM, fM, yL, yL, fL, yXL, yXL, fXL, yXXL, yXXL, fXXL))
-        
+\\end{center}''' % (y_ticks, yS, yS, fS, yM, yM, fM, yL, yL, fL, yXL, yXL, fXL, yXXL, yXXL, fXXL))
+
         ######################################################################## Mệnh đề a ############################################################################
-        nb_da_1_d = '\\True ' + ('Tổng số áo cửa hàng bán được trong tuần là $100$ chiếc')
-        nb_da_1_s = ('Tổng số áo cửa hàng bán được trong tuần là $90$ chiếc')
+        nb_da_1_d = '\\True ' + ('Tổng số áo cửa hàng bán được trong tuần là $%s$ chiếc' % tong_ao)
+        nb_da_1_s = ('Tổng số áo cửa hàng bán được trong tuần là $%s$ chiếc' % tong_sai)
         list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-        
+
         ######################################################################## Mệnh đề b ############################################################################
-        th_da_1_d = '\\True ' + ('Hai cỡ áo bán chạy nhất chiếm $63\\%$ tổng số áo bán ra')
-        th_da_1_s = ('Hai cỡ áo bán chạy nhất chiếm $50\\%$ tổng số áo bán ra')
+        th_da_1_d = '\\True ' + ('Hai cỡ áo bán chạy nhất chiếm $%s\\%%$ tổng số áo bán ra' % pct_top2)
+        th_da_1_s = ('Hai cỡ áo bán chạy nhất chiếm $%s\\%%$ tổng số áo bán ra' % pct_top2_sai)
         list_th_da_1 = [th_da_1_d, th_da_1_s]
-        
+
         ######################################################################## Mệnh đề c ############################################################################
-        vd_da_1_d = '\\True ' + ('Nếu tuần tới cửa hàng nhập về $300$ chiếc áo theo đúng tỉ lệ tần số của tuần này thì cần nhập $84$ chiếc cỡ $L$')
-        vd_da_1_s = ('Nếu tuần tới cửa hàng nhập về $300$ chiếc áo theo đúng tỉ lệ tần số của tuần này thì cần nhập $90$ chiếc cỡ $L$')
+        vd_da_1_d = '\\True ' + ('Nếu tuần tới cửa hàng nhập về $%s$ chiếc áo theo đúng tỉ lệ tần số của tuần này thì cần nhập $%s$ chiếc cỡ $L$' % (nhap_them, nhap_L))
+        vd_da_1_s = ('Nếu tuần tới cửa hàng nhập về $%s$ chiếc áo theo đúng tỉ lệ tần số của tuần này thì cần nhập $%s$ chiếc cỡ $L$' % (nhap_them, nhap_L_sai))
         list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-        
+
         ######################################################################## Mệnh đề d ############################################################################
         vdc_da_1_d = '\\True ' + ('Cỡ $XXL$ có tần số thấp nhất nên cửa hàng nên nhập với số lượng ít nhất để phục vụ nhóm khách hàng đặc thù')
         vdc_da_1_s = ('Cỡ $XXL$ có tần số thấp nhất nên cửa hàng cần ngừng kinh doanh hoàn toàn cỡ áo này')
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-        
+
         def count_true_answers(answers):
             return sum('\\True' in ans for ans in answers)
-        
+
         while True:
             nb_da_1 = random.choice(list_nb_da_1)
             th_da_1 = random.choice(list_th_da_1)
@@ -199,11 +220,11 @@ def bt_dang13_p2_b1_c7_ds9(self):
             true_count = count_true_answers(answers)
             if 1 <= true_count <= 3:
                 break
-        
-        loigiai_nb_1 = ('Đúng. Tổng số áo bán ra là $12 + 35 + 28 + 15 + 10 = 100$ (chiếc).') if '\\True' in nb_da_1 else ('Sai. Cộng tần số của cả $5$ cỡ áo ta được $12 + 35 + 28 + 15 + 10 = 100$ (chiếc).')
-        loigiai_th_1 = ('Đúng. Hai cỡ bán chạy nhất là $M$ ($35$) và $L$ ($28$), tổng là $35 + 28 = 63$ chiếc, chiếm $63\\%$.') if '\\True' in th_da_1 else ('Sai. Hai cỡ có tần số lớn nhất là $M$ và $L$ có tổng là $63$ trên $100$ chiếc, chiếm $63\\%$.')
-        loigiai_vd_1 = ('Đúng. Tỉ lệ cỡ $L$ là $28\\%$, nên trong $300$ chiếc cần nhập $300 \\cdot 28\\% = 84$ (chiếc).') if '\\True' in vd_da_1 else ('Sai. Cỡ $L$ chiếm $28\\%$ nên cần nhập $300 \\cdot 28\\% = 84$ chiếc, không phải $90$ chiếc.')
-        loigiai_vdc_1 = ('Đúng. Cỡ $XXL$ vẫn có nhu cầu ($10\\%$), nên giải pháp hợp lý là nhập số lượng ít nhất thay vì ngừng bán.') if '\\True' in vdc_da_1 else ('Sai. Tần số bằng $10$ cho thấy vẫn có khách hàng mua cỡ $XXL$, không nên loại bỏ hoàn toàn.')
+
+        loigiai_nb_1 = ('Đúng. Tổng số áo bán ra là $%s + %s + %s + %s + %s = %s$ (chiếc).' % (fS, fM, fL, fXL, fXXL, tong_ao)) if '\\True' in nb_da_1 else ('Sai. Cộng tần số của cả $5$ cỡ áo ta được $%s + %s + %s + %s + %s = %s$ (chiếc).' % (fS, fM, fL, fXL, fXXL, tong_ao))
+        loigiai_th_1 = ('Đúng. Hai cỡ bán chạy nhất là $M$ ($%s$) và $L$ ($%s$), tổng là $%s + %s = %s$ chiếc, chiếm $\\dfrac{%s}{%s} \\cdot 100\\%% = %s\\%%$.' % (fM, fL, fM, fL, fM + fL, fM + fL, tong_ao, pct_top2)) if '\\True' in th_da_1 else ('Sai. Hai cỡ có tần số lớn nhất là $M$ và $L$ có tổng là $%s$ trên $%s$ chiếc, chiếm $%s\\%%$.' % (fM + fL, tong_ao, pct_top2))
+        loigiai_vd_1 = ('Đúng. Tỉ lệ cỡ $L$ là $%s\\%%$, nên trong $%s$ chiếc cần nhập $%s \\cdot %s\\%% = %s$ (chiếc).' % (pL, nhap_them, nhap_them, pL, nhap_L)) if '\\True' in vd_da_1 else ('Sai. Cỡ $L$ chiếm $%s\\%%$ nên cần nhập $%s \\cdot %s\\%% = %s$ chiếc, không phải $%s$ chiếc.' % (pL, nhap_them, pL, nhap_L, nhap_L_sai))
+        loigiai_vdc_1 = ('Đúng. Cỡ $XXL$ vẫn có nhu cầu ($%s\\%%$), nên giải pháp hợp lý là nhập số lượng ít nhất thay vì ngừng bán.' % pXXL) if '\\True' in vdc_da_1 else ('Sai. Tần số bằng $%s$ cho thấy vẫn có khách hàng mua cỡ $XXL$, không nên loại bỏ hoàn toàn.' % fXXL)
         
         list_nb_1 = [nb_da_1]
         list_nb_2 = [loigiai_nb_1]

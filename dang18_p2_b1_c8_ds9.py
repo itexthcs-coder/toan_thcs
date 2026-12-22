@@ -123,31 +123,52 @@ from mpl_toolkits.mplot3d import Axes3D
 
 
 def bt_dang18_p2_b1_c8_ds9(self):
-    ans = 6
-    noidungcauhoi = ("""Một tàu hỏa có $3$ toa khách đánh số $I, II, III$. Tại một nhà ga có $3$ hành khách đứng chờ tàu. Mỗi hành khách bước lên ngẫu nhiên một toa tàu sao cho mỗi toa có đúng $1$ hành khách bước lên.""" % ())
-    # Ý 1
-    st_1_d = '\\True ' + ('Mỗi kết quả của phép thử là một cách phân phối $3$ hành khách vào $3$ toa $I, II, III$')
+    roman = ['I', 'II', 'III', 'IV', 'V']
+    n = random.choice([3, 4, 5])
+    toas = roman[:n]
+    toas_str = ', '.join(toas)
+    n_perm = math.factorial(n)
+    n_pow = n ** n
+    n_sq = n * n
+    n_sub = math.factorial(n - 1)
+    target_toa = random.choice(toas)
+    other_toas = ', '.join(t for t in toas if t != target_toa)
+
+    perm_expr = ' \\cdot '.join(str(i) for i in range(n, 0, -1))
+    pow_expr = ' \\cdot '.join([str(n)] * n)
+
+    noidungcauhoi = (
+        'Một tàu hỏa có $%s$ toa khách đánh số $%s$. Tại một nhà ga có $%s$ hành khách đứng chờ tàu. '
+        'Mỗi hành khách bước lên ngẫu nhiên một toa tàu sao cho mỗi toa có đúng $1$ hành khách bước lên.'
+    ) % (n, toas_str, n)
+
+    # Ý 1: Mô tả kết quả
+    st_1_d = '\\True ' + ('Mỗi kết quả của phép thử là một cách phân phối $%s$ hành khách vào $%s$ toa $%s$' % (n, n, toas_str))
     st_1_s = ('Không gian mẫu của phép thử chỉ có duy nhất $1$ phần tử vì mỗi toa đều có $1$ người')
-    sol_1_d = ('Đúng. Ba hành khách khác nhau và ba toa tàu khác nhau nên mỗi hoán vị của $3$ người là một kết quả phân biệt.')
+    sol_1_d = ('Đúng. $%s$ hành khách khác nhau và $%s$ toa tàu khác nhau nên mỗi hoán vị của $%s$ người là một kết quả phân biệt.' % (n, n, n))
     sol_1_s = ('Sai. Việc hành khách nào lên toa nào tạo ra các kết quả khác nhau.')
     pair_1 = [(st_1_d, sol_1_d), (st_1_s, sol_1_s)]
-    # Ý 2
-    st_2_d = '\\True ' + ('Không gian mẫu của phép thử có $6$ phần tử')
-    st_2_s = ('Không gian mẫu của phép thử có $27$ phần tử')
-    sol_2_d = ('Đúng. Vì điều kiện mỗi toa có đúng $1$ người nên số cách xếp là $3 \\cdot 2 \\cdot 1 = 6$ phần tử.')
-    sol_2_s = ('Sai. Do ràng buộc mỗi toa đúng $1$ hành khách nên không gian mẫu chỉ có $3 \\cdot 2 \\cdot 1 = 6$ phần tử.')
+
+    # Ý 2: Số phần tử không gian mẫu
+    st_2_d = '\\True ' + ('Không gian mẫu của phép thử có $%s$ phần tử' % n_perm)
+    st_2_s = ('Không gian mẫu của phép thử có $%s$ phần tử' % n_pow)
+    sol_2_d = ('Đúng. Vì điều kiện mỗi toa có đúng $1$ người nên số cách xếp là $%s = %s$ phần tử.' % (perm_expr, n_perm))
+    sol_2_s = ('Sai. Do ràng buộc mỗi toa đúng $1$ hành khách nên không gian mẫu chỉ có $%s = %s$ phần tử.' % (perm_expr, n_perm))
     pair_2 = [(st_2_d, sol_2_d), (st_2_s, sol_2_s)]
-    # Ý 3
-    st_3_d = '\\True ' + ('Nếu bỏ điều kiện mỗi toa có đúng $1$ người (mỗi khách chọn toa tùy ý) thì không gian mẫu có $27$ phần tử')
-    st_3_s = ('Nếu bỏ điều kiện mỗi toa có đúng $1$ người (mỗi khách chọn toa tùy ý) thì không gian mẫu có $9$ phần tử')
-    sol_3_d = ('Đúng. Khi mỗi khách chọn tùy ý $1$ trong $3$ toa thì số phần tử là $3 \\cdot 3 \\cdot 3 = 27$.')
-    sol_3_s = ('Sai. Mỗi người có $3$ lựa chọn độc lập nên không gian mẫu có $3^3 = 27$ phần tử.')
+
+    # Ý 3: Bỏ điều kiện mỗi toa đúng 1 người
+    st_3_d = '\\True ' + ('Nếu bỏ điều kiện mỗi toa có đúng $1$ người (mỗi khách chọn toa tùy ý) thì không gian mẫu có $%s$ phần tử' % n_pow)
+    st_3_s = ('Nếu bỏ điều kiện mỗi toa có đúng $1$ người (mỗi khách chọn toa tùy ý) thì không gian mẫu có $%s$ phần tử' % n_sq)
+    sol_3_d = ('Đúng. Khi mỗi khách chọn tùy ý $1$ trong $%s$ toa thì số phần tử là $%s = %s$.' % (n, pow_expr, n_pow))
+    sol_3_s = ('Sai. Mỗi người có $%s$ lựa chọn độc lập nên không gian mẫu có $%s^{%s} = %s$ phần tử.' % (n, n, n, n_pow))
     pair_3 = [(st_3_d, sol_3_d), (st_3_s, sol_3_s)]
-    # Ý 4
-    st_4_d = '\\True ' + ('Với điều kiện mỗi toa có đúng $1$ người, số kết quả mà hành khách thứ nhất bước lên toa $I$ là $2$')
-    st_4_s = ('Với điều kiện mỗi toa có đúng $1$ người, số kết quả mà hành khách thứ nhất bước lên toa $I$ là $1$')
-    sol_4_d = ('Đúng. Khi khách thứ nhất ở toa $I$, hai khách còn lại xếp vào toa $II$ và $III$ có $2$ cách.')
-    sol_4_s = ('Sai. Hai hành khách còn lại có thể đổi chỗ giữa toa $II$ và toa $III$ nên có $2$ kết quả.')
+
+    # Ý 4: Hành khách thứ nhất bước lên toa target_toa
+    wrong_sub = n_sub - 1 if n_sub > 2 else 1
+    st_4_d = '\\True ' + ('Với điều kiện mỗi toa có đúng $1$ người, số kết quả mà hành khách thứ nhất bước lên toa $%s$ là $%s$' % (target_toa, n_sub))
+    st_4_s = ('Với điều kiện mỗi toa có đúng $1$ người, số kết quả mà hành khách thứ nhất bước lên toa $%s$ là $%s$' % (target_toa, wrong_sub))
+    sol_4_d = ('Đúng. Khi khách thứ nhất ở toa $%s$, $%s$ khách còn lại xếp vào các toa $%s$ có $%s$ cách.' % (target_toa, n - 1, other_toas, n_sub))
+    sol_4_s = ('Sai. $%s$ hành khách còn lại có thể sắp xếp vào $%s$ toa còn lại ($%s$) nên có $%s$ kết quả.' % (n - 1, n - 1, other_toas, n_sub))
     pair_4 = [(st_4_d, sol_4_d), (st_4_s, sol_4_s)]
 
     def count_true_answers(answers):
@@ -162,29 +183,24 @@ def bt_dang18_p2_b1_c8_ds9(self):
         if 1 <= count_true_answers(answers) <= 3:
             break
 
-    shuffled_answers_nb = [c1[0]]
-    shuffled_solutions_nb = [c1[1]]
-    shuffled_answers_th = [c2[0]]
-    shuffled_solutions_th = [c2[1]]
-    shuffled_answers_vd = [c3[0]]
-    shuffled_solutions_vd = [c3[1]]
-    shuffled_answers_vdc = [c4[0]]
-    shuffled_solutions_vdc = [c4[1]]
+    combined = [c1, c2, c3, c4]
+    random.shuffle(combined)
+    shuffled_answers, shuffled_solutions = zip(*combined)
 
     content = ('\\begin{minipage}{\\textwidth} \n' +
                '\\begin{ex}\n' +
                str(noidungcauhoi) + '\n' +
                '\\choiceTFn \n' +
-               '{' + str(shuffled_answers_nb[0]) + '}\n' +
-               '{' + str(shuffled_answers_th[0]) + '}\n' +
-               '{' + str(shuffled_answers_vd[0]) + '}\n' +
-               '{' + str(shuffled_answers_vdc[0]) + '}\n' +
+               '{' + str(shuffled_answers[0]) + '}\n' +
+               '{' + str(shuffled_answers[1]) + '}\n' +
+               '{' + str(shuffled_answers[2]) + '}\n' +
+               '{' + str(shuffled_answers[3]) + '}\n' +
                '\\loigiai{ \n' +
                '\\begin{enumEX}[a)]{1} \n' +
-               '\\item ' + str(shuffled_solutions_nb[0]) + '\n' +
-               '\\item ' + str(shuffled_solutions_th[0]) + '\n' +
-               '\\item ' + str(shuffled_solutions_vd[0]) + '\n' +
-               '\\item ' + str(shuffled_solutions_vdc[0]) + '\n' +
+               '\\item ' + str(shuffled_solutions[0]) + '\n' +
+               '\\item ' + str(shuffled_solutions[1]) + '\n' +
+               '\\item ' + str(shuffled_solutions[2]) + '\n' +
+               '\\item ' + str(shuffled_solutions[3]) + '\n' +
                '\\end{enumEX}} \n' +
                '\\end{ex}\n \\end{minipage}\n\n')
     return content

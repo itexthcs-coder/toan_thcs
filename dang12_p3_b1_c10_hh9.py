@@ -134,13 +134,17 @@ def bt_dang12_p3_b1_c10_hh9(self):
     
     if dang == '1':
         bo_pythagore = [
-            (6, 8, 10),
-            (12, 16, 20),
-            (12, 5, 13)
+            (6, 8, 10), (8, 6, 10),
+            (12, 16, 20), (16, 12, 20),
+            (10, 24, 26), (24, 10, 26),
+            (18, 24, 30), (24, 18, 30),
+            (16, 30, 34), (30, 16, 34),
+            (24, 32, 40), (32, 24, 40),
+            (14, 48, 50), (48, 14, 50),
+            (30, 40, 50), (40, 30, 50),
+            (20, 48, 52), (48, 20, 52)
         ]
         r_val, h_non, l_non = random.choice(bo_pythagore)
-        while l_non % 2 != 0:
-            r_val, h_non, l_non = random.choice(bo_pythagore)
         h_tru = l_non // 2
         sxq = 2 * r_val * h_tru
         kq_str = str(h_non)

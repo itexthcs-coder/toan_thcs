@@ -123,6 +123,38 @@ from mpl_toolkits.mplot3d import Axes3D
 
 
 def bt_dang18_p2_b3_c7_ds9(self):
+    def fmt_vn(val):
+        s = str(val)
+        if '.' in s:
+            s = s.rstrip('0').rstrip('.')
+        return s.replace('.', ',')
+
+    presets = [
+        [15, 35, 30, 20],
+        [10, 40, 30, 20],
+        [15, 40, 25, 20],
+        [20, 35, 30, 15],
+        [10, 35, 25, 30],
+        [15, 30, 40, 15],
+        [10, 25, 40, 25],
+        [15, 25, 40, 20],
+    ]
+    # Ensure all 4 values are distinct
+    distinct_presets = [
+        [15, 35, 30, 20],
+        [10, 40, 30, 20],
+        [15, 40, 25, 20],
+        [20, 35, 30, 15],
+        [10, 35, 25, 30],
+        [15, 25, 40, 20],
+        [20, 40, 25, 15],
+        [10, 30, 40, 20],
+    ]
+    p = random.choice(distinct_presets)
+    d = random.choice([4, 5, 6, 10])
+    bounds = [0, d, 2 * d, 3 * d, 4 * d]
+    h = [Decimal(val) / Decimal(10) for val in p]
+
     tikz_code = ('''\\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
 \\draw[->, line width=1pt] (0,0) -- (6.2,0) node[below] {Thời gian (phút)};
@@ -130,48 +162,66 @@ def bt_dang18_p2_b3_c7_ds9(self):
 \\foreach \\y/\\lbl in {1/10, 2/20, 3/30, 4/40} {
     \\draw[line width=1pt] (-0.08,\\y) -- (0.08,\\y) node[left=4pt] {$\\lbl$};
 }
-\\draw[line width=1pt] (1,0) rectangle (2,1.5);
-\\node[above] at (1.5,1.5) {$15\\%%$};
-\\draw[line width=1pt] (2,0) rectangle (3,3.5);
-\\node[above] at (2.5,3.5) {$35\\%%$};
-\\draw[line width=1pt] (3,0) rectangle (4,3.0);
-\\node[above] at (3.5,3.0) {$30\\%%$};
-\\draw[line width=1pt] (4,0) rectangle (5,2.0);
-\\node[above] at (4.5,2.0) {$20\\%%$};
-\\node[below] at (1,0) {$0$};
-\\node[below] at (2,0) {$5$};
-\\node[below] at (3,0) {$10$};
-\\node[below] at (4,0) {$15$};
-\\node[below] at (5,0) {$20$};
+\\draw[line width=1pt] (1,0) rectangle (2,%s);
+\\node[above] at (1.5,%s) {$%s\\%%$};
+\\draw[line width=1pt] (2,0) rectangle (3,%s);
+\\node[above] at (2.5,%s) {$%s\\%%$};
+\\draw[line width=1pt] (3,0) rectangle (4,%s);
+\\node[above] at (3.5,%s) {$%s\\%%$};
+\\draw[line width=1pt] (4,0) rectangle (5,%s);
+\\node[above] at (4.5,%s) {$%s\\%%$};
+\\node[below] at (1,0) {$%s$};
+\\node[below] at (2,0) {$%s$};
+\\node[below] at (3,0) {$%s$};
+\\node[below] at (4,0) {$%s$};
+\\node[below] at (5,0) {$%s$};
 \\end{tikzpicture}
-\\end{center}''')
+\\end{center}''' % (
+        str(h[0]), str(h[0]), p[0],
+        str(h[1]), str(h[1]), p[1],
+        str(h[2]), str(h[2]), p[2],
+        str(h[3]), str(h[3]), p[3],
+        bounds[0], bounds[1], bounds[2], bounds[3], bounds[4]
+    ))
 
-    noidungcauhoi = ('''Trên một hệ trục tọa độ của biểu đồ tần số tương đối ghép nhóm dạng cột như hình vẽ dưới đây, bề rộng mỗi cột trên trục ngang là $1\\text{ cm}$ (ứng với độ dài nhóm $5$ phút) và trên trục đứng $1\\text{ cm}$ ứng với $10\\%%$ tần số tương đối:
-%s''' % (tikz_code))
+    noidungcauhoi = ('''Trên một hệ trục tọa độ của biểu đồ tần số tương đối ghép nhóm dạng cột như hình vẽ dưới đây, bề rộng mỗi cột trên trục ngang là $1\\text{ cm}$ (ứng với độ dài nhóm $%s$ phút) và trên trục đứng $1\\text{ cm}$ ứng với $10\\%%$ tần số tương đối:
+%s''' % (d, tikz_code))
+
+    sorted_p = sorted(p, reverse=True)
+    max_p = sorted_p[0]
+    second_p = sorted_p[1]
+    max_h_str = fmt_vn(Decimal(max_p) / Decimal(10))
+    sec_h_str = fmt_vn(Decimal(second_p) / Decimal(10))
 
     list_nb_da_1 = [
-        '\\True Chiều cao của cột cao nhất trên hình vẽ là $3,5\\text{ cm}$',
-        'Chiều cao của cột cao nhất trên hình vẽ là $3,0\\text{ cm}$'
+        '\\True Chiều cao của cột cao nhất trên hình vẽ là $%s\\text{ cm}$' % max_h_str,
+        'Chiều cao của cột cao nhất trên hình vẽ là $%s\\text{ cm}$' % sec_h_str
     ]
-    loigiai_nb_1 = ('''Cột cao nhất ứng với $35\\%%$ nên có chiều cao trên hình vẽ là $\\dfrac{35}{10} = 3,5\\text{ (cm)}$.''')
 
+    idx_b = random.choice([0, 1, 2, 3])
+    grp_b = '[%s; %s)' % (bounds[idx_b], bounds[idx_b + 1])
+    area_b_str = fmt_vn(h[idx_b])
+    wrong_b = p[idx_b] if p[idx_b] != h[idx_b] else p[idx_b] + 5
     list_th_da_1 = [
-        '\\True Diện tích của hình chữ nhật biểu diễn nhóm $[10; 15)$ trên hình vẽ là $3\\text{ cm}^2$',
-        'Diện tích của hình chữ nhật biểu diễn nhóm $[10; 15)$ trên hình vẽ là $15\\text{ cm}^2$'
+        '\\True Diện tích của hình chữ nhật biểu diễn nhóm $%s$ trên hình vẽ là $%s\\text{ cm}^2$' % (grp_b, area_b_str),
+        'Diện tích của hình chữ nhật biểu diễn nhóm $%s$ trên hình vẽ là $%s\\text{ cm}^2$' % (grp_b, wrong_b)
     ]
-    loigiai_th_1 = ('''Cột nhóm $[10; 15)$ có đáy $1\\text{ cm}$, chiều cao $\\dfrac{30}{10} = 3\\text{ cm}$ nên có diện tích là $1 \\cdot 3 = 3\\text{ (cm}^2\\text{)}$.''')
 
     list_vd_da_1 = [
         '\\True Tổng diện tích của cả $4$ cột hình chữ nhật trên biểu đồ bằng $10\\text{ cm}^2$',
         'Tổng diện tích của cả $4$ cột hình chữ nhật trên biểu đồ bằng $100\\text{ cm}^2$'
     ]
-    loigiai_vd_1 = ('''Tổng diện tích cả $4$ cột là $1 \\cdot (1,5 + 3,5 + 3,0 + 2,0) = 10\\text{ (cm}^2\\text{)}$.''')
 
+    idx_max = p.index(max_p)
+    idx_min = p.index(min(p))
+    grp_max = '[%s; %s)' % (bounds[idx_max], bounds[idx_max + 1])
+    grp_min = '[%s; %s)' % (bounds[idx_min], bounds[idx_min + 1])
+    diff_area_str = fmt_vn(h[idx_max] - h[idx_min])
+    wrong_diff_str = fmt_vn(h[idx_max] - h[idx_min] + Decimal('1'))
     list_vdc_da_1 = [
-        '\\True Diện tích cột biểu diễn nhóm $[5; 10)$ lớn hơn diện tích cột biểu diễn nhóm $[0; 5)$ là $2\\text{ cm}^2$',
-        'Diện tích cột biểu diễn nhóm $[5; 10)$ gấp đôi diện tích cột biểu diễn nhóm $[0; 5)$'
+        '\\True Diện tích cột biểu diễn nhóm $%s$ lớn hơn diện tích cột biểu diễn nhóm $%s$ là $%s\\text{ cm}^2$' % (grp_max, grp_min, diff_area_str),
+        'Diện tích cột biểu diễn nhóm $%s$ lớn hơn diện tích cột biểu diễn nhóm $%s$ là $%s\\text{ cm}^2$' % (grp_max, grp_min, wrong_diff_str)
     ]
-    loigiai_vdc_1 = ('''Diện tích cột nhóm $[5; 10)$ là $3,5\\text{ cm}^2$, cột nhóm $[0; 5)$ là $1,5\\text{ cm}^2$, hiệu diện tích là $3,5 - 1,5 = 2\\text{ (cm}^2\\text{)}$.''')
 
     def count_true_answers(answers):
         return sum('\\True' in ans for ans in answers)
@@ -184,6 +234,19 @@ def bt_dang18_p2_b3_c7_ds9(self):
         answers = [nb_da_1, th_da_1, vd_da_1, vdc_da_1]
         if 1 <= count_true_answers(answers) <= 3:
             break
+
+    loigiai_nb_1 = ('Đúng. ' if '\\True' in nb_da_1 else 'Sai. ') + (
+        'Cột cao nhất ứng với $%s\\%%$ nên có chiều cao trên hình vẽ là $\\dfrac{%s}{10} = %s\\text{ (cm)}$.' % (max_p, max_p, max_h_str)
+    )
+    loigiai_th_1 = ('Đúng. ' if '\\True' in th_da_1 else 'Sai. ') + (
+        'Cột nhóm $%s$ có đáy $1\\text{ cm}$, chiều cao $\\dfrac{%s}{10} = %s\\text{ cm}$ nên có diện tích là $1 \\cdot %s = %s\\text{ (cm}^2\\text{)}$.' % (grp_b, p[idx_b], area_b_str, area_b_str, area_b_str)
+    )
+    loigiai_vd_1 = ('Đúng. ' if '\\True' in vd_da_1 else 'Sai. ') + (
+        'Tổng diện tích cả $4$ cột là $1 \\cdot (%s + %s + %s + %s) = 10\\text{ (cm}^2\\text{)}$.' % (fmt_vn(h[0]), fmt_vn(h[1]), fmt_vn(h[2]), fmt_vn(h[3]))
+    )
+    loigiai_vdc_1 = ('Đúng. ' if '\\True' in vdc_da_1 else 'Sai. ') + (
+        'Diện tích cột nhóm $%s$ là $%s\\text{ cm}^2$, cột nhóm $%s$ là $%s\\text{ cm}^2$, hiệu diện tích là $%s - %s = %s\\text{ (cm}^2\\text{)}$.' % (grp_max, fmt_vn(h[idx_max]), grp_min, fmt_vn(h[idx_min]), fmt_vn(h[idx_max]), fmt_vn(h[idx_min]), diff_area_str)
+    )
 
     combined_nb = list(zip([nb_da_1], [loigiai_nb_1]))
     combined_th = list(zip([th_da_1], [loigiai_th_1]))

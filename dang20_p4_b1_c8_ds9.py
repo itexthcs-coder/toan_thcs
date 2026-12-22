@@ -133,18 +133,63 @@ def bt_dang20_p4_b1_c8_ds9(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        # Dạng 20: Phép thử rút lần lượt 2 viên bi từ hộp có 2 bi xanh (X1, X2) và 2 bi đỏ (D1, D2) không hoàn lại
-        noidungcauhoi = ('''Một hộp kín đựng $4$ viên bi có cùng kích thước và khối lượng gồm $2$ viên bi màu xanh được kí hiệu là $X_1, X_2$ và $2$ viên bi màu đỏ được kí hiệu là $D_1, D_2$. Lấy ngẫu nhiên lần lượt hai viên bi từ hộp (viên bi lấy ra lần đầu không trả lại vào hộp).\\\\
-a) Không gian mẫu $\\Omega$ của phép thử có bao nhiêu phần tử? Hãy liệt kê đầy đủ các phần tử của $\\Omega$.\\\\
-b) Liệt kê các kết quả trong không gian mẫu mà hai viên bi lấy ra có cùng màu.''')
-        loigiai = ('''\\begin{enumEX}[a)]{1}
-\\item Lần lấy thứ nhất có $4$ khả năng ($X_1, X_2, D_1, D_2$). Vì viên bi lấy ra không trả lại vào hộp nên lần lấy thứ hai còn $3$ khả năng khác viên bi đầu. Do đó không gian mẫu $\\Omega$ có $4 \\cdot 3 = 12$ phần tử:\\\\
-$\\Omega = \\{(X_1, X_2); (X_1, D_1); (X_1, D_2); (X_2, X_1); (X_2, D_1); (X_2, D_2); (D_1, X_1); (D_1, X_2); (D_1, D_2); (D_2, X_1); (D_2, X_2); (D_2, D_1)\\}$.
-\\item Các kết quả trong không gian mẫu mà hai viên bi lấy ra có cùng màu gồm:\\\\
-- Cùng màu xanh: $(X_1, X_2); (X_2, X_1)$.\\\\
-- Cùng màu đỏ: $(D_1, D_2); (D_2, D_1)$.\\\\
-Vậy có tất cả $4$ kết quả thỏa mãn điều kiện bài toán.
-\\end{enumEX}''')
+        # Dạng 20: Phép thử rút lần lượt 2 viên bi từ hộp có n_x bi xanh và n_d bi đỏ không hoàn lại
+        n_x, n_d = random.choice([(2, 2), (2, 3), (3, 2), (1, 3), (3, 1)])
+        cond_same = random.choice([True, False])
+        total_balls = n_x + n_d
+        total_pairs = total_balls * (total_balls - 1)
+
+        greens = ['X_%s' % i for i in range(1, n_x + 1)]
+        reds = ['D_%s' % i for i in range(1, n_d + 1)]
+        balls = greens + reds
+        greens_str = ', '.join(greens)
+        reds_str = ', '.join(reds)
+        balls_str = ', '.join(balls)
+
+        pairs = [(b1, b2) for b1 in balls for b2 in balls if b1 != b2]
+        omega_str = '; '.join('(%s, %s)' % p for p in pairs)
+
+        if cond_same:
+            cond_text = 'hai viên bi lấy ra có cùng màu'
+            gg = [(b1, b2) for b1 in greens for b2 in greens if b1 != b2]
+            rr = [(b1, b2) for b1 in reds for b2 in reds if b1 != b2]
+            fav_count = len(gg) + len(rr)
+            detail_lines = []
+            if gg:
+                detail_lines.append('- Cùng màu xanh: $%s$.' % ('; '.join('(%s, %s)' % p for p in gg)))
+            else:
+                detail_lines.append('- Cùng màu xanh: không có (vì chỉ có $1$ viên bi xanh).')
+            if rr:
+                detail_lines.append('- Cùng màu đỏ: $%s$.' % ('; '.join('(%s, %s)' % p for p in rr)))
+            else:
+                detail_lines.append('- Cùng màu đỏ: không có (vì chỉ có $1$ viên bi đỏ).')
+        else:
+            cond_text = 'hai viên bi lấy ra khác màu nhau'
+            gr = [(b1, b2) for b1 in greens for b2 in reds]
+            rg = [(b1, b2) for b1 in reds for b2 in greens]
+            fav_count = len(gr) + len(rg)
+            detail_lines = [
+                '- Viên đầu màu xanh, viên sau màu đỏ: $%s$.' % ('; '.join('(%s, %s)' % p for p in gr)),
+                '- Viên đầu màu đỏ, viên sau màu xanh: $%s$.' % ('; '.join('(%s, %s)' % p for p in rg)),
+            ]
+
+        noidungcauhoi = (
+            'Một hộp kín đựng $%s$ viên bi có cùng kích thước và khối lượng gồm $%s$ viên bi màu xanh được kí hiệu là $%s$ và $%s$ viên bi màu đỏ được kí hiệu là $%s$. Lấy ngẫu nhiên lần lượt hai viên bi từ hộp (viên bi lấy ra lần đầu không trả lại vào hộp).\\\\\n'
+            'a) Không gian mẫu $\\Omega$ của phép thử có bao nhiêu phần tử? Hãy liệt kê đầy đủ các phần tử của $\\Omega$.\\\\\n'
+            'b) Liệt kê các kết quả trong không gian mẫu mà %s.'
+            % (total_balls, n_x, greens_str, n_d, reds_str, cond_text)
+        )
+        loigiai = (
+            '\\begin{enumEX}[a)]{1}\n'
+            '\\item Lần lấy thứ nhất có $%s$ khả năng ($%s$). Vì viên bi lấy ra không trả lại vào hộp nên lần lấy thứ hai còn $%s$ khả năng khác viên bi đầu. Do đó không gian mẫu $\\Omega$ có $%s \\cdot %s = %s$ phần tử:\\\\\n'
+            '$\\Omega = \\{%s\\}$.\n'
+            '\\item Các kết quả trong không gian mẫu mà %s gồm:\\\\\n'
+            '%s\\\\\n'
+            'Vậy có tất cả $%s$ kết quả thỏa mãn điều kiện bài toán.\n'
+            '\\end{enumEX}'
+            % (total_balls, balls_str, total_balls - 1, total_balls, total_balls - 1, total_pairs, omega_str,
+               cond_text, '\\\\\n'.join(detail_lines), fav_count)
+        )
 
     # Xuất câu hỏi với đáp án và lời giải
     content = ('\\begin{minipage}{\\textwidth} \n' +

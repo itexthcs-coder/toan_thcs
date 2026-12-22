@@ -122,58 +122,110 @@ from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D
 
 def bt_dang19_p4_b3_c5_ds8(self):
+    def fmt_vn(val):
+        s = str(val)
+        if '.' in s:
+            s = s.rstrip('0').rstrip('.')
+        return s.replace('.', ',')
+
     # Dạng 19: Phân tích dữ liệu y tế - Chỉ số BMI của học sinh qua biểu đồ cột ghép (Liên môn Sinh học)
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        n_nam, n_nu = 250, 250
-        tc_nam, bt_nam, bp_nam = 20, 175, 55
-        tc_nu, bt_nu, bp_nu = 30, 185, 35
-        
-        pct_bp_nam = int(bp_nam * 100 // n_nam) # 22%
-        pct_bp_nu = int(bp_nu * 100 // n_nu)    # 14%
-        
-        tong_all = n_nam + n_nu # 500
-        pct_tc_all = int((tc_nam + tc_nu) * 100 // tong_all) # 10%
-        pct_bt_all = int((bt_nam + bt_nu) * 100 // tong_all) # 72%
-        pct_bp_all = int((bp_nam + bp_nu) * 100 // tong_all) # 18%
-        
+        n = random.choice([200, 250, 300])
+        n_nam, n_nu = n, n
+        pct_pool_m = [
+            (8, 70, 22),
+            (10, 68, 22),
+            (10, 72, 18),
+            (8, 72, 20),
+            (12, 68, 20),
+            (8, 68, 24),
+        ]
+        pct_pool_f = [
+            (12, 74, 14),
+            (10, 76, 14),
+            (14, 70, 16),
+            (12, 72, 16),
+            (10, 78, 12),
+            (14, 74, 12),
+        ]
+        while True:
+            pm = random.choice(pct_pool_m)
+            pf = random.choice(pct_pool_f)
+            if (n * pm[0]) % 100 == 0 and (n * pm[2]) % 100 == 0 and (n * pf[0]) % 100 == 0 and (n * pf[2]) % 100 == 0:
+                if pm[2] != pf[2]:
+                    break
+
+        tc_nam = n_nam * pm[0] // 100
+        bp_nam = n_nam * pm[2] // 100
+        bt_nam = n_nam - tc_nam - bp_nam
+
+        tc_nu = n_nu * pf[0] // 100
+        bp_nu = n_nu * pf[2] // 100
+        bt_nu = n_nu - tc_nu - bp_nu
+
+        pct_bp_nam = pm[2]
+        pct_bp_nu = pf[2]
+
+        tong_all = n_nam + n_nu
+        tc_all = tc_nam + tc_nu
+        bt_all = bt_nam + bt_nu
+        bp_all = bp_nam + bp_nu
+
+        pct_tc_all = fmt_vn(Decimal(tc_all * 100) / Decimal(tong_all))
+        pct_bt_all = fmt_vn(Decimal(bt_all * 100) / Decimal(tong_all))
+        pct_bp_all = fmt_vn(Decimal(bp_all * 100) / Decimal(tong_all))
+
+        max_c = max(bt_nam, bt_nu)
+        h_tcm = round(tc_nam * 3.7 / max_c, 2)
+        h_tcf = round(tc_nu * 3.7 / max_c, 2)
+        h_btm = round(bt_nam * 3.7 / max_c, 2)
+        h_btf = round(bt_nu * 3.7 / max_c, 2)
+        h_bpm = round(bp_nam * 3.7 / max_c, 2)
+        h_bpf = round(bp_nu * 3.7 / max_c, 2)
+
         tikz_code = (
             '\\begin{center}\n' +
             '\\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]\n' +
             '\\draw[line width=1pt, ->] (0,0) -- (6.8,0) node[below] {Tình trạng};\n' +
             '\\draw[line width=1pt, ->] (0,0) -- (0,4.2) node[left] {Số học sinh};\n' +
             '\\node[below left] at (0,0) {$0$};\n' +
-            '\\draw[line width=1pt, fill=black!15] (0.6,0) rectangle (1.2,0.4); \\node[above] at (0.9,0.4) {$20$};\n' +
-            '\\draw[line width=1pt, fill=black!45] (1.2,0) rectangle (1.8,0.6); \\node[above] at (1.5,0.6) {$30$};\n' +
+            '\\draw[line width=1pt, fill=black!15] (0.6,0) rectangle (1.2,%s); \\node[above] at (0.9,%s) {$%s$};\n' % (h_tcm, h_tcm, tc_nam) +
+            '\\draw[line width=1pt, fill=black!45] (1.2,0) rectangle (1.8,%s); \\node[above] at (1.5,%s) {$%s$};\n' % (h_tcf, h_tcf, tc_nu) +
             '\\node[below] at (1.2,0) {Thiếu cân};\n' +
-            '\\draw[line width=1pt, fill=black!15] (2.6,0) rectangle (3.2,3.5); \\node[above] at (2.9,3.5) {$175$};\n' +
-            '\\draw[line width=1pt, fill=black!45] (3.2,0) rectangle (3.8,3.7); \\node[above] at (3.5,3.7) {$185$};\n' +
+            '\\draw[line width=1pt, fill=black!15] (2.6,0) rectangle (3.2,%s); \\node[above] at (2.9,%s) {$%s$};\n' % (h_btm, h_btm, bt_nam) +
+            '\\draw[line width=1pt, fill=black!45] (3.2,0) rectangle (3.8,%s); \\node[above] at (3.5,%s) {$%s$};\n' % (h_btf, h_btf, bt_nu) +
             '\\node[below] at (3.2,0) {Bình thường};\n' +
-            '\\draw[line width=1pt, fill=black!15] (4.6,0) rectangle (5.2,1.1); \\node[above] at (4.9,1.1) {$55$};\n' +
-            '\\draw[line width=1pt, fill=black!45] (5.2,0) rectangle (5.8,0.7); \\node[above] at (5.5,0.7) {$35$};\n' +
-            '\\node[below] at (5.2,0) {Thừa cân – Béo phì};\n' +
-            '\\draw[line width=1pt, fill=black!15] (6.8,3.2) rectangle (7.2,3.5) node[right, yshift=-4pt] {Nam ($250$ em)};\n' +
-            '\\draw[line width=1pt, fill=black!45] (6.8,2.4) rectangle (7.2,2.7) node[right, yshift=-4pt] {Nữ ($250$ em)};\n' +
+            '\\draw[line width=1pt, fill=black!15] (4.6,0) rectangle (5.2,%s); \\node[above] at (4.9,%s) {$%s$};\n' % (h_bpm, h_bpm, bp_nam) +
+            '\\draw[line width=1pt, fill=black!45] (5.2,0) rectangle (5.8,%s); \\node[above] at (5.5,%s) {$%s$};\n' % (h_bpf, h_bpf, bp_nu) +
+            '\\node[below] at (5.2,0) {Thừa cân -- Béo phì};\n' +
+            '\\draw[line width=1pt, fill=black!15] (6.8,3.2) rectangle (7.2,3.5) node[right, yshift=-4pt] {Nam ($%s$ em)};\n' % n_nam +
+            '\\draw[line width=1pt, fill=black!45] (6.8,2.4) rectangle (7.2,2.7) node[right, yshift=-4pt] {Nữ ($%s$ em)};\n' % n_nu +
             '\\end{tikzpicture}\n' +
             '\\end{center}'
         )
-        
-        noidungcauhoi = ('Biểu đồ cột kép dưới đây thống kê tình trạng dinh dưỡng (dựa trên chỉ số BMI) của $250$ học sinh nam và $250$ học sinh nữ khối $8$ tại một trường THCS:\n' +
+
+        noidungcauhoi = ('Biểu đồ cột kép dưới đây thống kê tình trạng dinh dưỡng (dựa trên chỉ số BMI) của $%s$ học sinh nam và $%s$ học sinh nữ khối $8$ tại một trường THCS:\n' % (n_nam, n_nu) +
                          tikz_code + '\n' +
-                         'a) Tính tỉ lệ phần trăm học sinh bị Thừa cân – Béo phì ở nhóm học sinh nam và ở nhóm học sinh nữ. Nhóm nào có tỉ lệ thừa cân – béo phì cao hơn?\\\\' +
-                         'b) Nếu gộp chung toàn bộ $500$ học sinh khối $8$ để vẽ một biểu đồ hình quạt tròn thể hiện cơ cấu tình trạng dinh dưỡng của cả khối, hãy tính tỉ lệ phần trăm của từng nhóm (Thiếu cân, Bình thường, Thừa cân – Béo phì).')
-        
+                         'a) Tính tỉ lệ phần trăm học sinh bị Thừa cân -- Béo phì ở nhóm học sinh nam và ở nhóm học sinh nữ. Nhóm nào có tỉ lệ thừa cân -- béo phì cao hơn?\\\\' +
+                         'b) Nếu gộp chung toàn bộ $%s$ học sinh khối $8$ để vẽ một biểu đồ hình quạt tròn thể hiện cơ cấu tình trạng dinh dưỡng của cả khối, hãy tính tỉ lệ phần trăm của từng nhóm (Thiếu cân, Bình thường, Thừa cân -- Béo phì).' % tong_all)
+
+        if pct_bp_nam > pct_bp_nu:
+            cmp_text = 'Vậy nhóm học sinh nam có tỉ lệ thừa cân -- béo phì cao hơn nhóm học sinh nữ ($%s\\%% > %s\\%%$).' % (pct_bp_nam, pct_bp_nu)
+        else:
+            cmp_text = 'Vậy nhóm học sinh nữ có tỉ lệ thừa cân -- béo phì cao hơn nhóm học sinh nam ($%s\\%% > %s\\%%$).' % (pct_bp_nu, pct_bp_nam)
+
         loigiai = ('\\begin{enumEX}[a)]{1}\n' +
-                   '\\item - Tỉ lệ học sinh nam bị Thừa cân – Béo phì là: $\\dfrac{55}{250} \\cdot 100\\%% = %s\\%%$.\\\\' +
-                   '- Tỉ lệ học sinh nữ bị Thừa cân – Béo phì là: $\\dfrac{35}{250} \\cdot 100\\%% = %s\\%%$.\\\\' +
-                   'Vậy nhóm học sinh nam có tỉ lệ thừa cân – béo phì cao hơn nhóm học sinh nữ ($%s\\%% > %s\\%%$).\n' +
-                   '\\item Khi gộp chung toàn bộ $500$ học sinh khối $8$, số lượng và tỉ lệ phần trăm của từng nhóm là:\\\\' +
-                   '- Nhóm Thiếu cân: $20 + 30 = 50$ (học sinh), chiếm $\\dfrac{50}{500} \\cdot 100\\%% = %s\\%%$.\\\\' +
-                   '- Nhóm Bình thường: $175 + 185 = 360$ (học sinh), chiếm $\\dfrac{360}{500} \\cdot 100\\%% = %s\\%%$.\\\\' +
-                   '- Nhóm Thừa cân – Béo phì: $55 + 35 = 90$ (học sinh), chiếm $\\dfrac{90}{500} \\cdot 100\\%% = %s\\%%$.\n' +
+                   '\\item - Tỉ lệ học sinh nam bị Thừa cân -- Béo phì là: $\\dfrac{%s}{%s} \\cdot 100\\%% = %s\\%%$.\\\\' % (bp_nam, n_nam, pct_bp_nam) +
+                   '- Tỉ lệ học sinh nữ bị Thừa cân -- Béo phì là: $\\dfrac{%s}{%s} \\cdot 100\\%% = %s\\%%$.\\\\' % (bp_nu, n_nu, pct_bp_nu) +
+                   cmp_text + '\n' +
+                   '\\item Khi gộp chung toàn bộ $%s$ học sinh khối $8$, số lượng và tỉ lệ phần trăm của từng nhóm là:\\\\' % tong_all +
+                   '- Nhóm Thiếu cân: $%s + %s = %s$ (học sinh), chiếm $\\dfrac{%s}{%s} \\cdot 100\\%% = %s\\%%$.\\\\' % (tc_nam, tc_nu, tc_all, tc_all, tong_all, pct_tc_all) +
+                   '- Nhóm Bình thường: $%s + %s = %s$ (học sinh), chiếm $\\dfrac{%s}{%s} \\cdot 100\\%% = %s\\%%$.\\\\' % (bt_nam, bt_nu, bt_all, bt_all, tong_all, pct_bt_all) +
+                   '- Nhóm Thừa cân -- Béo phì: $%s + %s = %s$ (học sinh), chiếm $\\dfrac{%s}{%s} \\cdot 100\\%% = %s\\%%$.\n' % (bp_nam, bp_nu, bp_all, bp_all, tong_all, pct_bp_all) +
                    '\\end{enumEX}'
-                   ) % (pct_bp_nam, pct_bp_nu, pct_bp_nam, pct_bp_nu, pct_tc_all, pct_bt_all, pct_bp_all)
+                   )
 
     # Xuất câu tự luận
     content = ('\\begin{minipage}{\\textwidth} \n' +

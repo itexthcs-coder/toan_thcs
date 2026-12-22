@@ -129,7 +129,7 @@ from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
 
 def bt_dang20_p4_b4_c6_ds9(self):
     def fmt_vn(val):
-        s = f"{val.normalize():f}"
+        s = format(val.normalize(), 'f')
         if '.' in s:
             s = s.rstrip('0').rstrip('.')
         return s.replace('.', ',')
@@ -137,30 +137,37 @@ def bt_dang20_p4_b4_c6_ds9(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        t1_dec = random.choice([Decimal('1.7'), Decimal('3.4')])
-        do_sau_dec = Decimal('5') * (t1_dec**2)
-        t_am_dec = do_sau_dec / Decimal('340')
+        pairs = [
+            (320, '1.6'), (320, '2.4'), (320, '3.2'), (320, '4'),
+            (330, '3.3'), (340, '1.7'), (340, '3.4'), (350, '2.8'),
+            (360, '1.8'), (360, '2.4'), (360, '3'), (360, '3.6')
+        ]
+        v_am, t1_s = random.choice(pairs)
+        t1_dec = Decimal(t1_s)
+        do_sau_dec = Decimal('5') * (t1_dec ** 2)
+        t_am_dec = do_sau_dec / Decimal(v_am)
         tong_t_dec = t1_dec + t_am_dec
 
-        c_pt = int(Decimal('340') * tong_t_dec)
-        a_pt = 20
-        b_pt = 1360
-        c_pt_4 = -4 * c_pt
+        k_am = v_am // 5
+        fr_t = Fraction(tong_t_dec)
+        a_pt = fr_t.denominator
+        b_pt = fr_t.denominator * k_am
+        c_pt_4 = -fr_t.numerator * k_am
         g = math.gcd(a_pt, math.gcd(b_pt, abs(c_pt_4)))
         a_pt //= g
         b_pt //= g
         c_pt_4 //= g
 
-        delta = b_pt**2 - 4 * a_pt * c_pt_4
+        delta = b_pt ** 2 - 4 * a_pt * c_pt_4
         can_delta = int(math.isqrt(delta))
-        x_am = Decimal(-b_pt - can_delta) / Decimal(2 * a_pt)
+        x_am = Decimal(-k_am) - t1_dec
 
         tong_t_str = fmt_vn(tong_t_dec)
         t1_str = fmt_vn(t1_dec)
         do_sau_str = fmt_vn(do_sau_dec)
         x_am_str = fmt_vn(x_am)
 
-        noidungcauhoi = ('''Để đo độ sâu của một giếng nước cạn, người ta thả rơi tự do một viên sỏi từ miệng giếng và đo thời gian kể từ lúc thả đến khi nghe thấy tiếng viên sỏi chạm đáy giếng vang lên. Biết quãng đường rơi tự do của viên sỏi là $s = 5t^2\\text{ (m)}$ (với $t$ là thời gian rơi tính bằng giây) và vận tốc truyền âm thanh trong không khí là $340\\text{ m/s}$. Tổng thời gian từ lúc thả viên sỏi đến khi nghe thấy tiếng động là $%s$ giây. \\\\
+        noidungcauhoi = ('''Để đo độ sâu của một giếng nước cạn, người ta thả rơi tự do một viên sỏi từ miệng giếng và đo thời gian kể từ lúc thả đến khi nghe thấy tiếng viên sỏi chạm đáy giếng vang lên. Biết quãng đường rơi tự do của viên sỏi là $s = 5t^2\\text{ (m)}$ (với $t$ là thời gian rơi tính bằng giây) và vận tốc truyền âm thanh trong không khí là $%s\\text{ m/s}$. Tổng thời gian từ lúc thả viên sỏi đến khi nghe thấy tiếng động là $%s$ giây. \\\\
 a) Tính thời gian viên sỏi rơi từ miệng giếng xuống đến đáy giếng. \\\\
 b) Tính độ sâu của giếng nước đó. \\\\
 \\begin{center}
@@ -172,14 +179,14 @@ b) Tính độ sâu của giếng nước đó. \\\\
 \\node[right] at (1.8,-1.6) {$h$};
 \\end{tikzpicture}
 \\end{center}'''
-                         %(tong_t_str))
+                         % (v_am, tong_t_str))
 
         loigiai = ('''\\begin{enumEX}[a)]{1}
 \\item Gọi $x$ (giây) là thời gian viên sỏi rơi từ miệng giếng xuống đáy giếng. Điều kiện: $0 < x < %s$. \\\\
 Khi đó độ sâu của giếng là $h = 5x^2\\text{ (m)}$. \\\\
-Thời gian âm thanh truyền từ đáy giếng lên đến miệng giếng là $\\frac{h}{340} = \\frac{5x^2}{340} = \\frac{x^2}{68}$ (giây). \\\\
+Thời gian âm thanh truyền từ đáy giếng lên đến miệng giếng là $\\frac{h}{%s} = \\frac{5x^2}{%s} = \\frac{x^2}{%s}$ (giây). \\\\
 Vì tổng thời gian từ lúc thả viên sỏi đến khi nghe thấy tiếng động là $%s$ giây nên ta có phương trình: \\\\
-$x + \\frac{x^2}{68} = %s$. \\\\
+$x + \\frac{x^2}{%s} = %s$. \\\\
 Quy đồng mẫu và biến đổi về dạng phương trình bậc hai hệ số nguyên, ta được: \\\\
 $%s = 0$. \\\\
 Ta có: $\\Delta = %s^2 - 4 \\cdot %s \\cdot (%s) = %s$, $\\sqrt{\\Delta} = %s$. \\\\
@@ -188,7 +195,7 @@ $x_1 = %s$ (loại); \\quad $x_2 = %s$ (thoả mãn điều kiện). \\\\
 Vậy thời gian viên sỏi rơi từ miệng giếng xuống đáy giếng là $%s$ giây.
 \\item Độ sâu của giếng nước đó là: $h = 5 \\cdot (%s)^2 = %s\\text{ (m)}$.
 \\end{enumEX}'''
-                   %(tong_t_str, tong_t_str, tong_t_str,
+                   % (tong_t_str, v_am, v_am, k_am, tong_t_str, k_am, tong_t_str,
                      latex(a_pt * x**2 + b_pt * x + c_pt_4),
                      latex(b_pt), latex(a_pt), latex(c_pt_4), latex(delta), latex(can_delta),
                      x_am_str, t1_str, t1_str,

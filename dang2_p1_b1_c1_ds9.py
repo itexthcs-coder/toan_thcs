@@ -129,79 +129,92 @@ from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
 
 def bt_dang2_p1_b1_c1_ds9(self):
     # Khai báo biến
-    lisdang = ['1']
+    lisdang = ['1', '2']
     dang = random.choice(lisdang)
-    
-    if dang == '1':
-        # Phương trình KHÔNG phải là phương trình bậc nhất hai ẩn (cả hai hệ số a = 0 và b = 0)
-        c_sai = random.choice([i for i in range(-9, 10) if i != 0])
-        pt_khong_phai = '0x + 0y = %s' % c_sai
-    
-        # Các phương trình là phương trình bậc nhất hai ẩn:
-        # 1. Dạng a = 0, b != 0: 0x + by = c
-        b_dang1 = random.choice([i for i in range(-9, 10) if i != 0])
-        c_dang1 = random.choice([i for i in range(-9, 10) if i != 0])
-        dau_b1 = '+' if b_dang1 > 0 else '-'
-        pt_dung1 = '0x %s %sy = %s' % (dau_b1, abs(b_dang1), c_dang1)
-    
-        # 2. Dạng a != 0, b = 0: ax + 0y = c
-        a_dang2 = random.choice([i for i in range(-9, 10) if i != 0])
-        c_dang2 = random.choice([i for i in range(-9, 10) if i != 0])
-        pt_dung2 = '%sx + 0y = %s' % (a_dang2, c_dang2)
-    
-        # 3. Dạng a != 0, b != 0: ax + by = c
-        a_dang3 = random.choice([i for i in range(-9, 10) if i != 0])
-        b_dang3 = random.choice([i for i in range(-9, 10) if i != 0])
-        c_dang3 = random.choice([i for i in range(-9, 10) if i != 0])
-        
-        if a_dang3 == 1:
-            str_a3 = 'x'
-        elif a_dang3 == -1:
-            str_a3 = '-x'
+    vx, vy = random.choice([('x', 'y'), ('u', 'v')])
+    nz = [i for i in range(-9, 10) if i != 0]
+
+    def fmt_ax_by(a, b, c):
+        if a == 0:
+            part_a = '0%s' % vx
+        elif a == 1:
+            part_a = vx
+        elif a == -1:
+            part_a = '-%s' % vx
         else:
-            str_a3 = '%sx' % a_dang3
-            
-        dau_b3 = '+' if b_dang3 > 0 else '-'
-        abs_b3 = abs(b_dang3)
-        str_b3 = 'y' if abs_b3 == 1 else '%sy' % abs_b3
-        pt_dung3 = '%s %s %s = %s' % (str_a3, dau_b3, str_b3, c_dang3)
-    
-        # Các đáp án trắc nghiệm (Đáp án đúng của câu hỏi là phương trình KHÔNG PHẢI bậc nhất hai ẩn)
-        du = ['$%s$' % pt_khong_phai]
-        da = random.choice(du)
-    
-        s = [
-            '$%s$' % pt_dung1,
-            '$%s$' % pt_dung2,
-            '$%s$' % pt_dung3
-        ]
-    
-        das1 = random.choice(s)
-        s.remove(das1)
-        das2 = random.choice(s)
-        s.remove(das2)
-        das3 = random.choice(s)
-    
-        # Câu hỏi
-        noidungcauhoi = ('''Phương trình nào dưới đây KHÔNG phải là phương trình bậc nhất hai ẩn?''')
-    
-        # Các đáp án
-        da_d = ('\\True ' + str(da))
-        da_s1 = str(das1)
-        da_s2 = str(das2)
-        da_s3 = str(das3)
-    
-        # Đưa các đáp án vào 1 danh sách chọn ngẫu nhiên
-        list_1 = [da_d, da_s1, da_s2, da_s3]
+            part_a = '%s%s' % (a, vx)
+
+        if b == 0:
+            part_b = '+ 0%s' % vy
+        else:
+            sgn = '+' if b > 0 else '-'
+            ab = abs(b)
+            part_b = '%s %s%s' % (sgn, '' if ab == 1 else ab, vy)
+        return '%s %s = %s' % (part_a, part_b, c)
+
+    if dang == '1':
+        c_sai = random.choice(nz)
+        pt_khong_phai = '0%s + 0%s = %s' % (vx, vy, c_sai)
+
+        b_dang1 = random.choice(nz)
+        c_dang1 = random.choice(nz)
+        pt_dung1 = fmt_ax_by(0, b_dang1, c_dang1)
+
+        a_dang2 = random.choice(nz)
+        c_dang2 = random.choice(nz)
+        pt_dung2 = fmt_ax_by(a_dang2, 0, c_dang2)
+
+        a_dang3 = random.choice(nz)
+        b_dang3 = random.choice(nz)
+        c_dang3 = random.choice(nz)
+        pt_dung3 = fmt_ax_by(a_dang3, b_dang3, c_dang3)
+
+        da = '$%s$' % pt_khong_phai
+        s = ['$%s$' % pt_dung1, '$%s$' % pt_dung2, '$%s$' % pt_dung3]
+        random.shuffle(s)
+        das1, das2, das3 = s
+
+        noidungcauhoi = ('Phương trình nào dưới đây KHÔNG phải là phương trình bậc nhất hai ẩn %s, %s?' % (vx, vy))
+
+        da_d = '\\True ' + str(da)
+        list_1 = [da_d, das1, das2, das3]
         random.shuffle(list_1)
-    
-        # Nội dung lời giải
-        loigiai = ('''Phương trình bậc nhất hai ẩn $x$ và $y$ là phương trình có dạng $ax + by = c$, trong đó $a, b, c$ là các số đã biết ($a \\neq 0$ hoặc $b \\neq 0$).\\\\
-    - Phương trình $%s$ có $a = 0$ và $b = %s \\neq 0$ nên là phương trình bậc nhất hai ẩn.\\\\
-    - Phương trình $%s$ có $a = %s \\neq 0$ và $b = 0$ nên là phương trình bậc nhất hai ẩn.\\\\
-    - Phương trình $%s$ có $a = %s \\neq 0$ và $b = %s \\neq 0$ nên là phương trình bậc nhất hai ẩn.\\\\
-    - Phương trình $%s$ có cả hai hệ số $a = 0$ và $b = 0$ nên không phải là phương trình bậc nhất hai ẩn.'''
-                   % (pt_dung1, b_dang1, pt_dung2, a_dang2, pt_dung3, a_dang3, b_dang3, pt_khong_phai))
+
+        loigiai = ('Phương trình bậc nhất hai ẩn $%s$ và $%s$ là phương trình có dạng $a%s + b%s = c$, trong đó $a, b, c$ là các số đã biết ($a \\neq 0$ hoặc $b \\neq 0$).\\\\\n'
+                   '- Phương trình $%s$ có $a = 0$ và $b = %s \\neq 0$ nên là phương trình bậc nhất hai ẩn.\\\\\n'
+                   '- Phương trình $%s$ có $a = %s \\neq 0$ và $b = 0$ nên là phương trình bậc nhất hai ẩn.\\\\\n'
+                   '- Phương trình $%s$ có $a = %s \\neq 0$ và $b = %s \\neq 0$ nên là phương trình bậc nhất hai ẩn.\\\\\n'
+                   '- Phương trình $%s$ có cả hai hệ số $a = 0$ và $b = 0$ nên không phải là phương trình bậc nhất hai ẩn.'
+                   % (vx, vy, vx, vy, pt_dung1, b_dang1, pt_dung2, a_dang2, pt_dung3, a_dang3, b_dang3, pt_khong_phai))
+    else:
+        a_ok = random.choice(nz)
+        b_ok = random.choice(nz)
+        c_ok = random.choice(nz)
+        pt_ok = fmt_ax_by(a_ok, b_ok, c_ok)
+
+        c1, c2, c3 = random.sample(nz, 3)
+        b_quad = random.choice([i for i in range(2, 9)])
+        a_quad = random.choice([i for i in range(2, 9)])
+        pt_s1 = '0%s + 0%s = %s' % (vx, vy, c1)
+        pt_s2 = '%s^2 + %s%s = %s' % (vx, b_quad, vy, c2)
+        pt_s3 = '%s%s%s = %s' % (a_quad, vx, vy, c3)
+
+        da = '$%s$' % pt_ok
+        s = ['$%s$' % pt_s1, '$%s$' % pt_s2, '$%s$' % pt_s3]
+        random.shuffle(s)
+        das1, das2, das3 = s
+
+        noidungcauhoi = ('Phương trình nào dưới đây là phương trình bậc nhất hai ẩn %s, %s?' % (vx, vy))
+
+        da_d = '\\True ' + str(da)
+        list_1 = [da_d, das1, das2, das3]
+        random.shuffle(list_1)
+
+        loigiai = ('Phương trình bậc nhất hai ẩn $%s$ và $%s$ là phương trình có dạng $a%s + b%s = c$, trong đó $a, b, c$ là các số đã biết ($a \\neq 0$ hoặc $b \\neq 0$).\\\\\n'
+                   '- Phương trình $%s$ có $a = %s \\neq 0$ và $b = %s \\neq 0$ nên là phương trình bậc nhất hai ẩn.\\\\\n'
+                   '- Phương trình $%s$ có $a = 0$ và $b = 0$ nên không phải phương trình bậc nhất hai ẩn.\\\\\n'
+                   '- Phương trình $%s$ chứa $%s^2$ (bậc $2$) và $%s$ chứa tích $%s%s$ (bậc $2$) nên không phải phương trình bậc nhất hai ẩn.'
+                   % (vx, vy, vx, vy, pt_ok, a_ok, b_ok, pt_s1, pt_s2, vx, pt_s3, vx, vy))
     
     # Xuất câu trắc nghiệm
     content = ('\\begin{minipage}{\\textwidth} \n' +

@@ -124,36 +124,78 @@ from mpl_toolkits.mplot3d import Axes3D
 
 def bt_dang5_p2_b1_c8_ds8(self):
     # Dạng 5: Gieo đồng thời hai đồng xu cân đối và đồng chất
-    mat_chon = random.choice([('ngửa', 'N', 'SN; NS; NN'), ('sấp', 'S', 'SS; SN; NS')])
-    ten_mat, ki_hieu, kq_it_nhat = mat_chon
-    mat_thu_nhat = random.choice([('sấp', 'SS và SN'), ('ngửa', 'NN và NS')])
-    ten_m1, kq_m1 = mat_thu_nhat
+    outcomes = ['SS', 'SN', 'NS', 'NN']
 
-    noidungcauhoi = ("Gieo đồng thời hai đồng xu cân đối và đồng chất (mỗi đồng xu có một mặt sấp kí hiệu là $S$ và một mặt ngửa kí hiệu là $N$). Quan sát mặt xuất hiện của cả hai đồng xu.")
+    noidungcauhoi = (
+        'Gieo đồng thời hai đồng xu cân đối và đồng chất (mỗi đồng xu có một mặt sấp kí hiệu là $S$ và một mặt ngửa kí hiệu là $N$). Quan sát mặt xuất hiện của cả hai đồng xu.'
+        % ()
+    )
 
     # Nhận biết
-    nb_da_1_d = "\\True Các kết quả có thể của thực nghiệm này là $SS; SN; NS; NN$."
-    nb_da_1_s = "Các kết quả có thể của thực nghiệm này là $SS; SN; NN$."
+    nb_mode = random.choice(['list', 'count'])
+    if nb_mode == 'list':
+        nb_da_1_d = '\\True Các kết quả có thể của thực nghiệm này là $SS; SN; NS; NN$'
+        nb_da_1_s = 'Các kết quả có thể của thực nghiệm này là $SS; SN; NN$'
+        loigiai_nb_1 = 'Khi gieo hai đồng xu, có $4$ kết quả có thể phân biệt theo thứ tự đồng xu thứ nhất và thứ hai là: $SS; SN; NS; NN$.'
+    else:
+        nb_da_1_d = '\\True Số kết quả có thể xảy ra của thực nghiệm này là $4$'
+        nb_da_1_s = 'Số kết quả có thể xảy ra của thực nghiệm này là $3$'
+        loigiai_nb_1 = 'Khi gieo hai đồng xu, có $4$ kết quả có thể là $SS; SN; NS; NN$.'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-    loigiai_nb_1 = ("Khi gieo hai đồng xu, có $4$ kết quả có thể phân biệt theo thứ tự đồng xu thứ nhất và thứ hai là: $SS; SN; NS; NN$.")
 
     # Thông hiểu
-    th_da_1_d = f"\\True Có $3$ kết quả thuận lợi cho biến cố \\textit{{``Có ít nhất một đồng xu xuất hiện mặt {ten_mat}''}}."
-    th_da_1_s = f"Có $2$ kết quả thuận lợi cho biến cố \\textit{{``Có ít nhất một đồng xu xuất hiện mặt {ten_mat}''}}."
+    ten_mat, ki_hieu = random.choice([('ngửa', 'N'), ('sấp', 'S')])
+    th_cond = random.choice(['at_least_1', 'exact_1', 'at_most_2'])
+    if th_cond == 'at_least_1':
+        fav_th = [o for o in outcomes if o.count(ki_hieu) >= 1]
+        th_text = 'Có ít nhất một đồng xu xuất hiện mặt %s' % ten_mat
+        n_th_wrong = 2
+    elif th_cond == 'exact_1':
+        fav_th = [o for o in outcomes if o.count(ki_hieu) == 1]
+        th_text = 'Có đúng một đồng xu xuất hiện mặt %s' % ten_mat
+        n_th_wrong = 3
+    else:
+        fav_th = list(outcomes)
+        th_text = 'Có không quá $2$ đồng xu xuất hiện mặt %s' % ten_mat
+        n_th_wrong = 2
+    n_th = len(fav_th)
+    th_da_1_d = '\\True Có $%s$ kết quả thuận lợi cho biến cố \\textit{``%s\'\'}' % (n_th, th_text)
+    th_da_1_s = 'Có $%s$ kết quả thuận lợi cho biến cố \\textit{``%s\'\'}' % (n_th_wrong, th_text)
     list_th_da_1 = [th_da_1_d, th_da_1_s]
-    loigiai_th_1 = (f"Các kết quả có ít nhất một mặt {ten_mat} là ${kq_it_nhat}$. Vậy có $3$ kết quả thuận lợi.")
+    loigiai_th_1 = 'Các kết quả thuận lợi là $%s$. Vậy có $%s$ kết quả thuận lợi.' % ('; '.join(fav_th), n_th)
 
     # Vận dụng 1
-    vd_da_1_d = "\\True Biến cố \\textit{``Hai đồng xu xuất hiện hai mặt giống nhau''} có $2$ kết quả thuận lợi."
-    vd_da_1_s = "Biến cố \\textit{``Hai đồng xu xuất hiện hai mặt giống nhau''} có $1$ kết quả thuận lợi."
+    vd_cond = random.choice(['same', 'diff', 'both_S', 'both_N'])
+    if vd_cond == 'same':
+        fav_vd = ['SS', 'NN']
+        vd_text = 'Hai đồng xu xuất hiện hai mặt giống nhau'
+        n_vd_wrong = 1
+    elif vd_cond == 'diff':
+        fav_vd = ['SN', 'NS']
+        vd_text = 'Hai đồng xu xuất hiện hai mặt khác nhau'
+        n_vd_wrong = 1
+    elif vd_cond == 'both_S':
+        fav_vd = ['SS']
+        vd_text = 'Cả hai đồng xu đều xuất hiện mặt sấp'
+        n_vd_wrong = 2
+    else:
+        fav_vd = ['NN']
+        vd_text = 'Cả hai đồng xu đều xuất hiện mặt ngửa'
+        n_vd_wrong = 2
+    n_vd = len(fav_vd)
+    vd_da_1_d = '\\True Biến cố \\textit{``%s\'\'} có $%s$ kết quả thuận lợi' % (vd_text, n_vd)
+    vd_da_1_s = 'Biến cố \\textit{``%s\'\'} có $%s$ kết quả thuận lợi' % (vd_text, n_vd_wrong)
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-    loigiai_vd_1 = ("Hai đồng xu xuất hiện hai mặt giống nhau gồm $2$ kết quả thuận lợi là $SS$ và $NN$.")
+    loigiai_vd_1 = 'Biến cố \\textit{``%s\'\'} gồm $%s$ kết quả thuận lợi là $%s$.' % (vd_text, n_vd, '; '.join(fav_vd))
 
     # Vận dụng 2
-    vdc_da_1_d = f"\\True Số kết quả thuận lợi cho biến cố \\textit{{``Đồng xu thứ nhất xuất hiện mặt {ten_m1}''}} là $2$."
-    vdc_da_1_s = f"Số kết quả thuận lợi cho biến cố \\textit{{``Đồng xu thứ nhất xuất hiện mặt {ten_m1}''}} là $1$."
+    pos_label, pos_idx = random.choice([('thứ nhất', 0), ('thứ hai', 1)])
+    ten_m1, ki_m1 = random.choice([('sấp', 'S'), ('ngửa', 'N')])
+    fav_vdc = [o for o in outcomes if o[pos_idx] == ki_m1]
+    vdc_da_1_d = '\\True Số kết quả thuận lợi cho biến cố \\textit{``Đồng xu %s xuất hiện mặt %s\'\'} là $2$' % (pos_label, ten_m1)
+    vdc_da_1_s = 'Số kết quả thuận lợi cho biến cố \\textit{``Đồng xu %s xuất hiện mặt %s\'\'} là $1$' % (pos_label, ten_m1)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    loigiai_vdc_1 = (f"Đồng xu thứ nhất xuất hiện mặt {ten_m1} gồm $2$ kết quả thuận lợi là ${kq_m1}$.")
+    loigiai_vdc_1 = 'Đồng xu %s xuất hiện mặt %s gồm $2$ kết quả thuận lợi là %s.' % (pos_label, ten_m1, ' và '.join(['$' + x_f + '$' for x_f in fav_vdc]))
 
     def count_true_answers(answers):
         return sum('\\True' in ans for ans in answers)

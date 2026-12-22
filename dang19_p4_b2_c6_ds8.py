@@ -133,34 +133,53 @@ def bt_dang19_p4_b2_c6_ds8(self):
     dang = random.choice(lisdang)
 
     if dang == '1':
-        tong_bo = 1500
-        ngay_dau = 6
-        tang_them = 25
-        x_val = 100
-        con_lai = tong_bo - ngay_dau * x_val
-        ngay_sau = Rational(con_lai, x_val + tang_them)
-        tong_ngay = ngay_dau + ngay_sau
-        han_hd = 15
+        combos = []
+        for x_val in [80, 100, 120, 125, 150]:
+            for tang_them in [20, 25, 30, 40, 50]:
+                for ngay_dau in [4, 5, 6, 8]:
+                    for con_lai in [400, 500, 600, 750, 800, 900, 1000, 1200]:
+                        tong_bo = ngay_dau * x_val + con_lai
+                        if 900 <= tong_bo <= 2400:
+                            r = Rational(con_lai, x_val + tang_them)
+                            if r.q <= 6 and r >= 2:
+                                combos.append((tong_bo, ngay_dau, tang_them, x_val, con_lai, r))
 
-        noidungcauhoi = ('Một xưởng may kí hợp đồng sản xuất $%s$ bộ đồng phục học sinh trong thời hạn $%s$ ngày. Trong $%s$ ngày đầu, mỗi ngày xưởng may được $x$ bộ đồng phục ($x \\in \\mathbb{N}^*, x < 250$). Nhờ bổ sung thêm máy may công nghiệp, trong những ngày còn lại mỗi ngày xưởng may được nhiều hơn ban đầu $%s$ bộ đồng phục.\\\n'
-                         'a) Viết phân thức biểu thị số ngày xưởng hoàn thành số bộ đồng phục còn lại sau $%s$ ngày đầu.\\\n'
-                         'b) Tính tổng thời gian xưởng hoàn thành toàn bộ hợp đồng khi $x = %s$.\\\n'
+        tong_bo, ngay_dau, tang_them, x_val, con_lai, ngay_sau = random.choice(combos)
+        tong_ngay = ngay_dau + ngay_sau
+        max_x = tong_bo // ngay_dau
+
+        han_choices = [int(tong_ngay) + 2, int(tong_ngay) + 3, int(tong_ngay) + 4]
+        if int(tong_ngay) - 2 > ngay_dau + 1:
+            han_choices.append(int(tong_ngay) - 2)
+        if tong_ngay.q == 1:
+            han_choices.append(int(tong_ngay))
+        han_hd = random.choice(han_choices)
+
+        if tong_ngay < han_hd:
+            kl_c = 'Vì $%s < %s$ nên xưởng hoàn thành hợp đồng sớm hơn thời hạn $%s$ ngày (đảm bảo hoàn thành đúng hạn).' % (latex(tong_ngay), han_hd, latex(han_hd - tong_ngay))
+        elif tong_ngay == han_hd:
+            kl_c = 'Vì $%s = %s$ nên xưởng hoàn thành hợp đồng vừa đúng thời hạn quy định.' % (latex(tong_ngay), han_hd)
+        else:
+            kl_c = 'Vì $%s > %s$ nên xưởng hoàn thành hợp đồng chậm hơn thời hạn $%s$ ngày (không hoàn thành đúng hạn).' % (latex(tong_ngay), han_hd, latex(tong_ngay - han_hd))
+
+        noidungcauhoi = ('Một xưởng may kí hợp đồng sản xuất $%s$ bộ đồng phục học sinh trong thời hạn $%s$ ngày. Trong $%s$ ngày đầu, mỗi ngày xưởng may được $x$ bộ đồng phục ($x \\in \\mathbb{N}^*, x < %s$). Nhờ bổ sung thêm máy may công nghiệp, trong những ngày còn lại mỗi ngày xưởng may được nhiều hơn ban đầu $%s$ bộ đồng phục.\\\\\n'
+                         'a) Viết phân thức biểu thị số ngày xưởng hoàn thành số bộ đồng phục còn lại sau $%s$ ngày đầu.\\\\\n'
+                         'b) Tính tổng thời gian xưởng hoàn thành toàn bộ hợp đồng khi $x = %s$.\\\\\n'
                          'c) Với năng suất ban đầu $x = %s$ bộ/ngày, xưởng có hoàn thành hợp đồng đúng hạn hay không? Vì sao?'
-                         % (tong_bo, han_hd, ngay_dau, tang_them, ngay_dau, x_val, x_val))
+                         % (tong_bo, han_hd, ngay_dau, max_x, tang_them, ngay_dau, x_val, x_val))
 
         loigiai = ('\\begin{enumEX}[a)]{1}\n'
-                   '\\item Trong $%s$ ngày đầu, xưởng may được $%sx$ bộ đồng phục nên số bộ đồng phục còn lại là $(%s - %sx)$ bộ.\\\n'
-                   'Năng suất trong những ngày còn lại là $(x + %s)$ bộ/ngày.\\\n'
+                   '\\item Trong $%s$ ngày đầu, xưởng may được $%sx$ bộ đồng phục nên số bộ đồng phục còn lại là $(%s - %sx)$ bộ.\\\\\n'
+                   'Năng suất trong những ngày còn lại là $(x + %s)$ bộ/ngày.\\\\\n'
                    'Do đó phân thức biểu thị số ngày xưởng hoàn thành số bộ đồng phục còn lại là $\\dfrac{%s - %sx}{x + %s}$ (ngày).\n'
-                   '\\item Thay $x = %s$ vào phân thức trên, số ngày hoàn thành phần còn lại là:\\\n'
-                   '$\\dfrac{%s - %s \\cdot %s}{%s + %s} = \\dfrac{%s}{%s} = %s$ (ngày).\\\n'
+                   '\\item Thay $x = %s$ vào phân thức trên, số ngày hoàn thành phần còn lại là:\\\\\n'
+                   '$\\dfrac{%s - %s \\cdot %s}{%s + %s} = \\dfrac{%s}{%s} = %s$ (ngày).\\\\\n'
                    'Tổng thời gian xưởng hoàn thành toàn bộ hợp đồng là $%s + %s = %s$ (ngày).\n'
-                   '\\item Vì $%s < %s$ nên xưởng hoàn thành hợp đồng sớm hơn thời hạn $%s$ ngày (đảm bảo hoàn thành đúng hạn).\n'
+                   '\\item %s\n'
                    '\\end{enumEX}'
                    % (ngay_dau, ngay_dau, tong_bo, ngay_dau, tang_them, tong_bo, ngay_dau, tang_them,
                       x_val, tong_bo, ngay_dau, x_val, x_val, tang_them, con_lai, x_val + tang_them, latex(ngay_sau),
-                      ngay_dau, latex(ngay_sau), latex(tong_ngay),
-                      latex(tong_ngay), han_hd, latex(han_hd - tong_ngay)))
+                      ngay_dau, latex(ngay_sau), latex(tong_ngay), kl_c))
 
     # Xuất câu tự luận
     content = ('\\begin{minipage}{\\textwidth} \n' +

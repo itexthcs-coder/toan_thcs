@@ -123,42 +123,79 @@ from mpl_toolkits.mplot3d import Axes3D
 
 
 def bt_dang18_p4_b2_c5_ds8(self):
+    def fmt_vn(val):
+        s = str(val)
+        if '.' in s:
+            s = s.rstrip('0').rstrip('.')
+        return s.replace('.', ',')
+
     # Dạng 18 (Tự luận - Vận dụng thực tế): Phân tích dữ liệu môi trường và lựa chọn biểu đồ đa mục tiêu
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        p1, p2, p3, p4 = 42, 28, 18, 12
-        ang_gt = Decimal(str(p1 * 360)) / Decimal('100')
-        s_ang_gt = str(ang_gt.quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)).replace(".", ",")
-        
+        year = random.choice([2023, 2024, 2025])
+        presets = [
+            (42, 28, 18, 12),
+            (40, 30, 20, 10),
+            (45, 25, 20, 10),
+            (38, 27, 20, 15),
+            (44, 26, 18, 12),
+            (46, 24, 18, 12),
+            (40, 28, 22, 10),
+        ]
+        p1, p2, p3, p4 = random.choice(presets)
+        pcts = [p1, p2, p3, p4]
+        names = ['Giao thông vận tải', 'Xây dựng', 'Sản xuất công nghiệp', 'Sinh hoạt dân cư']
+
+        a1 = Decimal(p1 * 360) / Decimal(100)
+        a2 = a1 + Decimal(p2 * 360) / Decimal(100)
+        a3 = a2 + Decimal(p3 * 360) / Decimal(100)
+
+        m1 = a1 / Decimal(2)
+        m2 = (a1 + a2) / Decimal(2)
+        m3 = (a2 + a3) / Decimal(2)
+        m4 = (a3 + Decimal(360)) / Decimal(2)
+
+        idx_q = random.choice([0, 1, 2, 3])
+        p_q = pcts[idx_q]
+        name_q = names[idx_q]
+        ang_gt = Decimal(p_q * 360) / Decimal(100)
+        s_ang_gt = fmt_vn(ang_gt.quantize(Decimal('0.1'), rounding=ROUND_HALF_UP))
+
         tikz_a = ("""\\begin{center}
         \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
         \\draw[line width=1pt] (0,0) circle (1.5);
-        \\draw[line width=1pt] (0,0) -- (0:1.5) (0,0) -- (151.2:1.5) (0,0) -- (252:1.5) (0,0) -- (316.8:1.5);
-        \\node at (75.6:0.9) {$42\\%$};
-        \\node at (201.6:0.9) {$28\\%$};
-        \\node at (284.4:0.95) {$18\\%$};
-        \\node at (338.4:1.05) {$12\\%$};
-        \\node[right] at (1.9, 0.8) {Giao thông vận tải: $42\\%$};
-        \\node[right] at (1.9, 0.25) {Xây dựng: $28\\%$};
-        \\node[right] at (1.9, -0.3) {Sản xuất công nghiệp: $18\\%$};
-        \\node[right] at (1.9, -0.85) {Sinh hoạt dân cư: $12\\%$};
+        \\draw[line width=1pt] (0,0) -- (0:1.5) (0,0) -- (%s:1.5) (0,0) -- (%s:1.5) (0,0) -- (%s:1.5);
+        \\node at (%s:0.9) {$%s\\%%$};
+        \\node at (%s:0.9) {$%s\\%%$};
+        \\node at (%s:0.95) {$%s\\%%$};
+        \\node at (%s:1.05) {$%s\\%%$};
+        \\node[right] at (1.9, 0.8) {Giao thông vận tải: $%s\\%%$};
+        \\node[right] at (1.9, 0.25) {Xây dựng: $%s\\%%$};
+        \\node[right] at (1.9, -0.3) {Sản xuất công nghiệp: $%s\\%%$};
+        \\node[right] at (1.9, -0.85) {Sinh hoạt dân cư: $%s\\%%$};
         \\end{tikzpicture}
-        \\end{center}""" )
-        
+        \\end{center}""" % (
+            str(a1), str(a2), str(a3),
+            str(m1), p1, str(m2), p2, str(m3), p3, str(m4), p4,
+            p1, p2, p3, p4
+        ))
+
         noidungcauhoi = ("""Sở Tài nguyên và Môi trường một thành phố thực hiện hai khảo sát:\\\\
-        - \\textbf{Khảo sát 1:} Đo nồng độ bụi mịn $\\text{PM}_{2,5}$ trung bình hằng tháng (đơn vị: $\\mu\\text{g/m}^3$) tại trạm quan trắc trung tâm liên tục trong $12$ tháng của năm $2025$.\\\\
-        - \\textbf{Khảo sát 2:} Phân tích thành phần nguồn phát thải bụi mịn tại thành phố gồm: Giao thông vận tải ($42\\%$), Xây dựng ($28\\%$), Sản xuất công nghiệp ($18\\%$) và Sinh hoạt dân cư ($12\\%$).\\\\
+        - \\textbf{Khảo sát 1:} Đo nồng độ bụi mịn $\\text{PM}_{2,5}$ trung bình hằng tháng (đơn vị: $\\mu\\text{g/m}^3$) tại trạm quan trắc trung tâm liên tục trong $12$ tháng của năm $%s$.\\\\
+        - \\textbf{Khảo sát 2:} Phân tích thành phần nguồn phát thải bụi mịn tại thành phố gồm: Giao thông vận tải ($%s\\%%$), Xây dựng ($%s\\%%$), Sản xuất công nghiệp ($%s\\%%$) và Sinh hoạt dân cư ($%s\\%%$).\\\\
         a) Với mỗi khảo sát trên, hãy chọn loại biểu đồ phù hợp nhất và giải thích lí do lựa chọn.\\\\
-        b) Vẽ biểu đồ cho Khảo sát 2 và tính số đo góc ở tâm của hình quạt biểu diễn nguồn phát thải từ Giao thông vận tải.""" )
-        
+        b) Vẽ biểu đồ cho Khảo sát 2 và tính số đo góc ở tâm của hình quạt biểu diễn nguồn phát thải từ %s.""" % (
+            year, p1, p2, p3, p4, name_q
+        ))
+
         loigiai = ("""\\begin{enumEX}[a)]{1}
         \\item - \\textbf{Khảo sát 1} nên dùng \\textbf{biểu đồ đoạn thẳng} vì mục đích là theo dõi sự thay đổi (xu hướng tăng, giảm) của nồng độ bụi mịn qua $12$ mốc thời gian liên tục trong năm.\\\\
         - \\textbf{Khảo sát 2} nên dùng \\textbf{biểu đồ hình quạt tròn} vì mục đích là biểu diễn cơ cấu tỉ lệ phần trăm của từng nguồn phát thải trong tổng thể ($100\\%%$).
-        \\item Số đo góc ở tâm của hình quạt biểu diễn nguồn phát thải từ Giao thông vận tải là:
-        $$360^\\circ \\cdot 42\\%% = %s^\\circ.$$
+        \\item Số đo góc ở tâm của hình quạt biểu diễn nguồn phát thải từ %s là:
+        $$360^\\circ \\cdot %s\\%% = %s^\\circ.$$
         Biểu đồ hình quạt tròn biểu diễn Khảo sát 2:%s
-        \\end{enumEX}""" % (s_ang_gt, tikz_a))
+        \\end{enumEX}""" % (name_q, p_q, s_ang_gt, tikz_a))
 
     # Xuất câu tự luận
     content = ('\\begin{minipage}{\\textwidth} \n' +

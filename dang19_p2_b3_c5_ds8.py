@@ -122,19 +122,29 @@ from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D
 
 def bt_dang19_p2_b3_c5_ds8(self):
+    def fmt_vn(val):
+        s = str(val)
+        if '.' in s:
+            s = s.rstrip('0').rstrip('.')
+        return s.replace('.', ',')
+
     # Dạng 19: Phân tích bài toán kinh tế hộ gia đình kết hợp biểu đồ cột kép thu - chi
-    thu = [45, 42, 48, 55]
-    chi = [36, 32, 35, 41]
-    tk = [thu[i] - chi[i] for i in range(4)] # [9, 10, 13, 14]
-    tong_thu = sum(thu) # 190
-    tong_tk = sum(tk) # 46
-    
-    pct_tk = (Decimal(tong_tk * 100) / Decimal(tong_thu)).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP) # 24.21
-    pct_tk_str = str(pct_tk).replace('.', ',')
-    
+    year = random.choice([2024, 2025])
+    while True:
+        thu = [random.randint(40, 58) for _ in range(4)]
+        chi = [random.randint(28, thu[i] - 5) for i in range(4)]
+        tk = [thu[i] - chi[i] for i in range(4)]
+        if len(set(tk)) == 4:
+            tong_thu = sum(thu)
+            tong_tk = sum(tk)
+            pct_tk = (Decimal(tong_tk * 100) / Decimal(tong_thu)).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+            if pct_tk <= Decimal('24.50') or pct_tk >= Decimal('25.50'):
+                break
+
+    pct_tk_str = fmt_vn(pct_tk)
     ht = [round(v / 15.0, 2) for v in thu]
     hc = [round(v / 15.0, 2) for v in chi]
-    
+
     tikz_code = (
         '\\begin{center}\n' +
         '\\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]\n' +
@@ -145,60 +155,63 @@ def bt_dang19_p2_b3_c5_ds8(self):
         '    \\node[left] at (0,\\y) {$\\lbl$};\n' +
         '}\n' +
         '\\node[below left] at (0,0) {$0$};\n' +
-        '\\draw[line width=1pt, fill=black!15] (0.5,0) rectangle (1.1,%s); \\node[above] at (0.8,%s) {$45$};\n' % (ht[0], ht[0]) +
-        '\\draw[line width=1pt, fill=black!45] (1.1,0) rectangle (1.7,%s); \\node[above] at (1.4,%s) {$36$};\n' % (hc[0], hc[0]) +
+        '\\draw[line width=1pt, fill=black!15] (0.5,0) rectangle (1.1,%s); \\node[above] at (0.8,%s) {$%s$};\n' % (ht[0], ht[0], thu[0]) +
+        '\\draw[line width=1pt, fill=black!45] (1.1,0) rectangle (1.7,%s); \\node[above] at (1.4,%s) {$%s$};\n' % (hc[0], hc[0], chi[0]) +
         '\\node[below] at (1.1,0) {Quý I};\n' +
-        '\\draw[line width=1pt, fill=black!15] (2.3,0) rectangle (2.9,%s); \\node[above] at (2.6,%s) {$42$};\n' % (ht[1], ht[1]) +
-        '\\draw[line width=1pt, fill=black!45] (2.9,0) rectangle (3.5,%s); \\node[above] at (3.2,%s) {$32$};\n' % (hc[1], hc[1]) +
+        '\\draw[line width=1pt, fill=black!15] (2.3,0) rectangle (2.9,%s); \\node[above] at (2.6,%s) {$%s$};\n' % (ht[1], ht[1], thu[1]) +
+        '\\draw[line width=1pt, fill=black!45] (2.9,0) rectangle (3.5,%s); \\node[above] at (3.2,%s) {$%s$};\n' % (hc[1], hc[1], chi[1]) +
         '\\node[below] at (2.9,0) {Quý II};\n' +
-        '\\draw[line width=1pt, fill=black!15] (4.1,0) rectangle (4.7,%s); \\node[above] at (4.4,%s) {$48$};\n' % (ht[2], ht[2]) +
-        '\\draw[line width=1pt, fill=black!45] (4.7,0) rectangle (5.3,%s); \\node[above] at (5.0,%s) {$35$};\n' % (hc[2], hc[2]) +
+        '\\draw[line width=1pt, fill=black!15] (4.1,0) rectangle (4.7,%s); \\node[above] at (4.4,%s) {$%s$};\n' % (ht[2], ht[2], thu[2]) +
+        '\\draw[line width=1pt, fill=black!45] (4.7,0) rectangle (5.3,%s); \\node[above] at (5.0,%s) {$%s$};\n' % (hc[2], hc[2], chi[2]) +
         '\\node[below] at (4.7,0) {Quý III};\n' +
-        '\\draw[line width=1pt, fill=black!15] (5.9,0) rectangle (6.5,%s); \\node[above] at (6.2,%s) {$55$};\n' % (ht[3], ht[3]) +
-        '\\draw[line width=1pt, fill=black!45] (6.5,0) rectangle (7.1,%s); \\node[above] at (6.8,%s) {$41$};\n' % (hc[3], hc[3]) +
+        '\\draw[line width=1pt, fill=black!15] (5.9,0) rectangle (6.5,%s); \\node[above] at (6.2,%s) {$%s$};\n' % (ht[3], ht[3], thu[3]) +
+        '\\draw[line width=1pt, fill=black!45] (6.5,0) rectangle (7.1,%s); \\node[above] at (6.8,%s) {$%s$};\n' % (hc[3], hc[3], chi[3]) +
         '\\node[below] at (6.5,0) {Quý IV};\n' +
         '\\draw[line width=1pt, fill=black!15] (7.6,3.2) rectangle (8.0,3.5) node[right, yshift=-4pt] {Thu nhập};\n' +
         '\\draw[line width=1pt, fill=black!45] (7.6,2.4) rectangle (8.0,2.7) node[right, yshift=-4pt] {Chi tiêu};\n' +
         '\\end{tikzpicture}\n' +
         '\\end{center}'
     )
-    
-    noidungcauhoi = ('Biểu đồ cột kép dưới đây ghi lại tổng thu nhập và tổng chi tiêu (đơn vị: triệu đồng) của một gia đình trong $4$ quý của năm $2025$ (biết Tiền tiết kiệm = Thu nhập $-$ Chi tiêu):\n' +
+
+    noidungcauhoi = ('Biểu đồ cột kép dưới đây ghi lại tổng thu nhập và tổng chi tiêu (đơn vị: triệu đồng) của một gia đình trong $4$ quý của năm $%s$ (biết Tiền tiết kiệm = Thu nhập $-$ Chi tiêu):\n' % year +
                      tikz_code + '\n' +
                      'Xét tính đúng, sai của các khẳng định sau:')
-    
-    # a (Đúng)
+
+    # a
     nb_da_1_d = '\\True Trong cả $4$ quý, gia đình đó đều có khoản tiền tiết kiệm dương'
     nb_da_1_s = 'Có ít nhất một quý trong năm gia đình đó bị chi tiêu vượt quá thu nhập'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-    loigiai_nb_1 = ('Ở tất cả các quý, cột Thu nhập đều cao hơn cột Chi tiêu (tiết kiệm các quý lần lượt là $9; 10; 13; 14$ triệu đồng đều lớn hơn $0$).' )
-    list_nb_2 = [loigiai_nb_1]
-    
-    # b (Đúng)
-    th_da_1_d = '\\True Quý IV là quý gia đình tiết kiệm được nhiều tiền nhất ($14$ triệu đồng)'
-    th_da_1_s = 'Quý III là quý gia đình tiết kiệm được nhiều tiền nhất ($13$ triệu đồng)'
+
+    # b
+    q_names = ['Quý I', 'Quý II', 'Quý III', 'Quý IV']
+    max_tk = max(tk)
+    idx_max = tk.index(max_tk)
+    other_idxs = [i for i in range(4) if i != idx_max]
+    idx_other = random.choice(other_idxs)
+    th_da_1_d = '\\True %s là quý gia đình tiết kiệm được nhiều tiền nhất ($%s$ triệu đồng)' % (q_names[idx_max], max_tk)
+    th_da_1_s = '%s là quý gia đình tiết kiệm được nhiều tiền nhất ($%s$ triệu đồng)' % (q_names[idx_other], tk[idx_other])
     list_th_da_1 = [th_da_1_d, th_da_1_s]
-    loigiai_th_1 = ('Tiền tiết kiệm từng quý: Quý I là $45 - 36 = 9$; Quý II là $42 - 32 = 10$; Quý III là $48 - 35 = 13$; Quý IV là $55 - 41 = 14$ (triệu đồng). Nhiều nhất là Quý IV.' )
-    list_th_2 = [loigiai_th_1]
-    
-    # c (Đúng)
-    vd_da_1_d = '\\True Tổng số tiền gia đình tiết kiệm được trong cả năm $2025$ là $46$ triệu đồng'
-    vd_da_1_s = 'Tổng số tiền gia đình tiết kiệm được trong cả năm $2025$ là $42$ triệu đồng'
+
+    # c
+    wrong_tong_tk = tong_tk - 4
+    vd_da_1_d = '\\True Tổng số tiền gia đình tiết kiệm được trong cả năm $%s$ là $%s$ triệu đồng' % (year, tong_tk)
+    vd_da_1_s = 'Tổng số tiền gia đình tiết kiệm được trong cả năm $%s$ là $%s$ triệu đồng' % (year, wrong_tong_tk)
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-    loigiai_vd_1 = ('Tổng số tiền tiết kiệm cả năm là $9 + 10 + 13 + 14 = 46$ (triệu đồng).' )
-    list_vd_2 = [loigiai_vd_1]
-    
-    # d (Sai)
-    vdc_da_1_d = '\\True Tỉ lệ tiền tiết kiệm so với tổng thu nhập cả năm của gia đình đạt khoảng $%s\\%%$ (dưới $25\\%%$)' % pct_tk_str
-    vdc_da_1_s = 'Tỉ lệ tiền tiết kiệm so với tổng thu nhập cả năm của gia đình đạt trên $25\\%%$'
+
+    # d
+    if pct_tk < Decimal('25'):
+        vdc_da_1_d = '\\True Tỉ lệ tiền tiết kiệm so với tổng thu nhập cả năm của gia đình đạt khoảng $%s\\%%$ (dưới $25\\%%$)' % pct_tk_str
+        vdc_da_1_s = 'Tỉ lệ tiền tiết kiệm so với tổng thu nhập cả năm của gia đình đạt trên $25\\%$'
+        cmp_str = '< 25\\%'
+    else:
+        vdc_da_1_d = '\\True Tỉ lệ tiền tiết kiệm so với tổng thu nhập cả năm của gia đình đạt khoảng $%s\\%%$ (trên $25\\%%$)' % pct_tk_str
+        vdc_da_1_s = 'Tỉ lệ tiền tiết kiệm so với tổng thu nhập cả năm của gia đình đạt dưới $25\\%$'
+        cmp_str = '> 25\\%'
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    loigiai_vdc_1 = ('Tổng thu nhập cả năm là $45 + 42 + 48 + 55 = 190$ (triệu đồng). Tỉ lệ tiết kiệm là $\\dfrac{46}{190} \\cdot 100\\%% \\approx 24,21\\%% < 25\\%%$.' )
-    list_vdc_2 = [loigiai_vdc_1]
 
     def count_true_answers(answers):
         return sum('\\True' in ans for ans in answers)
 
-    # Lặp đến khi đáp án có từ 1 đến 3 đúng
     while True:
         nb_da_1 = random.choice(list_nb_da_1)
         th_da_1 = random.choice(list_th_da_1)
@@ -211,11 +224,32 @@ def bt_dang19_p2_b3_c5_ds8(self):
         if 1 <= true_count <= 3:
             break
 
-    # Gán lại vào list
-    list_nb_1 = [nb_da_1]
-    list_th_1 = [th_da_1]
-    list_vd_1 = [vd_da_1]
-    list_vdc_1 = [vdc_da_1]
+    loigiai_nb_1 = ('Đúng. ' if '\\True' in nb_da_1 else 'Sai. ') + (
+        'Ở tất cả các quý, cột Thu nhập đều cao hơn cột Chi tiêu (tiết kiệm các quý lần lượt là $%s; %s; %s; %s$ triệu đồng đều lớn hơn $0$).' % (
+            tk[0], tk[1], tk[2], tk[3]
+        )
+    )
+    loigiai_th_1 = ('Đúng. ' if '\\True' in th_da_1 else 'Sai. ') + (
+        'Tiền tiết kiệm từng quý: Quý I là $%s - %s = %s$; Quý II là $%s - %s = %s$; Quý III là $%s - %s = %s$; Quý IV là $%s - %s = %s$ (triệu đồng). Nhiều nhất là %s.' % (
+            thu[0], chi[0], tk[0], thu[1], chi[1], tk[1],
+            thu[2], chi[2], tk[2], thu[3], chi[3], tk[3], q_names[idx_max]
+        )
+    )
+    loigiai_vd_1 = ('Đúng. ' if '\\True' in vd_da_1 else 'Sai. ') + (
+        'Tổng số tiền tiết kiệm cả năm là $%s + %s + %s + %s = %s$ (triệu đồng).' % (
+            tk[0], tk[1], tk[2], tk[3], tong_tk
+        )
+    )
+    loigiai_vdc_1 = ('Đúng. ' if '\\True' in vdc_da_1 else 'Sai. ') + (
+        'Tổng thu nhập cả năm là $%s + %s + %s + %s = %s$ (triệu đồng). Tỉ lệ tiết kiệm là $\\dfrac{%s}{%s} \\cdot 100\\%% \\approx %s\\%% %s$.' % (
+            thu[0], thu[1], thu[2], thu[3], tong_thu, tong_tk, tong_thu, pct_tk_str, cmp_str
+        )
+    )
+
+    list_nb_1, list_nb_2 = [nb_da_1], [loigiai_nb_1]
+    list_th_1, list_th_2 = [th_da_1], [loigiai_th_1]
+    list_vd_1, list_vd_2 = [vd_da_1], [loigiai_vd_1]
+    list_vdc_1, list_vdc_2 = [vdc_da_1], [loigiai_vdc_1]
 
     combined_nb = list(zip(list_nb_1, list_nb_2))
     combined_th = list(zip(list_th_1, list_th_2))
@@ -232,7 +266,6 @@ def bt_dang19_p2_b3_c5_ds8(self):
     shuffled_answers_vd, shuffled_solutions_vd = zip(*combined_vd)
     shuffled_answers_vdc, shuffled_solutions_vdc = zip(*combined_vdc)
 
-    # Xuất câu hỏi với đáp án và lời giải đã được xáo trộn
     content = ('\\begin{minipage}{\\textwidth} \n' +
                '\\begin{ex}\n' +
                str(noidungcauhoi) + '\n' +

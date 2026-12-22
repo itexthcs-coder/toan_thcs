@@ -127,27 +127,47 @@ def bt_dang16_p4_b2_c7_ds9(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
+        def fmt_vn(d):
+            s = str(d)
+            if '.' in s:
+                s = s.rstrip('0').rstrip('.')
+            return s.replace('.', ',')
+
+        n_days = random.choice([20, 25, 30, 40, 50])
+        step = 100 // math.gcd(n_days, 100)
+        while True:
+            p_nang = random.choice([p for p in range(35, 61, step)])
+            p_ram = random.choice([p for p in range(20, 41, step)])
+            p_mua = 100 - p_nang - p_ram
+            if 10 <= p_mua <= 35:
+                break
+
+        d_nang = (n_days * p_nang) // 100
+        d_ram = (n_days * p_ram) // 100
+        d_mua = (n_days * p_mua) // 100
+        p_ok = p_nang + p_ram
+
         noidungcauhoi = (
-            'Thống kê tình hình thời tiết trong $30$ ngày của tháng 4 tại một vùng du lịch biển cho kết quả: Trời nắng ($15$ ngày), Trời râm mát ($9$ ngày), Trời mưa ($6$ ngày).\\\\ '
+            'Thống kê tình hình thời tiết trong $%s$ ngày khảo sát tại một vùng du lịch biển cho kết quả: Trời nắng ($%s$ ngày), Trời râm mát ($%s$ ngày), Trời mưa ($%s$ ngày).\\\\ '
             'a) Lập bảng tần số tương đối cho dữ liệu trên.\\\\ '
-            'b) Một đoàn khách muốn tổ chức hoạt động cắm trại trên bãi biển (yêu cầu trời nắng hoặc râm mát). Hãy ước lượng xác suất để một ngày bất kì trong tháng 4 tại đây thỏa mãn điều kiện tổ chức cắm trại.'
-        )
+            'b) Một đoàn khách muốn tổ chức hoạt động cắm trại trên bãi biển (yêu cầu trời nắng hoặc râm mát). Hãy ước lượng xác suất để một ngày bất kì trong đợt khảo sát tại đây thỏa mãn điều kiện tổ chức cắm trại.'
+        ) % (n_days, d_nang, d_ram, d_mua)
 
         loigiai = (
             '\\begin{enumEX}[a)]{1}\n'
-            '\\item Tần số tương đối của các trạng thái thời tiết là: Trời nắng ($\\frac{15}{30} \\cdot 100\\% = 50\\%$), Trời râm mát ($\\frac{9}{30} \\cdot 100\\% = 30\\%$), Trời mưa ($\\frac{6}{30} \\cdot 100\\% = 20\\%$).\\\\ '
+            '\\item Tần số tương đối của các trạng thái thời tiết là: Trời nắng ($\\dfrac{%s}{%s} \\cdot 100\\%% = %s\\%%$), Trời râm mát ($\\dfrac{%s}{%s} \\cdot 100\\%% = %s\\%%$), Trời mưa ($\\dfrac{%s}{%s} \\cdot 100\\%% = %s\\%%$).\\\\ '
             '\\begin{center}\n'
             '\\begin{tabular}{|l|c|c|c|}\n'
             '\\hline\n'
             'Thời tiết & Trời nắng & Trời râm mát & Trời mưa \\\\ \n'
             '\\hline\n'
-            'Tần số tương đối & $50\\%$ & $30\\%$ & $20\\%$ \\\\ \n'
+            'Tần số tương đối & $%s\\%%$ & $%s\\%%$ & $%s\\%%$ \\\\ \n'
             '\\hline\n'
             '\\end{tabular}\n'
             '\\end{center}\n'
-            '\\item Xác suất ước lượng để một ngày bất kì thỏa mãn điều kiện tổ chức cắm trại (trời nắng hoặc râm mát) là: $50\\% + 30\\% = 80\\%$.\n'
+            '\\item Xác suất ước lượng để một ngày bất kì thỏa mãn điều kiện tổ chức cắm trại (trời nắng hoặc râm mát) là: $%s\\%% + %s\\%% = %s\\%%$.\n'
             '\\end{enumEX}'
-        )
+        ) % (d_nang, n_days, p_nang, d_ram, n_days, p_ram, d_mua, n_days, p_mua, p_nang, p_ram, p_mua, p_nang, p_ram, p_ok)
     content = ('\\begin{minipage}{\\textwidth} \n' +
                '\\begin{ex}\n' +
                str(noidungcauhoi) +

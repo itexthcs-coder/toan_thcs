@@ -133,46 +133,136 @@ def bt_dang20_p2_b2_c8_ds9(self):
     dang = random.choice(lisdang)
 
     if dang == '1':
-        noidungcauhoi = ('''Ở đậu Hà Lan, allele trội $A$ quy định hạt vàng, allele lặn $a$ quy định hạt xanh; allele trội $B$ quy định hạt trơn, allele lặn $b$ quy định hạt nhăn. Thực hiện phép lai giữa hai cây đậu đều có kiểu gene dị hợp hai cặp gene $(Aa, Bb) \\times (Aa, Bb)$. Cây con nhận ngẫu nhiên một giao tử từ bố và một giao tử từ mẹ.''')
+        def gametes(g_a, g_b):
+            a_list = ['A', 'a'] if g_a == 'Aa' else [g_a[0]]
+            b_list = ['B', 'b'] if g_b == 'Bb' else [g_b[0]]
+            return [(x, y) for x in a_list for y in b_list]
 
-        bang_mau = '''\\begin{center}
-\\begin{tabular}{|c|c|c|c|c|}
-\\hline
-Bố $\\backslash$ Mẹ & $(A, B)$ & $(A, b)$ & $(a, B)$ & $(a, b)$ \\\\
-\\hline
-$(A, B)$ & $(AA, BB)$ & $(AA, Bb)$ & $(Aa, BB)$ & $(Aa, Bb)$ \\\\
-\\hline
-$(A, b)$ & $(AA, bB)$ & $(AA, bb)$ & $(Aa, bB)$ & $(Aa, bb)$ \\\\
-\\hline
-$(a, B)$ & $(aA, BB)$ & $(aA, Bb)$ & $(aa, BB)$ & $(aa, Bb)$ \\\\
-\\hline
-$(a, b)$ & $(aA, bB)$ & $(aA, bb)$ & $(aa, bB)$ & $(aa, bb)$ \\\\
-\\hline
-\\end{tabular}
-\\end{center}'''
+        def fmt_frac(num, den):
+            if num == 0:
+                return '0'
+            f = Fraction(num, den)
+            if f.denominator == 1:
+                return str(f.numerator)
+            return '\\dfrac{%s}{%s}' % (f.numerator, f.denominator)
 
-        nb_da_1_d = '\\True Mỗi cây bố và cây mẹ đều tạo ra $4$ loại giao tử đồng khả năng là $(A, B); (A, b); (a, B); (a, b)$, nên không gian mẫu có $16$ phần tử'
-        nb_da_1_s = 'Mỗi cây bố và cây mẹ đều tạo ra $2$ loại giao tử đồng khả năng, nên không gian mẫu có $4$ phần tử'
+        def pick_wrong_frac(num, den):
+            cands = []
+            for k in range(1, den):
+                if Fraction(k, den) != Fraction(num, den):
+                    cands.append(fmt_frac(k, den))
+            for d2 in [2, 3, 4, 8, 16]:
+                for k in range(1, d2):
+                    if Fraction(k, d2) != Fraction(num, den):
+                        cands.append(fmt_frac(k, d2))
+            return random.choice(list(dict.fromkeys(cands)))
+
+        crosses = [
+            (('Aa', 'Bb'), ('Aa', 'Bb')),
+            (('Aa', 'Bb'), ('Aa', 'bb')),
+            (('Aa', 'Bb'), ('aa', 'Bb')),
+            (('AA', 'Bb'), ('Aa', 'Bb')),
+            (('Aa', 'BB'), ('Aa', 'Bb')),
+            (('Aa', 'bb'), ('aa', 'Bb')),
+        ]
+        p1, p2 = random.choice(crosses)
+        g1 = gametes(p1[0], p1[1])
+        g2 = gametes(p2[0], p2[1])
+        p1_str = '(%s, %s)' % (p1[0], p1[1])
+        p2_str = '(%s, %s)' % (p2[0], p2[1])
+        g1_str = '; '.join('(%s, %s)' % g for g in g1)
+        g2_str = '; '.join('(%s, %s)' % g for g in g2)
+
+        col_spec = '|c|' + 'c|' * len(g2)
+        header = 'Bố $\\backslash$ Mẹ & ' + ' & '.join('$(%s, %s)$' % g for g in g2) + ' \\\\'
+        rows = [header, '\\hline']
+        offspring = []
+        for ga in g1:
+            row_cells = ['$(%s, %s)$' % ga]
+            for gb in g2:
+                offspring.append((ga[0], gb[0], ga[1], gb[1]))
+                row_cells.append('$(%s%s, %s%s)$' % (ga[0], gb[0], ga[1], gb[1]))
+            rows.append(' & '.join(row_cells) + ' \\\\')
+            rows.append('\\hline')
+
+        bang_mau = (
+            '\\begin{center}\n'
+            '\\begin{tabular}{%s}\n'
+            '\\hline\n'
+            '%s\n'
+            '\\end{tabular}\n'
+            '\\end{center}'
+            % (col_spec, '\n'.join(rows))
+        )
+
+        total = len(offspring)
+        n1, n2 = len(g1), len(g2)
+        wrong_total = n1 + n2 if n1 + n2 != total else total // 2
+
+        noidungcauhoi = (
+            'Ở đậu Hà Lan, allele trội $A$ quy định hạt vàng, allele lặn $a$ quy định hạt xanh; allele trội $B$ quy định hạt trơn, allele lặn $b$ quy định hạt nhăn. Thực hiện phép lai giữa cây bố có kiểu gene $%s$ và cây mẹ có kiểu gene $%s$. Cây con nhận ngẫu nhiên một giao tử từ bố và một giao tử từ mẹ.'
+            % (p1_str, p2_str)
+        )
+
+        nb_da_1_d = '\\True Cây bố tạo ra $%s$ loại giao tử, cây mẹ tạo ra $%s$ loại giao tử, nên không gian mẫu có $%s$ phần tử' % (n1, n2, total)
+        nb_da_1_s = 'Cây bố tạo ra $%s$ loại giao tử, cây mẹ tạo ra $%s$ loại giao tử, nên không gian mẫu có $%s$ phần tử' % (n1, n2, wrong_total)
         list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-        loigiai_nb_1 = ('''Ta lập bảng tổ hợp giao tử của cây bố và cây mẹ:%sCây bố cho $4$ loại giao tử $(A, B); (A, b); (a, B); (a, b)$ và cây mẹ cũng cho $4$ loại giao tử như vậy, suy ra $n(\\Omega) = 4 \\cdot 4 = 16$.''' % (bang_mau))
+        loigiai_nb_1 = (
+            'Ta lập bảng tổ hợp giao tử của cây bố và cây mẹ:%sCây bố cho $%s$ loại giao tử $%s$ và cây mẹ cho $%s$ loại giao tử $%s$, suy ra $n(\\Omega) = %s \\cdot %s = %s$.'
+            % (bang_mau, n1, g1_str, n2, g2_str, n1, n2, total)
+        )
 
-        th_da_1_d = '\\True Xác suất để cây con có kiểu hình hạt vàng và trơn là $\\dfrac{9}{16}$'
-        th_da_1_s = 'Xác suất để cây con có kiểu hình hạt vàng và trơn là $\\dfrac{3}{4}$'
+        # TH: vàng và trơn
+        vt_list = [o for o in offspring if ('A' in (o[0], o[1])) and ('B' in (o[2], o[3]))]
+        n_vt = len(vt_list)
+        p_vt = fmt_frac(n_vt, total)
+        p_vt_s = pick_wrong_frac(n_vt, total)
+        th_da_1_d = '\\True Xác suất để cây con có kiểu hình hạt vàng và trơn là $%s$' % p_vt
+        th_da_1_s = 'Xác suất để cây con có kiểu hình hạt vàng và trơn là $%s$' % p_vt_s
         list_th_da_1 = [th_da_1_d, th_da_1_s]
-        loigiai_th_1 = ('''Cây con có hạt vàng và trơn khi có ít nhất một allele $A$ ($3$ cách tổ hợp: $AA, Aa, aA$) và ít nhất một allele $B$ ($3$ cách tổ hợp: $BB, Bb, bB$), nên có $3 \\cdot 3 = 9$ kết quả thuận lợi.\\\\
-Vậy xác suất cần tìm là $\\dfrac{9}{16}$.''')
+        vt_step = '\\dfrac{%s}{%s}' % (n_vt, total) if p_vt == '\\dfrac{%s}{%s}' % (n_vt, total) else '\\dfrac{%s}{%s} = %s' % (n_vt, total, p_vt)
+        loigiai_th_1 = (
+            'Cây con có hạt vàng và trơn khi có ít nhất một allele $A$ và ít nhất một allele $B$. Từ bảng tổ hợp có $%s$ kết quả thuận lợi.\\\\\n'
+            'Vậy xác suất cần tìm là $%s$.'
+            % (n_vt, vt_step)
+        )
 
-        vd_da_1_d = '\\True Xác suất để cây con có kiểu hình hạt xanh và nhăn là $\\dfrac{1}{16}$'
-        vd_da_1_s = 'Xác suất để cây con có kiểu hình hạt xanh và nhăn là $\\dfrac{1}{8}$'
+        # VD: xanh và nhăn
+        xn_list = [o for o in offspring if o[0] == 'a' and o[1] == 'a' and o[2] == 'b' and o[3] == 'b']
+        n_xn = len(xn_list)
+        p_xn = fmt_frac(n_xn, total)
+        p_xn_s = pick_wrong_frac(n_xn, total)
+        vd_da_1_d = '\\True Xác suất để cây con có kiểu hình hạt xanh và nhăn là $%s$' % p_xn
+        vd_da_1_s = 'Xác suất để cây con có kiểu hình hạt xanh và nhăn là $%s$' % p_xn_s
         list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-        loigiai_vd_1 = ('''Cây con có hạt xanh và nhăn khi nhận giao tử $(a, b)$ từ cả bố và mẹ, có $1$ kết quả thuận lợi.\\\\
-Vậy xác suất cần tìm là $\\dfrac{1}{16}$.''')
+        if n_xn == 0:
+            loigiai_vd_1 = (
+                'Từ bảng tổ hợp, không có tổ hợp nào có kiểu gene $(aa, bb)$ nên số kết quả thuận lợi bằng $0$.\\\\\n'
+                'Vậy xác suất cần tìm là $0$.'
+            )
+        else:
+            xn_step = '\\dfrac{%s}{%s}' % (n_xn, total) if p_xn == '\\dfrac{%s}{%s}' % (n_xn, total) else '\\dfrac{%s}{%s} = %s' % (n_xn, total, p_xn)
+            loigiai_vd_1 = (
+                'Cây con có hạt xanh và nhăn khi nhận giao tử $(a, b)$ từ cả bố và mẹ, có $%s$ kết quả thuận lợi.\\\\\n'
+                'Vậy xác suất cần tìm là $%s$.'
+                % (n_xn, xn_step)
+            )
 
-        vdc_da_1_d = '\\True Xác suất để cây con mang một tính trạng trội và một tính trạng lặn là $\\dfrac{3}{8}$'
-        vdc_da_1_s = 'Xác suất để cây con mang một tính trạng trội và một tính trạng lặn là $\\dfrac{1}{4}$'
+        # VDC: một tính trạng trội và một tính trạng lặn
+        vn_list = [o for o in offspring if ('A' in (o[0], o[1])) and o[2] == 'b' and o[3] == 'b']
+        xt_list = [o for o in offspring if o[0] == 'a' and o[1] == 'a' and ('B' in (o[2], o[3]))]
+        n_one = len(vn_list) + len(xt_list)
+        p_one = fmt_frac(n_one, total)
+        p_one_s = pick_wrong_frac(n_one, total)
+        vdc_da_1_d = '\\True Xác suất để cây con mang một tính trạng trội và một tính trạng lặn là $%s$' % p_one
+        vdc_da_1_s = 'Xác suất để cây con mang một tính trạng trội và một tính trạng lặn là $%s$' % p_one_s
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-        loigiai_vdc_1 = ('''Cây con có hạt vàng, nhăn có $3 \\cdot 1 = 3$ kết quả; cây con có hạt xanh, trơn có $1 \\cdot 3 = 3$ kết quả. Tổng cộng có $6$ kết quả thuận lợi.\\\\
-Vậy xác suất cần tìm là $\\dfrac{6}{16} = \\dfrac{3}{8}$.''')
+        one_step = '\\dfrac{%s}{%s}' % (n_one, total) if p_one == '\\dfrac{%s}{%s}' % (n_one, total) else '\\dfrac{%s}{%s} = %s' % (n_one, total, p_one)
+        loigiai_vdc_1 = (
+            'Cây con có hạt vàng, nhăn có $%s$ kết quả; cây con có hạt xanh, trơn có $%s$ kết quả. Tổng cộng có $%s$ kết quả thuận lợi.\\\\\n'
+            'Vậy xác suất cần tìm là $%s$.'
+            % (len(vn_list), len(xt_list), n_one, one_step)
+        )
 
         def count_true_answers(answers):
             return sum('\\True' in ans for ans in answers)

@@ -128,6 +128,7 @@ from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
 
 
 def bt_dang20_p2_b1_c9_hh9(self):
+    kc = random.choice(['3', '5', '6', '7,32', '8'])
     hinh_ve = (
         '\\begin{center}\n'
         '\\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]\n'
@@ -151,14 +152,14 @@ def bt_dang20_p2_b1_c9_hh9(self):
     )
 
     noidungcauhoi = (
-        'Trên một sân tập bóng đá, hai cọc gôn $A$ và $B$ cách nhau $7,32\\text{ m}$. Một cầu thủ đứng sút bóng tại vị trí $O$ sao cho $OA = OB = 7,32\\text{ m}$. Các cầu thủ khác đứng tập sút tại các vị trí $C$ và $D$ nằm trên cung lớn $AB$ của đường tròn $(O; 7,32\\text{ m})$ như hình vẽ.\n%s'
-        % (hinh_ve)
+        'Trên một sân tập bóng đá, hai cọc gôn $A$ và $B$ cách nhau $%s\\text{ m}$. Một cầu thủ đứng sút bóng tại vị trí $O$ sao cho $OA = OB = %s\\text{ m}$. Các cầu thủ khác đứng tập sút tại các vị trí $C$ và $D$ nằm trên cung lớn $AB$ của đường tròn $(O; %s\\text{ m})$ như hình vẽ.\n%s'
+        % (kc, kc, kc, hinh_ve)
     )
 
     nb_da_1_d = '\\True Góc sút $\\widehat{AOB}$ của cầu thủ đứng tại vị trí $O$ bằng $60^\\circ$'
     nb_da_1_s = 'Góc sút $\\widehat{AOB}$ của cầu thủ đứng tại vị trí $O$ bằng $45^\\circ$'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-    loigiai_nb_1 = 'Vì $OA = OB = AB = 7,32\\text{ m}$ nên $\\triangle OAB$ là tam giác đều, suy ra góc ở tâm $\\widehat{AOB} = 60^\\circ$.'
+    loigiai_nb_1 = 'Vì $OA = OB = AB = %s\\text{ m}$ nên $\\triangle OAB$ là tam giác đều, suy ra góc ở tâm $\\widehat{AOB} = 60^\\circ$.' % kc
     list_nb_2 = [loigiai_nb_1]
 
     th_da_1_d = '\\True Góc sút $\\widehat{ACB}$ tại vị trí $C$ bằng $30^\\circ$'

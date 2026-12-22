@@ -132,7 +132,23 @@ def bt_dang19_p3_b3_c7_ds9(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        yA, yB, yC, yD = 10, 25, 40, 25
+        presets = [
+            (10, 25, 40, 25),
+            (15, 25, 40, 20),
+            (10, 30, 45, 15),
+            (15, 30, 35, 20),
+            (10, 35, 40, 15),
+            (15, 35, 35, 15),
+            (20, 25, 40, 15),
+            (10, 25, 45, 20),
+        ]
+        yA, yB, yC, yD = random.choice(presets)
+        max_y = max(yA, yB, yC, yD)
+        pA = round(yA * 2.8 / max_y, 2)
+        pB = round(yB * 2.8 / max_y, 2)
+        pC = round(yC * 2.8 / max_y, 2)
+        pD = round(yD * 2.8 / max_y, 2)
+
         s1 = Decimal(str(yA + yB)) / Decimal('2')
         s2 = Decimal(str(yB + yC)) / Decimal('2')
         s3 = Decimal(str(yC + yD)) / Decimal('2')
@@ -142,31 +158,42 @@ def bt_dang19_p3_b3_c7_ds9(self):
         tikz_code = ('''\\begin{center}
 \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
 \\draw[->, line width=1pt] (0,0) -- (5.2,0) node[below] {$x$};
-\\draw[->, line width=1pt] (0,0) -- (0,3.2) node[left] {$y$};
-\\draw[line width=1pt] (1,0.7) -- (2,1.75) -- (3,2.8) -- (4,1.75);
-\\draw[dashed, line width=1pt] (1,0) -- (1,0.7) (2,0) -- (2,1.75) (3,0) -- (3,2.8) (4,0) -- (4,1.75);
-\\fill (1,0.7) circle (1pt) node[above left] {$A(1;10)$};
-\\fill (2,1.75) circle (1pt) node[above left] {$B(2;25)$};
-\\fill (3,2.8) circle (1pt) node[above] {$C(3;40)$};
-\\fill (4,1.75) circle (1pt) node[above right] {$D(4;25)$};
+\\draw[->, line width=1pt] (0,0) -- (0,3.3) node[left] {$y$};
+\\draw[line width=1pt] (1,%s) -- (2,%s) -- (3,%s) -- (4,%s);
+\\draw[dashed, line width=1pt] (1,0) -- (1,%s) (2,0) -- (2,%s) (3,0) -- (3,%s) (4,0) -- (4,%s);
+\\fill (1,%s) circle (1pt) node[above left] {$A(1;%s)$};
+\\fill (2,%s) circle (1pt) node[above left] {$B(2;%s)$};
+\\fill (3,%s) circle (1pt) node[above] {$C(3;%s)$};
+\\fill (4,%s) circle (1pt) node[above right] {$D(4;%s)$};
 \\node[below] at (1,0) {$1$};
 \\node[below] at (2,0) {$2$};
 \\node[below] at (3,0) {$3$};
 \\node[below] at (4,0) {$4$};
 \\end{tikzpicture}
-\\end{center}''')
+\\end{center}''' % (
+            pA, pB, pC, pD,
+            pA, pB, pC, pD,
+            pA, yA, pB, yB, pC, yC, pD, yD
+        ))
 
-        noidungcauhoi = ('''Trên mặt phẳng tọa độ của biểu đồ tần số tương đối ghép nhóm dạng đoạn thẳng như hình vẽ dưới đây, bốn điểm liên tiếp là $A(1; 10)$, $B(2; 25)$, $C(3; 40)$, $D(4; 25)$:
+        noidungcauhoi = ('''Trên mặt phẳng tọa độ của biểu đồ tần số tương đối ghép nhóm dạng đoạn thẳng như hình vẽ dưới đây, bốn điểm liên tiếp là $A(1; %s)$, $B(2; %s)$, $C(3; %s)$, $D(4; %s)$:
 %s
-Diện tích của đa giác giới hạn bởi đường gấp khúc $ABCD$, trục hoành và hai đường thẳng đứng $x = 1$, $x = 4$ bằng bao nhiêu đơn vị diện tích?''' % (tikz_code))
+Diện tích của đa giác giới hạn bởi đường gấp khúc $ABCD$, trục hoành và hai đường thẳng đứng $x = 1$, $x = 4$ bằng bao nhiêu đơn vị diện tích?''' % (
+            yA, yB, yC, yD, tikz_code
+        ))
 
         loigiai = ('''Đa giác cần tính diện tích gồm ba hình thang vuông liên tiếp có chiều cao đều bằng $1$:
 \\begin{itemize}
-\\item Hình thang thứ nhất có đáy lớn $25$, đáy nhỏ $10$: $S_1 = \\dfrac{(10 + 25) \\cdot 1}{2} = 17,5$.
-\\item Hình thang thứ hai có đáy lớn $40$, đáy nhỏ $25$: $S_2 = \\dfrac{(25 + 40) \\cdot 1}{2} = 32,5$.
-\\item Hình thang thứ ba có đáy lớn $40$, đáy nhỏ $25$: $S_3 = \\dfrac{(40 + 25) \\cdot 1}{2} = 32,5$.
+\\item Hình thang thứ nhất có hai đáy là $%s$ và $%s$: $S_1 = \\dfrac{(%s + %s) \\cdot 1}{2} = %s$.
+\\item Hình thang thứ hai có hai đáy là $%s$ và $%s$: $S_2 = \\dfrac{(%s + %s) \\cdot 1}{2} = %s$.
+\\item Hình thang thứ ba có hai đáy là $%s$ và $%s$: $S_3 = \\dfrac{(%s + %s) \\cdot 1}{2} = %s$.
 \\end{itemize}
-Vậy tổng diện tích của đa giác là: $S = 17,5 + 32,5 + 32,5 = %s$ (đơn vị diện tích).''' % (kq_str))
+Vậy tổng diện tích của đa giác là: $S = %s + %s + %s = %s$ (đơn vị diện tích).''' % (
+            yA, yB, yA, yB, fmt_vn(s1),
+            yB, yC, yB, yC, fmt_vn(s2),
+            yC, yD, yC, yD, fmt_vn(s3),
+            fmt_vn(s1), fmt_vn(s2), fmt_vn(s3), kq_str
+        ))
 
         dapan = '\\shortans[0]{$%s$}\n' % (str(kq_str))
 

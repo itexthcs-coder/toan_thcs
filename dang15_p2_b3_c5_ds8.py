@@ -123,27 +123,39 @@ from mpl_toolkits.mplot3d import Axes3D
 
 def bt_dang15_p2_b3_c5_ds8(self):
     # Dạng 15: Kết hợp biểu đồ cột kép và đơn giá để tính lợi nhuận thực tế của doanh nghiệp
-    hn1, hn2 = 240, 310
-    dn1, dn2 = 160, 210
-    loi_don = Decimal('1.5') # triệu đồng/chiếc
-    
-    tong_q1 = hn1 + dn1 # 400
-    tong_q2 = hn2 + dn2 # 520
-    chenh_q = tong_q2 - tong_q1 # 120
-    
-    tong_hn = hn1 + hn2 # 550
-    tong_dn = dn1 + dn2 # 370
-    tong_all = tong_hn + tong_dn # 920
-    
-    ln_hn = int(Decimal(tong_hn) * loi_don) # 825
-    ln_diff = int(Decimal(tong_hn - tong_dn) * loi_don) # 270
-    
-    pct_dn = (Decimal(tong_dn * 100) / Decimal(tong_all)).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP) # 40.22
+    while True:
+        hn1 = random.randrange(180, 261, 10)
+        hn2 = random.randrange(270, 361, 10)
+        dn1 = random.randrange(120, 201, 10)
+        dn2 = random.randrange(170, 261, 10)
+        tong_q1 = hn1 + dn1
+        tong_q2 = hn2 + dn2
+        tong_hn = hn1 + hn2
+        tong_dn = dn1 + dn2
+        if tong_q2 > tong_q1 and tong_hn > tong_dn:
+            break
+
+    loi_don = random.choice([Decimal('1.2'), Decimal('1.5'), Decimal('1.6'), Decimal('1.8'), Decimal('2.4')])
+    loi_don_str = str(loi_don).replace('.', ',')
+
+    chenh_q = tong_q2 - tong_q1
+    tong_all = tong_hn + tong_dn
+
+    ln_hn = int(Decimal(tong_hn) * loi_don)
+    ln_diff = int(Decimal(tong_hn - tong_dn) * loi_don)
+
+    pct_dn = (Decimal(tong_dn * 100) / Decimal(tong_all)).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
     pct_dn_str = str(pct_dn).replace('.', ',')
-    
+    pct_dn_wrong = (pct_dn + Decimal('5.00')).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+    pct_dn_wrong_str = str(pct_dn_wrong).replace('.', ',')
+
+    chenh_sai = chenh_q + random.choice([-20, 20, 30])
+    ln_hn_sai = ln_hn + random.choice([-75, 75, 90])
+    ln_diff_sai = ln_diff + random.choice([-60, 60, 90])
+
     y_hn = [round(v / 100.0, 2) for v in [hn1, hn2]]
     y_dn = [round(v / 100.0, 2) for v in [dn1, dn2]]
-    
+
     tikz_code = (
         '\\begin{center}\n' +
         '\\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]\n' +
@@ -165,43 +177,30 @@ def bt_dang15_p2_b3_c5_ds8(self):
         '\\end{tikzpicture}\n' +
         '\\end{center}'
     )
-    
-    noidungcauhoi = ('Biểu đồ cột kép dưới đây ghi lại số lượng máy lọc nước bán ra (chiếc) tại hai chi nhánh Hà Nội và Đà Nẵng trong Quý I và Quý II. Biết rằng mỗi chiếc máy lọc nước bán ra mang lại lợi nhuận ròng trung bình là $1,5$ triệu đồng:\n' +
+
+    noidungcauhoi = ('Biểu đồ cột kép dưới đây ghi lại số lượng máy lọc nước bán ra (chiếc) tại hai chi nhánh Hà Nội và Đà Nẵng trong Quý I và Quý II. Biết rằng mỗi chiếc máy lọc nước bán ra mang lại lợi nhuận ròng trung bình là $%s$ triệu đồng:\n' % loi_don_str +
                      tikz_code + '\n' +
                      'Xét tính đúng, sai của các khẳng định sau:')
-    
-    # a (Đúng)
+
     nb_da_1_d = '\\True Tổng số máy lọc nước cả hai chi nhánh bán được trong Quý II nhiều hơn Quý I là $%s$ chiếc' % chenh_q
-    nb_da_1_s = 'Tổng số máy lọc nước cả hai chi nhánh bán được trong Quý II nhiều hơn Quý I là $100$ chiếc'
+    nb_da_1_s = 'Tổng số máy lọc nước cả hai chi nhánh bán được trong Quý II nhiều hơn Quý I là $%s$ chiếc' % chenh_sai
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-    loigiai_nb_1 = ('Quý I bán được $%s + %s = %s$ chiếc; Quý II bán được $%s + %s = %s$ chiếc. Chênh lệch là $%s - %s = %s$ (chiếc).' % (hn1, dn1, tong_q1, hn2, dn2, tong_q2, tong_q2, tong_q1, chenh_q))
-    list_nb_2 = [loigiai_nb_1]
-    
-    # b (Đúng)
+
     th_da_1_d = '\\True Tổng lợi nhuận ròng của Chi nhánh Hà Nội trong hai quý đạt $%s$ triệu đồng' % ln_hn
-    th_da_1_s = 'Tổng lợi nhuận ròng của Chi nhánh Hà Nội trong hai quý đạt $750$ triệu đồng'
+    th_da_1_s = 'Tổng lợi nhuận ròng của Chi nhánh Hà Nội trong hai quý đạt $%s$ triệu đồng' % ln_hn_sai
     list_th_da_1 = [th_da_1_d, th_da_1_s]
-    loigiai_th_1 = ('Tổng số máy Chi nhánh Hà Nội bán được trong hai quý là $%s + %s = %s$ (chiếc), thu về lợi nhuận $%s \\cdot 1,5 = %s$ (triệu đồng).' % (hn1, hn2, tong_hn, tong_hn, ln_hn))
-    list_th_2 = [loigiai_th_1]
-    
-    # c (Đúng)
+
     vd_da_1_d = '\\True Trong cả hai quý, lợi nhuận của Chi nhánh Hà Nội nhiều hơn Chi nhánh Đà Nẵng là $%s$ triệu đồng' % ln_diff
-    vd_da_1_s = 'Trong cả hai quý, lợi nhuận của Chi nhánh Hà Nội nhiều hơn Chi nhánh Đà Nẵng là $180$ triệu đồng'
+    vd_da_1_s = 'Trong cả hai quý, lợi nhuận của Chi nhánh Hà Nội nhiều hơn Chi nhánh Đà Nẵng là $%s$ triệu đồng' % ln_diff_sai
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-    loigiai_vd_1 = ('Chi nhánh Hà Nội bán nhiều hơn Đà Nẵng là $%s - %s = %s$ (chiếc), tương ứng lợi nhuận nhiều hơn $%s \\cdot 1,5 = %s$ (triệu đồng).' % (tong_hn, tong_dn, tong_hn - tong_dn, tong_hn - tong_dn, ln_diff))
-    list_vd_2 = [loigiai_vd_1]
-    
-    # d (Sai)
+
     vdc_da_1_d = '\\True Tổng số máy bán được của Chi nhánh Đà Nẵng chiếm khoảng $%s\\%%$ tổng số máy bán được của cả hai chi nhánh' % pct_dn_str
-    vdc_da_1_s = 'Tổng số máy bán được của Chi nhánh Đà Nẵng chiếm đúng $45\\%%$ tổng số máy bán được của cả hai chi nhánh'
+    vdc_da_1_s = 'Tổng số máy bán được của Chi nhánh Đà Nẵng chiếm khoảng $%s\\%%$ tổng số máy bán được của cả hai chi nhánh' % pct_dn_wrong_str
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    loigiai_vdc_1 = ('Tổng số máy bán được của cả hai chi nhánh là $%s + %s = %s$ (chiếc). Tỉ trọng của Đà Nẵng là $\\dfrac{%s}{%s} \\cdot 100\\%% \\approx %s\\%%$.' % (tong_hn, tong_dn, tong_all, tong_dn, tong_all, pct_dn_str))
-    list_vdc_2 = [loigiai_vdc_1]
 
     def count_true_answers(answers):
         return sum('\\True' in ans for ans in answers)
 
-    # Lặp đến khi đáp án có từ 1 đến 3 đúng
     while True:
         nb_da_1 = random.choice(list_nb_da_1)
         th_da_1 = random.choice(list_th_da_1)
@@ -214,11 +213,19 @@ def bt_dang15_p2_b3_c5_ds8(self):
         if 1 <= true_count <= 3:
             break
 
-    # Gán lại vào list
+    loigiai_nb_1 = ('Đúng. Quý I bán được $%s + %s = %s$ chiếc; Quý II bán được $%s + %s = %s$ chiếc. Chênh lệch là $%s - %s = %s$ (chiếc).' % (hn1, dn1, tong_q1, hn2, dn2, tong_q2, tong_q2, tong_q1, chenh_q)) if '\\True' in nb_da_1 else ('Sai. Quý I bán được $%s$ chiếc, Quý II bán được $%s$ chiếc nên chênh lệch là $%s - %s = %s$ chiếc (không phải $%s$ chiếc).' % (tong_q1, tong_q2, tong_q2, tong_q1, chenh_q, chenh_sai))
+    loigiai_th_1 = ('Đúng. Tổng số máy Chi nhánh Hà Nội bán được trong hai quý là $%s + %s = %s$ (chiếc), thu về lợi nhuận $%s \\cdot %s = %s$ (triệu đồng).' % (hn1, hn2, tong_hn, tong_hn, loi_don_str, ln_hn)) if '\\True' in th_da_1 else ('Sai. Tổng số máy của Hà Nội là $%s$ chiếc, lợi nhuận là $%s \\cdot %s = %s$ triệu đồng (không phải $%s$ triệu đồng).' % (tong_hn, tong_hn, loi_don_str, ln_hn, ln_hn_sai))
+    loigiai_vd_1 = ('Đúng. Chi nhánh Hà Nội bán nhiều hơn Đà Nẵng là $%s - %s = %s$ (chiếc), tương ứng lợi nhuận nhiều hơn $%s \\cdot %s = %s$ (triệu đồng).' % (tong_hn, tong_dn, tong_hn - tong_dn, tong_hn - tong_dn, loi_don_str, ln_diff)) if '\\True' in vd_da_1 else ('Sai. Lợi nhuận của Hà Nội nhiều hơn Đà Nẵng là $(%s - %s) \\cdot %s = %s$ triệu đồng (không phải $%s$ triệu đồng).' % (tong_hn, tong_dn, loi_don_str, ln_diff, ln_diff_sai))
+    loigiai_vdc_1 = ('Đúng. Tổng số máy bán được của cả hai chi nhánh là $%s + %s = %s$ (chiếc). Tỉ trọng của Đà Nẵng là $\\dfrac{%s}{%s} \\cdot 100\\%% \\approx %s\\%%$.' % (tong_hn, tong_dn, tong_all, tong_dn, tong_all, pct_dn_str)) if '\\True' in vdc_da_1 else ('Sai. Tổng số máy bán được của cả hai chi nhánh là $%s$ chiếc, tỉ trọng của Đà Nẵng là $\\dfrac{%s}{%s} \\cdot 100\\%% \\approx %s\\%%$ (không phải $%s\\%%$).' % (tong_all, tong_dn, tong_all, pct_dn_str, pct_dn_wrong_str))
+
     list_nb_1 = [nb_da_1]
     list_th_1 = [th_da_1]
     list_vd_1 = [vd_da_1]
     list_vdc_1 = [vdc_da_1]
+    list_nb_2 = [loigiai_nb_1]
+    list_th_2 = [loigiai_th_1]
+    list_vd_2 = [loigiai_vd_1]
+    list_vdc_2 = [loigiai_vdc_1]
 
     combined_nb = list(zip(list_nb_1, list_nb_2))
     combined_th = list(zip(list_th_1, list_th_2))

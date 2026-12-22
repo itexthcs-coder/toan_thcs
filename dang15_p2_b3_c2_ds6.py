@@ -148,30 +148,46 @@ def fmt_int_space(n):
     return '\\,'.join(reversed(res))
 
 def bt_dang15_p2_b3_c2_ds6(self):
-    # Style BT 2.25 p.43: digits {5, 0, 1, 3} -> form 3-digit distinct numbers div by 5, div by 3, check prime/composite
-    from itertools import permutations
-    digs = [0, 1, 3, 5]
+    from itertools import permutations, combinations
+    valid_pairs = [(1, 3), (1, 4), (1, 8), (2, 4), (2, 7), (3, 4), (3, 6), (4, 6), (4, 7), (4, 8), (4, 9), (6, 7)]
+    d1, d2 = random.choice(valid_pairs)
+    digs = sorted([0, 5, d1, d2])
+    shown_digs = list(digs)
+    random.shuffle(shown_digs)
+
     div5 = sorted([p[0] * 100 + p[1] * 10 + p[2] for p in permutations(digs, 3) if p[0] != 0 and p[2] in (0, 5)])
     div3 = sorted([p[0] * 100 + p[1] * 10 + p[2] for p in permutations(digs, 3) if p[0] != 0 and sum(p) % 3 == 0])
+    div9 = sorted([p[0] * 100 + p[1] * 10 + p[2] for p in permutations(digs, 3) if p[0] != 0 and sum(p) % 9 == 0])
 
-    noidungcauhoi = "Từ bốn chữ số $5$; $0$; $1$; $3$, xét các số tự nhiên có ba chữ số khác nhau được tạo thành."
+    min_nz = min(d for d in digs if d != 0)
+    other_nz = [d for d in digs if d != 0 and d != min_nz]
+    min_div5 = div5[0]
+    lead_zero_str = "0%s%s" % (min_nz, 5 if min_nz != 5 else other_nz[0])
+    odd_div5_ex = [n for n in div5 if n % 2 != 0][0]
+
+    triples3 = [sorted(c) for c in combinations(digs, 3) if sum(c) % 3 == 0]
+    triple9 = [sorted(c) for c in combinations(digs, 3) if sum(c) % 9 == 0][0]
+    counts_str = " + ".join("4" if 0 in t else "6" for t in triples3)
+    triples_desc = " và ".join("$(%s; %s; %s)$" % (t[0], t[1], t[2]) for t in triples3)
+
+    noidungcauhoi = "Từ bốn chữ số $%s$; $%s$; $%s$; $%s$, xét các số tự nhiên có ba chữ số khác nhau được tạo thành." % tuple(shown_digs)
     list_nb = [
-        ("\\True Số có ba chữ số khác nhau nhỏ nhất chia hết cho $5$ lập được là $105$",
-         "Để số chia hết cho $5$ thì chữ số tận cùng là $0$ hoặc $5$; chọn hàng trăm nhỏ nhất là $1$ ta được $105$."),
-        ("Số $015$ là một số có ba chữ số chia hết cho $5$ lập từ các chữ số trên",
+        ("\\True Số có ba chữ số khác nhau nhỏ nhất chia hết cho $5$ lập được là $%s$" % min_div5,
+         "Để số chia hết cho $5$ thì chữ số tận cùng là $0$ hoặc $5$; chọn hàng trăm nhỏ nhất là $%s$ ta được $%s$." % (min_nz, min_div5)),
+        ("Số $%s$ là một số có ba chữ số chia hết cho $5$ lập từ các chữ số trên" % lead_zero_str,
          "Sai vì chữ số hàng trăm không thể bằng $0$.")
     ]
     list_th = [
         ("\\True Có tất cả $%s$ số có ba chữ số khác nhau chia hết cho $5$ lập được" % (len(div5)),
          "Các số có ba chữ số khác nhau chia hết cho $5$ gồm $%s$ ($%s$ số)." % ("; ".join(str(x) for x in div5), len(div5))),
         ("Mọi số có ba chữ số khác nhau chia hết cho $5$ lập được đều chia hết cho $2$",
-         "Sai vì các số tận cùng là $5$ (như $105$) không chia hết cho $2$.")
+         "Sai vì các số tận cùng là $5$ (như $%s$) không chia hết cho $2$." % odd_div5_ex)
     ]
     list_vd = [
         ("\\True Các số có ba chữ số khác nhau chia hết cho $3$ lập được gồm có $%s$ số" % (len(div3)),
-         "Các bộ ba chữ số có tổng chia hết cho $3$ là $(0; 1; 5)$ và $(1; 3; 5)$, lập được $4 + 6 = 10$ số là: $%s$." % ("; ".join(str(x) for x in div3))),
+         "Các bộ ba chữ số có tổng chia hết cho $3$ là %s, lập được $%s = %s$ số là: $%s$." % (triples_desc, counts_str, len(div3), "; ".join(str(x) for x in div3))),
         ("Không có số nào lập từ bốn chữ số trên chia hết cho $9$",
-         "Sai vì bộ chữ số $(1; 3; 5)$ có tổng bằng $1 + 3 + 5 = 9 \\vdots 9$, tạo ra $6$ số chia hết cho $9$ (ví dụ $135$).")
+         "Sai vì bộ chữ số $(%s; %s; %s)$ có tổng bằng $%s + %s + %s = %s \\vdots 9$, tạo ra các số chia hết cho $9$ (ví dụ $%s$)." % (triple9[0], triple9[1], triple9[2], triple9[0], triple9[1], triple9[2], sum(triple9), div9[0]))
     ]
     list_vdc = [
         ("\\True Tất cả các số có ba chữ số chia hết cho $5$ hoặc chia hết cho $3$ lập được đều là hợp số",

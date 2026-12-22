@@ -132,22 +132,34 @@ def bt_dang17_p4_b1_c7_ds9(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        f3, f4, f5, f6, f7 = 2, 5, 12, 8, 3
-        co_mau = 30
+        co_mau = random.choice([25, 30, 32, 36, 40])
+        while True:
+            f3 = random.randint(2, max(3, co_mau // 10))
+            f4 = random.randint(3, max(4, co_mau // 5))
+            f6 = random.randint(4, max(5, co_mau // 4))
+            f7 = random.randint(2, max(3, co_mau // 7))
+            f5 = co_mau - (f3 + f4 + f6 + f7)
+            if f5 > max(f3, f4, f6, f7):
+                break
+
         tu = f3 + f4 + f5
-        pct = (Decimal(tu * 100) / Decimal(co_mau)).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)
+        pct_exact = Decimal(tu * 100) / Decimal(co_mau)
+        pct = pct_exact.quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)
+        op_pct = '=' if pct_exact == pct else '\\approx'
         pct_str = str(pct).replace('.', ',')
-        # Nội dung câu hỏi
-        noidungcauhoi = ('''Kiểm tra thời gian giải một bài toán (đơn vị: phút) của $30$ học sinh trong đội tuyển năng khiếu, người ta thu được bảng tần số: $3$ phút ($2$ em), $4$ phút ($5$ em), $5$ phút ($12$ em), $6$ phút ($8$ em), $7$ phút ($3$ em).\\\\
+        if pct_exact == pct and pct_str.endswith(',0'):
+            pct_str = pct_str[:-2]
+
+        noidungcauhoi = ('''Kiểm tra thời gian giải một bài toán (đơn vị: phút) của $%s$ học sinh trong đội tuyển năng khiếu, người ta thu được bảng tần số: $3$ phút ($%s$ em), $4$ phút ($%s$ em), $5$ phút ($%s$ em), $6$ phút ($%s$ em), $7$ phút ($%s$ em).\\\\
 a) Xác định khoảng thời gian chứa đa số học sinh (giá trị có tần số lớn nhất).\\\\
-b) Tính tỉ lệ phần trăm số học sinh giải xong bài toán trong thời gian từ $5$ phút trở xuống (làm tròn đến hàng phần mười).''')
-        
-        # Nội dung lời giải
-        loigiai = ('''\\begin{enumEX}[a)]{1} \\
-    \\item Giá trị có tần số lớn nhất là $5$ phút (với tần số bằng $12$ học sinh).\\
-    \\item Số học sinh giải xong bài toán trong thời gian từ $5$ phút trở xuống là: $2 + 5 + 12 = 19$ (em).\\
-    Tỉ lệ phần trăm là: $\\dfrac{19}{30} \\cdot 100\\%% \\approx %s\\%%$.\\
-\\end{enumEX}''' % pct_str)
+b) Tính tỉ lệ phần trăm số học sinh giải xong bài toán trong thời gian từ $5$ phút trở xuống (làm tròn đến hàng phần mười).'''
+                         % (co_mau, f3, f4, f5, f6, f7))
+
+        loigiai = ('''\\begin{enumEX}[a)]{1}
+    \\item Giá trị có tần số lớn nhất là $5$ phút (với tần số bằng $%s$ học sinh).
+    \\item Số học sinh giải xong bài toán trong thời gian từ $5$ phút trở xuống là: $%s + %s + %s = %s$ (em).\\\\
+    Tỉ lệ phần trăm là: $\\dfrac{%s}{%s} \\cdot 100\\%% %s %s\\%%$.
+\\end{enumEX}''' % (f5, f3, f4, f5, tu, tu, co_mau, op_pct, pct_str))
         
         # Xuất câu hỏi tự luận theo cấu trúc @tl
         content = ('\\begin{minipage}{\\textwidth} \n' +

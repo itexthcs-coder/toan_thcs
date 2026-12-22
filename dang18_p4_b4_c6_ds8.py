@@ -135,34 +135,79 @@ def bt_dang18_p4_b4_c6_ds8(self):
     dang = random.choice(lisdang)
     
     if dang == '1':
-        v1 = 50
-        t_du_kien = 6
-        s_tong = v1 * t_du_kien # 300 km
-        t1_str = '2\\frac{1}{2}'
-        s1 = 125
-        s2 = s_tong - s1 # 175 km
-        # Thời gian đi chặng 1 + nghỉ 30 phút (1/2 giờ) = 2.5 + 0.5 = 3 giờ
-        # T = 3 + 175/(50 + x)
-        # Tại x = 20: T = 3 + 175/70 = 3 + 2.5 = 5.5 giờ (sớm hơn 0.5 giờ = 30 phút)
-        # Tại x = 10: T = 3 + 175/60 = 5 + 11/12 giờ (sớm hơn 1/12 giờ = 5 phút)
-        
-        noidungcauhoi = ("""Một xe khách đi từ Thành phố A đến Thành phố B với vận tốc $50\\text{ km/h}$ và dự kiến đến B sau $6\\text{ giờ}$ chạy. Tuy nhiên, sau khi đi được $2\\frac{1}{2}\\text{ giờ}$ với vận tốc $50\\text{ km/h}$, xe dừng nghỉ $30\\text{ phút}$. Sau khi nghỉ, để đảm bảo hành trình, tài xế tăng vận tốc thêm $x\\text{ (km/h)}$ ($x > 0$) ở chặng thứ hai. \\\\
-        a) Tính độ dài quãng đường AB và quãng đường còn lại sau khi xe dừng nghỉ. \\\\
-        b) Viết biểu thức $T$ theo biến $x$ biểu thị tổng thời gian thực tế (tính bằng giờ) xe đi hết quãng đường AB (kể cả thời gian nghỉ). \\\\
-        c) Tính giá trị của $T$ tại $x = 10$ và $x = 20$; cho biết trong mỗi trường hợp xe đến B đúng giờ, sớm hơn hay muộn hơn dự kiến bao nhiêu phút."""
-                         )
-        
-        loigiai = ("""\\begin{enumEX}[a)]{1} \n
-        \\item Độ dài quãng đường AB là $50 \\cdot 6 = 300\\text{ (km)}$.\\\\
-        Quãng đường xe đi được trong chặng đầu là $50 \\cdot 2\\frac{1}{2} = 125\\text{ (km)}$, nên quãng đường còn lại sau khi dừng nghỉ là $300 - 125 = 175\\text{ (km)}$. \n
-        \\item Đổi $30\\text{ phút} = \\frac{1}{2}\\text{ giờ}$. Tổng thời gian xe chạy ở chặng đầu và thời gian dừng nghỉ là $2\\frac{1}{2} + \\frac{1}{2} = 3\\text{ (giờ)}$.\\\\
-        Vận tốc của xe ở chặng thứ hai là $50 + x\\text{ (km/h)}$, nên thời gian xe đi hết quãng đường còn lại là $\\frac{175}{50 + x}\\text{ (giờ)}$.\\\\
-        Vậy biểu thức biểu thị tổng thời gian thực tế xe đi hết quãng đường AB là:\\\\
-        $$T = 3 + \\frac{175}{50 + x}\\text{ (giờ)}.$$ \n
-        \\item - Tại $x = 10$: $T = 3 + \\frac{175}{50 + 10} = 3 + \\frac{35}{12} = 5\\frac{11}{12}\\text{ (giờ)}$. Vì $5\\frac{11}{12} < 6$ nên xe đến B sớm hơn dự kiến $6 - 5\\frac{11}{12} = \\frac{1}{12}\\text{ giờ} = 5\\text{ phút}$.\\\\
-        - Tại $x = 20$: $T = 3 + \\frac{175}{50 + 20} = 3 + 2{,}5 = 5{,}5\\text{ (giờ)}$. Vì $5{,}5 < 6$ nên xe đến B sớm hơn dự kiến $6 - 5{,}5 = 0{,}5\\text{ giờ} = 30\\text{ phút}$. \n
-        \\end{enumEX} \n"""
-                   )
+        def fmt_mixed(r):
+            if r.q == 1:
+                return str(r.p)
+            ip = int(r.p // r.q)
+            rem = int(r.p % r.q)
+            if ip == 0:
+                return '\\frac{%s}{%s}' % (rem, r.q)
+            return '%s\\frac{%s}{%s}' % (ip, rem, r.q)
+
+        valid_cases = []
+        for v1 in [45, 48, 50, 60]:
+            for t_du_kien in [4, 5, 6]:
+                for t_tong_dau in [2, 3]:
+                    if t_du_kien <= t_tong_dau:
+                        continue
+                    for nghi_phut in [15, 20, 30]:
+                        t_nghi = Rational(nghi_phut, 60)
+                        t1 = t_tong_dau - t_nghi
+                        s1 = v1 * t1
+                        if s1.q != 1:
+                            continue
+                        s_tong = v1 * t_du_kien
+                        s2 = s_tong - int(s1)
+                        good_xs = []
+                        for xv in [5, 10, 15, 20, 25, 30]:
+                            T_val = t_tong_dau + Rational(s2, v1 + xv)
+                            if (abs(t_du_kien - T_val) * 60).q == 1:
+                                good_xs.append(xv)
+                        if len(good_xs) >= 2:
+                            valid_cases.append((v1, t_du_kien, t_tong_dau, nghi_phut, t_nghi, t1, int(s1), s2, s_tong, good_xs))
+
+        v1, t_du_kien, t_tong_dau, nghi_phut, t_nghi, t1, s1, s2, s_tong, good_xs = random.choice(valid_cases)
+        x1, x2 = sorted(random.sample(good_xs, 2))
+        t1_tex = fmt_mixed(t1)
+        t_nghi_tex = '\\frac{%s}{%s}' % (t_nghi.p, t_nghi.q)
+
+        def eval_case(xv):
+            t2_frac = Rational(s2, v1 + xv)
+            T_val = t_tong_dau + t2_frac
+            t2_tex = fmt_mixed(t2_frac)
+            T_tex = fmt_mixed(T_val)
+            diff = t_du_kien - T_val
+            if diff > 0:
+                mins = int(diff * 60)
+                cmp_txt = 'Vì $%s < %s$ nên xe đến B sớm hơn dự kiến $%s - %s = %s\\text{ giờ} = %s\\text{ phút}$.' % (T_tex, t_du_kien, t_du_kien, T_tex, fmt_mixed(diff), mins)
+            elif diff == 0:
+                cmp_txt = 'Vì $%s = %s$ nên xe đến B đúng giờ dự kiến.' % (T_tex, t_du_kien)
+            else:
+                late = -diff
+                mins = int(late * 60)
+                cmp_txt = 'Vì $%s > %s$ nên xe đến B muộn hơn dự kiến $%s - %s = %s\\text{ giờ} = %s\\text{ phút}$.' % (T_tex, t_du_kien, T_tex, t_du_kien, fmt_mixed(late), mins)
+            return '- Tại $x = %s$: $T = %s + \\frac{%s}{%s + %s} = %s + %s = %s\\text{ (giờ)}$. %s' % (xv, t_tong_dau, s2, v1, xv, t_tong_dau, t2_tex, T_tex, cmp_txt)
+
+        noidungcauhoi = ('Một xe khách đi từ Thành phố A đến Thành phố B với vận tốc $%s\\text{ km/h}$ và dự kiến đến B sau $%s\\text{ giờ}$ chạy. Tuy nhiên, sau khi đi được $%s\\text{ giờ}$ với vận tốc $%s\\text{ km/h}$, xe dừng nghỉ $%s\\text{ phút}$. Sau khi nghỉ, để đảm bảo hành trình, tài xế tăng vận tốc thêm $x\\text{ (km/h)}$ ($x > 0$) ở chặng thứ hai. \\\\\n'
+                         'a) Tính độ dài quãng đường AB và quãng đường còn lại sau khi xe dừng nghỉ. \\\\\n'
+                         'b) Viết biểu thức $T$ theo biến $x$ biểu thị tổng thời gian thực tế (tính bằng giờ) xe đi hết quãng đường AB (kể cả thời gian nghỉ). \\\\\n'
+                         'c) Tính giá trị của $T$ tại $x = %s$ và $x = %s$; cho biết trong mỗi trường hợp xe đến B đúng giờ, sớm hơn hay muộn hơn dự kiến bao nhiêu phút.'
+                         % (v1, t_du_kien, t1_tex, v1, nghi_phut, x1, x2))
+
+        loigiai = ('\\begin{enumEX}[a)]{1} \n'
+                   '\\item Độ dài quãng đường AB là $%s \\cdot %s = %s\\text{ (km)}$.\\\\\n'
+                   'Quãng đường xe đi được trong chặng đầu là $%s \\cdot %s = %s\\text{ (km)}$, nên quãng đường còn lại sau khi dừng nghỉ là $%s - %s = %s\\text{ (km)}$. \n'
+                   '\\item Đổi $%s\\text{ phút} = %s\\text{ giờ}$. Tổng thời gian xe chạy ở chặng đầu và thời gian dừng nghỉ là $%s + %s = %s\\text{ (giờ)}$.\\\\\n'
+                   'Vận tốc của xe ở chặng thứ hai là $%s + x\\text{ (km/h)}$, nên thời gian xe đi hết quãng đường còn lại là $\\frac{%s}{%s + x}\\text{ (giờ)}$.\\\\\n'
+                   'Vậy biểu thức biểu thị tổng thời gian thực tế xe đi hết quãng đường AB là:\\\\\n'
+                   '$$T = %s + \\frac{%s}{%s + x}\\text{ (giờ)}.$$ \n'
+                   '\\item %s\\\\\n'
+                   '%s \n'
+                   '\\end{enumEX} \n'
+                   % (v1, t_du_kien, s_tong, v1, t1_tex, s1, s_tong, s1, s2,
+                      nghi_phut, t_nghi_tex, t1_tex, t_nghi_tex, t_tong_dau,
+                      v1, s2, v1, t_tong_dau, s2, v1,
+                      eval_case(x1), eval_case(x2)))
         
     content = ('\\begin{minipage}{\\textwidth} \n' +
                '\\begin{ex}\n' + str(noidungcauhoi) +

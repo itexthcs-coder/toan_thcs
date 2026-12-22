@@ -133,10 +133,12 @@ def bt_dang18_p4_b5_c5_hh9(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        R = 10
-        d_ngang = 22
-        h_doc = 10
-        O1O4_sq = (d_ngang // 2)**2 + h_doc**2
+        R = random.choice([8, 10, 12, 14, 15, 16])
+        O1H = R + random.choice([1, 2])
+        d_ngang = 2 * O1H
+        h_choices = [h for h in [int(R * 0.8), R, int(R * 1.1)] if O1H**2 + h**2 < 4 * R**2]
+        h_doc = random.choice(h_choices)
+        O1O4_sq = O1H**2 + h_doc**2
         O1O4_val = math.sqrt(O1O4_sq)
         O1O4_tron = str(Decimal(str(O1O4_val)).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)).replace('.', ',')
         
@@ -179,17 +181,17 @@ def bt_dang18_p4_b5_c5_hh9(self):
         loigiai = ('''\\begin{enumEX}[a)]{1}
         \\item - Xét $(O_1; %s\\text{ cm})$ và $(O_2; %s\\text{ cm})$: Ta có $O_1O_2 = %s\\text{ cm} > R + R = %s\\text{ cm}$.\\\\
         Vậy hai đường tròn $(O_1)$ và $(O_2)$ ở ngoài nhau (không giao nhau).\\\\
-        - Gọi $H$ là hình chiếu vuông góc của $O_4$ lên $O_1O_2$. Vì $O_4$ nằm đối xứng giữa $O_1, O_2$ nên $H$ là trung điểm của $O_1O_2$, suy ra $O_1H = \\frac{%s}{2} = 11\\text{ cm}$ và $O_4H = %s\\text{ cm}$.\\\\
+        - Gọi $H$ là hình chiếu vuông góc của $O_4$ lên $O_1O_2$. Vì $O_4$ nằm đối xứng giữa $O_1, O_2$ nên $H$ là trung điểm của $O_1O_2$, suy ra $O_1H = \\dfrac{%s}{2} = %s\\text{ cm}$ và $O_4H = %s\\text{ cm}$.\\\\
         Áp dụng định lí Pythagore vào tam giác vuông $O_1HO_4$, ta có:\\\\
-        $O_1O_4 = \\sqrt{O_1H^2 + O_4H^2} = \\sqrt{11^2 + %s^2} = \\sqrt{%s} \\approx %s\\text{ (cm)}$.\\\\
+        $O_1O_4 = \\sqrt{O_1H^2 + O_4H^2} = \\sqrt{%s^2 + %s^2} = \\sqrt{%s} \\approx %s\\text{ (cm)}$.\\\\
         Vì $R - R = 0 < O_1O_4 < R + R = %s\\text{ cm}$ nên hai đường tròn $(O_1)$ và $(O_4)$ cắt nhau tại hai điểm phân biệt.
-        \\item Gọi $A, B$ là hai giao điểm của $(O_1)$ và $(O_4)$. Trong tam giác cân $O_1AB$ có đường cao $O_1M = \\frac{O_1O_4}{2} = \\frac{\\sqrt{%s}}{2}$, ta có $\\cos \\widehat{AO_1M} = \\frac{\\sqrt{%s}}{2 \\cdot %s}$.\\\\
+        \\item Gọi $A, B$ là hai giao điểm của $(O_1)$ và $(O_4)$. Trong tam giác cân $O_1AB$ có đường cao $O_1M = \\dfrac{O_1O_4}{2} = \\dfrac{\\sqrt{%s}}{2}$, ta có $\\cos \\widehat{AO_1M} = \\dfrac{\\sqrt{%s}}{2 \\cdot %s}$.\\\\
         Diện tích một nửa phần chung (viên phân tròn) là hiệu diện tích hình quạt $O_1AB$ và diện tích tam giác $O_1AB$:\\\\
-        $S_{\\text{viên phân}} = \\frac{\\pi \\cdot %s^2 \\cdot 2\\widehat{AO_1M}}{360^\\circ} - \\frac{1}{2} \\cdot %s^2 \\cdot \\sin(2\\widehat{AO_1M})$.\\\\
+        $S_{\\text{viên phân}} = \\dfrac{\\pi \\cdot %s^2 \\cdot 2\\widehat{AO_1M}}{360^\\circ} - \\dfrac{1}{2} \\cdot %s^2 \\cdot \\sin(2\\widehat{AO_1M})$.\\\\
         Do hai hình tròn bằng nhau nên diện tích phần chung của $(O_1)$ và $(O_4)$ là: $S = 2 S_{\\text{viên phân}} \\approx %s\\text{ (cm}^2\\text{)}$.
         \\end{enumEX}'''
                    % (latex(R), latex(R), latex(d_ngang), latex(2*R),
-                      latex(d_ngang), latex(h_doc), latex(h_doc), latex(O1O4_sq), O1O4_tron, latex(2*R),
+                      latex(d_ngang), latex(O1H), latex(h_doc), latex(O1H), latex(h_doc), latex(O1O4_sq), O1O4_tron, latex(2*R),
                       latex(O1O4_sq), latex(O1O4_sq), latex(R),
                       latex(R), latex(R), S_chung_tron))
 

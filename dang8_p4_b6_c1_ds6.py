@@ -50,45 +50,47 @@ def fmt_int_space(n):
     return '\\,'.join(reversed(res))
 
 def bt_dang8_p4_b6_c1_ds6(self):
-    mode = random.choice(["base2", "base3"])
-    if mode == "base2":
-        # C = 2 + 2^2 + 2^3 + 2^4 + 2^5 + 2^6 -> div by 3 (group 2) and div by 7 (group 3)
-        noidungcauhoi = (
-            """Cho tổng $C = 2 + 2^2 + 2^3 + 2^4 + 2^5 + 2^6$. Bằng cách nhóm các số hạng và đặt thừa số chung, hãy chứng minh:
+    base = random.choice([2, 3, 4, 5, 6, 7])
+    k0 = random.choice([1, 2, 3])
+    exps = [k0, k0 + 1, k0 + 2, k0 + 3, k0 + 4, k0 + 5]
+
+    def fmt_pow(b, e):
+        return str(b) if e == 1 else "%s^{%s}" % (b, e)
+
+    t = [fmt_pow(base, e) for e in exps]
+    c_str = " + ".join(t)
+    d1 = 1 + base
+    d2 = 1 + base + base ** 2
+
+    noidungcauhoi = (
+        """Cho tổng $C = %s$. Bằng cách nhóm các số hạng và đặt thừa số chung, hãy chứng minh:
 \\begin{enumEX}[a)]{1}
-\\item Tổng $C$ chia hết cho $3$;
-\\item Tổng $C$ chia hết cho $7$.
+\\item Tổng $C$ chia hết cho $%s$;
+\\item Tổng $C$ chia hết cho $%s$.
 \\end{enumEX}"""
-        )
-        loigiai = (
-            """\\begin{enumEX}[a)]{1}
+        % (c_str, d1, d2)
+    )
+
+    loigiai = (
+        """\\begin{enumEX}[a)]{1}
 \\item Nhóm hai số hạng liên tiếp thành từng cặp:\\\\
-$C = (2 + 2^2) + (2^3 + 2^4) + (2^5 + 2^6) = 2(1 + 2) + 2^3(1 + 2) + 2^5(1 + 2)$\\\\
-$= 2 \\cdot 3 + 2^3 \\cdot 3 + 2^5 \\cdot 3 = 3 \\cdot (2 + 2^3 + 2^5) \\vdots 3$.
+$C = (%s + %s) + (%s + %s) + (%s + %s) = %s(1 + %s) + %s(1 + %s) + %s(1 + %s)$\\\\
+$= %s \\cdot %s + %s \\cdot %s + %s \\cdot %s = %s \\cdot (%s + %s + %s) \\vdots %s$.
 \\item Nhóm ba số hạng liên tiếp thành từng nhóm:\\\\
-$C = (2 + 2^2 + 2^3) + (2^4 + 2^5 + 2^6) = 2(1 + 2 + 2^2) + 2^4(1 + 2 + 2^2)$\\\\
-$= 2 \\cdot 7 + 2^4 \\cdot 7 = 7 \\cdot (2 + 2^4) \\vdots 7$.
+$C = (%s + %s + %s) + (%s + %s + %s) = %s(1 + %s + %s^2) + %s(1 + %s + %s^2)$\\\\
+$= %s \\cdot %s + %s \\cdot %s = %s \\cdot (%s + %s) \\vdots %s$.
 \\end{enumEX}"""
+        % (
+            t[0], t[1], t[2], t[3], t[4], t[5],
+            t[0], base, t[2], base, t[4], base,
+            t[0], d1, t[2], d1, t[4], d1,
+            d1, t[0], t[2], t[4], d1,
+            t[0], t[1], t[2], t[3], t[4], t[5],
+            t[0], base, base, t[3], base, base,
+            t[0], d2, t[3], d2,
+            d2, t[0], t[3], d2,
         )
-    else:
-        # C = 3 + 3^2 + 3^3 + 3^4 + 3^5 + 3^6 -> div by 4 (group 2) and div by 13 (group 3)
-        noidungcauhoi = (
-            """Cho tổng $C = 3 + 3^2 + 3^3 + 3^4 + 3^5 + 3^6$. Bằng cách nhóm các số hạng và đặt thừa số chung, hãy chứng minh:
-\\begin{enumEX}[a)]{1}
-\\item Tổng $C$ chia hết cho $4$;
-\\item Tổng $C$ chia hết cho $13$.
-\\end{enumEX}"""
-        )
-        loigiai = (
-            """\\begin{enumEX}[a)]{1}
-\\item Nhóm hai số hạng liên tiếp thành từng cặp:\\\\
-$C = (3 + 3^2) + (3^3 + 3^4) + (3^5 + 3^6) = 3(1 + 3) + 3^3(1 + 3) + 3^5(1 + 3)$\\\\
-$= 3 \\cdot 4 + 3^3 \\cdot 4 + 3^5 \\cdot 4 = 4 \\cdot (3 + 3^3 + 3^5) \\vdots 4$.
-\\item Nhóm ba số hạng liên tiếp thành từng nhóm:\\\\
-$C = (3 + 3^2 + 3^3) + (3^4 + 3^5 + 3^6) = 3(1 + 3 + 3^2) + 3^4(1 + 3 + 3^2)$\\\\
-$= 3 \\cdot 13 + 3^4 \\cdot 13 = 13 \\cdot (3 + 3^4) \\vdots 13$.
-\\end{enumEX}"""
-        )
+    )
 
     content = (
         "\\begin{minipage}{\\textwidth} \n"

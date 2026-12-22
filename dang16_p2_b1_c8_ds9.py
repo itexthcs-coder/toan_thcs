@@ -123,31 +123,50 @@ from mpl_toolkits.mplot3d import Axes3D
 
 
 def bt_dang16_p2_b1_c8_ds9(self):
-    ans = 15
-    noidungcauhoi = ("""Một nhóm học sinh tình nguyện gồm $6$ bạn (trong đó có bạn An và bạn Bình) cùng tham gia một chiến dịch. Nhóm trưởng chọn ngẫu nhiên $2$ bạn từ $6$ bạn này để đi tiền trạm.""" % ())
-    # Ý 1
+    n = random.choice([5, 6, 7, 8, 9])
+    n_omega = n * (n - 1) // 2
+    wrong_omega = n * (n - 1)
+    focus_name = random.choice(['An', 'Bình'])
+    other_name = 'Bình' if focus_name == 'An' else 'An'
+
+    noidungcauhoi = (
+        'Một nhóm học sinh tình nguyện gồm $%s$ bạn (trong đó có bạn An và bạn Bình) cùng tham gia một chiến dịch. '
+        'Nhóm trưởng chọn ngẫu nhiên $2$ bạn từ $%s$ bạn này để đi tiền trạm.'
+    ) % (n, n)
+
+    # Ý 1: Không phân biệt thứ tự
     st_1_d = '\\True ' + ('Vì chọn đồng thời $2$ bạn đi tiền trạm nên việc chọn An và Bình giống với việc chọn Bình và An')
     st_1_s = ('Vì chọn $2$ bạn nên cặp (An, Bình) và cặp (Bình, An) là hai kết quả khác nhau')
     sol_1_d = ('Đúng. Hai bạn được chọn cùng thực hiện một nhiệm vụ chung nên không phân biệt thứ tự trước sau.')
     sol_1_s = ('Sai. Chọn một nhóm $2$ người không phân biệt vai trò thì không tính thứ tự.')
     pair_1 = [(st_1_d, sol_1_d), (st_1_s, sol_1_s)]
-    # Ý 2
-    st_2_d = '\\True ' + ('Không gian mẫu của phép thử có $15$ phần tử')
-    st_2_s = ('Không gian mẫu của phép thử có $30$ phần tử')
-    sol_2_d = ('Đúng. Số cách chọn $2$ bạn từ $6$ bạn không phân biệt thứ tự là $\\dfrac{6 \\cdot 5}{2} = 15$ phần tử.')
-    sol_2_s = ('Sai. Do không phân biệt thứ tự nên số phần tử của không gian mẫu là $\\dfrac{6 \\cdot 5}{2} = 15$.')
+
+    # Ý 2: Kích thước không gian mẫu
+    st_2_d = '\\True ' + ('Không gian mẫu của phép thử có $%s$ phần tử' % n_omega)
+    st_2_s = ('Không gian mẫu của phép thử có $%s$ phần tử' % wrong_omega)
+    sol_2_d = ('Đúng. Số cách chọn $2$ bạn từ $%s$ bạn không phân biệt thứ tự là $\\dfrac{%s \\cdot %s}{2} = %s$ phần tử.' % (n, n, n - 1, n_omega))
+    sol_2_s = ('Sai. Do không phân biệt thứ tự nên số phần tử của không gian mẫu là $\\dfrac{%s \\cdot %s}{2} = %s$.' % (n, n - 1, n_omega))
     pair_2 = [(st_2_d, sol_2_d), (st_2_s, sol_2_s)]
-    # Ý 3
-    st_3_d = '\\True ' + ('Số kết quả trong không gian mẫu mà bạn An được chọn đi tiền trạm là $5$')
-    st_3_s = ('Số kết quả trong không gian mẫu mà bạn An được chọn đi tiền trạm là $6$')
-    sol_3_d = ('Đúng. Nếu An chắc chắn được chọn thì bạn còn lại được chọn từ $5$ bạn khác nên có $5$ kết quả.')
-    sol_3_s = ('Sai. Bạn An ghép cặp được với $5$ bạn còn lại nên có $5$ kết quả.')
+
+    # Ý 3: Số kết quả bạn An (hoặc Bình) được chọn
+    cnt_focus = n - 1
+    wrong_focus = n
+    st_3_d = '\\True ' + ('Số kết quả trong không gian mẫu mà bạn %s được chọn đi tiền trạm là $%s$' % (focus_name, cnt_focus))
+    st_3_s = ('Số kết quả trong không gian mẫu mà bạn %s được chọn đi tiền trạm là $%s$' % (focus_name, wrong_focus))
+    sol_3_d = ('Đúng. Nếu %s chắc chắn được chọn thì bạn còn lại được chọn từ $%s$ bạn khác nên có $%s$ kết quả.' % (focus_name, n - 1, cnt_focus))
+    sol_3_s = ('Sai. Bạn %s ghép cặp được với $%s$ bạn còn lại nên có $%s$ kết quả.' % (focus_name, n - 1, cnt_focus))
     pair_3 = [(st_3_d, sol_3_d), (st_3_s, sol_3_s)]
-    # Ý 4
-    st_4_d = '\\True ' + ('Số kết quả trong không gian mẫu mà cả An và Bình đều không được chọn là $6$')
-    st_4_s = ('Số kết quả trong không gian mẫu mà cả An và Bình đều không được chọn là $10$')
-    sol_4_d = ('Đúng. Khi loại An và Bình, ta chọn $2$ bạn từ $4$ bạn còn lại nên có $\\dfrac{4 \\cdot 3}{2} = 6$ kết quả.')
-    sol_4_s = ('Sai. Số cách chọn $2$ bạn từ $4$ bạn còn lại là $\\dfrac{4 \\cdot 3}{2} = 6$.')
+
+    # Ý 4: Cả An và Bình đều không được chọn (hoặc có ít nhất 1 trong 2)
+    rem = n - 2
+    cnt_none = rem * (rem - 1) // 2
+    wrong_none = rem * (rem - 1)
+    if wrong_none == cnt_none:
+        wrong_none = cnt_none + 2
+    st_4_d = '\\True ' + ('Số kết quả trong không gian mẫu mà cả %s và %s đều không được chọn là $%s$' % (focus_name, other_name, cnt_none))
+    st_4_s = ('Số kết quả trong không gian mẫu mà cả %s và %s đều không được chọn là $%s$' % (focus_name, other_name, wrong_none))
+    sol_4_d = ('Đúng. Khi loại %s và %s, ta chọn $2$ bạn từ $%s$ bạn còn lại nên có $\\dfrac{%s \\cdot %s}{2} = %s$ kết quả.' % (focus_name, other_name, rem, rem, rem - 1, cnt_none))
+    sol_4_s = ('Sai. Số cách chọn $2$ bạn từ $%s$ bạn còn lại là $\\dfrac{%s \\cdot %s}{2} = %s$.' % (rem, rem, rem - 1, cnt_none))
     pair_4 = [(st_4_d, sol_4_d), (st_4_s, sol_4_s)]
 
     def count_true_answers(answers):
@@ -162,29 +181,24 @@ def bt_dang16_p2_b1_c8_ds9(self):
         if 1 <= count_true_answers(answers) <= 3:
             break
 
-    shuffled_answers_nb = [c1[0]]
-    shuffled_solutions_nb = [c1[1]]
-    shuffled_answers_th = [c2[0]]
-    shuffled_solutions_th = [c2[1]]
-    shuffled_answers_vd = [c3[0]]
-    shuffled_solutions_vd = [c3[1]]
-    shuffled_answers_vdc = [c4[0]]
-    shuffled_solutions_vdc = [c4[1]]
+    combined = [c1, c2, c3, c4]
+    random.shuffle(combined)
+    shuffled_answers, shuffled_solutions = zip(*combined)
 
     content = ('\\begin{minipage}{\\textwidth} \n' +
                '\\begin{ex}\n' +
                str(noidungcauhoi) + '\n' +
                '\\choiceTFn \n' +
-               '{' + str(shuffled_answers_nb[0]) + '}\n' +
-               '{' + str(shuffled_answers_th[0]) + '}\n' +
-               '{' + str(shuffled_answers_vd[0]) + '}\n' +
-               '{' + str(shuffled_answers_vdc[0]) + '}\n' +
+               '{' + str(shuffled_answers[0]) + '}\n' +
+               '{' + str(shuffled_answers[1]) + '}\n' +
+               '{' + str(shuffled_answers[2]) + '}\n' +
+               '{' + str(shuffled_answers[3]) + '}\n' +
                '\\loigiai{ \n' +
                '\\begin{enumEX}[a)]{1} \n' +
-               '\\item ' + str(shuffled_solutions_nb[0]) + '\n' +
-               '\\item ' + str(shuffled_solutions_th[0]) + '\n' +
-               '\\item ' + str(shuffled_solutions_vd[0]) + '\n' +
-               '\\item ' + str(shuffled_solutions_vdc[0]) + '\n' +
+               '\\item ' + str(shuffled_solutions[0]) + '\n' +
+               '\\item ' + str(shuffled_solutions[1]) + '\n' +
+               '\\item ' + str(shuffled_solutions[2]) + '\n' +
+               '\\item ' + str(shuffled_solutions[3]) + '\n' +
                '\\end{enumEX}} \n' +
                '\\end{ex}\n \\end{minipage}\n\n')
     return content

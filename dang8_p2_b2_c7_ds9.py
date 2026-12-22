@@ -124,6 +124,39 @@ from mpl_toolkits.mplot3d import Axes3D
 
 
 def bt_dang8_p2_b2_c7_ds9(self):
+    def fmt_vn(val):
+        s = str(val)
+        if '.' in s:
+            s = s.rstrip('0').rstrip('.')
+        return s.replace('.', ',')
+
+    lop = random.choice(['9A', '9B', '9C', '9D', '9E', '9G'])
+    valid_sets = []
+    for cand_n in [32, 36, 40, 50]:
+        for cf0 in range(6, 16):
+            if (cf0 * 1000) % cand_n != 0:
+                continue
+            for cf1 in range(8, 17):
+                if (cf1 * 1000) % cand_n != 0:
+                    continue
+                for cf3 in range(3, 11):
+                    if (cf3 * 1000) % cand_n != 0:
+                        continue
+                    cf2 = cand_n - cf0 - cf1 - cf3
+                    if 5 <= cf2 <= 13:
+                        cp0 = fmt_vn(Decimal(cf0 * 100) / Decimal(cand_n))
+                        if str(cf0) != cp0:
+                            valid_sets.append((cand_n, cf0, cf1, cf2, cf3))
+    n, f0, f1, f2, f3 = random.choice(valid_sets)
+    p0 = fmt_vn(Decimal(f0 * 100) / Decimal(n))
+    p1 = fmt_vn(Decimal(f1 * 100) / Decimal(n))
+    p3 = fmt_vn(Decimal(f3 * 100) / Decimal(n))
+
+    ys = [round(f / 5.0, 2) for f in (f0, f1, f2, f3)]
+    wrong_n = n - 4
+    wrong_p1 = fmt_vn(Decimal(f1 * 100) / Decimal(n) - Decimal('2.5'))
+    wrong_p3 = fmt_vn(Decimal(f3 * 100) / Decimal(n) + Decimal('15'))
+
     hinh_doan_thang = (
         '\\begin{center}\n'
         '\\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]\n'
@@ -136,40 +169,36 @@ def bt_dang8_p2_b2_c7_ds9(self):
         '\\foreach \\x/\\lbl in {1/0, 2/1, 3/2, 4/3} {\n'
         '    \\node[below] at (\\x,0) {$\\lbl$};\n'
         '}\n'
-        '\\draw[line width=1pt] (1,2.4) -- (2,3.0) -- (3,1.8) -- (4,0.8);\n'
-        '\\fill (1,2.4) circle (1pt) node[above left] {$12$};\n'
-        '\\fill (2,3.0) circle (1pt) node[above] {$15$};\n'
-        '\\fill (3,1.8) circle (1pt) node[above right] {$9$};\n'
-        '\\fill (4,0.8) circle (1pt) node[above right] {$4$};\n'
+        '\\draw[line width=1pt] (1,%s) -- (2,%s) -- (3,%s) -- (4,%s);\n'
+        '\\fill (1,%s) circle (1pt) node[above left] {$%s$};\n'
+        '\\fill (2,%s) circle (1pt) node[above] {$%s$};\n'
+        '\\fill (3,%s) circle (1pt) node[above right] {$%s$};\n'
+        '\\fill (4,%s) circle (1pt) node[above right] {$%s$};\n'
         '\\end{tikzpicture}\n'
-        '\\end{center}'
+        '\\end{center}' % (
+            ys[0], ys[1], ys[2], ys[3],
+            ys[0], f0, ys[1], f1, ys[2], f2, ys[3], f3
+        )
     )
 
-    noidungcauhoi = ('Biểu đồ đoạn thẳng dưới đây biểu diễn số lỗi chính tả trong một bài kiểm tra của các học sinh lớp 9D:%sXét tính đúng sai của các khẳng định sau:' % (hinh_doan_thang))
+    noidungcauhoi = ('Biểu đồ đoạn thẳng dưới đây biểu diễn số lỗi chính tả trong một bài kiểm tra của các học sinh lớp %s:%sXét tính đúng sai của các khẳng định sau:' % (lop, hinh_doan_thang))
 
-    nb_da_1_d = '\\True Lớp 9D có tất cả $40$ học sinh làm bài kiểm tra'
-    nb_da_1_s = 'Lớp 9D có tất cả $36$ học sinh làm bài kiểm tra'
+    nb_da_1_d = '\\True Lớp %s có tất cả $%s$ học sinh làm bài kiểm tra' % (lop, n)
+    nb_da_1_s = 'Lớp %s có tất cả $%s$ học sinh làm bài kiểm tra' % (lop, wrong_n)
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-    loigiai_nb_1 = ('Tổng số học sinh làm bài kiểm tra là $n = 12 + 15 + 9 + 4 = 40$ (học sinh).')
-    list_nb_2 = [loigiai_nb_1]
 
-    th_da_1_d = '\\True Tần số tương đối của học sinh không mắc lỗi chính tả nào ($0$ lỗi) là $30\\%$'
-    th_da_1_s = 'Tần số tương đối của học sinh không mắc lỗi chính tả nào ($0$ lỗi) là $12\\%$'
+    th_da_1_d = '\\True Tần số tương đối của học sinh không mắc lỗi chính tả nào ($0$ lỗi) là $%s\\%%$' % p0
+    th_da_1_s = 'Tần số tương đối của học sinh không mắc lỗi chính tả nào ($0$ lỗi) là $%s\\%%$' % f0
     list_th_da_1 = [th_da_1_d, th_da_1_s]
-    loigiai_th_1 = ('Có $12$ học sinh mắc $0$ lỗi nên tần số tương đối là $\\frac{12}{40} \\cdot 100\\% = 30\\%$.')
-    list_th_2 = [loigiai_th_1]
 
-    vd_da_1_d = '\\True Tần số tương đối của học sinh mắc $1$ lỗi chính tả là $37,5\\%$'
-    vd_da_1_s = 'Tần số tương đối của học sinh mắc $1$ lỗi chính tả là $35\\%$'
+    vd_da_1_d = '\\True Tần số tương đối của học sinh mắc $1$ lỗi chính tả là $%s\\%%$' % p1
+    vd_da_1_s = 'Tần số tương đối của học sinh mắc $1$ lỗi chính tả là $%s\\%%$' % wrong_p1
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-    loigiai_vd_1 = ('Có $15$ học sinh mắc $1$ lỗi nên tần số tương đối là $\\frac{15}{40} \\cdot 100\\% = 37,5\\%$.')
-    list_vd_2 = [loigiai_vd_1]
 
-    vdc_da_1_d = '\\True Có $10\\%$ số học sinh của lớp mắc nhiều hơn $2$ lỗi chính tả'
-    vdc_da_1_s = 'Có $25\\%$ số học sinh của lớp mắc nhiều hơn $2$ lỗi chính tả'
+    vdc_da_1_d = '\\True Có $%s\\%%$ số học sinh của lớp mắc nhiều hơn $2$ lỗi chính tả' % p3
+    vdc_da_1_s = 'Có $%s\\%%$ số học sinh của lớp mắc nhiều hơn $2$ lỗi chính tả' % wrong_p3
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    loigiai_vdc_1 = ('Học sinh mắc nhiều hơn $2$ lỗi là nhóm mắc $3$ lỗi, gồm $4$ học sinh, chiếm $\\frac{4}{40} \\cdot 100\\% = 10\\%$.')
-    list_vdc_2 = [loigiai_vdc_1]
+
     def count_true_answers(answers):
         return sum('\\True' in ans for ans in answers)
 
@@ -182,7 +211,16 @@ def bt_dang8_p2_b2_c7_ds9(self):
         if 1 <= count_true_answers(answers) <= 3:
             break
 
-    list_nb_1, list_th_1, list_vd_1, list_vdc_1 = [nb_da_1], [th_da_1], [vd_da_1], [vdc_da_1]
+    loigiai_nb_1 = ('Đúng. ' if '\\True' in nb_da_1 else 'Sai. ') + ('Tổng số học sinh làm bài kiểm tra là $n = %s + %s + %s + %s = %s$ (học sinh).' % (f0, f1, f2, f3, n))
+    loigiai_th_1 = ('Đúng. ' if '\\True' in th_da_1 else 'Sai. ') + ('Có $%s$ học sinh mắc $0$ lỗi nên tần số tương đối là $\\dfrac{%s}{%s} \\cdot 100\\%% = %s\\%%$.' % (f0, f0, n, p0))
+    loigiai_vd_1 = ('Đúng. ' if '\\True' in vd_da_1 else 'Sai. ') + ('Có $%s$ học sinh mắc $1$ lỗi nên tần số tương đối là $\\dfrac{%s}{%s} \\cdot 100\\%% = %s\\%%$.' % (f1, f1, n, p1))
+    loigiai_vdc_1 = ('Đúng. ' if '\\True' in vdc_da_1 else 'Sai. ') + ('Học sinh mắc nhiều hơn $2$ lỗi là nhóm mắc $3$ lỗi, gồm $%s$ học sinh, chiếm $\\dfrac{%s}{%s} \\cdot 100\\%% = %s\\%%$.' % (f3, f3, n, p3))
+
+    list_nb_1, list_nb_2 = [nb_da_1], [loigiai_nb_1]
+    list_th_1, list_th_2 = [th_da_1], [loigiai_th_1]
+    list_vd_1, list_vd_2 = [vd_da_1], [loigiai_vd_1]
+    list_vdc_1, list_vdc_2 = [vdc_da_1], [loigiai_vdc_1]
+
     combined_nb = list(zip(list_nb_1, list_nb_2))
     combined_th = list(zip(list_th_1, list_th_2))
     combined_vd = list(zip(list_vd_1, list_vd_2))

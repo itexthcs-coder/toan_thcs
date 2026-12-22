@@ -133,11 +133,41 @@ def bt_dang18_p2_b2_c6_ds8(self):
     dang = random.choice(lisdang)
 
     if dang == '1':
-        s_tong = 180
-        s1 = 60
-        s2 = s_tong - s1
-        dv = 15
-        v1 = 45
+        combos = []
+        t_choices = [Rational(1, 2), Rational(2, 3), Rational(3, 4), Rational(1, 1), Rational(4, 3), Rational(3, 2)]
+        for v1 in [30, 36, 40, 45, 48, 50, 60]:
+            for dv in [10, 12, 15, 20]:
+                v2 = v1 + dv
+                for t1 in t_choices:
+                    if (v1 * t1).q != 1 or v1 * t1 < 20:
+                        continue
+                    for t2 in t_choices:
+                        if (v2 * t2).q != 1 or v2 * t2 < 30:
+                            continue
+                        combos.append((v1, dv, int(v1 * t1), int(v2 * t2), t1, t2))
+        v1, dv, s1, s2, t1, t2 = random.choice(combos)
+        s_tong = s1 + s2
+        t_tong = t1 + t2
+        tot_mins = int(t_tong * 60)
+        hh, mm = divmod(tot_mins, 60)
+
+        def fmt_hm(h, m):
+            if m == 0:
+                return '$%s$ giờ' % h
+            return '$%s$ giờ $%s$ phút' % (h, m)
+
+        def fmt_t_detail(t_val):
+            m = int(t_val * 60)
+            th, tm = divmod(m, 60)
+            if tm == 0:
+                return '$%s$ giờ' % th
+            if th == 0:
+                return '$%s$ giờ ($%s$ phút)' % (latex(t_val), tm)
+            return '$%s$ giờ ($%s$ giờ $%s$ phút)' % (latex(t_val), th, tm)
+
+        mm_wrong = mm + 20 if mm <= 35 else mm - 20
+        time_true = fmt_hm(hh, mm)
+        time_wrong = fmt_hm(hh, mm_wrong)
 
         noidungcauhoi = ('Một xe khách xuất phát từ bến xe A đi đến bến xe B cách nhau $%s\\text{ km}$. Trên $%s\\text{ km}$ đầu tiên đường đông nên xe chạy với vận tốc $x\\text{ km/h}$ ($x > 0$). Trên quãng đường còn lại đường thông thoáng hơn nên xe tăng vận tốc thêm $%s\\text{ km/h}$. Xét tính đúng sai của các khẳng định sau:' % (s_tong, s1, dv))
 
@@ -146,28 +176,24 @@ def bt_dang18_p2_b2_c6_ds8(self):
         nb_da_1_s = 'Phân thức biểu thị thời gian xe chạy trên $%s\\text{ km}$ đầu tiên là $\\dfrac{x}{%s}$ (giờ)' % (s1, s1)
         list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
         loigiai_nb_1 = ('Thời gian bằng quãng đường chia vận tốc nên thời gian đi $%s\\text{ km}$ đầu là $\\dfrac{%s}{x}$ (giờ).' % (s1, s1))
-        list_nb_2 = [loigiai_nb_1]
 
         # Ý b
         th_da_1_d = '\\True Phân thức biểu thị thời gian xe chạy trên quãng đường còn lại là $\\dfrac{%s}{x + %s}$ (giờ)' % (s2, dv)
         th_da_1_s = 'Phân thức biểu thị thời gian xe chạy trên quãng đường còn lại là $\\dfrac{%s}{x + %s}$ (giờ)' % (s_tong, dv)
         list_th_da_1 = [th_da_1_d, th_da_1_s]
         loigiai_th_1 = ('Quãng đường còn lại dài $%s - %s = %s\\text{ km}$ và vận tốc trên chặng này là $(x + %s)\\text{ km/h}$ nên thời gian đi là $\\dfrac{%s}{x + %s}$ (giờ).' % (s_tong, s1, s2, dv, s2, dv))
-        list_th_2 = [loigiai_th_1]
 
         # Ý c
         vd_da_1_d = '\\True Mẫu thức chung của hai phân thức biểu thị thời gian trên hai chặng đường là $x(x + %s)$' % dv
         vd_da_1_s = 'Mẫu thức chung của hai phân thức biểu thị thời gian trên hai chặng đường là $2x + %s$' % dv
         list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
         loigiai_vd_1 = ('Hai mẫu thức $x$ và $x + %s$ không có nhân tử chung nào khác $1$ nên mẫu thức chung là $x(x + %s)$.' % (dv, dv))
-        list_vd_2 = [loigiai_vd_1]
 
         # Ý d
-        vdc_da_1_d = '\\True Nếu vận tốc trên $%s\\text{ km}$ đầu là $%s\\text{ km/h}$ thì tổng thời gian xe chạy trên cả hai chặng đường là $3$ giờ $20$ phút' % (s1, v1)
-        vdc_da_1_s = 'Nếu vận tốc trên $%s\\text{ km}$ đầu là $%s\\text{ km/h}$ thì tổng thời gian xe chạy trên cả hai chặng đường là $3$ giờ $40$ phút' % (s1, v1)
+        vdc_da_1_d = '\\True Nếu vận tốc trên $%s\\text{ km}$ đầu là $%s\\text{ km/h}$ thì tổng thời gian xe chạy trên cả hai chặng đường là %s' % (s1, v1, time_true)
+        vdc_da_1_s = 'Nếu vận tốc trên $%s\\text{ km}$ đầu là $%s\\text{ km/h}$ thì tổng thời gian xe chạy trên cả hai chặng đường là %s' % (s1, v1, time_wrong)
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-        loigiai_vdc_1 = ('Thay $x = %s$, thời gian chặng đầu là $\\dfrac{%s}{%s} = \\dfrac{4}{3}$ giờ ($1$ giờ $20$ phút), thời gian chặng sau là $\\dfrac{%s}{%s + %s} = \\dfrac{120}{60} = 2$ giờ. Tổng thời gian là $3$ giờ $20$ phút.' % (v1, s1, v1, s2, v1, dv))
-        list_vdc_2 = [loigiai_vdc_1]
+        loigiai_vdc_1 = ('Thay $x = %s$, thời gian chặng đầu là $\\dfrac{%s}{%s}$ giờ $=$ %s, thời gian chặng sau là $\\dfrac{%s}{%s + %s} = \\dfrac{%s}{%s}$ giờ $=$ %s. Tổng thời gian là %s.' % (v1, s1, v1, fmt_t_detail(t1), s2, v1, dv, s2, v1 + dv, fmt_t_detail(t2), time_true))
 
         def count_true_answers(answers):
             return sum('\\True' in ans for ans in answers)
@@ -181,41 +207,25 @@ def bt_dang18_p2_b2_c6_ds8(self):
             if 1 <= count_true_answers(answers) <= 3:
                 break
 
-        list_nb_1 = [nb_da_1]
-        list_th_1 = [th_da_1]
-        list_vd_1 = [vd_da_1]
-        list_vdc_1 = [vdc_da_1]
-
-        combined_nb = list(zip(list_nb_1, list_nb_2))
-        combined_th = list(zip(list_th_1, list_th_2))
-        combined_vd = list(zip(list_vd_1, list_vd_2))
-        combined_vdc = list(zip(list_vdc_1, list_vdc_2))
-
-        random.shuffle(combined_nb)
-        random.shuffle(combined_th)
-        random.shuffle(combined_vd)
-        random.shuffle(combined_vdc)
-
-        shuffled_answers_nb, shuffled_solutions_nb = zip(*combined_nb)
-        shuffled_answers_th, shuffled_solutions_th = zip(*combined_th)
-        shuffled_answers_vd, shuffled_solutions_vd = zip(*combined_vd)
-        shuffled_answers_vdc, shuffled_solutions_vdc = zip(*combined_vdc)
+        combined = list(zip(answers, [loigiai_nb_1, loigiai_th_1, loigiai_vd_1, loigiai_vdc_1]))
+        random.shuffle(combined)
+        shuffled_answers, shuffled_solutions = zip(*combined)
 
     # Xuất câu hỏi trắc nghiệm đúng sai
     content = ('\\begin{minipage}{\\textwidth} \n' +
                '\\begin{ex}\n' +
                str(noidungcauhoi) + '\n' +
                '\\choiceTFn \n' +
-               '{' + str(shuffled_answers_nb[0]) + '}\n' +
-               '{' + str(shuffled_answers_th[0]) + '}\n' +
-               '{' + str(shuffled_answers_vd[0]) + '}\n' +
-               '{' + str(shuffled_answers_vdc[0]) + '}\n' +
+               '{' + str(shuffled_answers[0]) + '}\n' +
+               '{' + str(shuffled_answers[1]) + '}\n' +
+               '{' + str(shuffled_answers[2]) + '}\n' +
+               '{' + str(shuffled_answers[3]) + '}\n' +
                '\\loigiai{ \n' +
                '\\begin{enumEX}[a)]{1} \n' +
-               '\\item ' + str(shuffled_solutions_nb[0]) + '\n' +
-               '\\item ' + str(shuffled_solutions_th[0]) + '\n' +
-               '\\item ' + str(shuffled_solutions_vd[0]) + '\n' +
-               '\\item ' + str(shuffled_solutions_vdc[0]) + '\n' +
+               '\\item ' + str(shuffled_solutions[0]) + '\n' +
+               '\\item ' + str(shuffled_solutions[1]) + '\n' +
+               '\\item ' + str(shuffled_solutions[2]) + '\n' +
+               '\\item ' + str(shuffled_solutions[3]) + '\n' +
                '\\end{enumEX}} \n' +
                '\\end{ex}\n \\end{minipage}\n\n')
     return content

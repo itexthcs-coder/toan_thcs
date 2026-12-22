@@ -150,13 +150,30 @@ def bt_dang8_p2_b1_c5_ds7(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        fracs = [
-            (Rational(1, 2), "\\dfrac{1}{2}", Rational(3, 4), "\\dfrac{3}{4}", Rational(2, 5), "\\dfrac{2}{5}", Rational(4, 5), "\\dfrac{4}{5}"),
-            (Rational(3, 5), "\\dfrac{3}{5}", Rational(4, 5), "\\dfrac{4}{5}", Rational(3, 10), "\\dfrac{3}{10}", Rational(9, 10), "\\dfrac{9}{10}")
+        pool = [
+            (Rational(1, 3), "\\dfrac{1}{3}"),
+            (Rational(1, 2), "\\dfrac{1}{2}"),
+            (Rational(2, 3), "\\dfrac{2}{3}"),
+            (Rational(1, 4), "\\dfrac{1}{4}"),
+            (Rational(3, 4), "\\dfrac{3}{4}"),
+            (Rational(1, 5), "\\dfrac{1}{5}"),
+            (Rational(2, 5), "\\dfrac{2}{5}"),
+            (Rational(3, 5), "\\dfrac{3}{5}"),
+            (Rational(4, 5), "\\dfrac{4}{5}"),
+            (Rational(1, 6), "\\dfrac{1}{6}"),
+            (Rational(5, 6), "\\dfrac{5}{6}"),
+            (Rational(3, 8), "\\dfrac{3}{8}"),
+            (Rational(5, 8), "\\dfrac{5}{8}"),
+            (Rational(7, 8), "\\dfrac{7}{8}"),
+            (Rational(3, 10), "\\dfrac{3}{10}"),
+            (Rational(7, 10), "\\dfrac{7}{10}"),
+            (Rational(9, 10), "\\dfrac{9}{10}")
         ]
-        f1, s1, f2, s2, f3, s3, f4, s4 = random.choice(fracs)
-        sorted_pairs = sorted([(f1, s1), (f2, s2), (f3, s3), (f4, s4)], key=lambda item: item[0])
+        chosen = random.sample(pool, 4)
+        (f1, s1), (f2, s2), (f3, s3), (f4, s4) = chosen
+        sorted_pairs = sorted(chosen, key=lambda item: item[0])
         min_s = sorted_pairs[0][1]
+        wrong_min_s = sorted_pairs[1][1]
         inc_str = "; ".join(["$%s$" % p[1] for p in sorted_pairs])
 
         noidungcauhoi = (
@@ -180,7 +197,7 @@ def bt_dang8_p2_b1_c5_ds7(self):
         loigiai_nb_1 = "Các phân số $%s; %s; %s; %s$ là các số hữu tỉ biểu thị tỉ lệ định lượng nên đây là dãy số liệu." % (s1, s2, s3, s4)
 
         th_da_1_d = "\\True Giá trị nhỏ nhất trong dãy dữ liệu này là $%s$" % min_s
-        th_da_1_s = "Giá trị nhỏ nhất trong dãy dữ liệu này là $%s$" % s1
+        th_da_1_s = "Giá trị nhỏ nhất trong dãy dữ liệu này là $%s$" % wrong_min_s
         list_th_da_1 = [th_da_1_d, th_da_1_s]
         loigiai_th_1 = "Quy đồng mẫu số và so sánh các phân số, ta thấy $%s$ là giá trị nhỏ nhất trong bốn phân số đã cho." % min_s
 

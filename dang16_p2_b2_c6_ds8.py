@@ -133,10 +133,15 @@ def bt_dang16_p2_b2_c6_ds8(self):
     dang = random.choice(lisdang)
 
     if dang == '1':
-        rong = 15
-        dai = 25
-        x1 = 5
-        x2 = 15
+        rong = random.choice([10, 12, 14, 15, 16, 18, 20, 24])
+        dai = rong + random.choice([6, 8, 10, 12, 15, 16, 20])
+        x1, x2 = sorted(random.sample([4, 5, 6, 8, 10, 12, 15, 20], 2))
+
+        r1 = Rational(rong + x1, dai + x1)
+        r2 = Rational(rong + x2, dai + x2)
+        r0 = Rational(rong, dai)
+        r1_s = r0 if r0 != r1 else Rational(rong + x1 + 1, dai + x1 + 2)
+        r2_s = r1 if r1 != r2 else Rational(rong + x2 + 1, dai + x2 + 2)
 
         noidungcauhoi = ('Một xưởng in thiết kế một tấm áp phích hình chữ nhật ban đầu có chiều rộng $%s\\text{ cm}$ và chiều dài $%s\\text{ cm}$. Để phù hợp với khung trưng bày, người ta tăng mỗi cạnh của hình chữ nhật thêm $x\\text{ cm}$ ($x > 0$). Xét tính đúng sai của các khẳng định sau:' % (rong, dai))
 
@@ -145,28 +150,24 @@ def bt_dang16_p2_b2_c6_ds8(self):
         nb_da_1_s = 'Chiều rộng và chiều dài của tấm áp phích mới lần lượt là $%sx\\text{ cm}$ và $%sx\\text{ cm}$' % (rong, dai)
         list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
         loigiai_nb_1 = ('Khi tăng mỗi cạnh thêm $x\\text{ cm}$, chiều rộng mới là $(%s + x)\\text{ cm}$ và chiều dài mới là $(%s + x)\\text{ cm}$.' % (rong, dai))
-        list_nb_2 = [loigiai_nb_1]
 
         # Ý b
         th_da_1_d = '\\True Phân thức biểu thị tỉ số giữa chiều rộng và chiều dài của tấm áp phích mới là $\\dfrac{%s + x}{%s + x}$' % (rong, dai)
         th_da_1_s = 'Phân thức biểu thị tỉ số giữa chiều rộng và chiều dài của tấm áp phích mới là $\\dfrac{%s + x}{%s + x}$' % (dai, rong)
         list_th_da_1 = [th_da_1_d, th_da_1_s]
         loigiai_th_1 = ('Tỉ số giữa chiều rộng và chiều dài của tấm áp phích mới là $\\dfrac{%s + x}{%s + x}$.' % (rong, dai))
-        list_th_2 = [loigiai_th_1]
 
         # Ý c
-        vd_da_1_d = '\\True Khi tăng mỗi cạnh thêm $%s\\text{ cm}$, tỉ số giữa chiều rộng và chiều dài của tấm áp phích mới bằng $\\dfrac{2}{3}$' % x1
-        vd_da_1_s = 'Khi tăng mỗi cạnh thêm $%s\\text{ cm}$, tỉ số giữa chiều rộng và chiều dài của tấm áp phích mới bằng $\\dfrac{3}{5}$' % x1
+        vd_da_1_d = '\\True Khi tăng mỗi cạnh thêm $%s\\text{ cm}$, tỉ số giữa chiều rộng và chiều dài của tấm áp phích mới bằng $%s$' % (x1, latex(r1))
+        vd_da_1_s = 'Khi tăng mỗi cạnh thêm $%s\\text{ cm}$, tỉ số giữa chiều rộng và chiều dài của tấm áp phích mới bằng $%s$' % (x1, latex(r1_s))
         list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-        loigiai_vd_1 = ('Thay $x = %s$ vào phân thức tỉ số, ta được: $\\dfrac{%s + %s}{%s + %s} = \\dfrac{20}{30} = \\dfrac{2}{3}$.' % (x1, rong, x1, dai, x1))
-        list_vd_2 = [loigiai_vd_1]
+        loigiai_vd_1 = ('Thay $x = %s$ vào phân thức tỉ số, ta được: $\\dfrac{%s + %s}{%s + %s} = \\dfrac{%s}{%s} = %s$.' % (x1, rong, x1, dai, x1, rong + x1, dai + x1, latex(r1)))
 
         # Ý d
-        vdc_da_1_d = '\\True Khi tăng mỗi cạnh thêm $%s\\text{ cm}$, tấm áp phích mới có tỉ số giữa chiều rộng và chiều dài bằng $\\dfrac{3}{4}$' % x2
-        vdc_da_1_s = 'Khi tăng mỗi cạnh thêm $%s\\text{ cm}$, tấm áp phích mới có tỉ số giữa chiều rộng và chiều dài bằng $\\dfrac{2}{3}$' % x2
+        vdc_da_1_d = '\\True Khi tăng mỗi cạnh thêm $%s\\text{ cm}$, tấm áp phích mới có tỉ số giữa chiều rộng và chiều dài bằng $%s$' % (x2, latex(r2))
+        vdc_da_1_s = 'Khi tăng mỗi cạnh thêm $%s\\text{ cm}$, tấm áp phích mới có tỉ số giữa chiều rộng và chiều dài bằng $%s$' % (x2, latex(r2_s))
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-        loigiai_vdc_1 = ('Thay $x = %s$ vào phân thức tỉ số, ta được: $\\dfrac{%s + %s}{%s + %s} = \\dfrac{30}{40} = \\dfrac{3}{4}$.' % (x2, rong, x2, dai, x2))
-        list_vdc_2 = [loigiai_vdc_1]
+        loigiai_vdc_1 = ('Thay $x = %s$ vào phân thức tỉ số, ta được: $\\dfrac{%s + %s}{%s + %s} = \\dfrac{%s}{%s} = %s$.' % (x2, rong, x2, dai, x2, rong + x2, dai + x2, latex(r2)))
 
         def count_true_answers(answers):
             return sum('\\True' in ans for ans in answers)
@@ -180,41 +181,25 @@ def bt_dang16_p2_b2_c6_ds8(self):
             if 1 <= count_true_answers(answers) <= 3:
                 break
 
-        list_nb_1 = [nb_da_1]
-        list_th_1 = [th_da_1]
-        list_vd_1 = [vd_da_1]
-        list_vdc_1 = [vdc_da_1]
-
-        combined_nb = list(zip(list_nb_1, list_nb_2))
-        combined_th = list(zip(list_th_1, list_th_2))
-        combined_vd = list(zip(list_vd_1, list_vd_2))
-        combined_vdc = list(zip(list_vdc_1, list_vdc_2))
-
-        random.shuffle(combined_nb)
-        random.shuffle(combined_th)
-        random.shuffle(combined_vd)
-        random.shuffle(combined_vdc)
-
-        shuffled_answers_nb, shuffled_solutions_nb = zip(*combined_nb)
-        shuffled_answers_th, shuffled_solutions_th = zip(*combined_th)
-        shuffled_answers_vd, shuffled_solutions_vd = zip(*combined_vd)
-        shuffled_answers_vdc, shuffled_solutions_vdc = zip(*combined_vdc)
+        combined = list(zip(answers, [loigiai_nb_1, loigiai_th_1, loigiai_vd_1, loigiai_vdc_1]))
+        random.shuffle(combined)
+        shuffled_answers, shuffled_solutions = zip(*combined)
 
     # Xuất câu hỏi trắc nghiệm đúng sai
     content = ('\\begin{minipage}{\\textwidth} \n' +
                '\\begin{ex}\n' +
                str(noidungcauhoi) + '\n' +
                '\\choiceTFn \n' +
-               '{' + str(shuffled_answers_nb[0]) + '}\n' +
-               '{' + str(shuffled_answers_th[0]) + '}\n' +
-               '{' + str(shuffled_answers_vd[0]) + '}\n' +
-               '{' + str(shuffled_answers_vdc[0]) + '}\n' +
+               '{' + str(shuffled_answers[0]) + '}\n' +
+               '{' + str(shuffled_answers[1]) + '}\n' +
+               '{' + str(shuffled_answers[2]) + '}\n' +
+               '{' + str(shuffled_answers[3]) + '}\n' +
                '\\loigiai{ \n' +
                '\\begin{enumEX}[a)]{1} \n' +
-               '\\item ' + str(shuffled_solutions_nb[0]) + '\n' +
-               '\\item ' + str(shuffled_solutions_th[0]) + '\n' +
-               '\\item ' + str(shuffled_solutions_vd[0]) + '\n' +
-               '\\item ' + str(shuffled_solutions_vdc[0]) + '\n' +
+               '\\item ' + str(shuffled_solutions[0]) + '\n' +
+               '\\item ' + str(shuffled_solutions[1]) + '\n' +
+               '\\item ' + str(shuffled_solutions[2]) + '\n' +
+               '\\item ' + str(shuffled_solutions[3]) + '\n' +
                '\\end{enumEX}} \n' +
                '\\end{ex}\n \\end{minipage}\n\n')
     return content

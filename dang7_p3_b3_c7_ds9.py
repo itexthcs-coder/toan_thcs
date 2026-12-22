@@ -132,27 +132,42 @@ def bt_dang7_p3_b3_c7_ds9(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        f1 = Decimal('12.5')
-        f2 = Decimal('54.5')
-        f4 = Decimal('8.5')
-        x_val = Decimal('100') - (f1 + f2 + f4)
-        kq_str = fmt_vn(x_val)
+        n = random.choice([100, 200, 250, 400, 500])
+        while True:
+            vals = [
+                Decimal(str(random.randint(15, 35))) / Decimal('2'),
+                Decimal(str(random.randint(35, 110))) / Decimal('2'),
+                Decimal(str(random.randint(25, 75))) / Decimal('2'),
+            ]
+            v4 = Decimal('100') - sum(vals)
+            if Decimal('5') <= v4 <= Decimal('45'):
+                all_vals = vals + [v4]
+                random.shuffle(all_vals)
+                idx_x = random.choice([1, 2, 3])
+                x_val = all_vals[idx_x]
+                kq_str = fmt_vn(x_val)
+                if len(kq_str) <= 4:
+                    break
 
-        noidungcauhoi = ('''Bảng tần số tương đối ghép nhóm thống kê thời gian sạc đầy pin (đơn vị: phút) của một dòng điện thoại thông minh qua $200$ lần thử nghiệm như sau:
+        cells = [('$x\\%$' if i == idx_x else '$%s\\%%$' % fmt_vn(all_vals[i])) for i in range(4)]
+        known = [fmt_vn(all_vals[i]) for i in range(4) if i != idx_x]
+        eq_parts = [('x\\%' if i == idx_x else '%s\\%%' % fmt_vn(all_vals[i])) for i in range(4)]
+
+        noidungcauhoi = ('''Bảng tần số tương đối ghép nhóm thống kê thời gian sạc đầy pin (đơn vị: phút) của một dòng điện thoại thông minh qua $%s$ lần thử nghiệm như sau:
 \\begin{center}
 \\begin{tabular}{|l|c|c|c|c|}
 \\hline
 Thời gian sạc (phút) & $[30; 40)$ & $[40; 50)$ & $[50; 60)$ & $[60; 70)$ \\\\
 \\hline
-Tần số tương đối & $%s\\%%$ & $%s\\%%$ & $x\\%%$ & $%s\\%%$ \\\\
+Tần số tương đối & %s & %s & %s & %s \\\\
 \\hline
 \\end{tabular}
 \\end{center}
-Giá trị của $x$ bằng bao nhiêu?''' % (fmt_vn(f1), fmt_vn(f2), fmt_vn(f4)))
+Giá trị của $x$ bằng bao nhiêu?''' % (n, cells[0], cells[1], cells[2], cells[3]))
 
         loigiai = ('''Vì tổng các tần số tương đối bằng $100\\%%$ nên ta có:
-$$%s\\%% + %s\\%% + x\\%% + %s\\%% = 100\\%% \\Rightarrow x = 100 - (%s + %s + %s) = %s.$$'''
-                   % (fmt_vn(f1), fmt_vn(f2), fmt_vn(f4), fmt_vn(f1), fmt_vn(f2), fmt_vn(f4), kq_str))
+$$%s + %s + %s + %s = 100\\%% \\Rightarrow x = 100 - (%s + %s + %s) = %s.$$'''
+                   % (eq_parts[0], eq_parts[1], eq_parts[2], eq_parts[3], known[0], known[1], known[2], kq_str))
 
         dapan = '\\shortans[0]{$%s$}\n' % (str(kq_str))
 

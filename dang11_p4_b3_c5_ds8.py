@@ -126,56 +126,80 @@ def bt_dang11_p4_b3_c5_ds8(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        dan05 = Decimal('82.4')
-        dan25 = Decimal('101.5')
-        p65_05 = Decimal('6.5')
-        p65_25 = Decimal('10.0')
-        
-        so65_05 = (dan05 * p65_05 / Decimal(100)).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
-        so65_25 = (dan25 * p65_25 / Decimal(100)).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
-        
         def fmt_vn(d):
             return str(d).replace('.', ',')
-            
+
+        def fmt_vn_trim(d):
+            s = str(d)
+            if '.' in s:
+                s = s.rstrip('0').rstrip('.')
+            return s.replace('.', ',')
+
+        dan05 = Decimal(random.randint(780, 860)) / Decimal('10')
+        dan25 = Decimal(random.randint(980, 1060)) / Decimal('10')
+        p0_05 = Decimal(random.randint(50, 60)) * Decimal('0.5')
+        p65_05 = Decimal(random.randint(11, 16)) * Decimal('0.5')
+        p15_05 = Decimal('100.0') - p0_05 - p65_05
+
+        p0_25 = Decimal(random.randint(40, 48)) * Decimal('0.5')
+        p65_25 = Decimal(random.randint(20, 27)) * Decimal('0.5')
+        p15_25 = Decimal('100.0') - p0_25 - p65_25
+
+        exact05 = dan05 * p65_05 / Decimal(100)
+        exact25 = dan25 * p65_25 / Decimal(100)
+        so65_05 = exact05.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+        so65_25 = exact25.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+
+        eq05 = ('= %s' % fmt_vn_trim(exact05)) if exact05 == so65_05 else ('= %s \\approx %s' % (fmt_vn_trim(exact05), fmt_vn(so65_05)))
+        eq25 = ('= %s' % fmt_vn_trim(exact25)) if exact25 == so65_25 else ('= %s \\approx %s' % (fmt_vn_trim(exact25), fmt_vn(so65_25)))
+
+        a1_05 = round(float(p0_05) * 3.6, 1)
+        a2_05 = round(float(p0_05 + p15_05) * 3.6, 1)
+        m1_05, m2_05, m3_05 = round(a1_05 / 2.0, 1), round((a1_05 + a2_05) / 2.0, 1), round((a2_05 + 360.0) / 2.0, 1)
+
+        a1_25 = round(float(p0_25) * 3.6, 1)
+        a2_25 = round(float(p0_25 + p15_25) * 3.6, 1)
+        m1_25, m2_25, m3_25 = round(a1_25 / 2.0, 1), round((a1_25 + a2_25) / 2.0, 1), round((a2_25 + 360.0) / 2.0, 1)
+
         tikz_code = (
             '\\begin{center}\n' +
             '\\begin{tikzpicture}[scale=0.9, font=\\footnotesize, line join=round, line cap=round, >=stealth]\n' +
-            '\\draw[line width=1pt, fill=black!10] (0,0) -- (0:1.6) arc (0:99:1.6) -- cycle;\n' +
-            '\\draw[line width=1pt, fill=black!30] (0,0) -- (99:1.6) arc (99:336.6:1.6) -- cycle;\n' +
-            '\\draw[line width=1pt, fill=white] (0,0) -- (336.6:1.6) arc (336.6:360:1.6) -- cycle;\n' +
-            '\\node at (49:1.0) {$27,5\\%$};\n' +
-            '\\node at (218:0.95) {$66,0\\%$};\n' +
-            '\\node at (348:1.25) {$6,5\\%$};\n' +
-            '\\node[below] at (0,-1.8) {Năm $2005$ ($82,4$ triệu người)};\n' +
-            '\\begin{scope}[xshift=4.6cm]\n' +
-            '\\draw[line width=1pt, fill=black!10] (0,0) -- (0:1.6) arc (0:79.2:1.6) -- cycle;\n' +
-            '\\draw[line width=1pt, fill=black!30] (0,0) -- (79.2:1.6) arc (79.2:324:1.6) -- cycle;\n' +
-            '\\draw[line width=1pt, fill=white] (0,0) -- (324:1.6) arc (324:360:1.6) -- cycle;\n' +
-            '\\node at (39:1.0) {$22,0\\%$};\n' +
-            '\\node at (201:0.95) {$68,0\\%$};\n' +
-            '\\node at (342:1.2) {$10,0\\%$};\n' +
-            '\\node[below] at (0,-1.8) {Năm $2025$ ($101,5$ triệu người)};\n' +
+            '\\draw[line width=1pt, fill=black!10] (0,0) -- (0:1.6) arc (0:%s:1.6) -- cycle;\n' % a1_05 +
+            '\\draw[line width=1pt, fill=black!30] (0,0) -- (%s:1.6) arc (%s:%s:1.6) -- cycle;\n' % (a1_05, a1_05, a2_05) +
+            '\\draw[line width=1pt, fill=white] (0,0) -- (%s:1.6) arc (%s:360:1.6) -- cycle;\n' % (a2_05, a2_05) +
+            '\\node at (%s:1.0) {$%s\\%%$};\n' % (m1_05, fmt_vn(p0_05)) +
+            '\\node at (%s:0.95) {$%s\\%%$};\n' % (m2_05, fmt_vn(p15_05)) +
+            '\\node at (%s:1.25) {$%s\\%%$};\n' % (m3_05, fmt_vn(p65_05)) +
+            '\\node[below] at (0,-1.8) {Năm $2005$ ($%s$ triệu người)};\n' % fmt_vn(dan05) +
+            '\\begin{scope}[xshift=5.6cm]\n' +
+            '\\draw[line width=1pt, fill=black!10] (0,0) -- (0:1.6) arc (0:%s:1.6) -- cycle;\n' % a1_25 +
+            '\\draw[line width=1pt, fill=black!30] (0,0) -- (%s:1.6) arc (%s:%s:1.6) -- cycle;\n' % (a1_25, a1_25, a2_25) +
+            '\\draw[line width=1pt, fill=white] (0,0) -- (%s:1.6) arc (%s:360:1.6) -- cycle;\n' % (a2_25, a2_25) +
+            '\\node at (%s:1.0) {$%s\\%%$};\n' % (m1_25, fmt_vn(p0_25)) +
+            '\\node at (%s:0.95) {$%s\\%%$};\n' % (m2_25, fmt_vn(p15_25)) +
+            '\\node at (%s:1.2) {$%s\\%%$};\n' % (m3_25, fmt_vn(p65_25)) +
+            '\\node[below] at (0,-1.8) {Năm $2025$ ($%s$ triệu người)};\n' % fmt_vn(dan25) +
             '\\end{scope}\n' +
-            '\\draw[line width=1pt, fill=black!10] (6.8,0.8) rectangle (7.2,1.1) node[right, yshift=-4pt] {$0 - 14$ tuổi};\n' +
-            '\\draw[line width=1pt, fill=black!30] (6.8,0.0) rectangle (7.2,0.3) node[right, yshift=-4pt] {$15 - 64$ tuổi};\n' +
-            '\\draw[line width=1pt, fill=white] (6.8,-0.8) rectangle (7.2,-0.5) node[right, yshift=-4pt] {Từ $65$ tuổi trở lên};\n' +
+            '\\draw[line width=1pt, fill=black!10] (7.8,0.8) rectangle (8.2,1.1) node[right, yshift=-4pt] {$0 - 14$ tuổi};\n' +
+            '\\draw[line width=1pt, fill=black!30] (7.8,0.0) rectangle (8.2,0.3) node[right, yshift=-4pt] {$15 - 64$ tuổi};\n' +
+            '\\draw[line width=1pt, fill=white] (7.8,-0.8) rectangle (8.2,-0.5) node[right, yshift=-4pt] {Từ $65$ tuổi trở lên};\n' +
             '\\end{tikzpicture}\n' +
             '\\end{center}'
         )
-        
+
         noidungcauhoi = ('Hai biểu đồ hình quạt tròn dưới đây biểu diễn cơ cấu dân số theo nhóm tuổi của một quốc gia vào năm $2005$ và năm $2025$:\n' +
                          tikz_code + '\n' +
                          'a) Tính số lượng người thuộc nhóm từ $65$ tuổi trở lên của quốc gia đó vào năm $2005$ và năm $2025$ (làm tròn đến chữ số thập phân thứ hai theo đơn vị triệu người).\\\\' +
                          'b) Theo quy ước của Liên Hợp Quốc, một quốc gia bước vào giai đoạn "dân số già" khi tỉ lệ người từ $65$ tuổi trở lên đạt từ $10\\%$ trở lên. Dựa vào biểu đồ, hãy nhận xét xu hướng biến đổi cơ cấu dân số của quốc gia này sau $20$ năm.')
-        
+
         loigiai = ('\\begin{enumEX}[a)]{1}\n' +
                    '\\item - Năm $2005$, số người thuộc nhóm từ $65$ tuổi trở lên là:\\\\' +
-                   '$$82,4 \\cdot 6,5\\%% = 5,356 \\approx %s \\text{ (triệu người)}.$$\\\\' +
+                   '$$%s \\cdot %s\\%% %s \\text{ (triệu người)}.$$\\\\' +
                    '- Năm $2025$, số người thuộc nhóm từ $65$ tuổi trở lên là:\\\\' +
-                   '$$101,5 \\cdot 10,0\\%% = %s \\text{ (triệu người)}.$$\n' +
-                   '\\item Nhận xét: Sau $20$ năm (từ $2005$ đến $2025$), tỉ lệ trẻ em ($0 - 14$ tuổi) giảm từ $27,5\\%%$ xuống còn $22,0\\%%$, trong khi tỉ lệ người cao tuổi (từ $65$ tuổi trở lên) tăng mạnh từ $6,5\\%%$ lên $10,0\\%%$ (số lượng tăng gần gấp đôi). Như vậy, cơ cấu dân số của quốc gia này đang chuyển dịch theo xu hướng già hóa nhanh và đã chính thức bước vào giai đoạn "dân số già" vào năm $2025$.\n' +
+                   '$$%s \\cdot %s\\%% %s \\text{ (triệu người)}.$$\n' +
+                   '\\item Nhận xét: Sau $20$ năm (từ $2005$ đến $2025$), tỉ lệ trẻ em ($0 - 14$ tuổi) giảm từ $%s\\%%$ xuống còn $%s\\%%$, trong khi tỉ lệ người cao tuổi (từ $65$ tuổi trở lên) tăng mạnh từ $%s\\%%$ lên $%s\\%%$. Như vậy, cơ cấu dân số của quốc gia này đang chuyển dịch theo xu hướng già hóa nhanh và đã chính thức bước vào giai đoạn "dân số già" vào năm $2025$.\n' +
                    '\\end{enumEX}'
-                   ) % (fmt_vn(so65_05), fmt_vn(so65_25))
+                   ) % (fmt_vn(dan05), fmt_vn(p65_05), eq05, fmt_vn(dan25), fmt_vn(p65_25), eq25, fmt_vn(p0_05), fmt_vn(p0_25), fmt_vn(p65_05), fmt_vn(p65_25))
 
     # Xuất câu tự luận
     content = ('\\begin{minipage}{\\textwidth} \n' +

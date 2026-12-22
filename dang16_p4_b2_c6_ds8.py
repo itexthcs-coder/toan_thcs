@@ -133,32 +133,47 @@ def bt_dang16_p4_b2_c6_ds8(self):
     dang = random.choice(lisdang)
 
     if dang == '1':
-        rong = 20
-        dai = 35
-        x_val = 10
+        rong = random.choice([12, 15, 16, 18, 20, 24, 25, 30])
+        dai = rong + random.choice([6, 8, 10, 12, 15, 18, 20])
+        x_val = random.choice([4, 5, 6, 8, 10, 12, 15])
+        rong_moi = rong + x_val
+        dai_moi = dai + x_val
         dt_cu = rong * dai
-        dt_moi = (rong + x_val) * (dai + x_val)
-        ti_so_canh = Rational(rong + x_val, dai + x_val)
+        dt_moi = rong_moi * dai_moi
+        ti_so_canh = Rational(rong_moi, dai_moi)
         ti_so_dt = Rational(dt_cu, dt_moi)
 
-        noidungcauhoi = ('Một khu vui chơi thiếu nhi có dạng hình chữ nhật với chiều rộng $%s\\text{ m}$ và chiều dài $%s\\text{ m}$. Ban quản lí dự kiến mở rộng khu vui chơi bằng cách tăng thêm cả chiều rộng và chiều dài cùng một độ dài $x\\ (\\text{m})$ ($x > 0$).\\\n'
-                         'a) Viết các phân thức biểu thị tỉ số giữa chiều rộng và chiều dài của khu vui chơi mới; tỉ số giữa diện tích khu vui chơi ban đầu và diện tích khu vui chơi mới.\\\n'
-                         'b) Tính giá trị của hai phân thức trên khi $x = %s\\ (\\text{m})$ và cho biết khi đó khu vui chơi mới có đạt tỉ lệ thiết kế $2 : 3$ hay không.'
-                         % (rong, dai, x_val))
+        ratio_pool = [(2, 3), (3, 4), (3, 5), (4, 5), (5, 6)]
+        if ti_so_canh.q <= 12 and random.choice([True, False]):
+            p_tk, q_tk = int(ti_so_canh.p), int(ti_so_canh.q)
+        else:
+            other_ratios = [r for r in ratio_pool if Rational(r[0], r[1]) != ti_so_canh]
+            p_tk, q_tk = random.choice(other_ratios)
+        target_ratio = Rational(p_tk, q_tk)
+        if ti_so_canh == target_ratio:
+            ket_luan = 'Vì tỉ số giữa chiều rộng và chiều dài mới bằng $\\dfrac{%s}{%s}$ nên khu vui chơi mới đạt tỉ lệ thiết kế $%s : %s$.' % (p_tk, q_tk, p_tk, q_tk)
+        else:
+            ket_luan = 'Vì tỉ số giữa chiều rộng và chiều dài mới bằng $%s \\neq \\dfrac{%s}{%s}$ nên khu vui chơi mới không đạt tỉ lệ thiết kế $%s : %s$.' % (latex(ti_so_canh), p_tk, q_tk, p_tk, q_tk)
+
+        noidungcauhoi = ('Một khu vui chơi thiếu nhi có dạng hình chữ nhật với chiều rộng $%s\\text{ m}$ và chiều dài $%s\\text{ m}$. Ban quản lí dự kiến mở rộng khu vui chơi bằng cách tăng thêm cả chiều rộng và chiều dài cùng một độ dài $x\\ (\\text{m})$ ($x > 0$).\\\\\n'
+                         'a) Viết các phân thức biểu thị tỉ số giữa chiều rộng và chiều dài của khu vui chơi mới; tỉ số giữa diện tích khu vui chơi ban đầu và diện tích khu vui chơi mới.\\\\\n'
+                         'b) Tính giá trị của hai phân thức trên khi $x = %s\\ (\\text{m})$ và cho biết khi đó khu vui chơi mới có đạt tỉ lệ thiết kế $%s : %s$ hay không.'
+                         % (rong, dai, x_val, p_tk, q_tk))
 
         loigiai = ('\\begin{enumEX}[a)]{1}\n'
-                   '\\item Khi tăng mỗi cạnh thêm $x\\ (\\text{m})$, chiều rộng và chiều dài mới của khu vui chơi lần lượt là $(%s + x)\\text{ m}$ và $(%s + x)\\text{ m}$.\\\n'
-                   '- Phân thức biểu thị tỉ số giữa chiều rộng và chiều dài của khu vui chơi mới là $\\dfrac{%s + x}{%s + x}$.\\\n'
-                   '- Diện tích khu vui chơi ban đầu là $%s \\cdot %s = %s\\ (\\text{m}^2)$, diện tích mới là $(%s + x)(%s + x)\\ (\\text{m}^2)$.\\\n'
+                   '\\item Khi tăng mỗi cạnh thêm $x\\ (\\text{m})$, chiều rộng và chiều dài mới của khu vui chơi lần lượt là $(%s + x)\\text{ m}$ và $(%s + x)\\text{ m}$.\\\\\n'
+                   '- Phân thức biểu thị tỉ số giữa chiều rộng và chiều dài của khu vui chơi mới là $\\dfrac{%s + x}{%s + x}$.\\\\\n'
+                   '- Diện tích khu vui chơi ban đầu là $%s \\cdot %s = %s\\ (\\text{m}^2)$, diện tích mới là $(%s + x)(%s + x)\\ (\\text{m}^2)$.\\\\\n'
                    'Phân thức biểu thị tỉ số giữa diện tích ban đầu và diện tích mới là $\\dfrac{%s}{(%s + x)(%s + x)}$.\n'
-                   '\\item Thay $x = %s$ vào hai phân thức trên, ta được:\\\n'
-                   '- Tỉ số giữa chiều rộng và chiều dài mới là $\\dfrac{%s + %s}{%s + %s} = \\dfrac{30}{45} = %s$.\\\n'
-                   '- Tỉ số giữa diện tích ban đầu và diện tích mới là $\\dfrac{%s}{(%s + %s)(%s + %s)} = \\dfrac{%s}{%s} = %s$.\\\n'
-                   'Vì tỉ số giữa chiều rộng và chiều dài mới bằng $\\dfrac{2}{3}$ nên khu vui chơi mới đạt tỉ lệ thiết kế $2 : 3$.\n'
+                   '\\item Thay $x = %s$ vào hai phân thức trên, ta được:\\\\\n'
+                   '- Tỉ số giữa chiều rộng và chiều dài mới là $\\dfrac{%s + %s}{%s + %s} = \\dfrac{%s}{%s} = %s$.\\\\\n'
+                   '- Tỉ số giữa diện tích ban đầu và diện tích mới là $\\dfrac{%s}{(%s + %s)(%s + %s)} = \\dfrac{%s}{%s} = %s$.\\\\\n'
+                   '%s\n'
                    '\\end{enumEX}'
                    % (rong, dai, rong, dai, rong, dai, dt_cu, rong, dai, dt_cu, rong, dai,
-                      x_val, rong, x_val, dai, x_val, latex(ti_so_canh),
-                      dt_cu, rong, x_val, dai, x_val, dt_cu, dt_moi, latex(ti_so_dt)))
+                      x_val, rong, x_val, dai, x_val, rong_moi, dai_moi, latex(ti_so_canh),
+                      dt_cu, rong, x_val, dai, x_val, dt_cu, dt_moi, latex(ti_so_dt),
+                      ket_luan))
 
     # Xuất câu tự luận
     content = ('\\begin{minipage}{\\textwidth} \n' +

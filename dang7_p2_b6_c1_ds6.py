@@ -153,23 +153,21 @@ def fmt_int_space(n):
     return '\\,'.join(reversed(res))
 
 def bt_dang7_p2_b6_c1_ds6(self):
-    mode = random.choice(["base2", "base3"])
-    if mode == "base2":
-        low = 10
-        high = 100
-        # 2^4=16, 2^5=32, 2^6=64 -> x in {4, 5, 6}
-        sols = [4, 5, 6]
-        base = 2
-        val_min, val_max = 16, 64
-        low_check, high_check = 8, 128
-    else:
-        low = 10
-        high = 300
-        # 3^3=27, 3^4=81, 3^5=243 -> x in {3, 4, 5}
-        sols = [3, 4, 5]
-        base = 3
-        val_min, val_max = 27, 243
-        low_check, high_check = 9, 729
+    configs = [
+        (2, 3), (2, 4), (2, 5),
+        (3, 2), (3, 3), (3, 4),
+        (4, 2), (4, 3),
+        (5, 2), (5, 3)
+    ]
+    base, e_start = random.choice(configs)
+    sols = [e_start, e_start + 1, e_start + 2]
+    low_check = base ** (e_start - 1)
+    val_min = base ** e_start
+    val_max = base ** (e_start + 2)
+    high_check = base ** (e_start + 3)
+
+    low = random.randint(low_check + 1, val_min - 1)
+    high = random.randint(val_max + 1, high_check - 1)
 
     noidungcauhoi = "Xét các số tự nhiên $x$ thỏa mãn bất đẳng thức kép $%s < %s^x < %s$:" % (low, base, high)
 

@@ -132,16 +132,41 @@ def bt_dang15_p3_b3_c7_ds9(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        n = 160
-        m1, m2, m3 = 32, 72, 56
-        kq_str = '1,5'
+        configs = [
+            (20, 45, [100, 120, 140, 160, 180, 200]),
+            (20, 36, [125, 150, 200, 250]),
+            (16, 36, [125, 150, 175, 200, 250]),
+            (24, 54, [150, 200, 250]),
+            (30, 54, [100, 150, 200, 250]),
+            (16, 48, [125, 150, 175, 200, 250]),
+            (20, 48, [125, 150, 175, 200, 250]),
+            (24, 45, [100, 200, 300]),
+            (12, 45, [100, 200, 300]),
+            (20, 42, [100, 150, 200, 250]),
+            (20, 54, [100, 150, 200, 250]),
+            (30, 36, [100, 150, 200, 250]),
+            (32, 36, [125, 150, 175, 200, 250]),
+        ]
+        f1, f2, n_pool = random.choice(configs)
+        n = random.choice(n_pool)
+        m1 = (n * f1) // 100
+        m2 = (n * f2) // 100
+        m3 = n - m1 - m2
+        y1 = Fraction(f1, 2)
+        y2 = Fraction(f2, 3)
+        ratio = y2 / y1
+        y1_dec = Decimal(y1.numerator) / Decimal(y1.denominator)
+        y2_dec = Decimal(y2.numerator) / Decimal(y2.denominator)
+        ratio_dec = Decimal(ratio.numerator) / Decimal(ratio.denominator)
+        kq_str = fmt_vn(ratio_dec)
 
         noidungcauhoi = ('''Bảng thống kê tuổi nghề (đơn vị: năm) của $%s$ kỹ sư tại một tập đoàn công nghệ gồm các nhóm: $[0; 2)$ có $%s$ người; $[2; 5)$ có $%s$ người; $[5; 10)$ có $%s$ người. Trên biểu đồ tần số tương đối dạng cột (với chiều cao mỗi cột tính bằng $y_i = \\dfrac{f_i}{l_i}$, trong đó $f_i$ tính theo $\\%%$, $l_i$ là độ dài nhóm), chiều cao cột của nhóm $[2; 5)$ gấp bao nhiêu lần chiều cao cột của nhóm $[0; 2)$?'''
                          % (n, m1, m2, m3))
 
-        loigiai = ('''Nhóm $[0; 2)$ có $f_1 = \\dfrac{32}{160} \\cdot 100\\%% = 20\\%%$ và độ dài $l_1 = 2 - 0 = 2$ nên $y_1 = \\dfrac{20}{2} = 10$.\\
-Nhóm $[2; 5)$ có $f_2 = \\dfrac{72}{160} \\cdot 100\\%% = 45\\%%$ và độ dài $l_2 = 5 - 2 = 3$ nên $y_2 = \\dfrac{45}{3} = 15$.\\
-Vậy chiều cao cột của nhóm $[2; 5)$ gấp $\\dfrac{15}{10} = 1,5$ lần chiều cao cột của nhóm $[0; 2)$.''')
+        loigiai = ('''Nhóm $[0; 2)$ có $f_1 = \\dfrac{%s}{%s} \\cdot 100\\%% = %s\\%%$ và độ dài $l_1 = 2 - 0 = 2$ nên $y_1 = \\dfrac{%s}{2} = %s$.\\\\
+Nhóm $[2; 5)$ có $f_2 = \\dfrac{%s}{%s} \\cdot 100\\%% = %s\\%%$ và độ dài $l_2 = 5 - 2 = 3$ nên $y_2 = \\dfrac{%s}{3} = %s$.\\\\
+Vậy chiều cao cột của nhóm $[2; 5)$ gấp $\\dfrac{%s}{%s} = %s$ lần chiều cao cột của nhóm $[0; 2)$.'''
+                   % (m1, n, f1, f1, fmt_vn(y1_dec), m2, n, f2, f2, fmt_vn(y2_dec), fmt_vn(y2_dec), fmt_vn(y1_dec), kq_str))
 
         dapan = '\\shortans[0]{$%s$}\n' % (str(kq_str))
 

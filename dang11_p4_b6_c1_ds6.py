@@ -50,23 +50,46 @@ def fmt_int_space(n):
     return '\\,'.join(reversed(res))
 
 def bt_dang11_p4_b6_c1_ds6(self):
+    a1, a2 = random.choice([(2, 3), (3, 4)])
+    k1, k2 = sorted(random.sample(range(a2 + 1, 10), 2))
+
+    def rep_str(k):
+        return fmt_int_space(int('1' * k))
+
+    def rep_sq_str(k):
+        return fmt_int_space(int('1' * k) ** 2)
+
+    def digit_sum_expr(k):
+        seq = list(range(1, k + 1)) + list(range(k - 1, 0, -1))
+        return ' + '.join(str(d) for d in seq)
+
+    ra1, ra2 = rep_str(a1), rep_str(a2)
+    rk1, rk2 = rep_str(k1), rep_str(k2)
+    sq_a1, sq_a2 = rep_sq_str(a1), rep_sq_str(a2)
+    sq_k1, sq_k2 = rep_sq_str(k1), rep_sq_str(k2)
+
     noidungcauhoi = (
-        """Xét các phép tính bình phương của các số gồm toàn chữ số $1$: $11^2$ và $111^2$.
-\\begin{enumEX}[a)]{1}
-\\item Tính giá trị của $11^2$ và $111^2$. Từ đó dự đoán kết quả của $1\\,111^2$ và $11\\,111^2$.
-\\item Tính tổng các chữ số của $1\\,111^2$ và $11\\,111^2$, rồi viết các tổng đó dưới dạng lũy thừa bậc $2$.
-\\end{enumEX}"""
+        'Xét các phép tính bình phương của các số gồm toàn chữ số $1$: $%s^2$ và $%s^2$.\n'
+        '\\begin{enumEX}[a)]{1}\n'
+        '\\item Tính giá trị của $%s^2$ và $%s^2$. Từ đó dự đoán kết quả của $%s^2$ và $%s^2$.\n'
+        '\\item Tính tổng các chữ số của $%s^2$ và $%s^2$, rồi viết các tổng đó dưới dạng lũy thừa bậc $2$.\n'
+        '\\end{enumEX}'
+        % (ra1, ra2, ra1, ra2, rk1, rk2, rk1, rk2)
     )
 
     loigiai = (
-        """\\begin{enumEX}[a)]{1}
-\\item Thực hiện phép nhân: $11^2 = 11 \\cdot 11 = 121$; $111^2 = 111 \\cdot 111 = 12\\,321$.\\\\
-Dự đoán quy luật (đối xứng tăng từ $1$ đến số lượng chữ số $1$ rồi giảm về $1$):\\\\
-$1\\,111^2 = 1\\,234\\,321$ (kiểm tra bằng phép nhân: đúng);\\\\
-$11\\,111^2 = 123\\,454\\,321$.
-\\item Tổng các chữ số của $1\\,111^2 = 1\\,234\\,321$ là: $1 + 2 + 3 + 4 + 3 + 2 + 1 = 16 = 4^2$.\\\\
-Tổng các chữ số của $11\\,111^2 = 123\\,454\\,321$ là: $1 + 2 + 3 + 4 + 5 + 4 + 3 + 2 + 1 = 25 = 5^2$.
-\\end{enumEX}"""
+        '\\begin{enumEX}[a)]{1}\n'
+        '\\item Thực hiện phép nhân: $%s^2 = %s \\cdot %s = %s$; $%s^2 = %s \\cdot %s = %s$.\\\\\n'
+        'Dự đoán quy luật (đối xứng tăng từ $1$ đến số lượng chữ số $1$ rồi giảm về $1$):\\\\\n'
+        '$%s^2 = %s$ (kiểm tra bằng phép nhân: đúng);\\\\\n'
+        '$%s^2 = %s$.\n'
+        '\\item Tổng các chữ số của $%s^2 = %s$ là: $%s = %s = %s^2$.\\\\\n'
+        'Tổng các chữ số của $%s^2 = %s$ là: $%s = %s = %s^2$.\n'
+        '\\end{enumEX}'
+        % (ra1, ra1, ra1, sq_a1, ra2, ra2, ra2, sq_a2,
+           rk1, sq_k1, rk2, sq_k2,
+           rk1, sq_k1, digit_sum_expr(k1), k1 * k1, k1,
+           rk2, sq_k2, digit_sum_expr(k2), k2 * k2, k2)
     )
 
     content = (

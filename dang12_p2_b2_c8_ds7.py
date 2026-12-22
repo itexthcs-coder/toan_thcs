@@ -164,25 +164,61 @@ def bt_dang12_p2_b2_c8_ds7(self):
     # Dạng 12: Gieo đồng thời hai đồng xu cân đối (4 kết quả đồng khả năng SS, SN, NS, NN)
     noidungcauhoi = ('Gieo đồng thời hai đồng xu cân đối, đồng chất (mỗi đồng xu có $2$ mặt: Sấp kí hiệu là $S$ và Ngửa kí hiệu là $N$). Biết $4$ kết quả có thể là $SS; SN; NS; NN$ đồng khả năng. Xét các khẳng định sau:')
 
-    nb_da_1_d = '\\True Xác suất để cả hai đồng xu đều xuất hiện mặt Sấp ($SS$) bằng $\\dfrac{1}{4}$'
-    nb_da_1_s = 'Xác suất để cả hai đồng xu đều xuất hiện mặt Sấp ($SS$) bằng $\\dfrac{1}{2}$'
+    single_cases = [
+        ('SS', 'cả hai đồng xu đều xuất hiện mặt Sấp ($SS$)'),
+        ('NN', 'cả hai đồng xu đều xuất hiện mặt Ngửa ($NN$)'),
+        ('SN', 'đồng xu thứ nhất Sấp và đồng xu thứ hai Ngửa ($SN$)'),
+        ('NS', 'đồng xu thứ nhất Ngửa và đồng xu thứ hai Sấp ($NS$)')
+    ]
+    out_code, out_desc = random.choice(single_cases)
+    nb_da_1_d = '\\True Xác suất để %s bằng $\\dfrac{1}{4}$' % out_desc
+    nb_da_1_s = 'Xác suất để %s bằng $\\dfrac{1}{2}$' % out_desc
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-    loigiai_nb_1 = ('Vì $4$ kết quả $SS; SN; NS; NN$ đồng khả năng và luôn xảy ra duy nhất một kết quả nên xác suất của mỗi kết quả (như $SS$) bằng $\\dfrac{1}{4}$.')
+    loigiai_nb_1 = ('Vì $4$ kết quả $SS; SN; NS; NN$ đồng khả năng và luôn xảy ra duy nhất một kết quả nên xác suất của mỗi kết quả (như $%s$) bằng $\\dfrac{1}{4}$.' % out_code)
 
-    th_da_1_d = '\\True Hai biến cố "Hai mặt giống nhau ($SS$ hoặc $NN$)" và "Hai mặt khác nhau ($SN$ hoặc $NS$)" là đồng khả năng'
-    th_da_1_s = 'Biến cố "Hai mặt giống nhau" có xác suất bằng $\\dfrac{1}{4}$'
+    th_mode = random.choice(['same', 'diff'])
+    if th_mode == 'same':
+        th_text = 'Biến cố ``Hai mặt giống nhau ($SS$ hoặc $NN$)\'\''
+    else:
+        th_text = 'Biến cố ``Hai mặt khác nhau ($SN$ hoặc $NS$)\'\''
+    th_da_1_d = '\\True Hai biến cố ``Hai mặt giống nhau ($SS$ hoặc $NN$)\'\' và ``Hai mặt khác nhau ($SN$ hoặc $NS$)\'\' là đồng khả năng'
+    th_da_1_s = '%s có xác suất bằng $\\dfrac{1}{4}$' % th_text
     list_th_da_1 = [th_da_1_d, th_da_1_s]
     loigiai_th_1 = ('Mỗi biến cố đều gồm đúng $2$ trong $4$ kết quả đồng khả năng nên khả năng xảy ra bằng nhau (cùng bằng $\\dfrac{1}{2}$).')
 
-    vd_da_1_d = '\\True Xác suất để xuất hiện một mặt Sấp và một mặt Ngửa bằng $50\\%$'
-    vd_da_1_s = 'Xác suất để xuất hiện một mặt Sấp và một mặt Ngửa bằng $25\\%$'
+    vd_cases = [
+        ('xuất hiện một mặt Sấp và một mặt Ngửa', '50\\%', '25\\%',
+         'Hai biến cố ``Hai mặt giống nhau\'\' và ``Một Sấp, một Ngửa\'\' đồng khả năng và luôn xảy ra duy nhất một biến cố, nên xác suất mỗi biến cố là $\\dfrac{1}{2} = 50\\%$.'),
+        ('hai đồng xu xuất hiện hai mặt giống nhau', '50\\%', '25\\%',
+         'Hai biến cố ``Hai mặt giống nhau ($SS; NN$)\'\' và ``Hai mặt khác nhau ($SN; NS$)\'\' đồng khả năng nên xác suất mỗi biến cố là $\\dfrac{1}{2} = 50\\%$.'),
+        ('cả hai đồng xu đều xuất hiện mặt Sấp', '25\\%', '50\\%',
+         'Trong $4$ kết quả đồng khả năng, chỉ có duy nhất kết quả $SS$ thuận lợi nên xác suất là $\\dfrac{1}{4} = 25\\%$.'),
+        ('cả hai đồng xu đều xuất hiện mặt Ngửa', '25\\%', '50\\%',
+         'Trong $4$ kết quả đồng khả năng, chỉ có duy nhất kết quả $NN$ thuận lợi nên xác suất là $\\dfrac{1}{4} = 25\\%$.')
+    ]
+    vd_desc, vd_true_pct, vd_false_pct, loigiai_vd_1 = random.choice(vd_cases)
+    vd_da_1_d = '\\True Xác suất để %s bằng $%s$' % (vd_desc, vd_true_pct)
+    vd_da_1_s = 'Xác suất để %s bằng $%s$' % (vd_desc, vd_false_pct)
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-    loigiai_vd_1 = ('Hai biến cố "Hai mặt giống nhau" và "Một Sấp, một Ngửa" đồng khả năng và luôn xảy ra duy nhất một biến cố, nên xác suất mỗi biến cố là $\\dfrac{1}{2} = 50\\%$.')
 
-    vdc_da_1_d = '\\True Xác suất để số mặt Sấp xuất hiện nhỏ hơn hoặc bằng $2$ bằng $1$'
-    vdc_da_1_s = 'Bốn kết quả đồng khả năng cho xác suất biến cố "Có ít nhất $1$ mặt Sấp" bằng $\\dfrac{1}{4}$'
+    vdc_cases = [
+        ('số mặt Sấp xuất hiện nhỏ hơn hoặc bằng $2$ bằng $1$',
+         'có ít nhất $1$ mặt Sấp bằng $\\dfrac{1}{4}$',
+         'Gieo $2$ đồng xu nên số mặt Sấp chỉ có thể là $0; 1$ hoặc $2$ (luôn $\\le 2$), xác suất bằng $1$. Còn biến cố ``Có ít nhất $1$ mặt Sấp\'\' xảy ra ở $3$ kết quả ($SS; SN; NS$) nên xác suất khác $\\dfrac{1}{4}$.'),
+        ('số mặt Ngửa xuất hiện nhỏ hơn hoặc bằng $2$ bằng $1$',
+         'có ít nhất $1$ mặt Ngửa bằng $\\dfrac{1}{4}$',
+         'Gieo $2$ đồng xu nên số mặt Ngửa chỉ có thể là $0; 1$ hoặc $2$ (luôn $\\le 2$), xác suất bằng $1$. Còn biến cố ``Có ít nhất $1$ mặt Ngửa\'\' xảy ra ở $3$ kết quả ($NN; SN; NS$) nên xác suất khác $\\dfrac{1}{4}$.'),
+        ('xuất hiện đúng $3$ mặt Sấp bằng $0$',
+         'xuất hiện đúng $3$ mặt Sấp bằng $\\dfrac{1}{4}$',
+         'Chỉ gieo $2$ đồng xu nên không thể có $3$ mặt Sấp (biến cố không thể), do đó xác suất bằng $0$.'),
+        ('xuất hiện đúng $3$ mặt Ngửa bằng $0$',
+         'xuất hiện đúng $3$ mặt Ngửa bằng $\\dfrac{1}{4}$',
+         'Chỉ gieo $2$ đồng xu nên không thể có $3$ mặt Ngửa (biến cố không thể), do đó xác suất bằng $0$.')
+    ]
+    vdc_true_desc, vdc_false_desc, loigiai_vdc_1 = random.choice(vdc_cases)
+    vdc_da_1_d = '\\True Xác suất để %s' % vdc_true_desc
+    vdc_da_1_s = 'Xác suất để %s' % vdc_false_desc
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    loigiai_vdc_1 = ('Gieo $2$ đồng xu nên số mặt Sấp chỉ có thể là $0; 1$ hoặc $2$ (luôn $\\le 2$), xác suất bằng $1$. Còn biến cố "Có ít nhất $1$ mặt Sấp" xảy ra ở $3$ kết quả ($SS; SN; NS$) nên xác suất khác $\\dfrac{1}{4}$.')
 
     def count_true_answers(answers):
         return sum('\\True' in ans for ans in answers)

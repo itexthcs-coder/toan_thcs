@@ -133,15 +133,57 @@ def bt_dang13_p4_b1_c8_ds9(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        # Dạng 13: Rút 2 tấm thẻ từ 1..5 không hoàn lại và liệt kê kết quả thỏa mãn điều kiện toán học
-        noidungcauhoi = ('''Một hộp đựng $5$ tấm thẻ ghi các số $1; 2; 3; 4; 5$. Rút ngẫu nhiên lần lượt hai tấm thẻ từ hộp, tấm thẻ rút ra lần đầu không trả lại vào hộp. Quan sát cặp số $(a, b)$ lần lượt là số ghi trên tấm thẻ rút ra lần thứ nhất và lần thứ hai.\\\\
-a) Không gian mẫu $\\Omega$ của phép thử có bao nhiêu phần tử? Giải thích cách tính.\\\\
-b) Liệt kê tất cả các phần tử $(a, b)$ của không gian mẫu thỏa mãn điều kiện $a + b = 6$.''')
-        loigiai = ('''\\begin{enumEX}[a)]{1}
-\\item Lần rút thứ nhất có $5$ cách chọn thẻ ($a \\in \\{1; 2; 3; 4; 5\\}$). Vì tấm thẻ rút ra lần đầu không trả lại vào hộp nên lần rút thứ hai chỉ còn $4$ cách chọn thẻ ($b \\neq a$).\\\\
-Do đó không gian mẫu $\\Omega$ có $5 \\cdot 4 = 20$ phần tử.
-\\item Các cặp số $(a, b)$ thuộc không gian mẫu thỏa mãn $a + b = 6$ và $a \\neq b$ là: $(1, 5); (5, 1); (2, 4); (4, 2)$ (lưu ý cặp $(3, 3)$ không thuộc không gian mẫu vì $a \\neq b$). Vậy có $4$ kết quả thỏa mãn.
-\\end{enumEX}''')
+        # Dạng 13: Rút 2 tấm thẻ từ 1..n không hoàn lại và liệt kê kết quả thỏa mãn điều kiện toán học
+        n = random.choice([4, 5, 6, 7])
+        cards = list(range(1, n + 1))
+        cards_str = '; '.join(str(c) for c in cards)
+        omega = [(a, b) for a in cards for b in cards if a != b]
+        n_omega = len(omega)
+
+        cond_type = random.choice(['sum', 'diff', 'prod'])
+        if cond_type == 'sum':
+            target = random.choice([n, n + 1, n + 2])
+            matched = [(a, b) for a, b in omega if a + b == target]
+            cond_tex = 'a + b = %s' % target
+            extra_note = ''
+            if target % 2 == 0 and 1 <= target // 2 <= n:
+                half = target // 2
+                extra_note = ' (lưu ý cặp $(%s, %s)$ không thuộc không gian mẫu vì $a \\neq b$)' % (half, half)
+        elif cond_type == 'diff':
+            diff_val = random.choice([2, 3])
+            matched = [(a, b) for a, b in omega if abs(a - b) == diff_val]
+            cond_tex = '|a - b| = %s' % diff_val
+            extra_note = ''
+        else:
+            prod_choices = [6]
+            if n >= 6:
+                prod_choices.append(12)
+            if n >= 4:
+                prod_choices.append(4)
+            prod_val = random.choice(prod_choices)
+            matched = [(a, b) for a, b in omega if a * b == prod_val]
+            cond_tex = 'a \\cdot b = %s' % prod_val
+            extra_note = ''
+            root = int(round(prod_val ** 0.5))
+            if root * root == prod_val:
+                extra_note = ' (lưu ý cặp $(%s, %s)$ không thuộc không gian mẫu vì $a \\neq b$)' % (root, root)
+
+        matched_str = '; '.join('(%s, %s)' % (a, b) for a, b in matched)
+
+        noidungcauhoi = (
+            'Một hộp đựng $%s$ tấm thẻ ghi các số $%s$. Rút ngẫu nhiên lần lượt hai tấm thẻ từ hộp, '
+            'tấm thẻ rút ra lần đầu không trả lại vào hộp. Quan sát cặp số $(a, b)$ lần lượt là số ghi trên tấm thẻ rút ra lần thứ nhất và lần thứ hai.\\\\\n'
+            'a) Không gian mẫu $\\Omega$ của phép thử có bao nhiêu phần tử? Giải thích cách tính.\\\\\n'
+            'b) Liệt kê tất cả các phần tử $(a, b)$ của không gian mẫu thỏa mãn điều kiện $%s$.'
+        ) % (n, cards_str, cond_tex)
+
+        loigiai = (
+            '\\begin{enumEX}[a)]{1}\n'
+            '\\item Lần rút thứ nhất có $%s$ cách chọn thẻ ($a \\in \\{%s\\}$). Vì tấm thẻ rút ra lần đầu không trả lại vào hộp nên lần rút thứ hai chỉ còn $%s$ cách chọn thẻ ($b \\neq a$).\\\\\n'
+            'Do đó không gian mẫu $\\Omega$ có $%s \\cdot %s = %s$ phần tử.\n'
+            '\\item Các cặp số $(a, b)$ thuộc không gian mẫu thỏa mãn $%s$ và $a \\neq b$ là: $%s$%s. Vậy có $%s$ kết quả thỏa mãn.\n'
+            '\\end{enumEX}'
+        ) % (n, cards_str, n - 1, n, n - 1, n_omega, cond_tex, matched_str, extra_note, len(matched))
 
     # Xuất câu hỏi với đáp án và lời giải
     content = ('\\begin{minipage}{\\textwidth} \n' +

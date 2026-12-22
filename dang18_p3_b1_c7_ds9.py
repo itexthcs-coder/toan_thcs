@@ -128,37 +128,60 @@ from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
 
 
 def bt_dang18_p3_b1_c7_ds9(self):
-    # Khai báo biến
+    def fmt_vn(val):
+        s = str(val)
+        if '.' in s:
+            s = s.rstrip('0').rstrip('.')
+        return s.replace('.', ',')
+
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        f5, f10, f15, f20 = 6, 8, 4, 2
-        tong_tg = 5*f5 + 10*f10 + 15*f15 + 20*f20
-        number = Decimal(tong_tg) / Decimal(20)
-        kq = number.quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)
-        kq_str = str(kq).replace('.', ',')
+        n = random.choice([20, 25, 30, 40])
+        step = random.choice([4, 5, 6])
+        vals = [step, 2 * step, 3 * step, 4 * step]
+        while True:
+            f1 = random.randint(2, n // 3)
+            f2 = random.randint(3, n // 2)
+            f3 = random.randint(2, n // 3)
+            f4 = n - f1 - f2 - f3
+            if f4 >= 2:
+                tong_tg = vals[0] * f1 + vals[1] * f2 + vals[2] * f3 + vals[3] * f4
+                if (tong_tg * 10) % n == 0:
+                    kq = Decimal(tong_tg) / Decimal(n)
+                    kq_str = fmt_vn(kq.quantize(Decimal('0.1'), rounding=ROUND_HALF_UP))
+                    if len(kq_str) <= 4:
+                        break
+
+        p1, p2, p3, p4 = vals[0] * f1, vals[1] * f2, vals[2] * f3, vals[3] * f4
+
         # Nội dung câu hỏi
-        noidungcauhoi = ('''Thống kê thời gian chờ khám bệnh (đơn vị: phút, đã làm tròn) của $20$ bệnh nhân tại một phòng khám thu được bảng tần số:
+        noidungcauhoi = ('''Thống kê thời gian chờ khám bệnh (đơn vị: phút, đã làm tròn) của $%s$ bệnh nhân tại một phòng khám thu được bảng tần số:
 \\begin{center}
 \\begin{tabular}{|c|c|c|c|c|}
 \\hline
-Thời gian chờ (phút) & $5$ & $10$ & $15$ & $20$ \\\\
+Thời gian chờ (phút) & $%s$ & $%s$ & $%s$ & $%s$ \\\\
 \\hline
-Số bệnh nhân & $6$ & $8$ & $4$ & $2$ \\\\
+Số bệnh nhân & $%s$ & $%s$ & $%s$ & $%s$ \\\\
 \\hline
 \\end{tabular}
 \\end{center}
-Thời gian chờ khám trung bình của $20$ bệnh nhân trên là bao nhiêu phút?''')
-        
+Thời gian chờ khám trung bình của $%s$ bệnh nhân trên là bao nhiêu phút?''' % (
+            n, vals[0], vals[1], vals[2], vals[3], f1, f2, f3, f4, n
+        ))
+
         # Nội dung lời giải
-        loigiai = ('''Tổng thời gian chờ khám của $20$ bệnh nhân là:\\\\
-$5 \\cdot 6 + 10 \\cdot 8 + 15 \\cdot 4 + 20 \\cdot 2 = 30 + 80 + 60 + 40 = 210$ (phút).\\\\
+        loigiai = ('''Tổng thời gian chờ khám của $%s$ bệnh nhân là:\\\\
+$%s \\cdot %s + %s \\cdot %s + %s \\cdot %s + %s \\cdot %s = %s + %s + %s + %s = %s$ (phút).\\\\
 Thời gian chờ khám trung bình của mỗi bệnh nhân là:\\\\
-$\\dfrac{210}{20} = 10,5$ (phút).''')
-        
+$\\dfrac{%s}{%s} = %s$ (phút).''' % (
+            n, vals[0], f1, vals[1], f2, vals[2], f3, vals[3], f4,
+            p1, p2, p3, p4, tong_tg, tong_tg, n, kq_str
+        ))
+
         # Đáp án
         dapan = '\\shortans[0]{$%s$}\n' % (str(kq_str))
-        
+
         # Xuất câu hỏi
         content = ('\\begin{minipage}{\\textwidth} \n' +
                    '\\begin{ex}\n' +

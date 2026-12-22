@@ -159,14 +159,28 @@ def bt_dang20_p2_b5_c7_ds8(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        cases = [
-            (12.5, 100, 10, 80, 8, 4, 10),
-            (20, 100, 16, 80, 5, 2.5, 10),
-        ]
-        rA, pA0, rB, pB0, t_zero, t_half, diff_half = random.choice(cases)
-        str_rA = fmt_num(rA)
-        str_rB = fmt_num(rB)
-        str_t_half = fmt_num(t_half)
+        pA0, pB0 = random.choice([
+            (100, 80), (100, 70), (100, 60),
+            (90, 70), (90, 60), (80, 60)
+        ])
+        t_zero = random.choice([4, 5, 8, 10])
+        rA = Fraction(pA0, t_zero)
+        rB = Fraction(pB0, t_zero)
+        t_half = Fraction(t_zero, 2)
+        yA_half = pA0 // 2
+        yB_half = pB0 // 2
+        diff_half = yA_half - yB_half
+
+        def fmt_frac_dec(fr):
+            if fr.denominator == 1:
+                return str(fr.numerator)
+            val = float(fr.numerator) / float(fr.denominator)
+            s = ("%.4f" % val).rstrip('0').rstrip('.')
+            return s.replace('.', ',')
+
+        str_rA = fmt_frac_dec(rA)
+        str_rB = fmt_frac_dec(rB)
+        str_t_half = fmt_frac_dec(t_half)
 
         nb_da_1_d = '\\True Hệ số góc của cả hai đường thẳng đều âm, biểu thị phần trăm pin giảm dần theo thời gian sử dụng'
         nb_da_1_s = 'Hệ số góc của cả hai đường thẳng đều dương vì phần trăm pin luôn không âm'
@@ -189,8 +203,8 @@ def bt_dang20_p2_b5_c7_ds8(self):
         vdc_da_1_d = '\\True Sau $%s$ giờ sử dụng liên tục, lượng pin còn lại của điện thoại A nhiều hơn điện thoại B là $%d\\%%$' % (str_t_half, diff_half)
         vdc_da_1_s = 'Sau $%s$ giờ sử dụng liên tục, lượng pin còn lại của hai điện thoại bằng nhau' % str_t_half
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-        loigiai_vdc_1 = ('''Tại $t = %s$, $y_A = -%s \\cdot %s + %d = 50\\%%$ và $y_B = -%s \\cdot %s + %d = 40\\%%$. Vậy điện thoại A còn nhiều hơn điện thoại B là $50\\%% - 40\\%% = %d\\%%$.'''
-                         % (str_t_half, str_rA, str_t_half, pA0, str_rB, str_t_half, pB0, diff_half))
+        loigiai_vdc_1 = ('''Tại $t = %s$, $y_A = -%s \\cdot %s + %d = %d\\%%$ và $y_B = -%s \\cdot %s + %d = %d\\%%$. Vậy điện thoại A còn nhiều hơn điện thoại B là $%d\\%% - %d\\%% = %d\\%%$.'''
+                         % (str_t_half, str_rA, str_t_half, pA0, yA_half, str_rB, str_t_half, pB0, yB_half, yA_half, yB_half, diff_half))
 
         tikz_fig = '''\\begin{center}
 \\begin{tikzpicture}[scale=0.65, font=\\footnotesize, line join=round, line cap=round, >=stealth]

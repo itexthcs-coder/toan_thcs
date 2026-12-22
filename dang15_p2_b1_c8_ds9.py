@@ -123,31 +123,73 @@ from mpl_toolkits.mplot3d import Axes3D
 
 
 def bt_dang15_p2_b1_c8_ds9(self):
-    ans = 16
-    noidungcauhoi = ("""Một tấm bìa hình vuông được chia làm $4$ ô vuông bằng nhau ghi các số $1; 2; 3; 4$. Một bạn tung một đồng xu nhỏ rơi ngẫu nhiên vào một trong $4$ ô vuông đó hai lần liên tiếp và quan sát số ghi trên ô vuông đồng xu rơi vào ở mỗi lần.""" % ())
-    # Ý 1
-    st_1_d = '\\True ' + ('Không gian mẫu của phép thử có $16$ phần tử')
-    st_1_s = ('Không gian mẫu của phép thử có $12$ phần tử')
-    sol_1_d = ('Đúng. Lần $1$ đồng xu có thể rơi vào $1$ trong $4$ ô, lần $2$ cũng có thể rơi vào $1$ trong $4$ ô nên có $4 \\cdot 4 = 16$ phần tử.')
-    sol_1_s = ('Sai. Lần tung thứ hai đồng xu vẫn có thể rơi lại vào ô của lần thứ nhất nên có $4 \\cdot 4 = 16$ phần tử.')
+    n = random.choice([4, 5, 6])
+    cells = list(range(1, n + 1))
+    cells_str = '; '.join(str(c) for c in cells)
+    omega = [(a, b) for a in cells for b in cells]
+    n_omega = len(omega)
+    wrong_omega = n * (n - 1)
+    shape_desc = 'hình vuông' if n == 4 else 'hình chữ nhật'
+
+    noidungcauhoi = (
+        'Một tấm bìa %s được chia làm $%s$ ô bằng nhau ghi các số $%s$. '
+        'Một bạn tung một đồng xu nhỏ rơi ngẫu nhiên vào một trong $%s$ ô đó hai lần liên tiếp và quan sát số ghi trên ô đồng xu rơi vào ở mỗi lần.'
+    ) % (shape_desc, n, cells_str, n)
+
+    # Ý 1: Kích thước không gian mẫu
+    st_1_d = '\\True ' + ('Không gian mẫu của phép thử có $%s$ phần tử' % n_omega)
+    st_1_s = ('Không gian mẫu của phép thử có $%s$ phần tử' % wrong_omega)
+    sol_1_d = ('Đúng. Lần $1$ đồng xu có thể rơi vào $1$ trong $%s$ ô, lần $2$ cũng có thể rơi vào $1$ trong $%s$ ô nên có $%s \\cdot %s = %s$ phần tử.' % (n, n, n, n, n_omega))
+    sol_1_s = ('Sai. Lần tung thứ hai đồng xu vẫn có thể rơi lại vào ô của lần thứ nhất nên có $%s \\cdot %s = %s$ phần tử.' % (n, n, n_omega))
     pair_1 = [(st_1_d, sol_1_d), (st_1_s, sol_1_s)]
-    # Ý 2
-    st_2_d = '\\True ' + ('Số kết quả mà tổng hai số ghi trên hai ô vuông đồng xu rơi vào bằng $5$ là $4$')
-    st_2_s = ('Số kết quả mà tổng hai số ghi trên hai ô vuông đồng xu rơi vào bằng $5$ là $2$')
-    sol_2_d = ('Đúng. Các cặp $(a, b)$ có $a + b = 5$ là $(1, 4); (4, 1); (2, 3); (3, 2)$, gồm $4$ kết quả.')
-    sol_2_s = ('Sai. Vì tung hai lần liên tiếp nên có $4$ kết quả: $(1, 4); (4, 1); (2, 3); (3, 2)$.')
+
+    # Ý 2: Tổng hai số bằng S
+    target_sum = random.choice([n, n + 1])
+    sum_pairs = [(a, b) for a, b in omega if a + b == target_sum]
+    cnt_sum = len(sum_pairs)
+    wrong_sum = max(1, cnt_sum - 2) if cnt_sum > 2 else cnt_sum + 2
+    sum_str = '; '.join('(%s, %s)' % (a, b) for a, b in sum_pairs)
+    st_2_d = '\\True ' + ('Số kết quả mà tổng hai số ghi trên hai ô đồng xu rơi vào bằng $%s$ là $%s$' % (target_sum, cnt_sum))
+    st_2_s = ('Số kết quả mà tổng hai số ghi trên hai ô đồng xu rơi vào bằng $%s$ là $%s$' % (target_sum, wrong_sum))
+    sol_2_d = ('Đúng. Các cặp $(a, b)$ có $a + b = %s$ là $%s$, gồm $%s$ kết quả.' % (target_sum, sum_str, cnt_sum))
+    sol_2_s = ('Sai. Vì tung hai lần liên tiếp nên có $%s$ kết quả: $%s$.' % (cnt_sum, sum_str))
     pair_2 = [(st_2_d, sol_2_d), (st_2_s, sol_2_s)]
-    # Ý 3
-    st_3_d = '\\True ' + ('Số kết quả mà tích hai số ghi trên hai ô vuông là một số lẻ bằng $4$')
-    st_3_s = ('Số kết quả mà tích hai số ghi trên hai ô vuông là một số lẻ bằng $8$')
-    sol_3_d = ('Đúng. Tích hai số là số lẻ khi cả hai lần đều rơi vào ô số lẻ ($1$ hoặc $3$), do đó có $2 \\cdot 2 = 4$ kết quả: $(1, 1); (1, 3); (3, 1); (3, 3)$.')
-    sol_3_s = ('Sai. Cả hai lần phải rơi vào ô $1$ hoặc $3$ nên chỉ có $2 \\cdot 2 = 4$ kết quả.')
+
+    # Ý 3: Tích hai số là lẻ hoặc chẵn
+    odd_cells = [x for x in cells if x % 2 == 1]
+    k_odd = len(odd_cells)
+    prod_mode = random.choice(['lẻ', 'chẵn'])
+    if prod_mode == 'lẻ':
+        prod_pairs = [(a, b) for a, b in omega if (a * b) % 2 == 1]
+        cnt_prod = len(prod_pairs)
+        wrong_prod = cnt_prod + 4 if cnt_prod + 4 <= n_omega else cnt_prod - 2
+        odd_str = '; '.join(str(x) for x in odd_cells)
+        sol_prod = 'Tích hai số là số lẻ khi cả hai lần đều rơi vào ô số lẻ ($%s$), do đó có $%s \\cdot %s = %s$ kết quả.' % (odd_str, k_odd, k_odd, cnt_prod)
+    else:
+        prod_pairs = [(a, b) for a, b in omega if (a * b) % 2 == 0]
+        cnt_prod = len(prod_pairs)
+        wrong_prod = cnt_prod - 4 if cnt_prod > 4 else cnt_prod + 2
+        odd_cnt = k_odd * k_odd
+        sol_prod = 'Chỉ có $%s \\cdot %s = %s$ cặp mà cả hai số đều lẻ (tích lẻ) nên số kết quả có tích chẵn là $%s - %s = %s$.' % (k_odd, k_odd, odd_cnt, n_omega, odd_cnt, cnt_prod)
+
+    st_3_d = '\\True ' + ('Số kết quả mà tích hai số ghi trên hai ô là một số %s bằng $%s$' % (prod_mode, cnt_prod))
+    st_3_s = ('Số kết quả mà tích hai số ghi trên hai ô là một số %s bằng $%s$' % (prod_mode, wrong_prod))
+    sol_3_d = ('Đúng. %s' % sol_prod)
+    sol_3_s = ('Sai. %s' % sol_prod)
     pair_3 = [(st_3_d, sol_3_d), (st_3_s, sol_3_s)]
-    # Ý 4
-    st_4_d = '\\True ' + ('Số kết quả mà hai lần đồng xu rơi vào hai ô có số hiệu hơn kém nhau $1$ đơn vị là $6$')
-    st_4_s = ('Số kết quả mà hai lần đồng xu rơi vào hai ô có số hiệu hơn kém nhau $1$ đơn vị là $3$')
-    sol_4_d = ('Đúng. Các cặp có $|a - b| = 1$ là $(1, 2); (2, 1); (2, 3); (3, 2); (3, 4); (4, 3)$, gồm $6$ kết quả.')
-    sol_4_s = ('Sai. Có $6$ kết quả thỏa mãn điều kiện trên.')
+
+    # Ý 4: Hiệu hai số hơn kém nhau d đơn vị
+    diff_d = random.choice([1, 2])
+    diff_pairs = [(a, b) for a, b in omega if abs(a - b) == diff_d]
+    cnt_diff = len(diff_pairs)
+    wrong_diff = cnt_diff // 2 if cnt_diff % 2 == 0 else cnt_diff + 2
+    if wrong_diff == cnt_diff:
+        wrong_diff = cnt_diff + 2
+    diff_str = '; '.join('(%s, %s)' % (a, b) for a, b in diff_pairs)
+    st_4_d = '\\True ' + ('Số kết quả mà hai lần đồng xu rơi vào hai ô có số hiệu hơn kém nhau $%s$ đơn vị là $%s$' % (diff_d, cnt_diff))
+    st_4_s = ('Số kết quả mà hai lần đồng xu rơi vào hai ô có số hiệu hơn kém nhau $%s$ đơn vị là $%s$' % (diff_d, wrong_diff))
+    sol_4_d = ('Đúng. Các cặp có $|a - b| = %s$ là $%s$, gồm $%s$ kết quả.' % (diff_d, diff_str, cnt_diff))
+    sol_4_s = ('Sai. Các cặp có $|a - b| = %s$ gồm $%s$ kết quả là $%s$.' % (diff_d, cnt_diff, diff_str))
     pair_4 = [(st_4_d, sol_4_d), (st_4_s, sol_4_s)]
 
     def count_true_answers(answers):
@@ -162,29 +204,24 @@ def bt_dang15_p2_b1_c8_ds9(self):
         if 1 <= count_true_answers(answers) <= 3:
             break
 
-    shuffled_answers_nb = [c1[0]]
-    shuffled_solutions_nb = [c1[1]]
-    shuffled_answers_th = [c2[0]]
-    shuffled_solutions_th = [c2[1]]
-    shuffled_answers_vd = [c3[0]]
-    shuffled_solutions_vd = [c3[1]]
-    shuffled_answers_vdc = [c4[0]]
-    shuffled_solutions_vdc = [c4[1]]
+    combined = [c1, c2, c3, c4]
+    random.shuffle(combined)
+    shuffled_answers, shuffled_solutions = zip(*combined)
 
     content = ('\\begin{minipage}{\\textwidth} \n' +
                '\\begin{ex}\n' +
                str(noidungcauhoi) + '\n' +
                '\\choiceTFn \n' +
-               '{' + str(shuffled_answers_nb[0]) + '}\n' +
-               '{' + str(shuffled_answers_th[0]) + '}\n' +
-               '{' + str(shuffled_answers_vd[0]) + '}\n' +
-               '{' + str(shuffled_answers_vdc[0]) + '}\n' +
+               '{' + str(shuffled_answers[0]) + '}\n' +
+               '{' + str(shuffled_answers[1]) + '}\n' +
+               '{' + str(shuffled_answers[2]) + '}\n' +
+               '{' + str(shuffled_answers[3]) + '}\n' +
                '\\loigiai{ \n' +
                '\\begin{enumEX}[a)]{1} \n' +
-               '\\item ' + str(shuffled_solutions_nb[0]) + '\n' +
-               '\\item ' + str(shuffled_solutions_th[0]) + '\n' +
-               '\\item ' + str(shuffled_solutions_vd[0]) + '\n' +
-               '\\item ' + str(shuffled_solutions_vdc[0]) + '\n' +
+               '\\item ' + str(shuffled_solutions[0]) + '\n' +
+               '\\item ' + str(shuffled_solutions[1]) + '\n' +
+               '\\item ' + str(shuffled_solutions[2]) + '\n' +
+               '\\item ' + str(shuffled_solutions[3]) + '\n' +
                '\\end{enumEX}} \n' +
                '\\end{ex}\n \\end{minipage}\n\n')
     return content

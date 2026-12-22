@@ -133,16 +133,62 @@ def bt_dang18_p4_b1_c8_ds9(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        # Dạng 18: Khóa số 2 vòng xoay gồm các chữ số 1, 2, 3 và đếm mã khóa thỏa mãn điều kiện
-        noidungcauhoi = ('''Một ổ khóa vali mini có $2$ vòng xoay độc lập, trên mỗi vòng xoay có các chữ số $1; 2; 3$. Một người xoay ngẫu nhiên cả hai vòng để tạo thành một mã khóa gồm hai chữ số $(x, y)$.\\\\
-a) Mô tả không gian mẫu $\\Omega$ của phép thử và cho biết $\\Omega$ có bao nhiêu phần tử.\\\\
-b) Liệt kê các mã khóa trong không gian mẫu mà chữ số ở vòng thứ nhất nhỏ hơn hoặc bằng chữ số ở vòng thứ hai ($x \\le y$).''')
-        loigiai = ('''\\begin{enumEX}[a)]{1}
-\\item Mỗi kết quả của phép thử là một cặp chữ số $(x, y)$ với $x, y \\in \\{1; 2; 3\\}$.\\\\
-Không gian mẫu là $\\Omega = \\{(1, 1); (1, 2); (1, 3); (2, 1); (2, 2); (2, 3); (3, 1); (3, 2); (3, 3)\\}$.\\\\
-Vậy không gian mẫu có $3 \\cdot 3 = 9$ phần tử.
-\\item Các mã khóa $(x, y) \\in \\Omega$ thỏa mãn $x \\le y$ là: $(1, 1); (1, 2); (1, 3); (2, 2); (2, 3); (3, 3)$. Vậy có $6$ mã khóa thỏa mãn.
-\\end{enumEX}''')
+        # Dạng 18: Khóa số 2 vòng xoay gồm các chữ số chọn trước và đếm mã khóa thỏa mãn điều kiện
+        digit_sets = [
+            [1, 2, 3],
+            [2, 4, 6],
+            [1, 3, 5],
+            [1, 2, 3, 4]
+        ]
+        digits = random.choice(digit_sets)
+        k = len(digits)
+        digits_str = '; '.join(str(d) for d in digits)
+        omega = [(x, y) for x in digits for y in digits]
+        n_omega = len(omega)
+        omega_str = '; '.join('(%s, %s)' % (x, y) for x, y in omega)
+
+        cond_mode = random.choice(['le', 'lt', 'ge', 'gt', 'even_sum'])
+        if cond_mode == 'le':
+            matched = [(x, y) for x, y in omega if x <= y]
+            cond_desc = 'chữ số ở vòng thứ nhất nhỏ hơn hoặc bằng chữ số ở vòng thứ hai ($x \\le y$)'
+            cond_short = 'x \\le y'
+        elif cond_mode == 'lt':
+            matched = [(x, y) for x, y in omega if x < y]
+            cond_desc = 'chữ số ở vòng thứ nhất nhỏ hơn chữ số ở vòng thứ hai ($x < y$)'
+            cond_short = 'x < y'
+        elif cond_mode == 'ge':
+            matched = [(x, y) for x, y in omega if x >= y]
+            cond_desc = 'chữ số ở vòng thứ nhất lớn hơn hoặc bằng chữ số ở vòng thứ hai ($x \\ge y$)'
+            cond_short = 'x \\ge y'
+        elif cond_mode == 'gt':
+            matched = [(x, y) for x, y in omega if x > y]
+            cond_desc = 'chữ số ở vòng thứ nhất lớn hơn chữ số ở vòng thứ hai ($x > y$)'
+            cond_short = 'x > y'
+        else:
+            matched = [(x, y) for x, y in omega if (x + y) % 2 == 0]
+            cond_desc = 'tổng hai chữ số $x + y$ là số chẵn'
+            cond_short = 'x + y \\text{ là số chẵn}'
+            if not matched:
+                matched = [(x, y) for x, y in omega if x <= y]
+                cond_desc = 'chữ số ở vòng thứ nhất nhỏ hơn hoặc bằng chữ số ở vòng thứ hai ($x \\le y$)'
+                cond_short = 'x \\le y'
+        matched_str = '; '.join('(%s, %s)' % (x, y) for x, y in matched)
+
+        noidungcauhoi = (
+            'Một ổ khóa vali mini có $2$ vòng xoay độc lập, trên mỗi vòng xoay có các chữ số $%s$. '
+            'Một người xoay ngẫu nhiên cả hai vòng để tạo thành một mã khóa gồm hai chữ số $(x, y)$.\\\\\n'
+            'a) Mô tả không gian mẫu $\\Omega$ của phép thử và cho biết $\\Omega$ có bao nhiêu phần tử.\\\\\n'
+            'b) Liệt kê các mã khóa trong không gian mẫu mà %s.'
+        ) % (digits_str, cond_desc)
+
+        loigiai = (
+            '\\begin{enumEX}[a)]{1}\n'
+            '\\item Mỗi kết quả của phép thử là một cặp chữ số $(x, y)$ với $x, y \\in \\{%s\\}$.\\\\\n'
+            'Không gian mẫu là $\\Omega = \\{%s\\}$.\\\\\n'
+            'Vậy không gian mẫu có $%s \\cdot %s = %s$ phần tử.\n'
+            '\\item Các mã khóa $(x, y) \\in \\Omega$ thỏa mãn $%s$ là: $%s$. Vậy có $%s$ mã khóa thỏa mãn.\n'
+            '\\end{enumEX}'
+        ) % (digits_str, omega_str, k, k, n_omega, cond_short, matched_str, len(matched))
 
     # Xuất câu hỏi với đáp án và lời giải
     content = ('\\begin{minipage}{\\textwidth} \n' +

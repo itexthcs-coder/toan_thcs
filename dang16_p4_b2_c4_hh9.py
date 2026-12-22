@@ -128,16 +128,63 @@ from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
 
 
 def bt_dang16_p4_b2_c4_hh9(self):
-    # Khai báo biến
+    def fmt_dec(d):
+        s = format(d.normalize(), 'f')
+        if '.' in s:
+            s = s.rstrip('0').rstrip('.')
+        return s.replace('.', ',')
+
+    def is_term(f):
+        d = f.denominator
+        while d % 2 == 0:
+            d //= 2
+        while d % 5 == 0:
+            d //= 5
+        return d == 1
+
+    def fmt_frac_or_approx(f, dp='0.01'):
+        if is_term(f):
+            val = Decimal(f.numerator) / Decimal(f.denominator)
+            return '= ' + fmt_dec(val)
+        val = (Decimal(f.numerator) / Decimal(f.denominator)).quantize(Decimal(dp), rounding=ROUND_HALF_UP)
+        return '\\approx ' + fmt_dec(val)
+
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        thanh = 3
-        thung = 4
-        day = 5
-        goc_do = int(Decimal(str(math.degrees(math.acos(4 / 5)))).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
-        cao_chong = '2,4'
-        cao_mep = '3,0'
+        bo_xe = [
+            (Decimal('3'), Decimal('4'), Decimal('5'), Decimal('5')),
+            (Decimal('3'), Decimal('4'), Decimal('5'), Decimal('6')),
+            (Decimal('1.5'), Decimal('2'), Decimal('2.5'), Decimal('4.5')),
+            (Decimal('1.8'), Decimal('2.4'), Decimal('3'), Decimal('5')),
+            (Decimal('2.4'), Decimal('3.2'), Decimal('4'), Decimal('5.5')),
+            (Decimal('2.1'), Decimal('2.8'), Decimal('3.5'), Decimal('5')),
+            (Decimal('2.7'), Decimal('3.6'), Decimal('4.5'), Decimal('6')),
+            (Decimal('1.5'), Decimal('3.6'), Decimal('3.9'), Decimal('5')),
+            (Decimal('2'), Decimal('4.8'), Decimal('5.2'), Decimal('6')),
+            (Decimal('1.6'), Decimal('3'), Decimal('3.4'), Decimal('5')),
+            (Decimal('2.4'), Decimal('4.5'), Decimal('5.1'), Decimal('6')),
+            (Decimal('1.4'), Decimal('4.8'), Decimal('5'), Decimal('6'))
+        ]
+        thanh_dec, thung_dec, day_dec, thung_dai_dec = random.choice(bo_xe)
+        thanh_str = fmt_dec(thanh_dec)
+        thung_str = fmt_dec(thung_dec)
+        day_str = fmt_dec(day_dec)
+        thung_dai_str = fmt_dec(thung_dai_dec)
+
+        cos_frac = Fraction(str(thung_dec)) / Fraction(str(day_dec))
+        sin_frac = Fraction(str(thanh_dec)) / Fraction(str(day_dec))
+        cos_str = '\\dfrac{%s}{%s}' % (cos_frac.numerator, cos_frac.denominator)
+        sin_str = '\\dfrac{%s}{%s}' % (sin_frac.numerator, sin_frac.denominator)
+
+        alpha_exact = math.degrees(math.acos(float(cos_frac)))
+        alpha_2dp = str(Decimal(str(alpha_exact)).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)).replace('.', ',')
+        goc_do = int(Decimal(str(alpha_exact)).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
+
+        hb_frac = Fraction(str(thung_dec)) * sin_frac
+        h_frac = Fraction(str(thung_dai_dec)) * sin_frac
+        hb_res = fmt_frac_or_approx(hb_frac)
+        h_res = fmt_frac_or_approx(h_frac)
 
         hinhve = ('''\\begin{center}
     \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
@@ -145,7 +192,7 @@ def bt_dang16_p4_b2_c4_hh9(self):
     \\coordinate (C) at (4.0,0);
     \\coordinate (B) at (2.56,1.92);
     \\draw[line width=1pt] (A)--(C)--(B)--cycle;
-    \\draw[line width=1pt] ($(B)!0.22cm!(A)$)--($(B)!0.22cm!(A)+(B)!0.22cm!(C)-(B)$)--($(B)!0.22cm!(C)$);
+    \\draw[line width=1pt] (2.38,1.79)--(2.52,1.61)--(2.69,1.74);
     \\draw[line width=1pt] (0.65,0) arc (0:36.87:0.65);
     \\fill (A) circle (1pt) node[below left] {$A$};
     \\fill (B) circle (1pt) node[above] {$B$};
@@ -155,24 +202,27 @@ def bt_dang16_p4_b2_c4_hh9(self):
     \\node[below] at (2.0,0) {$%s\\text{ m}$};
     \\node at (0.95,0.24) {$\\alpha$};
     \\end{tikzpicture}
-    \\end{center}''' % (thung, thanh, day))
+    \\end{center}''' % (thung_str, thanh_str, day_str))
 
         # Nội dung câu hỏi
-        noidungcauhoi = ('''Một xe chở rác chuyên dụng có thùng xe dài $5\\text{ m}$. Khi vận hành cơ cấu nâng thùng xe để đổ rác, bản lề phía sau của thùng xe tại $A$ và điểm cố định của xi-lanh thủy lực trên khung gầm tại $C$ cách nhau $AC = %s\\text{ m}$; thanh đẩy thủy lực $BC$ vươn dài vuông góc với đáy thùng xe tại $B$ một đoạn $BC = %s\\text{ m}$, với $AB = %s\\text{ m}$ (như hình vẽ). \\\\
+        noidungcauhoi = ('''Một xe chở rác chuyên dụng có thùng xe dài $%s\\text{ m}$. Khi vận hành cơ cấu nâng thùng xe để đổ rác, bản lề phía sau của thùng xe tại $A$ và điểm cố định của xi-lanh thủy lực trên khung gầm tại $C$ cách nhau $AC = %s\\text{ m}$; thanh đẩy thủy lực $BC$ vươn dài vuông góc với đáy thùng xe tại $B$ một đoạn $BC = %s\\text{ m}$, với $AB = %s\\text{ m}$ (như hình vẽ). \\\\
     a) Tính góc nghiêng $\\alpha$ của thùng xe so với phương ngang (làm tròn đến độ). \\\\
-    b) Tính độ cao của điểm đầu thanh đẩy $B$ và độ cao của mép trên cùng thùng xe (cách $A$ một đoạn $5\\text{ m}$) so với mặt phẳng khung gầm $AC$.
-    %s''' % (day, thanh, thung, hinhve))
+    b) Tính độ cao của điểm đầu thanh đẩy $B$ và độ cao của mép trên cùng thùng xe (cách $A$ một đoạn $%s\\text{ m}$) so với mặt phẳng khung gầm $AC$ (làm tròn đến hàng phần trăm nếu cần).
+    %s''' % (thung_dai_str, day_str, thanh_str, thung_str, thung_dai_str, hinhve))
 
         # Nội dung lời giải
         loigiai = ('''\\begin{enumEX}[a)]{1}
     \\item Xét tam giác $ABC$ vuông tại $B$, theo định nghĩa tỉ số lượng giác góc nhọn ta có:\\\\
-    $\\cos \\alpha = \\dfrac{AB}{AC} = \\dfrac{4}{5} = 0,8$.\\\\
-    Sử dụng máy tính cầm tay, tìm được $\\alpha \\approx 36,87^\\circ \\approx %s^\\circ$.
-    \\item Trong tam giác vuông $ABC$, ta có $\\sin \\alpha = \\dfrac{BC}{AC} = \\dfrac{3}{5} = 0,6$.\\\\
-    Độ cao của điểm đầu thanh đẩy $B$ so với khung gầm $AC$ là $h_B = AB \\cdot \\sin \\alpha = 4 \\cdot 0,6 = %s\\text{ (m)}$.\\\\
-    Độ cao của mép trên cùng thùng xe (cách $A$ một đoạn $5\\text{ m}$) so với khung gầm là $h = 5 \\cdot \\sin \\alpha = 5 \\cdot 0,6 = %s\\text{ (m)}$.
+    $\\cos \\alpha = \\dfrac{AB}{AC} = \\dfrac{%s}{%s} = %s$.\\\\
+    Sử dụng máy tính cầm tay, tìm được $\\alpha \\approx %s^\\circ \\approx %s^\\circ$.
+    \\item Trong tam giác vuông $ABC$, ta có $\\sin \\alpha = \\dfrac{BC}{AC} = \\dfrac{%s}{%s} = %s$.\\\\
+    Độ cao của điểm đầu thanh đẩy $B$ so với khung gầm $AC$ là $h_B = AB \\cdot \\sin \\alpha = %s \\cdot %s %s\\text{ (m)}$.\\\\
+    Độ cao của mép trên cùng thùng xe (cách $A$ một đoạn $%s\\text{ m}$) so với khung gầm là $h = %s \\cdot \\sin \\alpha = %s \\cdot %s %s\\text{ (m)}$.
     \\end{enumEX}'''
-                   % (goc_do, cao_chong, cao_mep))
+                   % (thung_str, day_str, cos_str, alpha_2dp, goc_do,
+                      thanh_str, day_str, sin_str,
+                      thung_str, sin_str, hb_res,
+                      thung_dai_str, thung_dai_str, thung_dai_str, sin_str, h_res))
 
     # Xuất câu hỏi
     content = ('\\begin{minipage}{\\textwidth} \n' +

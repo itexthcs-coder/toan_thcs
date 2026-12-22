@@ -135,12 +135,14 @@ def bt_dang3_p1_b3_c9_hh8(self):
     if dang == '1':
         bo_pythagore = [
             (3, 4, 5), (6, 8, 10), (5, 12, 13), (8, 15, 17),
-            (7, 24, 25), (9, 12, 15), (12, 16, 20), (10, 24, 26)
+            (7, 24, 25), (9, 12, 15), (12, 16, 20), (10, 24, 26),
+            (15, 20, 25), (12, 35, 37), (20, 21, 29), (18, 24, 30)
         ]
+        don_vi = random.choice(['cm', 'dm', 'm'])
         a, b, c = random.choice(bo_pythagore)
         bo_dung = [a, b, c]
         random.shuffle(bo_dung)
-        str_dung = '$%s\\text{ cm};\\, %s\\text{ cm};\\, %s\\text{ cm}$' % (bo_dung[0], bo_dung[1], bo_dung[2])
+        str_dung = '$%s\\text{ %s};\\, %s\\text{ %s};\\, %s\\text{ %s}$' % (bo_dung[0], don_vi, bo_dung[1], don_vi, bo_dung[2], don_vi)
         
         # Tạo 3 bộ sai (vẫn thỏa bất đẳng thức tam giác nhưng không vuông)
         sai1 = (a, b, c + 1)
@@ -151,7 +153,7 @@ def bt_dang3_p1_b3_c9_hh8(self):
         for x1, x2, x3 in [sai1, sai2, sai3]:
             tmp = [x1, x2, x3]
             random.shuffle(tmp)
-            s_list.append('$%s\\text{ cm};\\, %s\\text{ cm};\\, %s\\text{ cm}$' % (tmp[0], tmp[1], tmp[2]))
+            s_list.append('$%s\\text{ %s};\\, %s\\text{ %s};\\, %s\\text{ %s}$' % (tmp[0], don_vi, tmp[1], don_vi, tmp[2], don_vi))
             
         du = [str_dung]
         da = random.choice(du)
@@ -163,7 +165,7 @@ def bt_dang3_p1_b3_c9_hh8(self):
         s.remove(das2)
         das3 = random.choice(s)
         
-        noidungcauhoi = ('Bộ ba độ dài đoạn thẳng nào dưới đây là độ dài ba cạnh của một tam giác vuông?')
+        noidungcauhoi = ('Bộ ba độ dài đoạn thẳng nào dưới đây (đơn vị $\\text{%s}$) là độ dài ba cạnh của một tam giác vuông?' % don_vi)
         
         da_d = ('\\True ' + str(da))
         da_s1 = str(das1)
@@ -174,12 +176,12 @@ def bt_dang3_p1_b3_c9_hh8(self):
         random.shuffle(list_1)
         
         loigiai = (
-            'Theo định lí Pythagore đảo, nếu một tam giác có bình phương của một cạnh bằng tổng các bình phương của hai cạnh kia thì tam giác đó là tam giác vuông.\\\n'
-            'Kiểm tra bộ ba $%s\\text{ cm};\\, %s\\text{ cm};\\, %s\\text{ cm}$, ta có:\\\n'
-            '$%s^2 + %s^2 = %s + %s = %s$ và $%s^2 = %s$.\\\n'
-            'Suy ra $%s^2 + %s^2 = %s^2$. Do đó bộ ba độ dài này tạo thành một tam giác vuông.\\\n'
+            'Theo định lí Pythagore đảo, nếu một tam giác có bình phương của một cạnh bằng tổng các bình phương của hai cạnh kia thì tam giác đó là tam giác vuông.\\\\\n'
+            'Kiểm tra bộ ba $%s\\text{ %s};\\, %s\\text{ %s};\\, %s\\text{ %s}$, ta có:\\\\\n'
+            '$%s^2 + %s^2 = %s + %s = %s$ và $%s^2 = %s$.\\\\\n'
+            'Suy ra $%s^2 + %s^2 = %s^2$. Do đó bộ ba độ dài này tạo thành một tam giác vuông.\\\\\n'
             'Các bộ ba còn lại đều có tổng bình phương hai cạnh nhỏ khác bình phương cạnh lớn nhất nên không phải là ba cạnh của tam giác vuông.'
-            % (a, b, c, a, b, a**2, b**2, a**2 + b**2, c, c**2, a, b, c)
+            % (a, don_vi, b, don_vi, c, don_vi, a, b, a**2, b**2, a**2 + b**2, c, c**2, a, b, c)
         )
         
     content = ('\\begin{minipage}{\\textwidth} \n' +

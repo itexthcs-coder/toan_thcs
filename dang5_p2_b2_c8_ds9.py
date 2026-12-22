@@ -133,29 +133,101 @@ def bt_dang5_p2_b2_c8_ds9(self):
     dang = random.choice(lisdang)
 
     if dang == '1':
-        noidungcauhoi = ('''Trong thí nghiệm lai giống đậu Hà Lan, allele trội $A$ quy định hạt vàng, allele lặn $a$ quy định hạt xanh; allele trội $B$ quy định hạt trơn, allele lặn $b$ quy định hạt nhăn. Cho lai cây bố có kiểu gene $(AA, Bb)$ với cây mẹ có kiểu gene $(Aa, Bb)$. Cây con chọn ngẫu nhiên một gene màu hạt từ bố, một gene màu hạt từ mẹ; một gene dạng hạt từ bố, một gene dạng hạt từ mẹ.''')
+        def alleles(g):
+            return ['A', 'a'] if g == 'Aa' else (['B', 'b'] if g == 'Bb' else [g[0]])
 
-        nb_da_1_d = '\\True Không gian mẫu của phép thử có $8$ phần tử đồng khả năng'
-        nb_da_1_s = 'Không gian mẫu của phép thử có $16$ phần tử đồng khả năng'
+        def fmt_pair(x1, x2):
+            if x1 == x2:
+                return x1 + x2
+            return x1.upper() + x2.lower() if x1.isupper() else x2.upper() + x1.lower()
+
+        def fmt_frac(num, den):
+            if num == 0:
+                return '0'
+            f = Fraction(num, den)
+            if f.denominator == 1:
+                return str(f.numerator)
+            return '\\dfrac{%s}{%s}' % (f.numerator, f.denominator)
+
+        def pick_wrong_frac(num, den):
+            cands = []
+            for d2 in [2, 4, 8]:
+                for k in range(1, d2):
+                    if Fraction(k, d2) != Fraction(num, den):
+                        cands.append(fmt_frac(k, d2))
+            return random.choice(list(dict.fromkeys(cands)))
+
+        crosses = [
+            (('AA', 'Bb'), ('Aa', 'Bb')),
+            (('Aa', 'BB'), ('Aa', 'Bb')),
+            (('Aa', 'bb'), ('Aa', 'Bb')),
+            (('aa', 'Bb'), ('Aa', 'Bb')),
+            (('Aa', 'bb'), ('aa', 'Bb')),
+            (('AA', 'Bb'), ('Aa', 'bb')),
+            (('Aa', 'BB'), ('aa', 'Bb')),
+        ]
+        p1, p2 = random.choice(crosses)
+        a1_opts, a2_opts = alleles(p1[0]), alleles(p2[0])
+        b1_opts, b2_opts = alleles(p1[1]), alleles(p2[1])
+
+        offspring = []
+        for a1 in a1_opts:
+            for a2 in a2_opts:
+                for b1 in b1_opts:
+                    for b2 in b2_opts:
+                        offspring.append((a1, a2, b1, b2))
+
+        total = len(offspring)
+        wrong_total = total * 2 if total <= 8 else total // 2
+        omega_str = '; '.join('(%s, %s)' % (fmt_pair(o[0], o[1]), fmt_pair(o[2], o[3])) for o in offspring)
+
+        p1_str = '(%s, %s)' % (p1[0], p1[1])
+        p2_str = '(%s, %s)' % (p2[0], p2[1])
+
+        noidungcauhoi = (
+            'Trong thí nghiệm lai giống đậu Hà Lan, allele trội $A$ quy định hạt vàng, allele lặn $a$ quy định hạt xanh; allele trội $B$ quy định hạt trơn, allele lặn $b$ quy định hạt nhăn. Cho lai cây bố có kiểu gene $%s$ với cây mẹ có kiểu gene $%s$. Cây con chọn ngẫu nhiên một gene màu hạt từ bố, một gene màu hạt từ mẹ; một gene dạng hạt từ bố, một gene dạng hạt từ mẹ.'
+            % (p1_str, p2_str)
+        )
+
+        nb_da_1_d = '\\True Không gian mẫu của phép thử có $%s$ phần tử đồng khả năng' % total
+        nb_da_1_s = 'Không gian mẫu của phép thử có $%s$ phần tử đồng khả năng' % wrong_total
         list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-        loigiai_nb_1 = ('''Không gian mẫu là $\\Omega = \\{(AA, BB); (AA, Bb); (AA, bB); (AA, bb); (Aa, BB); (Aa, Bb); (Aa, bB); (Aa, bb)\\}$, gồm $8$ phần tử đồng khả năng.''')
+        loigiai_nb_1 = 'Không gian mẫu là $\\Omega = \\{%s\\}$, gồm $%s$ phần tử đồng khả năng.' % (omega_str, total)
 
-        th_da_1_d = '\\True Xác suất của biến cố $M$: ``Cây con có hạt vàng và trơn'' là $\\dfrac{3}{4}$'
-        th_da_1_s = 'Xác suất của biến cố $M$: ``Cây con có hạt vàng và trơn'' là $\\dfrac{1}{2}$'
-        list_th_da_1 = [th_da_1_d, th_da_1_s]
-        loigiai_th_1 = ('''Có $6$ kết quả thuận lợi cho biến cố $M$ là $(AA, BB); (AA, Bb); (AA, bB); (Aa, BB); (Aa, Bb); (Aa, bB)$.\\\\
-Vậy $P(M) = \\dfrac{6}{8} = \\dfrac{3}{4}$.''')
+        def ev_block(ev_sym, ev_name, fav_list, zero_reason):
+            n_f = len(fav_list)
+            p_f = fmt_frac(n_f, total)
+            p_w = pick_wrong_frac(n_f, total)
+            d_opt = '\\True Xác suất của biến cố $%s$: ``%s\'\' là $%s$' % (ev_sym, ev_name, p_f)
+            s_opt = 'Xác suất của biến cố $%s$: ``%s\'\' là $%s$' % (ev_sym, ev_name, p_w)
+            if n_f == 0:
+                sol = zero_reason
+            else:
+                fav_str = '; '.join('(%s, %s)' % (fmt_pair(o[0], o[1]), fmt_pair(o[2], o[3])) for o in fav_list)
+                step = '\\dfrac{%s}{%s}' % (n_f, total) if p_f == '\\dfrac{%s}{%s}' % (n_f, total) else '\\dfrac{%s}{%s} = %s' % (n_f, total, p_f)
+                sol = (
+                    'Có $%s$ kết quả thuận lợi cho biến cố $%s$ là $%s$.\\\\\n'
+                    'Vậy $P(%s) = %s$.'
+                    % (n_f, ev_sym, fav_str, ev_sym, step)
+                )
+            return [d_opt, s_opt], sol
 
-        vd_da_1_d = '\\True Xác suất của biến cố $N$: ``Cây con có hạt vàng và nhăn'' là $\\dfrac{1}{4}$'
-        vd_da_1_s = 'Xác suất của biến cố $N$: ``Cây con có hạt vàng và nhăn'' là $\\dfrac{1}{8}$'
-        list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-        loigiai_vd_1 = ('''Có $2$ kết quả thuận lợi cho biến cố $N$ là $(AA, bb)$ và $(Aa, bb)$.\\\\
-Vậy $P(N) = \\dfrac{2}{8} = \\dfrac{1}{4}$.''')
+        fav_m = [o for o in offspring if ('A' in (o[0], o[1])) and ('B' in (o[2], o[3]))]
+        fav_n = [o for o in offspring if ('A' in (o[0], o[1])) and o[2] == 'b' and o[3] == 'b']
+        fav_k = [o for o in offspring if o[0] == 'a' and o[1] == 'a' and ('B' in (o[2], o[3]))]
 
-        vdc_da_1_d = '\\True Xác suất của biến cố $K$: ``Cây con có hạt xanh và trơn'' bằng $0$'
-        vdc_da_1_s = 'Xác suất của biến cố $K$: ``Cây con có hạt xanh và trơn'' bằng $\\dfrac{1}{8}$'
-        list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-        loigiai_vdc_1 = ('''Vì cây bố có kiểu gene $(AA, Bb)$ nên luôn truyền allele trội $A$ cho đời con, do đó cây con không bao giờ có kiểu gene $aa$ (hạt xanh). Vậy $P(K) = 0$.''')
+        list_th_da_1, loigiai_th_1 = ev_block(
+            'M', 'Cây con có hạt vàng và trơn', fav_m,
+            'Không có tổ hợp nào có cả allele $A$ và allele $B$, nên $P(M) = 0$.'
+        )
+        list_vd_da_1, loigiai_vd_1 = ev_block(
+            'N', 'Cây con có hạt vàng và nhăn', fav_n,
+            'Vì có ít nhất một cây luôn truyền allele trội $B$ nên cây con không thể có kiểu gene $bb$ (hạt nhăn). Vậy $P(N) = 0$.'
+        )
+        list_vdc_da_1, loigiai_vdc_1 = ev_block(
+            'K', 'Cây con có hạt xanh và trơn', fav_k,
+            'Vì có ít nhất một cây luôn truyền allele trội $A$ nên cây con không bao giờ có kiểu gene $aa$ (hạt xanh). Vậy $P(K) = 0$.'
+        )
 
         def count_true_answers(answers):
             return sum('\\True' in ans for ans in answers)

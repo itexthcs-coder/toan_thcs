@@ -133,34 +133,123 @@ def bt_dang19_p4_b2_c8_ds9(self):
     dang = random.choice(lisdang)
 
     if dang == '1':
-        bang_mau = '''\\begin{center}
-\\begin{tabular}{|c|c|c|c|c|}
-\\hline
-Bố $\\backslash$ Mẹ & $(A, B)$ & $(A, b)$ & $(a, B)$ & $(a, b)$ \\\\
-\\hline
-$(A, B)$ & $(AA, BB)$ & $(AA, Bb)$ & $(Aa, BB)$ & $(Aa, Bb)$ \\\\
-\\hline
-$(A, b)$ & $(AA, bB)$ & $(AA, bb)$ & $(Aa, bB)$ & $(Aa, bb)$ \\\\
-\\hline
-$(a, B)$ & $(aA, BB)$ & $(aA, Bb)$ & $(aa, BB)$ & $(aa, Bb)$ \\\\
-\\hline
-$(a, b)$ & $(aA, bB)$ & $(aA, bb)$ & $(aa, bB)$ & $(aa, bb)$ \\\\
-\\hline
-\\end{tabular}
-\\end{center}'''
+        def gametes(g_a, g_b):
+            a_list = ['A', 'a'] if g_a == 'Aa' else ([g_a[0]] if g_a[0] == g_a[1] else list(g_a))
+            b_list = ['B', 'b'] if g_b == 'Bb' else ([g_b[0]] if g_b[0] == g_b[1] else list(g_b))
+            return [(x, y) for x in a_list for y in b_list]
 
-        noidungcauhoi = ('''Ở đậu Hà Lan, allele trội $A$ quy định hạt vàng, allele lặn $a$ quy định hạt xanh; allele trội $B$ quy định hạt trơn, allele lặn $b$ quy định hạt nhăn. Cho lai cây bố có kiểu gene $(Aa, Bb)$ với cây mẹ có kiểu gene $(Aa, Bb)$. Cây con nhận ngẫu nhiên một giao tử từ bố và một giao tử từ mẹ. Tính xác suất để cây con sinh ra có kiểu gene:\\\\
-a) Thuần chủng cả hai cặp gene (tức cả hai cặp gene đều đồng hợp trội hoặc đồng hợp lặn);\\\\
-b) Mang kiểu hình hạt vàng và trơn nhưng không thuần chủng.''')
+        def fmt_frac(num, den):
+            f = Fraction(num, den)
+            if f.denominator == 1:
+                return str(f.numerator)
+            return '\\dfrac{%s}{%s}' % (f.numerator, f.denominator)
 
-        loigiai = ('''Cây bố $(Aa, Bb)$ và cây mẹ $(Aa, Bb)$ mỗi cây tạo ra $4$ loại giao tử đồng khả năng là $(A, B); (A, b); (a, B); (a, b)$. Ta lập bảng tổ hợp kiểu gene đời con:%s
-Không gian mẫu $\\Omega$ gồm $4 \\cdot 4 = 16$ tổ hợp kiểu gene đồng khả năng nên $n(\\Omega) = 16$.
-\\begin{enumEX}[a)]{1}
-\\item Cây con thuần chủng cả hai cặp gene ứng với $4$ kết quả: $(AA, BB); (AA, bb); (aa, BB); (aa, bb)$, suy ra $n(A) = 4$.\\\\
-Vậy xác suất của biến cố $A$ là $P(A) = \\dfrac{4}{16} = \\dfrac{1}{4}$.
-\\item Cây con có kiểu hình hạt vàng và trơn gồm $9$ kết quả, trong đó chỉ có $1$ kết quả thuần chủng là $(AA, BB)$. Do đó có $9 - 1 = 8$ kết quả thuận lợi cho biến cố $B$ (hạt vàng, trơn không thuần chủng).\\\\
-Vậy xác suất của biến cố $B$ là $P(B) = \\dfrac{8}{16} = \\dfrac{1}{2}$.
-\\end{enumEX}''' % (bang_mau))
+        crosses = [
+            (('Aa', 'Bb'), ('Aa', 'Bb')),
+            (('Aa', 'Bb'), ('Aa', 'bb')),
+            (('Aa', 'Bb'), ('aa', 'Bb')),
+            (('AA', 'Bb'), ('Aa', 'Bb')),
+            (('Aa', 'BB'), ('Aa', 'Bb')),
+            (('Aa', 'bb'), ('aa', 'Bb')),
+        ]
+        p1, p2 = random.choice(crosses)
+        g1 = gametes(p1[0], p1[1])
+        g2 = gametes(p2[0], p2[1])
+        p1_str = '(%s, %s)' % (p1[0], p1[1])
+        p2_str = '(%s, %s)' % (p2[0], p2[1])
+        g1_str = '; '.join('(%s, %s)' % g for g in g1)
+        g2_str = '; '.join('(%s, %s)' % g for g in g2)
+
+        col_spec = '|c|' + 'c|' * len(g2)
+        header = 'Bố $\\backslash$ Mẹ & ' + ' & '.join('$(%s, %s)$' % g for g in g2) + ' \\\\'
+        rows = [header, '\\hline']
+        offspring = []
+        for ga in g1:
+            row_cells = ['$(%s, %s)$' % ga]
+            for gb in g2:
+                offspring.append((ga[0], gb[0], ga[1], gb[1]))
+                row_cells.append('$(%s%s, %s%s)$' % (ga[0], gb[0], ga[1], gb[1]))
+            rows.append(' & '.join(row_cells) + ' \\\\')
+            rows.append('\\hline')
+
+        bang_mau = (
+            '\\begin{center}\n'
+            '\\begin{tabular}{%s}\n'
+            '\\hline\n'
+            '%s\n'
+            '\\end{tabular}\n'
+            '\\end{center}'
+            % (col_spec, '\n'.join(rows))
+        )
+
+        total = len(offspring)
+
+        def is_homo_both(o):
+            return o[0] == o[1] and o[2] == o[3]
+
+        def is_hetero_both(o):
+            return o[0] != o[1] and o[2] != o[3]
+
+        def is_yellow_smooth(o):
+            return ('A' in (o[0], o[1])) and ('B' in (o[2], o[3]))
+
+        def is_yellow_smooth_nonpure(o):
+            return is_yellow_smooth(o) and not (o[0] == 'A' and o[1] == 'A' and o[2] == 'B' and o[3] == 'B')
+
+        def is_one_dom(o):
+            dom_a = ('A' in (o[0], o[1]))
+            dom_b = ('B' in (o[2], o[3]))
+            return dom_a != dom_b
+
+        candidates = [
+            ('Thuần chủng cả hai cặp gene (tức cả hai cặp gene đều đồng hợp trội hoặc đồng hợp lặn)',
+             'thuần chủng cả hai cặp gene',
+             [o for o in offspring if is_homo_both(o)]),
+            ('Dị hợp cả hai cặp gene',
+             'dị hợp cả hai cặp gene',
+             [o for o in offspring if is_hetero_both(o)]),
+            ('Mang kiểu hình hạt vàng và trơn',
+             'có kiểu hình hạt vàng và trơn',
+             [o for o in offspring if is_yellow_smooth(o)]),
+            ('Mang kiểu hình hạt vàng và trơn nhưng không thuần chủng',
+             'có kiểu hình hạt vàng và trơn nhưng không thuần chủng',
+             [o for o in offspring if is_yellow_smooth_nonpure(o)]),
+            ('Mang đúng một tính trạng trội và một tính trạng lặn',
+             'mang đúng một tính trạng trội và một tính trạng lặn',
+             [o for o in offspring if is_one_dom(o)]),
+        ]
+        valid = [c for c in candidates if 0 < len(c[2]) < total]
+        ev_a, ev_b = random.sample(valid, 2)
+
+        def fmt_off(lst):
+            return '; '.join('(%s%s, %s%s)' % o for o in lst)
+
+        pa_str = fmt_frac(len(ev_a[2]), total)
+        pb_str = fmt_frac(len(ev_b[2]), total)
+        pa_step = '\\dfrac{%s}{%s}' % (len(ev_a[2]), total) if pa_str == '\\dfrac{%s}{%s}' % (len(ev_a[2]), total) else '\\dfrac{%s}{%s} = %s' % (len(ev_a[2]), total, pa_str)
+        pb_step = '\\dfrac{%s}{%s}' % (len(ev_b[2]), total) if pb_str == '\\dfrac{%s}{%s}' % (len(ev_b[2]), total) else '\\dfrac{%s}{%s} = %s' % (len(ev_b[2]), total, pb_str)
+
+        noidungcauhoi = (
+            'Ở đậu Hà Lan, allele trội $A$ quy định hạt vàng, allele lặn $a$ quy định hạt xanh; allele trội $B$ quy định hạt trơn, allele lặn $b$ quy định hạt nhăn. Cho lai cây bố có kiểu gene $%s$ với cây mẹ có kiểu gene $%s$. Cây con nhận ngẫu nhiên một giao tử từ bố và một giao tử từ mẹ. Tính xác suất để cây con sinh ra:\\\\\n'
+            'a) %s;\\\\\n'
+            'b) %s.'
+            % (p1_str, p2_str, ev_a[0], ev_b[0])
+        )
+
+        loigiai = (
+            'Cây bố $%s$ tạo ra $%s$ loại giao tử đồng khả năng là $%s$; cây mẹ $%s$ tạo ra $%s$ loại giao tử đồng khả năng là $%s$. Ta lập bảng tổ hợp kiểu gene đời con:%s\n'
+            'Không gian mẫu $\\Omega$ gồm $%s \\cdot %s = %s$ tổ hợp kiểu gene đồng khả năng nên $n(\\Omega) = %s$.\n'
+            '\\begin{enumEX}[a)]{1}\n'
+            '\\item Cây con %s ứng với $%s$ kết quả: $%s$, suy ra $n(A) = %s$.\\\\\n'
+            'Vậy xác suất của biến cố $A$ là $P(A) = %s$.\n'
+            '\\item Cây con %s ứng với $%s$ kết quả: $%s$, suy ra $n(B) = %s$.\\\\\n'
+            'Vậy xác suất của biến cố $B$ là $P(B) = %s$.\n'
+            '\\end{enumEX}'
+            % (p1_str, len(g1), g1_str, p2_str, len(g2), g2_str, bang_mau,
+               len(g1), len(g2), total, total,
+               ev_a[1], len(ev_a[2]), fmt_off(ev_a[2]), len(ev_a[2]), pa_step,
+               ev_b[1], len(ev_b[2]), fmt_off(ev_b[2]), len(ev_b[2]), pb_step)
+        )
 
     content = ('\\begin{minipage}{\\textwidth} \n'
                '\\begin{ex}\n' + str(noidungcauhoi) + '\n'

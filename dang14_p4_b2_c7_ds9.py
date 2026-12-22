@@ -127,28 +127,58 @@ def bt_dang14_p4_b2_c7_ds9(self):
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
+        pool_n = [36, 40, 45, 50]
+        while True:
+            nA = random.choice(pool_n)
+            nB = random.choice(pool_n)
+            stepA = 100 // math.gcd(nA, 100)
+            stepB = 100 // math.gcd(nB, 100)
+            pA1 = random.choice([p for p in range(30, 56, stepA)])
+            pA2 = random.choice([p for p in range(20, 46, stepA)])
+            pA3 = 100 - (pA1 + pA2)
+            pB1 = random.choice([p for p in range(30, 56, stepB)])
+            pB2 = random.choice([p for p in range(20, 46, stepB)])
+            pB3 = 100 - (pB1 + pB2)
+            if 10 <= pA3 <= 30 and 10 <= pB3 <= 30 and (pA1, pA2) != (pB1, pB2):
+                break
+
+        a1, a2, a3 = (nA * pA1) // 100, (nA * pA2) // 100, (nA * pA3) // 100
+        b1, b2, b3 = (nB * pB1) // 100, (nB * pB2) // 100, (nB * pB3) // 100
+        c1, c2, c3 = a1 + b1, a2 + b2, a3 + b3
+        n_tot = nA + nB
+
+        def fmt_pct_1(m, n):
+            exact = Decimal(m * 100) / Decimal(n)
+            rounded = exact.quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)
+            op = '=' if exact == rounded else '\\approx'
+            return op, str(rounded).replace('.', ',')
+
+        op1, s1 = fmt_pct_1(c1, n_tot)
+        op2, s2 = fmt_pct_1(c2, n_tot)
+        op3, s3 = fmt_pct_1(c3, n_tot)
+
         noidungcauhoi = (
-            'Kết quả khảo sát phương tiện đến trường của học sinh hai lớp 9A (sĩ số $40$ em) và 9B (sĩ số $45$ em) được cho như sau:\\\\ '
-            '- Lớp 9A: Xe đạp ($50\\%$), Xe đạp điện ($30\\%$), Đi bộ ($20\\%$).\\\\ '
-            '- Lớp 9B: Xe đạp ($40\\%$), Xe đạp điện ($40\\%$), Đi bộ ($20\\%$).\\\\ '
-            'Hãy lập bảng tần số tương đối chung cho cả hai lớp 9A và 9B (làm tròn đến hàng phần mười).'
-        )
+            'Kết quả khảo sát phương tiện đến trường của học sinh hai lớp $9\\text{A}$ (sĩ số $%s$ em) và $9\\text{B}$ (sĩ số $%s$ em) được cho như sau:\\\\ '
+            '- Lớp $9\\text{A}$: Xe đạp ($%s\\%%$), Xe đạp điện ($%s\\%%$), Đi bộ ($%s\\%%$).\\\\ '
+            '- Lớp $9\\text{B}$: Xe đạp ($%s\\%%$), Xe đạp điện ($%s\\%%$), Đi bộ ($%s\\%%$).\\\\ '
+            'Hãy lập bảng tần số tương đối chung cho cả hai lớp $9\\text{A}$ và $9\\text{B}$ (làm tròn đến hàng phần mười).'
+        ) % (nA, nB, pA1, pA2, pA3, pB1, pB2, pB3)
 
         loigiai = (
-            'Số học sinh đi từng loại phương tiện ở lớp 9A là: Xe đạp ($40 \\cdot 50\\% = 20$ em), Xe đạp điện ($40 \\cdot 30\\% = 12$ em), Đi bộ ($40 \\cdot 20\\% = 8$ em).\\\\ '
-            'Số học sinh đi từng loại phương tiện ở lớp 9B là: Xe đạp ($45 \\cdot 40\\% = 18$ em), Xe đạp điện ($45 \\cdot 40\\% = 18$ em), Đi bộ ($45 \\cdot 20\\% = 9$ em).\\\\ '
-            'Gộp cả hai lớp có tổng cộng $n = 40 + 45 = 85$ (học sinh), gồm: Xe đạp ($38$ em), Xe đạp điện ($30$ em), Đi bộ ($17$ em).\\\\ '
-            'Tần số tương đối chung làm tròn đến hàng phần mười: Xe đạp chiếm $\\frac{38}{85} \\cdot 100\\% \\approx 44,7\\%$; Xe đạp điện chiếm $\\frac{30}{85} \\cdot 100\\% \\approx 35,3\\%$; Đi bộ chiếm $\\frac{17}{85} \\cdot 100\\% = 20,0\\%$.\\\\ '
+            'Số học sinh đi từng loại phương tiện ở lớp $9\\text{A}$ là: Xe đạp ($%s \\cdot %s\\%% = %s$ em), Xe đạp điện ($%s \\cdot %s\\%% = %s$ em), Đi bộ ($%s \\cdot %s\\%% = %s$ em).\\\\ '
+            'Số học sinh đi từng loại phương tiện ở lớp $9\\text{B}$ là: Xe đạp ($%s \\cdot %s\\%% = %s$ em), Xe đạp điện ($%s \\cdot %s\\%% = %s$ em), Đi bộ ($%s \\cdot %s\\%% = %s$ em).\\\\ '
+            'Gộp cả hai lớp có tổng cộng $n = %s + %s = %s$ (học sinh), gồm: Xe đạp ($%s$ em), Xe đạp điện ($%s$ em), Đi bộ ($%s$ em).\\\\ '
+            'Tần số tương đối chung làm tròn đến hàng phần mười: Xe đạp chiếm $\\dfrac{%s}{%s} \\cdot 100\\%% %s %s\\%%$; Xe đạp điện chiếm $\\dfrac{%s}{%s} \\cdot 100\\%% %s %s\\%%$; Đi bộ chiếm $\\dfrac{%s}{%s} \\cdot 100\\%% %s %s\\%%$.\\\\ '
             '\\begin{center}\n'
             '\\begin{tabular}{|l|c|c|c|}\n'
             '\\hline\n'
             'Phương tiện & Xe đạp & Xe đạp điện & Đi bộ \\\\ \n'
             '\\hline\n'
-            'Tần số tương đối & $44,7\\%$ & $35,3\\%$ & $20,0\\%$ \\\\ \n'
+            'Tần số tương đối & $%s\\%%$ & $%s\\%%$ & $%s\\%%$ \\\\ \n'
             '\\hline\n'
             '\\end{tabular}\n'
             '\\end{center}'
-        )
+        ) % (nA, pA1, a1, nA, pA2, a2, nA, pA3, a3, nB, pB1, b1, nB, pB2, b2, nB, pB3, b3, nA, nB, n_tot, c1, c2, c3, c1, n_tot, op1, s1, c2, n_tot, op2, s2, c3, n_tot, op3, s3, s1, s2, s3)
     content = ('\\begin{minipage}{\\textwidth} \n' +
                '\\begin{ex}\n' +
                str(noidungcauhoi) +

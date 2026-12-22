@@ -123,31 +123,66 @@ from mpl_toolkits.mplot3d import Axes3D
 
 
 def bt_dang18_p4_b3_c7_ds9(self):
+    def fmt_vn(val):
+        s = str(val)
+        if '.' in s:
+            s = s.rstrip('0').rstrip('.')
+        return s.replace('.', ',')
+
     lisdang = ['1']
     dang = random.choice(lisdang)
     if dang == '1':
-        noidungcauhoi = ('''Trên một hệ trục tọa độ của biểu đồ tần số tương đối ghép nhóm dạng cột biểu diễn tốc độ gió (đơn vị: $\\text{km/h}$) trong $100$ giờ quan trắc:
+        n = random.choice([100, 150, 200])
+        w = random.choice([Decimal('1.2'), Decimal('1.5'), Decimal('2.0')])
+        pct_presets = [
+            (18, 42, 26, 14),
+            (16, 38, 30, 16),
+            (14, 44, 28, 14),
+            (20, 36, 28, 16),
+            (12, 40, 32, 16),
+            (22, 34, 26, 18),
+        ]
+        p = random.choice(pct_presets)
+        c = [n * val // 100 for val in p]
+        h = [Decimal(val) / Decimal(10) for val in p]
+        s_area = [w * hi for hi in h]
+        s_total = w * Decimal(10)
+        h_sum = sum(h)
+
+        noidungcauhoi = ('''Trên một hệ trục tọa độ của biểu đồ tần số tương đối ghép nhóm dạng cột biểu diễn tốc độ gió (đơn vị: $\\text{km/h}$) trong $%s$ giờ quan trắc:
 \\begin{itemize}
-\\item Trục ngang chia thành $4$ đoạn liên tiếp có độ dài đều bằng $1,5\\text{ cm}$ ứng với $4$ nhóm: $[0; 10)$, $[10; 20)$, $[20; 30)$, $[30; 40)$.
+\\item Trục ngang chia thành $4$ đoạn liên tiếp có độ dài đều bằng $%s\\text{ cm}$ ứng với $4$ nhóm: $[0; 10)$, $[10; 20)$, $[20; 30)$, $[30; 40)$.
 \\item Trục đứng quy ước $1\\text{ cm}$ ứng với $10\\%%$ tần số tương đối.
 \\end{itemize}
-Biết rằng số giờ quan trắc thuộc $4$ nhóm trên lần lượt là $18$ giờ, $42$ giờ, $26$ giờ và $14$ giờ.\\
-a) Tính chiều cao (đơn vị: $\\text{cm}$) của mỗi cột hình chữ nhật trên biểu đồ.\\
-b) Tính diện tích của từng cột hình chữ nhật và tổng diện tích của cả $4$ cột trên biểu đồ. Giải thích tại sao tổng diện tích này không phụ thuộc vào cách phân chia tần số giữa các nhóm.''')
+Biết rằng số giờ quan trắc thuộc $4$ nhóm trên lần lượt là $%s$ giờ, $%s$ giờ, $%s$ giờ và $%s$ giờ.\\\\
+a) Tính chiều cao (đơn vị: $\\text{cm}$) của mỗi cột hình chữ nhật trên biểu đồ.\\\\
+b) Tính diện tích của từng cột hình chữ nhật và tổng diện tích của cả $4$ cột trên biểu đồ. Giải thích tại sao tổng diện tích này không phụ thuộc vào cách phân chia tần số giữa các nhóm.''' % (
+            n, fmt_vn(w), c[0], c[1], c[2], c[3]
+        ))
 
         loigiai = ('''\\begin{enumEX}[a)]{1}
-\\item Tần số tương đối của $4$ nhóm lần lượt là $18\\%%$; $42\\%%$; $26\\%%$; $14\\%%$. Vì $1\\text{ cm}$ ứng với $10\\%%$ nên chiều cao của $4$ cột trên biểu đồ lần lượt là:
-$$h_1 = 1,8\\text{ cm}; \\quad h_2 = 4,2\\text{ cm}; \\quad h_3 = 2,6\\text{ cm}; \\quad h_4 = 1,4\\text{ cm}.$$
-\\item Diện tích của từng cột hình chữ nhật (với đáy $1,5\\text{ cm}$) lần lượt là:
+\\item Tần số tương đối của $4$ nhóm lần lượt là $%s\\%%$; $%s\\%%$; $%s\\%%$; $%s\\%%$. Vì $1\\text{ cm}$ ứng với $10\\%%$ nên chiều cao của $4$ cột trên biểu đồ lần lượt là:
+$$h_1 = %s\\text{ cm}; \\quad h_2 = %s\\text{ cm}; \\quad h_3 = %s\\text{ cm}; \\quad h_4 = %s\\text{ cm}.$$
+\\item Diện tích của từng cột hình chữ nhật (với đáy $%s\\text{ cm}$) lần lượt là:
 \\begin{itemize}
-\\item $S_1 = 1,5 \\cdot 1,8 = 2,7\\text{ (cm}^2\\text{)}$;
-\\item $S_2 = 1,5 \\cdot 4,2 = 6,3\\text{ (cm}^2\\text{)}$;
-\\item $S_3 = 1,5 \\cdot 2,6 = 3,9\\text{ (cm}^2\\text{)}$;
-\\item $S_4 = 1,5 \\cdot 1,4 = 2,1\\text{ (cm}^2\\text{)}$.
+\\item $S_1 = %s \\cdot %s = %s\\text{ (cm}^2\\text{)}$;
+\\item $S_2 = %s \\cdot %s = %s\\text{ (cm}^2\\text{)}$;
+\\item $S_3 = %s \\cdot %s = %s\\text{ (cm}^2\\text{)}$;
+\\item $S_4 = %s \\cdot %s = %s\\text{ (cm}^2\\text{)}$.
 \\end{itemize}
-Tổng diện tích của cả $4$ cột là: $S = 2,7 + 6,3 + 3,9 + 2,1 = 15\\text{ (cm}^2\\text{)}$.\\
-Tổng diện tích này bằng $1,5 \\cdot (h_1 + h_2 + h_3 + h_4) = 1,5 \\cdot \\dfrac{f_1 + f_2 + f_3 + f_4}{10} = 1,5 \\cdot 10 = 15\\text{ (cm}^2\\text{)}$, luôn không đổi do tổng các tần số tương đối luôn bằng $100\\%%$.
-\\end{enumEX}''')
+Tổng diện tích của cả $4$ cột là: $S = %s + %s + %s + %s = %s\\text{ (cm}^2\\text{)}$.\\\\
+Tổng diện tích này bằng $%s \\cdot (h_1 + h_2 + h_3 + h_4) = %s \\cdot \\dfrac{f_1 + f_2 + f_3 + f_4}{10} = %s \\cdot 10 = %s\\text{ (cm}^2\\text{)}$, luôn không đổi do tổng các tần số tương đối luôn bằng $100\\%%$.
+\\end{enumEX}''' % (
+            p[0], p[1], p[2], p[3],
+            fmt_vn(h[0]), fmt_vn(h[1]), fmt_vn(h[2]), fmt_vn(h[3]),
+            fmt_vn(w),
+            fmt_vn(w), fmt_vn(h[0]), fmt_vn(s_area[0]),
+            fmt_vn(w), fmt_vn(h[1]), fmt_vn(s_area[1]),
+            fmt_vn(w), fmt_vn(h[2]), fmt_vn(s_area[2]),
+            fmt_vn(w), fmt_vn(h[3]), fmt_vn(s_area[3]),
+            fmt_vn(s_area[0]), fmt_vn(s_area[1]), fmt_vn(s_area[2]), fmt_vn(s_area[3]), fmt_vn(s_total),
+            fmt_vn(w), fmt_vn(w), fmt_vn(w), fmt_vn(s_total)
+        ))
 
     content = ('\\begin{minipage}{\\textwidth} \n'
                '\\begin{ex}\n' + str(noidungcauhoi) + '\n\\loigiai{ \n' + str(loigiai) + '}\n'

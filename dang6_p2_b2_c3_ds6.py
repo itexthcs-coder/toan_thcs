@@ -149,45 +149,73 @@ def fmt_int_space(n):
     return sign + '\\,'.join(reversed(res))
 
 def bt_dang6_p2_b2_c3_ds6(self):
+    if random.choice([True, False]):
+        a = random.choice([-5, -4, -3, -2])
+        c = random.choice([2, 3, 4, 5])
+    else:
+        a = random.choice([2, 3, 4, 5])
+        c = random.choice([-5, -4, -3, -2])
+    b = c - a
+    abs_a, abs_b, abs_c = abs(a), abs(b), abs(c)
+    xmin = min(a, c) - 1
+    xmax = max(a, c) + 1
+    ticks_str = ','.join(str(t) for t in range(xmin, xmax + 1))
+
     tikz = (
         "\\begin{center}\n"
-        "\\begin{tikzpicture}[scale=0.85, font=\\footnotesize, line join=round, line cap=round, >=stealth]\n"
-        "\\draw[->, line width=1pt] (-6.5,0)--(4.5,0);\n"
-        "\\foreach \\x in {-6,-5,-4,-3,-2,-1,0,1,2,3,4} {\\draw[line width=1pt] (\\x,0.12)--(\\x,-0.12);}\n"
+        "\\begin{tikzpicture}[scale=0.82, font=\\footnotesize, line join=round, line cap=round, >=stealth]\n"
+        "\\draw[->, line width=1pt] (%s,0)--(%s,0);\n"
+        "\\foreach \\x in {%s} {\\draw[line width=1pt] (\\x,0.12)--(\\x,-0.12);}\n"
         "\\fill (0,0) circle (1.8pt) node[below=4pt] {$0$} node[above=4pt] {$O$};\n"
         "\\fill (1,0) circle (1.5pt) node[below=4pt] {$1$};\n"
-        "\\fill (-5,0) circle (1.5pt) node[below=4pt] {$-5$};\n"
-        "\\fill (3,0) circle (1.5pt) node[below=4pt] {$3$};\n"
-        "\\draw[->, line width=1pt] (0,0.45)--(-5,0.45);\n"
-        "\\draw[->, line width=1pt] (-5,0.85)--(3,0.85);\n"
-        "\\draw[line width=1pt, dashed] (-5,0)--(-5,0.95) (3,0)--(3,0.95);\n"
+        "\\fill (%s,0) circle (1.5pt) node[below=4pt] {$%s$};\n"
+        "\\fill (%s,0) circle (1.5pt) node[below=4pt] {$%s$};\n"
+        "\\draw[->, line width=1pt] (0,0.45)--(%s,0.45);\n"
+        "\\draw[->, line width=1pt] (%s,0.85)--(%s,0.85);\n"
+        "\\draw[line width=1pt, dashed] (%s,0)--(%s,0.95) (%s,0)--(%s,0.95);\n"
         "\\end{tikzpicture}\n"
         "\\end{center}\n"
+        % (xmin - 0.5, xmax + 0.6, ticks_str, a, a, c, c, a, a, c, a, a, c, c)
     )
     noidungcauhoi = "Quan sát hình vẽ mô phỏng phép toán trên trục số dưới đây.\n" + tikz
+
+    dir1 = "trái" if a < 0 else "phải"
+    dir2 = "phải" if b > 0 else "trái"
+    a_par = "(%s)" % a if a < 0 else str(a)
+    b_par = "(%s)" % b if b < 0 else str(b)
+    neg_b_par = "(%s)" % (-b) if (-b) < 0 else str(-b)
+    neg_c_par = "(%s)" % (-c) if (-c) < 0 else str(-c)
+
     list_nb = [
-        ("\\True Mũi tên thứ nhất bắt đầu từ gốc $O$ ($0$) đi sang trái $5$ đơn vị đến điểm $-5$",
-         "Đi từ $0$ sang trái $5$ đơn vị (chiều âm) ứng với số $-5$."),
-        ("Mũi tên thứ hai đi từ điểm $-5$ sang phải $3$ đơn vị để đến điểm $3$",
-         "Sai vì từ $-5$ đến $0$ là $5$ đơn vị và từ $0$ đến $3$ thêm $3$ đơn vị, nên mũi tên thứ hai dài $8$ đơn vị.")
+        ("\\True Mũi tên thứ nhất bắt đầu từ gốc $O$ ($0$) đi sang %s $%s$ đơn vị đến điểm $%s$" % (dir1, abs_a, a),
+         "Đi từ $0$ sang %s $%s$ đơn vị ứng với số $%s$." % (dir1, abs_a, a)),
+        ("Mũi tên thứ hai đi từ điểm $%s$ sang %s $%s$ đơn vị để đến điểm $%s$" % (a, dir2, abs_c, c),
+         "Sai vì từ $%s$ đến $0$ là $%s$ đơn vị và từ $0$ đến $%s$ thêm $%s$ đơn vị, nên mũi tên thứ hai dài $%s$ đơn vị." % (a, abs_a, c, abs_c, abs_b))
     ]
     list_th = [
-        ("\\True Hình vẽ trên mô phỏng phép cộng $( -5 ) + 8 = 3$",
-         "Từ $0$ đi sang trái $5$ đơn vị ($-5$), rồi đi sang phải $8$ đơn vị ($+8$) đến điểm $3$: $(-5) + 8 = 3$."),
-        ("Hình vẽ trên mô phỏng phép cộng $(-5) + (-8) = -13$",
-         "Sai vì mũi tên thứ hai đi sang phải (chiều dương), không phải chiều âm.")
+        ("\\True Hình vẽ trên mô phỏng phép cộng $%s + %s = %s$" % (a_par, b_par, c),
+         "Từ $0$ đi sang %s $%s$ đơn vị ($%s$), rồi đi sang %s $%s$ đơn vị ($%s$) đến điểm $%s$: $%s + %s = %s$." % (dir1, abs_a, a, dir2, abs_b, b_par, c, a_par, b_par, c)),
+        ("Hình vẽ trên mô phỏng phép cộng $%s + %s = %s$" % (a_par, neg_b_par, a - b),
+         "Sai vì mũi tên thứ hai đi sang %s (chiều %s), biểu diễn số $%s$." % (dir2, "dương" if b > 0 else "âm", b))
     ]
     list_vd = [
-        ("\\True Nếu từ điểm kết thúc $3$ ta cộng thêm $-3$ thì sẽ trở về đúng gốc $O$ ($0$)",
-         "Ta có $3 + (-3) = 0$ (hai số đối nhau)."),
-        ("Kết quả phép tính trên trục số bằng $-3$",
-         "Sai vì mũi tên thứ hai dừng tại điểm $3$ nằm bên phải gốc $O$.")
+        ("\\True Nếu từ điểm kết thúc $%s$ ta cộng thêm $%s$ thì sẽ trở về đúng gốc $O$ ($0$)" % (c, -c),
+         "Ta có $%s + %s = 0$ (hai số đối nhau)." % (c, neg_c_par)),
+        ("Kết quả phép tính trên trục số bằng $%s$" % (-c),
+         "Sai vì mũi tên thứ hai dừng tại điểm $%s$." % c)
     ]
+    if a < 0:
+        sub_form = "%s - %s = %s" % (b, abs_a, c)
+        sub_lg = "Theo tính chất giao hoán và quy tắc trừ: $(%s) + %s = %s + (%s) = %s - %s = %s$." % (a, b, b, a, b, abs_a, c)
+    else:
+        sub_form = "%s - %s = %s" % (a, abs_b, c)
+        sub_lg = "Theo quy tắc trừ: $%s + (%s) = %s - %s = %s$." % (a, b, a, abs_b, c)
+
     list_vdc = [
-        ("\\True Có thể viết phép tính tương ứng ở hình vẽ dưới dạng phép trừ là $8 - 5 = 3$",
-         "Theo tính chất giao hoán và quy tắc trừ: $(-5) + 8 = 8 + (-5) = 8 - 5 = 3$."),
-        ("Tổng độ dài hai mũi tên trên trục số là $8$ đơn vị",
-         "Sai vì mũi tên thứ nhất dài $5$ đơn vị, mũi tên thứ hai dài $8$ đơn vị, tổng cộng $13$ đơn vị.")
+        ("\\True Có thể viết phép tính tương ứng ở hình vẽ dưới dạng phép trừ là $%s$" % sub_form,
+         sub_lg),
+        ("Tổng độ dài hai mũi tên trên trục số là $%s$ đơn vị" % abs_b,
+         "Sai vì mũi tên thứ nhất dài $%s$ đơn vị, mũi tên thứ hai dài $%s$ đơn vị, tổng cộng $%s$ đơn vị." % (abs_a, abs_b, abs_a + abs_b))
     ]
 
     def count_true_answers(answers):

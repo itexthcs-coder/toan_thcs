@@ -129,40 +129,57 @@ from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
 
 def bt_dang14_p2_b1_c1_ds8(self):
     # Dạng 14: So sánh bậc, tính đồng dạng và nhân hai đơn thức ba biến hệ số phân số
-    tu1, mau1 = 2, 3
-    tu2, mau2 = -9, 4
-    hs_tich = Rational(tu1, mau1) * Rational(tu2, mau2)
-    a1, b1, c1 = 3, 2, 1
-    a2, b2, c2 = 1, 3, 2
-    bac_moi = a1 + b1 + c1
+    pos_fracs = [(2, 3), (3, 4), (3, 5), (4, 5), (5, 6), (2, 5), (5, 8)]
+    neg_fracs = [(-9, 4), (-8, 9), (-10, 9), (-15, 8), (-6, 5), (-9, 10), (-3, 4)]
+    while True:
+        tu1, mau1 = random.choice(pos_fracs)
+        tu2, mau2 = random.choice(neg_fracs)
+        hs_tich = Rational(tu1, mau1) * Rational(tu2, mau2)
+        if abs(hs_tich) != 1:
+            break
+
+    bac_moi = random.choice([5, 6, 7, 8])
+    combos = [(a, b, bac_moi - a - b) for a in range(1, bac_moi - 1) for b in range(1, bac_moi - a) if bac_moi - a - b >= 1]
+    (a1, b1, c1), (a2, b2, c2) = random.sample(combos, 2)
     bac_tich = bac_moi * 2
 
-    noidungcauhoi = ('Cho hai đơn thức $E = \\frac{%s}{%s}x^{%s}y^{%s}z$ và $F = -\\frac{%s}{%s}xy^{%s}z^{%s}$.'
-                     % (tu1, mau1, a1, b1, abs(tu2), mau2, b2, c2))
+    def fmt_vp(v, e):
+        return v if e == 1 else '%s^{%s}' % (v, e)
 
-    nb_da_1_d = '\\True Bậc của đơn thức $E$ và bậc của đơn thức $F$ đều bằng $%s$.' % bac_moi
-    nb_da_1_s = 'Bậc của đơn thức $E$ lớn hơn bậc của đơn thức $F$.'
+    var_e = '%s%s%s' % (fmt_vp('x', a1), fmt_vp('y', b1), fmt_vp('z', c1))
+    var_f = '%s%s%s' % (fmt_vp('x', a2), fmt_vp('y', b2), fmt_vp('z', c2))
+    var_ef = '%s%s%s' % (fmt_vp('x', a1 + a2), fmt_vp('y', b1 + b2), fmt_vp('z', c1 + c2))
+
+    noidungcauhoi = ('Cho hai đơn thức $E = \\frac{%s}{%s}%s$ và $F = -\\frac{%s}{%s}%s$.'
+                     % (tu1, mau1, var_e, abs(tu2), mau2, var_f))
+
+    nb_da_1_d = '\\True Bậc của đơn thức $E$ và bậc của đơn thức $F$ đều bằng $%s$' % bac_moi
+    nb_da_1_s = 'Bậc của đơn thức $E$ lớn hơn bậc của đơn thức $F$'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
-    loigiai_nb_1 = ('Bậc của $E$ là $%s + %s + 1 = %s$; bậc của $F$ là $1 + %s + %s = %s$. Vậy cả hai đều có bậc bằng $%s$.'
-                    % (a1, b1, bac_moi, b2, c2, bac_moi, bac_moi))
+    loigiai_nb_1 = ('Bậc của $E$ là $%s + %s + %s = %s$; bậc của $F$ là $%s + %s + %s = %s$. Vậy cả hai đều có bậc bằng $%s$.'
+                    % (a1, b1, c1, bac_moi, a2, b2, c2, bac_moi, bac_moi))
 
-    th_da_1_d = '\\True Hai đơn thức $E$ và $F$ không phải là hai đơn thức đồng dạng.'
-    th_da_1_s = 'Hai đơn thức $E$ và $F$ là hai đơn thức đồng dạng vì có cùng bậc.'
+    th_da_1_d = '\\True Hai đơn thức $E$ và $F$ không phải là hai đơn thức đồng dạng'
+    th_da_1_s = 'Hai đơn thức $E$ và $F$ là hai đơn thức đồng dạng vì có cùng bậc'
     list_th_da_1 = [th_da_1_d, th_da_1_s]
-    loigiai_th_1 = ('Phần biến của $E$ là $x^{%s}y^{%s}z$ khác với phần biến của $F$ là $xy^{%s}z^{%s}$ nên $E$ và $F$ không đồng dạng.'
-                    % (a1, b1, b2, c2))
+    loigiai_th_1 = ('Phần biến của $E$ là $%s$ khác với phần biến của $F$ là $%s$ nên $E$ và $F$ không đồng dạng.'
+                    % (var_e, var_f))
 
-    vd_da_1_d = '\\True Tích $E \\cdot F$ là một đơn thức thu gọn có hệ số bằng $%s$.' % latex(hs_tich)
-    vd_da_1_s = 'Tích $E \\cdot F$ là một đơn thức thu gọn có hệ số bằng $%s$.' % latex(-hs_tich)
+    vd_da_1_d = '\\True Tích $E \\cdot F$ là một đơn thức thu gọn có hệ số bằng $%s$' % latex(hs_tich)
+    vd_da_1_s = 'Tích $E \\cdot F$ là một đơn thức thu gọn có hệ số bằng $%s$' % latex(-hs_tich)
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-    loigiai_vd_1 = ('Ta có: $E \\cdot F = \\left(\\frac{%s}{%s} \\cdot \\frac{%s}{%s}\\right)(x^{%s} \\cdot x)(y^{%s} \\cdot y^{%s})(z \\cdot z^{%s}) = %sx^{%s}y^{%s}z^{%s}$. Hệ số của $E \\cdot F$ là $%s$.'
-                    % (tu1, mau1, tu2, mau2, a1, b1, b2, c2, latex(hs_tich), a1 + a2, b1 + b2, c1 + c2, latex(hs_tich)))
+    loigiai_vd_1 = ('Ta có: $E \\cdot F = \\left(\\frac{%s}{%s} \\cdot \\left(-\\frac{%s}{%s}\\right)\\right)(%s \\cdot %s)(%s \\cdot %s)(%s \\cdot %s) = %s%s$. Hệ số của $E \\cdot F$ là $%s$.'
+                    % (tu1, mau1, abs(tu2), mau2,
+                       fmt_vp('x', a1), fmt_vp('x', a2),
+                       fmt_vp('y', b1), fmt_vp('y', b2),
+                       fmt_vp('z', c1), fmt_vp('z', c2),
+                       latex(hs_tich), var_ef, latex(hs_tich)))
 
-    vdc_da_1_d = '\\True Bậc của đơn thức tích $E \\cdot F$ bằng $%s$.' % bac_tich
-    vdc_da_1_s = 'Bậc của đơn thức tích $E \\cdot F$ bằng $%s$.' % bac_moi
+    vdc_da_1_d = '\\True Bậc của đơn thức tích $E \\cdot F$ bằng $%s$' % bac_tich
+    vdc_da_1_s = 'Bậc của đơn thức tích $E \\cdot F$ bằng $%s$' % bac_moi
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    loigiai_vdc_1 = ('Đơn thức thu gọn $E \\cdot F = %sx^{%s}y^{%s}z^{%s}$ có bậc bằng $%s + %s + %s = %s$.'
-                     % (latex(hs_tich), a1 + a2, b1 + b2, c1 + c2, a1 + a2, b1 + b2, c1 + c2, bac_tich))
+    loigiai_vdc_1 = ('Đơn thức thu gọn $E \\cdot F = %s%s$ có bậc bằng $%s + %s + %s = %s$.'
+                     % (latex(hs_tich), var_ef, a1 + a2, b1 + b2, c1 + c2, bac_tich))
 
     def count_true_answers(answers):
         return sum('\\True' in ans for ans in answers)

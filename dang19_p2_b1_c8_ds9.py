@@ -123,31 +123,62 @@ from mpl_toolkits.mplot3d import Axes3D
 
 
 def bt_dang19_p2_b1_c8_ds9(self):
-    ans = 24
-    noidungcauhoi = ("""Một công ty du lịch thiết kế tour tham quan khép kín xuất phát từ thành phố $A$, đi qua đúng ba địa điểm $B, C, D$ theo một thứ tự nào đó rồi quay trở về $A$. Khách hàng quay vòng quay ngẫu nhiên để chọn lộ trình.""" % ())
+    n_pts = random.choice([3, 4])
+    pts = ['B', 'C', 'D'] if n_pts == 3 else ['B', 'C', 'D', 'E']
+    pts_str = ', '.join(pts)
+    n_words = 'ba' if n_pts == 3 else 'bốn'
+    k_routes = random.choice([2, 3])
+    add_m = random.choice([1, 2])
+    extra_pool = ['E', 'F'] if n_pts == 3 else ['F', 'G']
+    extra_pts = extra_pool[:add_m]
+    all_new_pts = pts + extra_pts
+    n_new = n_pts + add_m
+    fixed_pt = random.choice(pts)
+
+    n_perm = factorial(n_pts)
+    n_perm_wrong = n_pts if n_pts != n_perm else n_pts + 2
+    n_legs = n_pts + 1
+    ways_seq = k_routes ** n_legs
+    ways_seq_wrong = k_routes * n_legs
+    n_new_perm = factorial(n_new)
+    n_new_perm_wrong = n_new_perm // 2
+    n_fixed_perm = factorial(n_pts - 1)
+    n_fixed_perm_wrong = n_fixed_perm + 1 if n_pts == 3 else n_fixed_perm * 2
+
+    perm_expr = ' \\cdot '.join(str(i) for i in range(n_pts, 0, -1))
+    new_perm_expr = ' \\cdot '.join(str(i) for i in range(n_new, 0, -1))
+    fixed_perm_expr = ' \\cdot '.join(str(i) for i in range(n_pts - 1, 0, -1))
+    seq_route = 'A \\to ' + ' \\to '.join(pts) + ' \\to A'
+
+    noidungcauhoi = (
+        'Một công ty du lịch thiết kế tour tham quan khép kín xuất phát từ thành phố $A$, đi qua đúng %s địa điểm $%s$ theo một thứ tự nào đó rồi quay trở về $A$. Khách hàng quay vòng quay ngẫu nhiên để chọn lộ trình.'
+        % (n_words, pts_str)
+    )
     # Ý 1
-    st_1_d = '\\True ' + ('Số lộ trình khác nhau để đi từ $A$ qua đủ ba điểm $B, C, D$ rồi về $A$ là $6$')
-    st_1_s = ('Số lộ trình khác nhau để đi từ $A$ qua đủ ba điểm $B, C, D$ rồi về $A$ là $3$')
-    sol_1_d = ('Đúng. Thứ tự đi qua ba địa điểm $B, C, D$ là một hoán vị của $3$ phần tử nên có $3 \\cdot 2 \\cdot 1 = 6$ lộ trình.')
-    sol_1_s = ('Sai. Có $3 \\cdot 2 \\cdot 1 = 6$ thứ tự sắp xếp ba địa điểm $B, C, D$.')
+    st_1_d = '\\True Số lộ trình khác nhau để đi từ $A$ qua đủ %s điểm $%s$ rồi về $A$ là $%s$' % (n_words, pts_str, n_perm)
+    st_1_s = 'Số lộ trình khác nhau để đi từ $A$ qua đủ %s điểm $%s$ rồi về $A$ là $%s$' % (n_words, pts_str, n_perm_wrong)
+    sol_1_d = 'Đúng. Thứ tự đi qua %s địa điểm $%s$ là một hoán vị của $%s$ phần tử nên có $%s = %s$ lộ trình.' % (n_words, pts_str, n_pts, perm_expr, n_perm)
+    sol_1_s = 'Sai. Có $%s = %s$ thứ tự sắp xếp %s địa điểm $%s$.' % (perm_expr, n_perm, n_words, pts_str)
     pair_1 = [(st_1_d, sol_1_d), (st_1_s, sol_1_s)]
     # Ý 2
-    st_2_d = '\\True ' + ('Nếu giữa hai địa điểm bất kì đều có $2$ tuyến đường (một đường cao tốc và một đường ven biển) thì từ $A$ đến $B$ có $2$ cách chọn đường')
-    st_2_s = ('Nếu giữa hai địa điểm bất kì đều có $2$ tuyến đường thì lộ trình $A \\to B \\to C \\to D \\to A$ chỉ có $4$ cách đi')
-    sol_2_d = ('Đúng. Đoạn từ $A$ đến $B$ có $2$ lựa chọn tuyến đường.')
-    sol_2_s = ('Sai. Mỗi chặng trong $4$ chặng của lộ trình có $2$ cách chọn nên riêng thứ tự $A \\to B \\to C \\to D \\to A$ đã có $2^4 = 16$ cách đi.')
+    st_2_d = '\\True Nếu giữa hai địa điểm bất kì đều có $%s$ tuyến đường thì lộ trình $%s$ có $%s$ cách đi' % (k_routes, seq_route, ways_seq)
+    st_2_s = 'Nếu giữa hai địa điểm bất kì đều có $%s$ tuyến đường thì lộ trình $%s$ chỉ có $%s$ cách đi' % (k_routes, seq_route, ways_seq_wrong)
+    sol_2_d = 'Đúng. Mỗi chặng trong $%s$ chặng của lộ trình có $%s$ cách chọn nên lộ trình $%s$ có $%s^{%s} = %s$ cách đi.' % (n_legs, k_routes, seq_route, k_routes, n_legs, ways_seq)
+    sol_2_s = 'Sai. Mỗi chặng trong $%s$ chặng có $%s$ cách chọn nên có $%s^{%s} = %s$ cách đi.' % (n_legs, k_routes, k_routes, n_legs, ways_seq)
     pair_2 = [(st_2_d, sol_2_d), (st_2_s, sol_2_s)]
     # Ý 3
-    st_3_d = '\\True ' + ('Nếu công ty bổ sung thêm địa điểm $E$ (đi qua đủ $4$ điểm $B, C, D, E$ theo thứ tự rồi về $A$) thì số thứ tự tham quan là $24$')
-    st_3_s = ('Nếu công ty bổ sung thêm địa điểm $E$ (đi qua đủ $4$ điểm $B, C, D, E$ theo thứ tự rồi về $A$) thì số thứ tự tham quan là $12$')
-    sol_3_d = ('Đúng. Số hoán vị của $4$ địa điểm $B, C, D, E$ là $4 \\cdot 3 \\cdot 2 \\cdot 1 = 24$.')
-    sol_3_s = ('Sai. Số thứ tự đi qua $4$ địa điểm là $4 \\cdot 3 \\cdot 2 \\cdot 1 = 24$.')
+    extra_str = ', '.join(extra_pts)
+    all_new_str = ', '.join(all_new_pts)
+    st_3_d = '\\True Nếu công ty bổ sung thêm địa điểm $%s$ (đi qua đủ $%s$ điểm $%s$ theo thứ tự rồi về $A$) thì số thứ tự tham quan là $%s$' % (extra_str, n_new, all_new_str, n_new_perm)
+    st_3_s = 'Nếu công ty bổ sung thêm địa điểm $%s$ (đi qua đủ $%s$ điểm $%s$ theo thứ tự rồi về $A$) thì số thứ tự tham quan là $%s$' % (extra_str, n_new, all_new_str, n_new_perm_wrong)
+    sol_3_d = 'Đúng. Số hoán vị của $%s$ địa điểm $%s$ là $%s = %s$.' % (n_new, all_new_str, new_perm_expr, n_new_perm)
+    sol_3_s = 'Sai. Số thứ tự đi qua $%s$ địa điểm là $%s = %s$.' % (n_new, new_perm_expr, n_new_perm)
     pair_3 = [(st_3_d, sol_3_d), (st_3_s, sol_3_s)]
     # Ý 4
-    st_4_d = '\\True ' + ('Với $3$ địa điểm $B, C, D$, số lộ trình mà địa điểm $B$ được tham quan đầu tiên ngay sau khi rời $A$ là $2$')
-    st_4_s = ('Với $3$ địa điểm $B, C, D$, số lộ trình mà địa điểm $B$ được tham quan đầu tiên ngay sau khi rời $A$ là $3$')
-    sol_4_d = ('Đúng. Hai lộ trình đó là $A \\to B \\to C \\to D \\to A$ và $A \\to B \\to D \\to C \\to A$.')
-    sol_4_s = ('Sai. Chỉ có $2$ lộ trình xuất phát từ $A$ đến $B$ đầu tiên.')
+    st_4_d = '\\True Với $%s$ địa điểm $%s$, số lộ trình mà địa điểm $%s$ được tham quan đầu tiên ngay sau khi rời $A$ là $%s$' % (n_pts, pts_str, fixed_pt, n_fixed_perm)
+    st_4_s = 'Với $%s$ địa điểm $%s$, số lộ trình mà địa điểm $%s$ được tham quan đầu tiên ngay sau khi rời $A$ là $%s$' % (n_pts, pts_str, fixed_pt, n_fixed_perm_wrong)
+    sol_4_d = 'Đúng. Khi cố định $%s$ ở vị trí đầu tiên ngay sau $A$, còn $%s$ địa điểm còn lại có $%s = %s$ cách xếp thứ tự.' % (fixed_pt, n_pts - 1, fixed_perm_expr, n_fixed_perm)
+    sol_4_s = 'Sai. Khi cố định $%s$ đi đầu tiên thì chỉ còn $%s = %s$ lộ trình thỏa mãn.' % (fixed_pt, fixed_perm_expr, n_fixed_perm)
     pair_4 = [(st_4_d, sol_4_d), (st_4_s, sol_4_s)]
 
     def count_true_answers(answers):
