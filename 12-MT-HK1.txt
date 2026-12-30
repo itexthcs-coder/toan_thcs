@@ -1,0 +1,22 @@
+Ma trận:
+[2D11AN03] ĐB-NB: Tìm khoảng ĐB, NB của hàm phân thức bậc nhất trên bậc nhất khi biết bảng biến thiên
+[2D12AN04] Đồ thị: Tìm GTLN, GTNN của hàm số biết đồ thị 4
+[2D12AV12] Hàm: Tìm GTLN, GTNN của hàm số bậc ba trên đoạn [a;b]
+[2D13AN24] Tiệm cận: Tìm số đường tiệm cận của đồ thị hàm số y=b2/b1 khi biết đồ thị
+[2D14AT07] Đồ thị: Xác định dấu các hệ số của hàm bậc ba khi biết đồ thị
+[2D14AN20] Tâm: Tìm hoành độ tâm đối xứng của đồ thị hàm số y=b3 khi biết bảng biến thiên
+[2D14BV27] Tổng hợp: Cho đồ thị của hàm số y=b3. Tìm cực trị, tiệm cận, đơn điệu, min-max
+[2D14CV06] Khác: Tìm độ cao lớn nhất của chùm bóng bay
+[2D21AN06] Khoảng biến thiên: Số tiền khách mua sách trong một ngày
+[2D21AV11] Khoảng tứ phân vị: Thời gian đàm thoại
+[2D22DV03] Độ lệch chuẩn: Đường kính cây xoan đào
+[2H11AN02] Cơ bản: Xác định số vectơ có giá cùng nằm trong một mặt phẳng
+[2H11AN12] Phép toán vectơ: Cho hình hộp chữ nhật. Tìm khẳng định đúng
+[2H11AN25] Góc giữa hai vectơ: Cho hình lập phương. Tìm góc giữa hai vectơ
+[2H11CT07] Kỹ năng: Tính độ dài vectơ
+[2H11DT10] Kỹ năng: Cho tứ diện, G và I là hai trọng tâm. Tìm giá trị biểu thức k(x+y+z)
+[2H12AT09] Vectơ: Cho vecto(a), vecto(b), vecto(c) và vecto(d). Tìm tổng của x, y, z
+[2H12DV07] Ứng dụng: Xác định tọa độ khinh khí cầu có các hướng gắn với hệ trục Oxyz
+[2H13BV75] Tổng hợp: Cho hai điểm A, B, C. Tìm tọa độ điểm M thỏa mẫn đẳng thức
+[2H13CT08] Ứng dụng: Khoảng cách từ Rada đến tàu thám hiểm trên biển
+[2H13CV14] Ứng dụng: Quạt trần treo trên trần nhà

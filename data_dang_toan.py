@@ -128,6 +128,7 @@ dang_p1_b2_c1_ds9 = [
     (18, "[9D12AT18] Kỹ năng: Giải hệ phương trình khi thay giá trị cụ thể của tham số m"),
     (19, "[9D12AT19] Kỹ năng: Tìm tham số a, b biết cặp nghiệm cho trước của hệ"),
     (20, "[9D12AT20] Kỹ năng: Tìm hệ số đường thẳng y = ax + b đi qua hai điểm cho trước"),
+    (21, "[9D12AT21] Kỹ năng: Tìm nghiệm $(x_0; y_0)$ của hệ phương trình và tính giá trị biểu thức tuyến tính $ax_0 + by_0$"),
 ]
 dang_p2_b2_c1_ds9 = [
     (1, "[9D12BT01] Kỹ năng: Giải hệ phương trình bậc nhất hai ẩn bằng phương pháp thế"),
@@ -480,6 +481,7 @@ dang_p1_b3_c2_ds9 = [
     (18, "[9D23AT18] Kỹ năng: Tìm nghiệm nguyên lớn nhất của bất phương trình"),
     (19, "[9D23AT19] Kỹ năng: Tìm nghiệm nguyên dương nhỏ nhất của bất phương trình"),
     (20, "[9D23AT20] Kỹ năng: Chuyển đổi bài toán so sánh giá trị hai biểu thức đại số thành bất phương trình"),
+    (21, "[9D23AV21] Kỹ năng: Đếm số giá trị nguyên của tham số để hệ hai bất phương trình bậc nhất có đúng một nghiệm nguyên chung cho trước"),
 ]
 dang_p2_b3_c2_ds9 = [
     (1, "[9D23BT01] Kỹ năng: Giải và phân tích tập nghiệm của bất phương trình bậc nhất dạng chuẩn ax + b < 0 (a > 0)"),
@@ -568,6 +570,7 @@ dang_p1_b1_c3_ds9 = [
     (18, "[9D31AT18] Kỹ năng: Áp dụng hằng đẳng thức $(\\sqrt{A})^2 = A$ với điều kiện cho trước của biến"),
     (19, "[9D31AT19] Kỹ năng: Áp dụng hằng đẳng thức $\\sqrt{A^2} = |A|$ cho đơn thức chứa biến"),
     (20, "[9D31AT20] Kỹ năng: Nhận diện phép biến đổi hằng đẳng thức bình phương dưới dấu căn"),
+    (21, "[9D31AN21] Kỹ năng: Tính căn bậc hai số học của một số nguyên chính phương"),
 ]
 dang_p2_b1_c3_ds9 = [
     (1, "[9D31BT01] Kỹ năng: Khái niệm và tính chất căn bậc hai của số thực"),
@@ -744,6 +747,8 @@ dang_p1_b3_c3_ds9 = [
     (18, "[9D33AT18] Kỹ năng: Trục căn thức ở mẫu khi cả tử và mẫu đều chứa căn thức"),
     (19, "[9D33AT19] Kỹ năng: Tìm giá trị của ẩn thỏa mãn đẳng thức chứa căn thức bậc hai"),
     (20, "[9D33AT20] Kỹ năng: Hoàn thiện bước bỏ dấu giá trị tuyệt đối $\\sqrt{A^2} = |A|$ trong rút gọn biểu thức"),
+    (21, "[9D33AT21] Kỹ năng: Rút gọn phân thức số chứa tổng hiệu các căn thức bậc hai đồng dạng"),
+    (22, "[9D33AV22] Kỹ năng: Rút gọn biểu thức chứa căn bậc hai và đồng nhất hệ số tìm tham số"),
 ]
 dang_p2_b3_c3_ds9 = [
     (1, "[9D33BT01] Kỹ năng: Đưa thừa số chứa biến không âm và biến âm ra ngoài dấu căn rồi thu gọn"),
@@ -832,6 +837,7 @@ dang_p1_b4_c3_ds9 = [
     (18, "[9D34AT18] Kỹ năng: Tính giá trị của căn thức bậc ba tại giá trị cho trước của biến"),
     (19, "[9D34AT19] Kỹ năng: Nhận diện và rút gọn căn thức bậc ba dưới dạng lập phương một tổng hoặc hiệu"),
     (20, "[9D34AT20] Kỹ năng: Rút gọn biểu thức đại số chứa căn thức bậc ba"),
+    (21, "[9D34AT21] Kỹ năng: Tính giá trị biểu thức số kết hợp căn bậc hai và căn bậc ba"),
 ]
 dang_p2_b4_c3_ds9 = [
     (1, "[9D34BT01] Kỹ năng: Tính giá trị biểu thức số chứa căn bậc ba của các số lập phương đúng"),
@@ -1008,6 +1014,7 @@ dang_p1_b2_c4_hh9 = [
     (18, "[9H42AT18] Kỹ năng: Tính độ dài đường cao trong tam giác cân khi biết cạnh bên và góc ở đáy"),
     (19, "[9H42AT19] Kỹ năng: Tính độ dài cạnh bên của hình thang vuông khi biết hai đáy và góc nhọn"),
     (20, "[9H42AT20] Kỹ năng: Tính độ dài hình chiếu cạnh góc vuông trên cạnh huyền trong tam giác vuông có đường cao"),
+    (21, "[9H42AV21] Kỹ năng: Tính số đo góc nhọn trong tam giác vuông có trung điểm cạnh góc vuông (làm tròn đến độ)"),
 ]
 dang_p2_b2_c4_hh9 = [
     (1, "[9H42BT01] Kỹ năng: Giải tam giác vuông khi biết độ dài hai cạnh góc vuông"),
@@ -1272,6 +1279,7 @@ dang_p1_b3_c5_hh9 = [
     (18, "[9H53AT18] Kỹ năng: Tính diện tích hình quạt tròn khi biết chu vi đường tròn và số đo cung"),
     (19, "[9H53AT19] Kỹ năng: Tính diện tích hình viên phân ứng với cung $90^\\circ$"),
     (20, "[9H53AT20] Kỹ năng: Tính số đo cung nhỏ dựa vào khoảng cách từ tâm đường tròn đến dây cung"),
+    (21, "[9H53AV21] Kỹ năng: Tính diện tích phần hình phẳng giới hạn bởi cung phần tư đường tròn và nửa đường tròn trong hình vuông"),
 ]
 dang_p2_b3_c5_hh9 = [
     (1, "[9H53BT01] Kỹ năng: Phân tích quan hệ giữa cung nhỏ, cung lớn và tỉ số độ dài trên đường tròn"),
@@ -1448,6 +1456,7 @@ dang_p1_b5_c5_hh9 = [
     (18, "[9H55AT18] Kỹ năng: Xác định vị trí tương đối khi một đường tròn đi qua tâm của đường tròn kia"),
     (19, "[9H55AT19] Kỹ năng: Phân biệt hai khái niệm \"không cắt nhau\" và \"không giao nhau\" của hai đường tròn"),
     (20, "[9H55AT20] Kỹ năng: Xác định vị trí tương đối của các cặp đường tròn có tâm là ba đỉnh của tam giác vuông"),
+    (21, "[9H55AV21] Kỹ năng: Tính chu vi tam giác tạo bởi các tiếp điểm khi ba đường tròn bằng nhau tiếp xúc ngoài nhau và tiếp xúc trong với đường tròn lớn"),
 ]
 dang_p2_b5_c5_hh9 = [
     (1, "[9H55BS01] Kỹ năng: Xét tính đúng sai các mệnh đề về vị trí tương đối của hai đường tròn qua hệ thức đoạn nối tâm và bán kính"),
@@ -1624,6 +1633,9 @@ dang_p1_b2_c6_ds9 = [
     (18, "[9D62AT18] Kỹ năng: Tính diện tích tam giác tạo bởi gốc tọa độ và hai điểm đối xứng trên parabol $y = ax^2$"),
     (19, "[9D62AT19] Kỹ năng: So sánh hệ số $a$ của hai parabol dựa vào độ mở bề lõm trên đồ thị"),
     (20, "[9D62AT20] Kỹ năng: Xác định sự thay đổi giá trị hàm số $y = ax^2$ khi biến số thay đổi theo tỉ lệ"),
+    (21, "[9D62AN21] Kỹ năng: Nhận biết phương trình bậc hai một ẩn"),
+    (22, "[9D62AT22] Kỹ năng: Giải phương trình bậc hai một ẩn có hai nghiệm phân biệt $x_1 > x_2$ và tính giá trị biểu thức $ax_1 + bx_2$"),
+    (23, "[9D62AV23] Kỹ năng: Tính tổng các nghiệm của phương trình quy về phương trình bậc hai dạng $A^3 + B^3 = (A+B)^3$"),
 ]
 dang_p2_b2_c6_ds9 = [
     (1, "[9D62BT01] Kỹ năng: Nhận diện và xác định hệ số phương trình bậc hai một ẩn chứa tham số"),
@@ -1712,6 +1724,7 @@ dang_p1_b3_c6_ds9 = [
     (18, "[9D63AT18] Kỹ năng: Phân tích tam thức bậc hai thành nhân tử bằng định lí Viète"),
     (19, "[9D63AT19] Kỹ năng: Tìm tham số $m$ và nghiệm còn lại khi phương trình bậc hai có một nghiệm cho trước"),
     (20, "[9D63AT20] Kỹ năng: Tìm tham số $m$ để phương trình bậc hai có hai nghiệm phân biệt thỏa mãn hệ thức tổng nghiệm"),
+    (21, "[9D63AV21] Kỹ năng: Tìm tham số thỏa mãn hệ thức không đối xứng giữa hai nghiệm của phương trình bậc hai"),
 ]
 dang_p2_b3_c6_ds9 = [
     (1, "[9D63BT01] Kỹ năng: Viết công thức nghiệm tổng quát và xác định điểm thuộc đường thẳng biểu diễn tập nghiệm"),
@@ -2240,6 +2253,9 @@ dang_p1_b2_c8_ds9 = [
     (18, "[9D82AT18] Ứng dụng: Tính xác suất lấy ngẫu nhiên đồng thời hai viên bi từ một túi"),
     (19, "[9D82AT19] Ứng dụng: Tính xác suất gieo hai xúc xắc thỏa mãn điều kiện tổng số chấm"),
     (20, "[9D82AT20] Ứng dụng: Tính xác suất trong bài toán hành vi lựa chọn dịch vụ"),
+    (21, "[9D82AN21] Ứng dụng: Tính xác suất chọn ngẫu nhiên đối tượng theo phần bù trong tập hợp"),
+    (22, "[9D82AN22] Kỹ năng: Tính xác suất chọn ngẫu nhiên số chẵn hoặc số lẻ từ dãy số liên tiếp"),
+    (23, "[9D82AV23] Kỹ năng: Tính xác suất chọn số tự nhiên có ba chữ số chia hết cho ít nhất một trong hai số cho trước"),
 ]
 dang_p2_b2_c8_ds9 = [
     (1, "[9D82BT01] Kỹ năng: Phân tích phép thử quay đĩa tròn chia hình quạt hai lần liên tiếp"),
@@ -2680,6 +2696,7 @@ dang_p1_b1_c10_hh9 = [
     (18, "[9H101AT18] Kỹ năng: Tính thể tích hình nón tạo thành khi quay tam giác vuông"),
     (19, "[9H101AT19] Kỹ năng: Tìm chiều cao hình nón khi biết diện tích xung quanh và bán kính đáy"),
     (20, "[9H101AT20] Kỹ năng: Tính tỉ số thể tích của hình trụ và hình nón có cùng bán kính đáy và chiều cao"),
+    (21, "[9H101AT21] Kỹ năng: Tìm chiều cao của hình trụ khi biết diện tích xung quanh và bán kính đáy"),
 ]
 dang_p2_b1_c10_hh9 = [
     (1, "[9H101BT01] Kỹ năng: Xét tính đúng sai các yếu tố, diện tích xung quanh và thể tích hình trụ khi quay hình chữ nhật"),
@@ -2768,6 +2785,7 @@ dang_p1_b2_c10_hh9 = [
     (18, "[9H102AV18] Kỹ năng: Tính thể tích bồn chứa ghép bởi một hình trụ và hai nửa hình cầu"),
     (19, "[9H102AV19] Kỹ năng: Tính thể tích khối hình ghép bởi một nửa hình cầu và một hình nón có cùng bán kính đáy"),
     (20, "[9H102AV20] Kỹ năng: Tính thể tích vật thể ghép giữa nửa hình cầu và hình nón thông qua mối liên hệ chiều cao và bán kính"),
+    (21, "[9H102AV21] Ứng dụng: Tính thể tích nước theo đơn vị lít chiếm tỉ lệ cho trước trong bể cá hình cầu (làm tròn đến hàng phần mười)"),
 ]
 dang_p2_b2_c10_hh9 = [
     (1, "[9H102BT01] Kỹ năng: Xác định tâm, bán kính, diện tích, thể tích và tỉ số S/V của hình cầu tạo thành khi quay nửa hình tròn"),
