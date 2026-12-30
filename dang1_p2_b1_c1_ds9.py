@@ -230,14 +230,14 @@ def bt_dang1_p2_b1_c1_ds9(self):
     slope_wrong = -slope
     y_expr_wrong = slope_wrong * x + intercept
     
-    vd_da_1_d = '\\True Phương trình có nghiệm tổng quát là $(x; %s)$ với $x \\in \\mathbb{R}$ tuỳ ý' % (y_str_true)
-    vd_da_1_s = 'Phương trình có nghiệm tổng quát là $(x; %s)$ với $x \\in \\mathbb{R}$ tuỳ ý' % (latex(y_expr_wrong))
+    vd_da_1_d = '\\True Phương trình có nghiệm tổng quát là $\\left(x; %s\\right)$ với $x \\in \\mathbb{R}$ tuỳ ý' % (y_str_true)
+    vd_da_1_s = 'Phương trình có nghiệm tổng quát là $\\left(x; %s\\right)$ với $x \\in \\mathbb{R}$ tuỳ ý' % (latex(y_expr_wrong))
     list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
     vd_da_1 = random.choice(list_vd_da_1)
     
     list_vd_1 = [vd_da_1]
     
-    loigiai_vd_1 = ('''Ta có: $%s = %s \\Leftrightarrow %sy = %s - %sx \\Leftrightarrow y = %s$. \\\\ Vậy nghiệm tổng quát của phương trình là $(x; %s)$ với $x \\in \\mathbb{R}$ tuỳ ý.''' % (lhs_str, c_val, b_val, c_val, a_val, y_str_true, y_str_true))
+    loigiai_vd_1 = ('''Ta có: $%s = %s \\Leftrightarrow %sy = %s - %sx \\Leftrightarrow y = %s$. \\\\ Vậy nghiệm tổng quát của phương trình là $\\left(x; %s\\right)$ với $x \\in \\mathbb{R}$ tuỳ ý.''' % (lhs_str, c_val, b_val, c_val, a_val, y_str_true, y_str_true))
     
     list_vd_2 = [loigiai_vd_1]
     

@@ -155,7 +155,7 @@ def bt_dang20_p4_b2_c3_ds9(self):
         Áp dụng định lí Pythagore, độ dài đường chéo của khu đất hình vuông ban đầu là:
         $$d_1 = \\sqrt{a^2 + a^2} = \\sqrt{2a^2} = a\\sqrt{2}\\text{ (m)}.$$
         Khu đất hình chữ nhật mới có chiều dài là $%sa$ ($\\text{m}$) và chiều rộng là $%sa$ ($\\text{m}$). Độ dài đường chéo của khu đất hình chữ nhật mới là:
-        $$d_2 = \\sqrt{(%sa)^2 + (%sa)^2} = \\sqrt{\\left(%s + %s\\right)a^2} = \\sqrt{%sa^2} = a\\sqrt{%s}\\text{ (m)}.$$
+        $$d_2 = \\sqrt{\\left(%sa\\right)^2 + \\left(%sa\\right)^2} = \\sqrt{\\left(%s + %s\\right)a^2} = \\sqrt{%sa^2} = a\\sqrt{%s}\\text{ (m)}.$$
         Áp dụng quy tắc chia các căn bậc hai, tỉ số giữa đường chéo khu đất mới và khu đất ban đầu là:
         $$\\dfrac{d_2}{d_1} = \\dfrac{a\\sqrt{%s}}{a\\sqrt{2}} = \\sqrt{\\dfrac{%s}{2}} = %s.$$'''
                    % (S1,

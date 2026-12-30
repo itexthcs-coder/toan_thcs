@@ -144,7 +144,7 @@ def bt_dang9_p1_b1_c6_ds9(self):
         da = random.choice(du)
         s = [
             'Đồ thị có điểm thấp nhất là gốc tọa độ $O(0;0)$',
-            'Đồ thị đi qua điểm $A(1; %s)$' % (latex(-a_val)),
+            'Đồ thị đi qua điểm $A\\left(1; %s\\right)$' % (latex(-a_val)),
             'Đồ thị nằm phía trên trục hoành',
             'Đồ thị nhận trục hoành $Ox$ làm trục đối xứng'
         ]

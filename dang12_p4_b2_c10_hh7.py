@@ -82,7 +82,7 @@ def bt_dang12_p4_b2_c10_hh7(self):
 \\end{itemize}
 \\item Tỉ số thể tích của hình mới so với hình ban đầu là:\\\\
 $\\dfrac{V_2}{V_1} = \\dfrac{%s}{%s} = %s$.\\\\
-Vậy thể tích hình mới gấp $%s$ lần và tăng thêm là: $(%s - 1) \\cdot 100\\%% = %s\\%%$ so với thể tích hình ban đầu.
+Vậy thể tích hình mới gấp $%s$ lần và tăng thêm là: $\\left(%s - 1\\right) \\cdot 100\\%% = %s\\%%$ so với thể tích hình ban đầu.
 \\end{enumEX}"""
         % (str(a), str(b), str(c), str(h), str((a + b + c) * h),
            str(a), str(b), str(h), fmt_num(v1),

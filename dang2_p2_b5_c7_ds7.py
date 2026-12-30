@@ -239,14 +239,14 @@ def bt_dang2_p2_b5_c7_ds7(self):
         '\\True Đa thức thương $Q(x)$ là một đa thức bậc $2$',
         'Đa thức thương $Q(x)$ là một đa thức bậc $%s$' % (n + 2)
     ]
-    loigiai_nb_1 = ('Hạng tử bậc cao nhất của thương là $(%s) : %s = %s$ nên $Q(x)$ có bậc bằng $2$.'
+    loigiai_nb_1 = ('Hạng tử bậc cao nhất của thương là $\\left(%s\\right) : %s = %s$ nên $Q(x)$ có bậc bằng $2$.'
                     % (fmt_poly([(c5, n + 2)]), d_tex, fmt_poly([(q_dict[2], 2)])))
 
     list_th_da_1 = [
         '\\True Hệ số của $x$ trong đa thức thương $Q(x)$ là $%s$' % fmt_num(q_dict[1]),
         'Hệ số của $x$ trong đa thức thương $Q(x)$ là $%s$' % fmt_num(-q_dict[1])
     ]
-    loigiai_th_1 = ('Ta có $(%s) : %s = %s$, nên hệ số của $x$ là $%s$.'
+    loigiai_th_1 = ('Ta có $\\left(%s\\right) : %s = %s$, nên hệ số của $x$ là $%s$.'
                     % (fmt_poly([(c4, n + 1)]), d_tex, fmt_poly([(q_dict[1], 1)]), fmt_num(q_dict[1])))
 
     w_q = dict(q_dict); w_q[0] = -q_dict[0]
@@ -260,7 +260,7 @@ def bt_dang2_p2_b5_c7_ds7(self):
         '\\True Tổng các hệ số của đa thức thương $Q(x)$ bằng $%s$' % fmt_num(sum_c),
         'Tổng các hệ số của đa thức thương $Q(x)$ bằng $%s$' % fmt_num(sum_c + 1)
     ]
-    loigiai_vdc_1 = ('Tổng các hệ số của $Q(x)$ bằng $Q(1) = %s + (%s) + (%s) = %s$.'
+    loigiai_vdc_1 = ('Tổng các hệ số của $Q(x)$ bằng $Q(1) = %s + \\left(%s\\right) + \\left(%s\\right) = %s$.'
                      % (fmt_num(q_dict[2]), fmt_num(q_dict[1]), fmt_num(q_dict[0]), fmt_num(sum_c)))
 
     def count_true_answers(answers):

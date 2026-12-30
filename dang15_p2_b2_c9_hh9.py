@@ -180,7 +180,7 @@ def bt_dang15_p2_b2_c9_hh9(self):
         list_th_2 = [loigiai_th_1]
 
         ######################################################################## Vận dụng ############################################
-        vd_da_1_d = '\\True Bán kính đường tròn nội tiếp tam giác $%s%s%s$ bằng $(%s)\\text{ cm}$' % (A, B, C, latex(r))
+        vd_da_1_d = '\\True Bán kính đường tròn nội tiếp tam giác $%s%s%s$ bằng $\\left(%s\\right)\\text{ cm}$' % (A, B, C, latex(r))
         vd_da_1_s = 'Bán kính đường tròn nội tiếp tam giác $%s%s%s$ bằng $%s\\text{ cm}$' % (A, B, C, latex(Rational(k, 2)))
         list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
         vd_da_1 = random.choice(list_vd_da_1)

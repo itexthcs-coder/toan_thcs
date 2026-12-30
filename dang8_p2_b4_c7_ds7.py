@@ -238,7 +238,7 @@ def bt_dang8_p2_b4_c7_ds7(self):
     c2_res = res_dict.get(2, Fraction(0))
     c3_res = res_dict.get(3, Fraction(0))
 
-    noidungcauhoi = ('Cho biểu thức $K(x) = %sx(%s) - %sx^2(%s)$. Xét tính đúng sai của các khẳng định sau:'
+    noidungcauhoi = ('Cho biểu thức $K(x) = %sx\\left(%s\\right) - %sx^2\\left(%s\\right)$. Xét tính đúng sai của các khẳng định sau:'
                      % (fmt_num(k1), fmt_poly(p1), fmt_num(k2), fmt_poly(p2)))
 
     list_nb_da_1 = [
@@ -251,7 +251,7 @@ def bt_dang8_p2_b4_c7_ds7(self):
         '\\True Hệ số của $x^2$ trong biểu thức thu gọn $K(x)$ bằng $%s$' % fmt_num(c2_res),
         'Hệ số của $x^2$ trong biểu thức thu gọn $K(x)$ bằng $%s$' % fmt_num(c2_res + 2)
     ]
-    loigiai_th_1 = ('Nhóm hai hạng tử bậc $2$: $(%s) - (%s) = %s$, nên hệ số của $x^2$ là $%s$.'
+    loigiai_th_1 = ('Nhóm hai hạng tử bậc $2$: $\\left(%s\\right) - \\left(%s\\right) = %s$, nên hệ số của $x^2$ là $%s$.'
                     % (fmt_poly([(t1.get(2, 0), 2)]), fmt_poly([(t2.get(2, 0), 2)]), fmt_poly([(c2_res, 2)]), fmt_num(c2_res)))
 
     w_res = dict(res_dict); w_res[1] = -res_dict.get(1, Fraction(0))

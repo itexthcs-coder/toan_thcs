@@ -145,11 +145,11 @@ def bt_dang18_p1_b2_c1_ds9(self):
         y0 = 2 * x0 + 3
     
         # Các đáp án trắc nghiệm
-        du = ['$(%s; %s)$' % (latex(x0), latex(y0))]
+        du = ['$\\left(%s; %s\\right)$' % (latex(x0), latex(y0))]
         da = random.choice(du)
         s = [
-            '$(%s; %s)$' % (latex(-x0), latex(y0)),
-            '$(%s; %s)$' % (latex(x0), latex(-y0)),
+            '$\\left(%s; %s\\right)$' % (latex(-x0), latex(y0)),
+            '$\\left(%s; %s\\right)$' % (latex(x0), latex(-y0)),
             'Hệ vô nghiệm'
         ]
     
@@ -180,8 +180,8 @@ def bt_dang18_p1_b2_c1_ds9(self):
                     Ta có hệ phương trình $\\begin{cases} 2x - y = -3 \\\\ %s \\end{cases}$. \\\\
                     Từ phương trình thứ nhất rút được $y = 2x + 3$, thế vào phương trình thứ hai ta được: \\\\
                     $%s \\cdot x - 9(2x + 3) = %s$, suy ra $x = %s$. \\\\
-                    Từ đó $y = 2 \\cdot (%s) + 3 = %s$. \\\\
-                    Vậy với $m = %s$, nghiệm của hệ phương trình là $(%s; %s)$.'''
+                    Từ đó $y = 2 \\cdot \\left(%s\\right) + 3 = %s$. \\\\
+                    Vậy với $m = %s$, nghiệm của hệ phương trình là $\\left(%s; %s\\right)$.'''
                    % (latex(m0),
                       latex(m0), latex(m0), pt2_thay,
                       pt2_thay,

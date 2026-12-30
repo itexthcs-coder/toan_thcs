@@ -191,8 +191,8 @@ def bt_dang4_p2_b3_c7_ds7(self):
     vdc_da_1_s = 'Giá trị của đa thức $P(x) + Q(x)$ tại $x = -1$ bằng $%s$' % (val_m1 - 2)
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
 
-    loigiai_nb_1 = ('''Nhóm các hạng tử cùng bậc và cộng các phân số cùng mẫu:\\\\* $P(x) + Q(x) = (%s + %s)x^3 + (%s + %s)x^2 + (%s %s)x + (%s + %s) = %s$.''' % (fmt_dec(p3), fmt_dec(q3), fmt_dec(p2), fmt_dec(q2), fmt_dec(p1), fmt_dec(q1), p0, q0, Sum_tex))
-    loigiai_th_1 = ('''Bỏ dấu ngoặc và trừ các hạng tử cùng bậc:\\\\* $P(x) - Q(x) = (%s - %s)x^3 + (%s - %s)x^2 + (%s + %s)x + (%s - %s) = %s$.''' % (fmt_dec(p3), fmt_dec(q3), fmt_dec(p2), fmt_dec(q2), fmt_dec(p1), fmt_dec(abs(q1)), p0, q0, Diff_tex))
+    loigiai_nb_1 = ('''Nhóm các hạng tử cùng bậc và cộng các phân số cùng mẫu:\\\\* $P(x) + Q(x) = \\left(%s + %s\\right)x^3 + \\left(%s + %s\\right)x^2 + \\left(%s %s\\right)x + (%s + %s) = %s$.''' % (fmt_dec(p3), fmt_dec(q3), fmt_dec(p2), fmt_dec(q2), fmt_dec(p1), fmt_dec(q1), p0, q0, Sum_tex))
+    loigiai_th_1 = ('''Bỏ dấu ngoặc và trừ các hạng tử cùng bậc:\\\\* $P(x) - Q(x) = \\left(%s - %s\\right)x^3 + \\left(%s - %s\\right)x^2 + \\left(%s + %s\\right)x + (%s - %s) = %s$.''' % (fmt_dec(p3), fmt_dec(q3), fmt_dec(p2), fmt_dec(q2), fmt_dec(p1), fmt_dec(abs(q1)), p0, q0, Diff_tex))
     loigiai_vd_1 = ('''Đa thức $P(x) + Q(x) = %s$ có các hệ số là $%s; %s; %s; %s$, tất cả đều là các số nguyên.''' % (Sum_tex, s3, s2, s1, s0))
     loigiai_vdc_1 = ('''Thay $x = -1$ vào đa thức $P(x) + Q(x) = %s$, ta được:\\\\* $(-1)^3 + %s \\cdot (-1)^2 - (-1) + %s = -1 + %s + 1 + %s = %s$.''' % (Sum_tex, s2, s0, s2, s0, val_m1))
 

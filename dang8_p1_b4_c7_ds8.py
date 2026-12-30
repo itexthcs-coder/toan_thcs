@@ -139,7 +139,7 @@ def bt_dang8_p1_b4_c7_ds8(self):
         s = [
             '$(0; %s)$' % a,
             '$(%s; 0)$' % b,
-            '$(%s; 0)$' % hoanh_ox,
+            '$\\left(%s; 0\\right)$' % hoanh_ox,
             '$(0; %s)$' % (-b)
         ]
         s = list(dict.fromkeys([x for x in s if x != da]))

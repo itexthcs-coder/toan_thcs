@@ -243,13 +243,13 @@ def bt_dang16_p1_b4_c7_ds7(self):
         da = '$%s$' % fmt_num(val_true)
         wrongs = pick_distinct_wrongs(da, ['$%s$' % fmt_num(c) for c in cands])
 
-        expr_tex = '%sx(%s) - %sx^2(%s)' % (fmt_num(k1), fmt_poly(p1), fmt_num(k2), fmt_poly(p2))
+        expr_tex = '%sx\\left(%s\\right) - %sx^2\\left(%s\\right)' % (fmt_num(k1), fmt_poly(p1), fmt_num(k2), fmt_poly(p2))
         noidungcauhoi = ('Giá trị của biểu thức $P(x) = %s$ tại $x = %s$ là' % (expr_tex, x0))
         da_d = '\\True ' + da
         list_1 = [da_d] + wrongs
         random.shuffle(list_1)
         loigiai = ('Trước hết, ta rút gọn biểu thức $P(x)$:\\\\\n'
-                   '$P(x) = (%s) - (%s) = %s$.\\\\\n'
+                   '$P(x) = \\left(%s\\right) - \\left(%s\\right) = %s$.\\\\\n'
                    'Thay $x = %s$ vào biểu thức đã rút gọn, ta được $P(%s) = %s$.'
                    % (fmt_poly(t1), fmt_poly(t2), fmt_poly(res_dict), x0, x0, fmt_num(val_true)))
 

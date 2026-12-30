@@ -165,7 +165,7 @@ def bt_dang8_p1_b3_c1_ds8(self):
         s.remove(das2)
         das3 = random.choice(s)
         
-        noidungcauhoi = ('''Kết quả của phép cộng $(%s xy + %s) + (%s xy + %s)$ là'''
+        noidungcauhoi = ('''Kết quả của phép cộng $\\left(%s xy + %s\\right) + \\left(%s xy + %s\\right)$ là'''
                          % (str_a1, latex(d1*x), str_a2, latex(d2*x)))
         
         da_d = ('\\True ' + str(da))
@@ -178,7 +178,7 @@ def bt_dang8_p1_b3_c1_ds8(self):
         
         loigiai = ('''Ta có:
                     \\begin{align*}
-                    (%s xy + %s) + (%s xy + %s) &= (%s + %s)xy + \\left(%s + %s\\right)x \\\\
+                    \\left(%s xy + %s\\right) + \\left(%s xy + %s\\right) &= (%s + %s)xy + \\left(%s + %s\\right)x \\\\
                     &= %s.
                     \\end{align*}'''
                    % (str_a1, latex(d1*x), str_a2, latex(d2*x),

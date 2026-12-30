@@ -159,7 +159,7 @@ def bt_dang13_p3_b1_c6_ds9(self):
         loigiai = ('''Vì $OABC$ là hình vuông có $O(0;0)$ và $B$ nằm trên trục tung $Oy$ nên trục tung $Oy$ là đường chéo chứa tia phân giác của góc vuông $\\widehat{AOC}$. \\\\
 Do đó góc tạo bởi tia $OC$ và tia $Ox$ bằng $45^\\circ$, suy ra điểm $C$ có hoành độ và tung độ bằng nhau: $x_C = y_C = m$ ($m > 0$). \\\\
 Vì $C(m; m)$ nằm trên parabol $(P): y = %s$ nên: \\\\
-$m = %s m^2 \\Leftrightarrow %s m^2 - m = 0 \\Leftrightarrow m(%s m - 1) = 0$. \\\\
+$m = %s m^2 \\Leftrightarrow %s m^2 - m = 0 \\Leftrightarrow m\\left(%s m - 1\\right) = 0$. \\\\
 Do $m > 0$ nên $m = %s$, suy ra $C(%s; %s)$ và $A(-%s; %s)$. \\\\
 Bình phương độ dài cạnh hình vuông $OABC$ là: \\\\
 $OC^2 = %s^2 + %s^2 = %s + %s = %s$. \\\\

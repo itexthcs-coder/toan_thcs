@@ -154,8 +154,8 @@ def bt_dang7_p4_b2_c1_ds9(self):
     
         # Nội dung lời giải
         loigiai = ('''\\begin{enumEX}[a)]{1} \n
-                   \\item Khi $m = %s$, hệ phương trình trở thành $\\begin{cases} 2x - y = -3 \\\\ %s = %s \\end{cases}$. Giải hệ này ta tìm được nghiệm duy nhất là $(%s; %s)$. \\\\
-                   Khi $m = %s$, hệ phương trình trở thành $\\begin{cases} 2x - y = -3 \\\\ %s = %s \\end{cases}$. Giải hệ này ta tìm được nghiệm duy nhất là $(%s; %s)$. \n
+                   \\item Khi $m = %s$, hệ phương trình trở thành $\\begin{cases} 2x - y = -3 \\\\ %s = %s \\end{cases}$. Giải hệ này ta tìm được nghiệm duy nhất là $\\left(%s; %s\\right)$. \\\\
+                   Khi $m = %s$, hệ phương trình trở thành $\\begin{cases} 2x - y = -3 \\\\ %s = %s \\end{cases}$. Giải hệ này ta tìm được nghiệm duy nhất là $\\left(%s; %s\\right)$. \n
                    \\item Từ phương trình thứ nhất ta có $y = 2x + 3$. Thế vào phương trình thứ hai, ta được: \\\\
                    $-2m^2x - 9(2x + 3) = 3(m + 3) \\Leftrightarrow (-2m^2 - 18)x - 27 = 3m + 9 \\Leftrightarrow -2(m^2 + 9)x = 3m + 36$. \\\\
                    Vì $m^2 + 9 > 0$ với mọi $m \\in \\mathbb{R}$ nên $-2(m^2 + 9) \\neq 0$ với mọi $m \\in \\mathbb{R}$. \\\\

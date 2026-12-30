@@ -180,7 +180,7 @@ def bt_dang12_p1_b2_c1_ds7(self):
         random.shuffle(list_1)
 
         loigiai = ('Áp dụng tính chất phân phối của phép nhân đối với phép cộng, ta có:\\\\'
-                   '$N = %s \\cdot \\left[%s\\frac{1}{4} + (%s)\\right] = %s \\cdot (%s - %s) = %s \\cdot %s = %s$.'
+                   '$N = %s \\cdot \\left[%s\\frac{1}{4} + (%s)\\right] = %s \\cdot \\left(%s - %s\\right) = %s \\cdot %s = %s$.'
                    % (fmt_frac(f_common), h_int, fmt_num(dec_sub), fmt_frac(f_common), fmt_frac(f_hon), fmt_frac(-f_dec), fmt_frac(f_common), h_int, fmt_frac(kq)))
 
     # Xuất câu trắc nghiệm

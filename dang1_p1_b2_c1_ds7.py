@@ -170,7 +170,7 @@ def bt_dang1_p1_b2_c1_ds7(self):
         das2 = random.choice(s); s.remove(das2)
         das3 = random.choice(s)
 
-        str_f2 = fmt_frac(f2) if f2 > 0 else '(%s)' % fmt_frac(f2)
+        str_f2 = fmt_frac(f2) if f2 > 0 else '\\left(%s\\right)' % fmt_frac(f2)
         noidungcauhoi = ('Kết quả của phép tính $%s + %s$ là' % (f1_raw, str_f2))
 
         da_d = ('\\True ' + str(da))

@@ -179,13 +179,13 @@ def bt_dang13_p2_b5_c7_ds8(self):
         vd_da_1_d = '\\True Khi $m = %d$, độ dài đường cao kẻ từ $O$ đến đường thẳng $(d)$ bằng $\\frac{%d}{\\sqrt{10}}$' % (m2, b_val)
         vd_da_1_s = 'Khi $m = %d$, độ dài đường cao kẻ từ $O$ đến đường thẳng $(d)$ bằng $\\frac{%d}{5}$' % (m2, 3 * b_val)
         list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
-        loigiai_vd_1 = ('''Khi $m = %d$, $(d): y = %dx + %d$ cắt $Ox, Oy$ tại $A(-\\frac{4}{3}; 0)$ và $B(0; %d)$. Khi đó $OA = \\frac{4}{3}$, $OB = %d$, $AB = \\sqrt{\\frac{16}{9} + %d} = \\frac{%d\\sqrt{10}}{3}$. Đường cao $OH = \\frac{OA \\cdot OB}{AB} = \\frac{%d}{\\sqrt{10}}$.'''
+        loigiai_vd_1 = ('''Khi $m = %d$, $(d): y = %dx + %d$ cắt $Ox, Oy$ tại $A\\left(-\\frac{4}{3}; 0\\right)$ và $B(0; %d)$. Khi đó $OA = \\frac{4}{3}$, $OB = %d$, $AB = \\sqrt{\\frac{16}{9} + %d} = \\frac{%d\\sqrt{10}}{3}$. Đường cao $OH = \\frac{OA \\cdot OB}{AB} = \\frac{%d}{\\sqrt{10}}$.'''
                         % (m2, 3 * k, b_val, b_val, b_val, b_val * b_val, b_val, b_val))
 
         vdc_da_1_d = '\\True Tồn tại hai giá trị của $m$ để khoảng cách từ gốc tọa độ $O$ đến đường thẳng $(d)$ bằng $\\frac{%d}{\\sqrt{5}}$' % b_val
         vdc_da_1_s = 'Chỉ có duy nhất một giá trị của $m$ để khoảng cách từ gốc tọa độ $O$ đến đường thẳng $(d)$ bằng $\\frac{%d}{\\sqrt{5}}$' % b_val
         list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-        loigiai_vdc_1 = ('''Đường thẳng $(d)$ cắt $Ox, Oy$ tại $A(-\\frac{%d}{m-2}; 0)$ và $B(0; %d)$. Ta có $\\frac{1}{OH^2} = \\frac{1}{OA^2} + \\frac{1}{OB^2} = \\frac{(m-2)^2}{%d} + \\frac{1}{%d} = \\frac{5}{%d} \\Leftrightarrow (m-2)^2 = 4 \\Leftrightarrow m = 4$ hoặc $m = 0$ (cả hai đều khác $2$).'''
+        loigiai_vdc_1 = ('''Đường thẳng $(d)$ cắt $Ox, Oy$ tại $A\\left(-\\frac{%d}{m-2}; 0\\right)$ và $B(0; %d)$. Ta có $\\frac{1}{OH^2} = \\frac{1}{OA^2} + \\frac{1}{OB^2} = \\frac{(m-2)^2}{%d} + \\frac{1}{%d} = \\frac{5}{%d} \\Leftrightarrow (m-2)^2 = 4 \\Leftrightarrow m = 4$ hoặc $m = 0$ (cả hai đều khác $2$).'''
                          % (b_val, b_val, b_val * b_val, b_val * b_val, b_val * b_val))
 
         tikz_fig = '''\\begin{center}

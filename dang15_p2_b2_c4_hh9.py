@@ -219,7 +219,7 @@ def bt_dang15_p2_b2_c4_hh9(self):
     vdc_da_1_d = '\\True Chiều dài sườn $AD$ (xấp xỉ $%s\\text{ m}$) %s chiều dài sườn $BC$ (xấp xỉ $%s\\text{ m}$)' % (ad_str, ss_d, bc_str)
     vdc_da_1_s = 'Chiều dài sườn $AD$ %s chiều dài sườn $BC$' % ss_s
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    loigiai_vdc_1 = ('''Áp dụng định lí Pythagore: $AD = \\sqrt{%s^2 + %s^2} \\approx %s\\text{ (m)}$ và $BC = \\sqrt{%s^2 + (%s)^2} \\approx %s\\text{ (m)}$. Do đó sườn $AD$ %s sườn $BC$.''' % (h_str, dh_str, ad_str, h_str, ck_exact_str, bc_str, ket_ss))
+    loigiai_vdc_1 = ('''Áp dụng định lí Pythagore: $AD = \\sqrt{%s^2 + %s^2} \\approx %s\\text{ (m)}$ và $BC = \\sqrt{%s^2 + \\left(%s\\right)^2} \\approx %s\\text{ (m)}$. Do đó sườn $AD$ %s sườn $BC$.''' % (h_str, dh_str, ad_str, h_str, ck_exact_str, bc_str, ket_ss))
     list_vdc_2 = [loigiai_vdc_1]
 
     def count_true_answers(answers):

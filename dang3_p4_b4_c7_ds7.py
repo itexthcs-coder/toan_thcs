@@ -145,16 +145,16 @@ def bt_dang3_p4_b4_c7_ds7(self):
 
     noidungcauhoi = ('Rút gọn các biểu thức sau:\n'
                      '\\begin{enumEX}[a)]{1}\n'
-                     '\\item $A(x) = %sx(%s) - %sx^2(%s)$.\n'
-                     '\\item $B(x) = %s(%s) + %s(%s)$.\n'
+                     '\\item $A(x) = %sx\\left(%s\\right) - %sx^2\\left(%s\\right)$.\n'
+                     '\\item $B(x) = %s\\left(%s\\right) + %s\\left(%s\\right)$.\n'
                      '\\end{enumEX}'
                      % (fmt_num(k1), fmt_poly(fp1), fmt_num(k2), fmt_poly(fp2),
                         fmt_factor(fmt_poly([(da1, 2)])), fmt_poly(dp1),
                         fmt_factor(fmt_poly([(da2, 3)])), fmt_poly(dp2)))
 
     loigiai = ('\\begin{enumEX}[a)]{1}\n'
-               '\\item $A(x) = (%s) - (%s) = %s$.\n'
-               '\\item $B(x) = (%s) + (%s) = %s$.\n'
+               '\\item $A(x) = \\left(%s\\right) - \\left(%s\\right) = %s$.\n'
+               '\\item $B(x) = \\left(%s\\right) + \\left(%s\\right) = %s$.\n'
                '\\end{enumEX}'
                % (fmt_poly(ft1), fmt_poly(ft2), fmt_poly(fres),
                   fmt_poly(dt1), fmt_poly(dt2), fmt_poly(dres)))

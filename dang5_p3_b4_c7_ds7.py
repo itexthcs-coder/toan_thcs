@@ -236,11 +236,11 @@ def bt_dang5_p3_b4_c7_ds7(self):
     dec_val = Decimal(val.numerator) / Decimal(val.denominator)
     kq_str = fmt_num(dec_val)
 
-    noidungcauhoi = ('Tính giá trị của biểu thức $B(x) = %sx(%s) - %sx^2(%s)$ tại $x = %s$ (viết kết quả dưới dạng số nguyên hoặc số thập phân).'
+    noidungcauhoi = ('Tính giá trị của biểu thức $B(x) = %sx\\left(%s\\right) - %sx^2\\left(%s\\right)$ tại $x = %s$ (viết kết quả dưới dạng số nguyên hoặc số thập phân).'
                      % (fmt_num(k1), fmt_poly(p1), fmt_num(k2), fmt_poly(p2), fmt_num(x0_dec)))
     dapan = '\\shortans[0]{$%s$}\n' % kq_str
     loigiai = ('Khai triển và thu gọn biểu thức $B(x)$:\\\\\n'
-               '$B(x) = (%s) - (%s) = %s$.\\\\\n'
+               '$B(x) = \\left(%s\\right) - \\left(%s\\right) = %s$.\\\\\n'
                'Thay $x = %s$ vào biểu thức đã thu gọn, ta tính được $B(%s) = %s$.'
                % (fmt_poly(t1), fmt_poly(t2), fmt_poly(res), fmt_num(x0_dec), fmt_num(x0_dec), kq_str))
 

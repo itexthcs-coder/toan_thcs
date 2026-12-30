@@ -198,7 +198,7 @@ def fmt_poly(terms):
 
 def fmt_factor(s):
     if s.startswith('-'):
-        return '(%s)' % s
+        return '\\left(%s\\right)' % s if 'frac' in s else '(%s)' % s
     return s
 
 def mul_poly_dicts(p, q):
@@ -239,7 +239,7 @@ def bt_dang2_p2_b4_c7_ds7(self):
     x0 = 1
     val_1 = eval_poly(res_dict, x0)
 
-    noidungcauhoi = ('Cho đa thức $A(x) = %s \\cdot (%s)$. Xét tính đúng sai của các khẳng định sau:' % (fmt_factor(mono_tex), p_tex))
+    noidungcauhoi = ('Cho đa thức $A(x) = %s \\cdot \\left(%s\\right)$. Xét tính đúng sai của các khẳng định sau:' % (fmt_factor(mono_tex), p_tex))
 
     list_nb_da_1 = [
         '\\True Hệ số tự do của đa thức $A(x)$ sau khi thu gọn bằng $0$',

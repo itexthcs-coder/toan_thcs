@@ -163,7 +163,7 @@ def bt_dang9_p2_b4_c2_ds8(self):
     vdc_da_1_d = '\\True Tổng các nghiệm của phương trình bằng $%s$' % (latex(tong_nghiem))
     vdc_da_1_s = 'Tổng các nghiệm của phương trình bằng $%s$' % (latex(x1 - x2))
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    list_vdc_2 = ['''Tổng các nghiệm của phương trình là $(%s) + (%s) = %s$.''' % (latex(x1), latex(x2), latex(tong_nghiem))]
+    list_vdc_2 = ['''Tổng các nghiệm của phương trình là $\\left(%s\\right) + \\left(%s\\right) = %s$.''' % (latex(x1), latex(x2), latex(tong_nghiem))]
 
     def count_true_answers(answers):
         return sum('\\True' in ans for ans in answers)

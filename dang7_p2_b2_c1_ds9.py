@@ -149,10 +149,10 @@ def bt_dang7_p2_b2_c1_ds9(self):
     list_nb_2 = [loigiai_nb_1]
     
     ######################################################################## Thông hiểu ############################################
-    th_da_1_d = '\\True Khi $m = %s$, hệ phương trình có nghiệm duy nhất là $(%s; %s)$' % (latex(m1), latex(x_m1), latex(y_m1))
-    th_da_1_s = 'Khi $m = %s$, hệ phương trình có nghiệm duy nhất là $(%s; %s)$' % (latex(m1), latex(-x_m1), latex(y_m1))
+    th_da_1_d = '\\True Khi $m = %s$, hệ phương trình có nghiệm duy nhất là $\\left(%s; %s\\right)$' % (latex(m1), latex(x_m1), latex(y_m1))
+    th_da_1_s = 'Khi $m = %s$, hệ phương trình có nghiệm duy nhất là $\\left(%s; %s\\right)$' % (latex(m1), latex(-x_m1), latex(y_m1))
     list_th_da_1 = [th_da_1_d, th_da_1_s]
-    loigiai_th_1 = ('''Thay $m = %s$ vào hệ, ta được $\\begin{cases} 2x - y = -3 \\\\ %s = %s \\end{cases}$. Giải hệ này ta tìm được nghiệm duy nhất là $(%s; %s)$.'''
+    loigiai_th_1 = ('''Thay $m = %s$ vào hệ, ta được $\\begin{cases} 2x - y = -3 \\\\ %s = %s \\end{cases}$. Giải hệ này ta tìm được nghiệm duy nhất là $\\left(%s; %s\\right)$.'''
                     % (latex(m1), latex(a2_m1 * x - 9 * y), latex(c2_m1), latex(x_m1), latex(y_m1)))
     list_th_2 = [loigiai_th_1]
     

@@ -144,9 +144,9 @@ def bt_dang7_p1_b1_c6_ds9(self):
         da = random.choice(du)
         s = [
             'đỉnh là gốc tọa độ $O$ và trục đối xứng là trục hoành $Ox$',
-            'đỉnh là điểm $(0; %s)$ và trục đối xứng là trục tung $Oy$' % (latex(a_val)),
-            'đỉnh là điểm $(%s; 0)$ và trục đối xứng là trục tung $Oy$' % (latex(a_val)),
-            'đỉnh là điểm $(0; %s)$ và trục đối xứng là trục hoành $Ox$' % (latex(a_val))
+            'đỉnh là điểm $\\left(0; %s\\right)$ và trục đối xứng là trục tung $Oy$' % (latex(a_val)),
+            'đỉnh là điểm $\\left(%s; 0\\right)$ và trục đối xứng là trục tung $Oy$' % (latex(a_val)),
+            'đỉnh là điểm $\\left(0; %s\\right)$ và trục đối xứng là trục hoành $Ox$' % (latex(a_val))
         ]
 
         das1 = random.choice(s)

@@ -168,7 +168,7 @@ def bt_dang11_p2_b3_c1_ds7(self):
     vdc_da_1_d = '\\True Tổng các giá trị của $x$ thoả mãn đề bài bằng $%s$' % str_tong
     vdc_da_1_s = 'Tổng các giá trị của $x$ thoả mãn đề bài bằng $0$'
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
-    loigiai_vdc_1 = ('''Tổng hai giá trị tìm được là $%s + (%s) = %s$.'''
+    loigiai_vdc_1 = ('''Tổng hai giá trị tìm được là $%s + \\left(%s\\right) = %s$.'''
                      % (str_x1, str_x2, str_tong))
     list_vdc_2 = [loigiai_vdc_1]
 

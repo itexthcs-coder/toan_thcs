@@ -217,7 +217,7 @@ def bt_dang7_p1_b1_c7_ds8(self):
             '$S = %s$' % nghiem_str,
             '$S = \\left\\{%s\\right\\}$' % nghiem_doi_str,
             '$S = \\left\\{x = %s\\right\\}$' % nghiem_str,
-            '$S = (%s)$' % nghiem_str
+            '$S = \\left(%s\\right)$' % nghiem_str
         ]
         das1, das2, das3 = pick_distractors(da, s, lambda k: '$S = \\left\\{%s\\right\\}$' % fmt_num(nghiem + k))
 

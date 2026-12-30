@@ -159,7 +159,7 @@ def bt_dang18_p1_b3_c6_ds9(self):
             '$(%s)(%s)$' % (nt1_sai, nt2_sai),
             '$(%s)(%s)$' % (nt1, nt2_sai),
             '$(%s)(%s)$' % (nt1_sai, nt2),
-            '$%s(%s)(%s)$' % (a, nt1_sai, sp.latex(x + n2))
+            '$%s\\left(%s\\right)\\left(%s\\right)$' % (a, nt1_sai, sp.latex(x + n2))
         ]
 
         das1 = random.choice(s)

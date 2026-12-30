@@ -158,11 +158,11 @@ $(x + %s)(x - %s) = 0$ \\\\
 Suy ra $x = %s$ hoặc $x = %s$. \\\\
 Với $x = %s$, ta có $y = %s \\cdot (%s)^2 = %s$. \\\\
 Với $x = %s$, ta có $y = %s \\cdot %s^2 = %s$. \\\\
-Vì điểm $A$ có hoành độ âm nên tọa độ hai giao điểm là $A(%s; %s)$ và $B(%s; %s)$.
+Vì điểm $A$ có hoành độ âm nên tọa độ hai giao điểm là $A\\left(%s; %s\\right)$ và $B\\left(%s; %s\\right)$.
 \\item Áp dụng công thức tính khoảng cách giữa hai điểm trên mặt phẳng tọa độ $Oxy$, ta có: \\\\
-$OA^2 = (%s - 0)^2 + (%s - 0)^2 = %s$ \\\\
-$OB^2 = (%s - 0)^2 + (%s - 0)^2 = %s$ \\\\
-$AB^2 = (%s - (%s))^2 + (%s - %s)^2 = %s$ \\\\
+$OA^2 = \\left(%s - 0\\right)^2 + \\left(%s - 0\\right)^2 = %s$ \\\\
+$OB^2 = \\left(%s - 0\\right)^2 + \\left(%s - 0\\right)^2 = %s$ \\\\
+$AB^2 = \\left(%s - (%s)\\right)^2 + \\left(%s - %s\\right)^2 = %s$ \\\\
 Ta thấy $OA^2 + OB^2 = %s + %s = %s = AB^2$. \\\\
 Theo định lý Pythagore đảo, tam giác $OAB$ vuông tại $O$.
 \\end{enumEX}'''

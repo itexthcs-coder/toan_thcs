@@ -197,7 +197,7 @@ def fmt_poly(terms):
 
 def fmt_factor(s):
     if s.startswith('-'):
-        return '(%s)' % s
+        return '\\left(%s\\right)' % s if 'frac' in s else '(%s)' % s
     return s
 
 def mul_poly_dicts(p, q):
@@ -248,12 +248,12 @@ def bt_dang6_p1_b4_c7_ds7(self):
 
         da = '$%s$' % ans_tex
         wrongs = pick_distinct_wrongs(da, ['$%s$' % fmt_poly(w) for w in [w1, w2, w3, w4]])
-        noidungcauhoi = ('Thực hiện phép tính $%s \\cdot (%s)$, ta được kết quả là' % (fmt_factor(mono_tex), p_tex))
+        noidungcauhoi = ('Thực hiện phép tính $%s \\cdot \\left(%s\\right)$, ta được kết quả là' % (fmt_factor(mono_tex), p_tex))
         da_d = '\\True ' + da
         list_1 = [da_d] + wrongs
         random.shuffle(list_1)
         loigiai = ('Nhân đơn thức $%s$ với từng hạng tử của đa thức $%s$:\\\\\n'
-                   '$%s \\cdot (%s) = %s$.' % (fmt_factor(mono_tex), p_tex, fmt_factor(mono_tex), p_tex, ans_tex))
+                   '$%s \\cdot \\left(%s\\right) = %s$.' % (fmt_factor(mono_tex), p_tex, fmt_factor(mono_tex), p_tex, ans_tex))
 
     # Xuất câu trắc nghiệm
     content = ('\\begin{minipage}{\\textwidth} \n' +

@@ -227,8 +227,8 @@ def bt_dang18_p4_b3_c7_ds7(self):
 
         loigiai = ('''\\begin{enumEX}[a)]{1}
         \\item Đổi $%s\\text{ phút} = %s\\text{ giờ}$.\\\\*
-        Vì ô tô tải xuất phát trước ô tô con $%s\\text{ giờ}$ nên thời gian ô tô tải đã đi là $(x + %s)\\text{ giờ}$.\\\\*
-        Quãng đường ô tô tải đi được là: $S_{A}(x) = %s(x + %s) = %sx + %s$ ($\\text{km}$).\\\\*
+        Vì ô tô tải xuất phát trước ô tô con $%s\\text{ giờ}$ nên thời gian ô tô tải đã đi là $\\left(x + %s\\right)\\text{ giờ}$.\\\\*
+        Quãng đường ô tô tải đi được là: $S_{A}(x) = %s\\left(x + %s\\right) = %sx + %s$ ($\\text{km}$).\\\\*
         Quãng đường ô tô con đi được là: $S_{B}(x) = %sx$ ($\\text{km}$).
         \\item Trước khi hai xe gặp nhau, khoảng cách giữa hai xe bằng quãng đường $AB$ trừ đi tổng quãng đường hai xe đã đi:\\\\*
         $D(x) = %s - [S_{A}(x) + S_{B}(x)] = %s - (%sx + %s + %sx) = -%sx + %s$ ($\\text{km}$).
