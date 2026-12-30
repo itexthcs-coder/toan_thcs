@@ -1,0 +1,119 @@
+import sys
+from PyQt5.QtWidgets import QApplication, QColorDialog, QMainWindow, QSplitter, QTreeWidget, QSpacerItem, QSizePolicy, QTreeWidgetItem, QCheckBox, QFileDialog, QVBoxLayout, QTextEdit, QPushButton, QWidget, QLabel, QLineEdit, QDialog, QAction, QMessageBox, QScrollBar, QHeaderView, QMenu, QGridLayout
+from sympy import *
+from sympy.abc import x
+import sympy as sp
+from sympy import symbols,sqrt,evaluate,Subs,latex, Rational, expand, simplify, integrate
+import random
+import math
+from sympy import Rational
+from fractions import Fraction as frac
+from random import randint
+from PyQt5.QtGui import QTextCursor
+from PyQt5.QtGui import QFont
+import hashlib
+import uuid
+import os
+from sympy import symbols, Eq, solve
+import numpy as np
+from PyQt5.QtGui import QIcon
+from math import factorial
+from PyQt5.QtCore import Qt
+from PyQt5.QtGui import QTextDocument
+from subprocess import run, CalledProcessError
+import shutil
+from PyQt5.QtWidgets import QProgressBar
+from docx import Document
+from PyQt5 import QtGui
+import re
+import pandas as pd
+from PyQt5.QtGui import QPixmap
+import subprocess
+import platform
+import json
+from decimal import Decimal, ROUND_HALF_UP
+from PyQt5.QtWidgets import QComboBox, QPushButton, QVBoxLayout, QWidget
+from PyQt5.QtWidgets import QApplication, QWidget, QVBoxLayout, QSpinBox, QTreeWidget, QTreeWidgetItem, QCheckBox, QTextEdit, QPushButton, QHBoxLayout
+from random import randint, choice, shuffle
+from sympy import latex
+from fractions import Fraction
+from collections import Counter
+from random import sample
+import shutil
+import sys
+from PyQt5.QtWidgets import QApplication, QMainWindow, QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget
+from PyQt5.QtCore import Qt
+import qrcode
+import json
+import glob
+import os
+import platform
+import subprocess
+import hashlib
+import base64
+from datetime import datetime, timedelta
+from PyQt5.QtWidgets import (QApplication, QDialog, QVBoxLayout, QLabel, QLineEdit, QPushButton, QMessageBox)
+from sympy import symbols, solve, Lt
+import re
+import pyperclip
+import warnings
+warnings.filterwarnings("ignore", category=FutureWarning)
+
+
+def _fmt_dec(val):
+    s = format(val.normalize(), 'f')
+    if '.' in s:
+        s = s.rstrip('0').rstrip('.')
+    return s.replace('.', ',')
+
+
+def _p1_wrap(noidungcauhoi, da, ds, loigiai):
+    seen = {da}
+    unique_ds = []
+    for d in ds:
+        if d not in seen:
+            seen.add(d)
+            unique_ds.append(d)
+    assert len(unique_ds) == 3, 'Expected 3 distinct distractors'
+    list_1 = ['\\True ' + da] + unique_ds
+    random.shuffle(list_1)
+    return ('\\begin{minipage}{\\textwidth} \n' +
+            '\\begin{ex}\n' +
+            str(noidungcauhoi) + '\n\\choice \n' +
+            '{' + str(list_1[0]) + '}\n' +
+            '{' + str(list_1[1]) + '}\n' +
+            '{' + str(list_1[2]) + '}\n' +
+            '{' + str(list_1[3]) + '}\n' +
+            '\\loigiai{' + str(loigiai) + '}\n' +
+            '\\end{ex}\n \\end{minipage} \n\n')
+
+
+def bt_dang11_p1_b6_c8_hh6(self):
+    pts = random.sample(['A', 'B', 'C', 'D', 'E', 'M', 'N', 'P'], 5)
+    acute_pool = [18, 32, 45, 63, 78, 89]
+    obtuse_pool = [91, 105, 124, 135, 160, 179]
+    n_ac = random.choice([1, 2, 3])
+    n_ob = random.choice([1, 2])
+    while n_ac + n_ob > 4:
+        n_ac = random.choice([1, 2])
+        n_ob = random.choice([1, 2])
+    n_sp = 5 - n_ac - n_ob
+    if n_sp <= 2:
+        degs = random.sample(acute_pool, n_ac) + random.sample(obtuse_pool, n_ob) + random.sample([90, 180], n_sp)
+    else:
+        degs = random.sample(acute_pool, 2) + random.sample(obtuse_pool, 2) + [90]
+    random.shuffle(degs)
+    ask = random.choice(['nhọn', 'tù'])
+    if ask == 'nhọn':
+        ans_list = [(p, d) for p, d in zip(pts, degs) if 0 < d < 90]
+    else:
+        ans_list = [(p, d) for p, d in zip(pts, degs) if 90 < d < 180]
+    cnt = len(ans_list)
+    desc = ', '.join(['$\\widehat{%s} = %d^\\circ$' % (p, d) for p, d in zip(pts, degs)])
+    noidungcauhoi = ('Cho các góc với số đo như sau: %s. Trong các góc đó, có bao nhiêu góc %s?' % (desc, ask))
+    da = '$%d$ góc' % cnt
+    opts = [k for k in [0, 1, 2, 3, 4] if k != cnt]
+    ds = ['$%d$ góc' % k for k in random.sample(opts, 3)]
+    ans_names = ', '.join(['$\\widehat{%s}$' % p for p, _ in ans_list])
+    loigiai = ('Trong các góc đã cho, các góc %s là: %s. Vậy có tất cả $%d$ góc %s.' % (ask, ans_names, cnt, ask))
+    return _p1_wrap(noidungcauhoi, da, ds, loigiai)
